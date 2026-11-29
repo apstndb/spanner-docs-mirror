@@ -426,7 +426,7 @@ https://docs.cloud.google.com/spanner/docs/pgadapter-emulator	2026-10-07T09:39:3
 https://docs.cloud.google.com/spanner/docs/pgadapter-get	2026-11-20T03:09:43Z
 https://docs.cloud.google.com/spanner/docs/pgadapter-session-mgmt-commands	2026-10-07T09:39:39Z
 https://docs.cloud.google.com/spanner/docs/pgadapter-start	2026-11-20T03:09:43Z
-https://docs.cloud.google.com/spanner/docs/pitr	2026-10-07T09:39:39Z
+https://docs.cloud.google.com/spanner/docs/pitr	2026-11-29T04:01:38Z
 https://docs.cloud.google.com/spanner/docs/postgresql-interface	2026-10-07T09:39:39Z
 https://docs.cloud.google.com/spanner/docs/pre-built-tools-with-mcp-toolbox	2026-10-07T09:39:39Z
 https://docs.cloud.google.com/spanner/docs/pre-splitting-overview	2026-10-07T09:39:39Z
