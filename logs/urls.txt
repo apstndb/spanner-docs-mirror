@@ -157,7 +157,7 @@ https://docs.cloud.google.com/spanner/docs/api-parameters	2026-09-26T09:41:27Z
 https://docs.cloud.google.com/spanner/docs/apis	2026-10-01T01:24:09Z
 https://docs.cloud.google.com/spanner/docs/application-migration	2026-10-07T09:40:22Z
 https://docs.cloud.google.com/spanner/docs/assess-migration	2026-10-07T09:40:22Z
-https://docs.cloud.google.com/spanner/docs/audit-logging	2026-10-27T13:05:39Z
+https://docs.cloud.google.com/spanner/docs/audit-logging	2026-12-01T00:56:54Z
 https://docs.cloud.google.com/spanner/docs/audit-logging-request-latency-guide	2026-10-07T09:40:22Z
 https://docs.cloud.google.com/spanner/docs/authentication	2026-10-09T22:04:15Z
 https://docs.cloud.google.com/spanner/docs/autoscaler-tool-overview	2026-10-01T01:24:09Z
@@ -280,7 +280,7 @@ https://docs.cloud.google.com/spanner/docs/getting-started/ado_net	2026-11-12T13
 https://docs.cloud.google.com/spanner/docs/getting-started/cpp	2026-11-12T13:53:13Z
 https://docs.cloud.google.com/spanner/docs/getting-started/csharp	2026-11-12T13:53:13Z
 https://docs.cloud.google.com/spanner/docs/getting-started/database_sql	2026-11-12T13:53:13Z
-https://docs.cloud.google.com/spanner/docs/getting-started/gcloud	2026-10-28T23:23:13Z
+https://docs.cloud.google.com/spanner/docs/getting-started/gcloud	2026-12-01T00:26:32Z
 https://docs.cloud.google.com/spanner/docs/getting-started/go	2026-11-12T13:53:13Z
 https://docs.cloud.google.com/spanner/docs/getting-started/java	2026-11-12T13:53:13Z
 https://docs.cloud.google.com/spanner/docs/getting-started/jdbc	2026-11-12T13:53:13Z
@@ -335,8 +335,8 @@ https://docs.cloud.google.com/spanner/docs/index-geo-partitioning	2026-11-17T23:
 https://docs.cloud.google.com/spanner/docs/information-schema	2026-11-16T21:05:31Z
 https://docs.cloud.google.com/spanner/docs/information-schema-pg	2026-11-16T21:05:31Z
 https://docs.cloud.google.com/spanner/docs/install-mysql-functions	2026-10-07T09:39:33Z
-https://docs.cloud.google.com/spanner/docs/instance-configurations	2026-10-29T22:07:31Z
-https://docs.cloud.google.com/spanner/docs/instances	2026-10-07T09:39:33Z
+https://docs.cloud.google.com/spanner/docs/instance-configurations	2026-12-01T00:26:32Z
+https://docs.cloud.google.com/spanner/docs/instances	2026-12-01T00:26:32Z
 https://docs.cloud.google.com/spanner/docs/integrate-google-cloud-platform	2026-11-12T18:33:43Z
 https://docs.cloud.google.com/spanner/docs/introspection	2026-10-07T09:40:19Z
 https://docs.cloud.google.com/spanner/docs/introspection/active-partitioned-dmls	2026-10-07T09:39:54Z
@@ -388,9 +388,9 @@ https://docs.cloud.google.com/spanner/docs/migration-tools	2026-10-10T21:27:09Z
 https://docs.cloud.google.com/spanner/docs/ml	2026-10-07T09:39:39Z
 https://docs.cloud.google.com/spanner/docs/ml-emulator	2026-10-07T09:39:39Z
 https://docs.cloud.google.com/spanner/docs/ml-troubleshoot	2026-10-07T09:39:39Z
-https://docs.cloud.google.com/spanner/docs/ml-tutorial	2026-10-14T18:55:10Z
-https://docs.cloud.google.com/spanner/docs/ml-tutorial-embeddings	2026-11-19T21:55:26Z
-https://docs.cloud.google.com/spanner/docs/ml-tutorial-generative-ai	2026-10-07T09:39:39Z
+https://docs.cloud.google.com/spanner/docs/ml-tutorial	2026-12-01T01:12:57Z
+https://docs.cloud.google.com/spanner/docs/ml-tutorial-embeddings	2026-12-01T01:12:57Z
+https://docs.cloud.google.com/spanner/docs/ml-tutorial-generative-ai	2026-12-01T01:12:57Z
 https://docs.cloud.google.com/spanner/docs/modify-data	2026-10-07T09:39:39Z
 https://docs.cloud.google.com/spanner/docs/modify-gcloud	2026-10-07T09:39:39Z
 https://docs.cloud.google.com/spanner/docs/modify-mutation-api	2026-10-07T09:39:39Z
@@ -398,7 +398,7 @@ https://docs.cloud.google.com/spanner/docs/modifying-leader-region	2026-10-07T09
 https://docs.cloud.google.com/spanner/docs/monitor-active-queries	2026-10-07T09:39:39Z
 https://docs.cloud.google.com/spanner/docs/monitor-columnar-engine	2026-10-27T21:34:32Z
 https://docs.cloud.google.com/spanner/docs/monitor-troubleshoot-with-ai	2026-11-12T13:52:51Z
-https://docs.cloud.google.com/spanner/docs/monitoring-cloud	2026-11-12T13:52:51Z
+https://docs.cloud.google.com/spanner/docs/monitoring-cloud	2026-11-30T19:35:36Z
 https://docs.cloud.google.com/spanner/docs/monitoring-console	2026-11-12T13:52:51Z
 https://docs.cloud.google.com/spanner/docs/move-instance	2026-11-12T13:52:51Z
 https://docs.cloud.google.com/spanner/docs/mysql-configure-fallback	2026-10-12T21:46:24Z
@@ -406,7 +406,7 @@ https://docs.cloud.google.com/spanner/docs/mysql-fallback	2026-11-12T13:52:51Z
 https://docs.cloud.google.com/spanner/docs/mysql-live-data-migration	2026-10-12T21:46:24Z
 https://docs.cloud.google.com/spanner/docs/mysql-perform-cutover	2026-10-12T21:46:24Z
 https://docs.cloud.google.com/spanner/docs/named-schemas	2026-11-12T13:52:51Z
-https://docs.cloud.google.com/spanner/docs/non-relational/cassandra-overview	2026-11-12T13:53:01Z
+https://docs.cloud.google.com/spanner/docs/non-relational/cassandra-overview	2026-11-30T19:36:37Z
 https://docs.cloud.google.com/spanner/docs/non-relational/connect-cassandra-adapter	2026-10-07T09:39:54Z
 https://docs.cloud.google.com/spanner/docs/non-relational/migrate-from-cassandra-to-spanner	2026-10-07T09:39:54Z
 https://docs.cloud.google.com/spanner/docs/non-relational/overview	2026-10-07T09:39:54Z
@@ -415,7 +415,7 @@ https://docs.cloud.google.com/spanner/docs/optimize-schema-performance	2026-10-0
 https://docs.cloud.google.com/spanner/docs/org-policy-violations	2026-10-07T09:39:39Z
 https://docs.cloud.google.com/spanner/docs/parameterized-views	2026-11-10T22:00:52Z
 https://docs.cloud.google.com/spanner/docs/partners/looker	2026-10-07T09:39:54Z
-https://docs.cloud.google.com/spanner/docs/performance	2026-10-24T22:46:36Z
+https://docs.cloud.google.com/spanner/docs/performance	2026-12-01T00:26:32Z
 https://docs.cloud.google.com/spanner/docs/pg-jdbc-connect	2026-11-05T17:28:28Z
 https://docs.cloud.google.com/spanner/docs/pg-node-postgres-connect	2026-10-07T09:39:39Z
 https://docs.cloud.google.com/spanner/docs/pg-pgx-connect	2026-10-07T09:39:39Z

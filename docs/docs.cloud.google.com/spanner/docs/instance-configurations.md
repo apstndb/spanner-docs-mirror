@@ -13,7 +13,7 @@ This document describes regional, dual-region, and multi-region instance configu
 When you create a Spanner instance, you must configure it as *regional* , *dual-region* , or *multi-region* . You make this choice by selecting an instance configuration, which determines where your data is stored for that instance:
 
 - [Regional configurations](https://docs.cloud.google.com/spanner/docs/instance-configurations#regional-configurations) : all the resources reside within a single Google Cloud region
-- [Dual-region configurations](https://docs.cloud.google.com/spanner/docs/instance-configurations#dual-region-configurations) : all resources span two regions and reside within a single country (available in the [Spanner Enterprise Plus edition](https://docs.cloud.google.com/spanner/docs/editions-overview) )
+- [Dual-region configurations](https://docs.cloud.google.com/spanner/docs/instance-configurations#dual-region-configurations) : all resources span two regions in a single country or geographic area (available in the [Spanner Enterprise Plus edition](https://docs.cloud.google.com/spanner/docs/editions-overview) )
 - [Multi-region configurations](https://docs.cloud.google.com/spanner/docs/instance-configurations#multi-region-configurations) : all resources span more than two regions (available in the [Enterprise Plus edition](https://docs.cloud.google.com/spanner/docs/editions-overview) ).
 
 For more information about region-specific considerations, see [Geography and regions](https://docs.cloud.google.com/docs/geography-and-regions#regions_and_zones) .
@@ -106,15 +106,15 @@ For optimal performance, follow these best practices:
 
 > **Note:** This feature is available with the Spanner Enterprise Plus edition. For more information, see the [Spanner editions overview](https://docs.cloud.google.com/spanner/docs/editions-overview) .
 
-Dual-region configurations let you replicate the database's data in multiple zones across two regions in a single country, as defined by the instance configuration.
+Dual-region configurations let you replicate the database's data in multiple zones across two regions in a single country or geographic area, such as the European Union, as defined by the instance configuration.
 
 Dual-region configurations do the following:
 
-- Serve reads from two regions in a single country.
+- Serve reads from two regions.
 - Meet data residency requirements.
 - Provide higher availability and SLAs than regional configurations.
 
-Spanner offers dual-region configurations in Australia, Canada, Germany, India, and Japan.
+Spanner offers dual-region configurations in Australia, Canada, Germany, India, Japan, and Northern Europe (Finland and Sweden).
 
 For information about the amount of throughput per Spanner node, see [Performance for dual-region configurations](https://docs.cloud.google.com/spanner/docs/performance#dual-region-performance) .
 
@@ -122,13 +122,14 @@ For information about the amount of throughput per Spanner node, see [Performanc
 
 Spanner offers the following base dual-region instance configurations:
 
-| Base configuration name  | Resource location | Regions                                                                                                                                                                                                                                                                                                                                   |
-|--------------------------|-------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `dual-region-australia1` | au (Australia)    | Sydney: `australia-southeast1` [*L*](https://docs.cloud.google.com/spanner/docs/instance-configurations#dual-L) , [*2RW+1W*](https://docs.cloud.google.com/spanner/docs/instance-configurations#dual-2RW) Melbourne: `australia-southeast2` [*2RW+1W*](https://docs.cloud.google.com/spanner/docs/instance-configurations#dual-2RW)       |
-| `dual-region-canada1`    | ca (Canada)       | Toronto: `northamerica-northeast2` [*L*](https://docs.cloud.google.com/spanner/docs/instance-configurations#dual-L) , [*2RW+1W*](https://docs.cloud.google.com/spanner/docs/instance-configurations#dual-2RW) Montréal: `northamerica-northeast1` [*2RW+1W*](https://docs.cloud.google.com/spanner/docs/instance-configurations#dual-2RW) |
-| `dual-region-germany1`   | de (Germany)      | Berlin: `europe-west10` [*L*](https://docs.cloud.google.com/spanner/docs/instance-configurations#dual-L) , [*2RW+1W*](https://docs.cloud.google.com/spanner/docs/instance-configurations#dual-2RW) Frankfurt: `europe-west3` [*2RW+1W*](https://docs.cloud.google.com/spanner/docs/instance-configurations#dual-2RW)                      |
-| `dual-region-india1`     | in (India)        | Mumbai: `asia-south1` [*L*](https://docs.cloud.google.com/spanner/docs/instance-configurations#dual-L) , [*2RW+1W*](https://docs.cloud.google.com/spanner/docs/instance-configurations#dual-2RW) Delhi: `asia-south2` [*2RW+1W*](https://docs.cloud.google.com/spanner/docs/instance-configurations#dual-2RW)                             |
-| `dual-region-japan1`     | jp (Japan)        | Tokyo: `asia-northeast1` [*L*](https://docs.cloud.google.com/spanner/docs/instance-configurations#dual-L) , [*2RW+1W*](https://docs.cloud.google.com/spanner/docs/instance-configurations#dual-2RW) Osaka: `asia-northeast2` [*2RW+1W*](https://docs.cloud.google.com/spanner/docs/instance-configurations#dual-2RW)                      |
+| Base configuration name     | Resource location   | Regions                                                                                                                                                                                                                                                                                                                                   |
+|-----------------------------|---------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `dual-region-australia1`    | au (Australia)      | Sydney: `australia-southeast1` [*L*](https://docs.cloud.google.com/spanner/docs/instance-configurations#dual-L) , [*2RW+1W*](https://docs.cloud.google.com/spanner/docs/instance-configurations#dual-2RW) Melbourne: `australia-southeast2` [*2RW+1W*](https://docs.cloud.google.com/spanner/docs/instance-configurations#dual-2RW)       |
+| `dual-region-canada1`       | ca (Canada)         | Toronto: `northamerica-northeast2` [*L*](https://docs.cloud.google.com/spanner/docs/instance-configurations#dual-L) , [*2RW+1W*](https://docs.cloud.google.com/spanner/docs/instance-configurations#dual-2RW) Montréal: `northamerica-northeast1` [*2RW+1W*](https://docs.cloud.google.com/spanner/docs/instance-configurations#dual-2RW) |
+| `dual-region-europe-north1` | eu (European Union) | Finland: `europe-north1` [*L*](https://docs.cloud.google.com/spanner/docs/instance-configurations#dual-L) , [*2RW+1W*](https://docs.cloud.google.com/spanner/docs/instance-configurations#dual-2RW) Stockholm: `europe-north2` [*2RW+1W*](https://docs.cloud.google.com/spanner/docs/instance-configurations#dual-2RW)                    |
+| `dual-region-germany1`      | de (Germany)        | Berlin: `europe-west10` [*L*](https://docs.cloud.google.com/spanner/docs/instance-configurations#dual-L) , [*2RW+1W*](https://docs.cloud.google.com/spanner/docs/instance-configurations#dual-2RW) Frankfurt: `europe-west3` [*2RW+1W*](https://docs.cloud.google.com/spanner/docs/instance-configurations#dual-2RW)                      |
+| `dual-region-india1`        | in (India)          | Mumbai: `asia-south1` [*L*](https://docs.cloud.google.com/spanner/docs/instance-configurations#dual-L) , [*2RW+1W*](https://docs.cloud.google.com/spanner/docs/instance-configurations#dual-2RW) Delhi: `asia-south2` [*2RW+1W*](https://docs.cloud.google.com/spanner/docs/instance-configurations#dual-2RW)                             |
+| `dual-region-japan1`        | jp (Japan)          | Tokyo: `asia-northeast1` [*L*](https://docs.cloud.google.com/spanner/docs/instance-configurations#dual-L) , [*2RW+1W*](https://docs.cloud.google.com/spanner/docs/instance-configurations#dual-2RW) Osaka: `asia-northeast2` [*2RW+1W*](https://docs.cloud.google.com/spanner/docs/instance-configurations#dual-2RW)                      |
 
 - *L* : Default leader region. For more information, see [Modify the leader region of a database](https://docs.cloud.google.com/spanner/docs/modifying-leader-region) .
 
@@ -138,9 +139,9 @@ Spanner offers the following base dual-region instance configurations:
 
 Dual-region instances offer these primary benefits:
 
-- **99.999% availability** : provides 99.999% availability across two regions in the same country, which is greater than the 99.99% availability that Spanner regional configurations provide.
+- **99.999% availability** : provides 99.999% availability across two regions, which is greater than the 99.99% availability that Spanner regional configurations provide.
 - **Data distribution** : automatically replicates your data between the two regions with strong consistency.
-- **Data residency** : meets residency requirements in the countries listed under dual-region [Available configurations](https://docs.cloud.google.com/spanner/docs/instance-configurations#available-configurations-dual) .
+- **Data residency** : helps you meet residency requirements in the locations listed under dual-region [Available configurations](https://docs.cloud.google.com/spanner/docs/instance-configurations#available-configurations-dual) .
 
 ### Replication
 
@@ -325,11 +326,11 @@ Changing the default leader region is a metadata operation that uses a long-runn
 
 The following table summarizes the trade-offs between regional, dual-region, and multi-region configurations:
 
-| Configuration | Availability | Latency                                                                                   | Cost                                                                        | Data locality                                                      |
-|---------------|--------------|-------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------|--------------------------------------------------------------------|
-| Regional      | 99.99%       | Lower write latencies within region.                                                      | Lower cost; see [pricing](https://docs.cloud.google.com/spanner/pricing) .  | Enables geographic data governance.                                |
-| Dual-region   | 99.999%      | Lower read latencies from two geographic regions; a small increase in write latency.      | Higher cost; see [pricing](https://docs.cloud.google.com/spanner/pricing) . | Distributes data across two regions in a single country.           |
-| Multi-region  | 99.999%      | Lower read latencies from multiple geographic regions; a small increase in write latency. | Higher cost; see [pricing](https://docs.cloud.google.com/spanner/pricing) . | Distributes data across multiple regions within the configuration. |
+| Configuration | Availability | Latency                                                                                   | Cost                                                                        | Data locality                                                               |
+|---------------|--------------|-------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------|-----------------------------------------------------------------------------|
+| Regional      | 99.99%       | Lower write latencies within region.                                                      | Lower cost; see [pricing](https://docs.cloud.google.com/spanner/pricing) .  | Enables geographic data governance.                                         |
+| Dual-region   | 99.999%      | Lower read latencies from two geographic regions; a small increase in write latency.      | Higher cost; see [pricing](https://docs.cloud.google.com/spanner/pricing) . | Distributes data across two regions in a single country or geographic area. |
+| Multi-region  | 99.999%      | Lower read latencies from multiple geographic regions; a small increase in write latency. | Higher cost; see [pricing](https://docs.cloud.google.com/spanner/pricing) . | Distributes data across multiple regions within the configuration.          |
 
 ## What's next
 

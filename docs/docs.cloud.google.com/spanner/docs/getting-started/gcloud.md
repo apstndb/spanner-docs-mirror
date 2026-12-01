@@ -54,7 +54,13 @@ To create an instance, you must select an instance configuration, which is like 
 
 ### List instance configurations
 
-When you create an instance, you specify an *instance configuration* , which defines the geographic placement and replication of your databases in that instance. You can choose a regional configuration, which stores data in one region, a dual-region, which stores data in two regions in the same country, or a multi-region configuration, which distributes data across multiple regions. For more information, see the [Instances overview](https://docs.cloud.google.com/spanner/docs/instances) .
+When you create an instance, you specify an *instance configuration* , which defines the geographic placement and replication of your databases in that instance. You can choose one of the following configuration types:
+
+- **Regional** : stores data in one region.
+- **Dual-region** : stores data in two regions in a single country or geographic area.
+- **Multi-region** : distributes data across more than two regions.
+
+For more information, see the [Instances overview](https://docs.cloud.google.com/spanner/docs/instances) .
 
 To see the set of instance configurations that are available for your project:
 

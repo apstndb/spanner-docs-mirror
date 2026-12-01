@@ -57,12 +57,13 @@ For regional instance configurations that support optional read-only replicas, e
 
 Each 1,000 processing units (1 node) of compute capacity provides the following peak performance (at 100% CPU) in a dual-region instance configuration. To increase write throughput beyond the numbers in the table, use throughput optimized writes. For more information, see [Throughput optimized writes](https://docs.cloud.google.com/spanner/docs/throughput-optimized-writes) .
 
-| Base configuration name  | Approximate peak reads (QPS per region) | Approximate peak writes (QPS total) |
-|--------------------------|-----------------------------------------|-------------------------------------|
-| `dual-region-australia1` | SSD: 15,000 HDD: 1,000                  | SSD: 2,700 HDD: 2,700               |
-| `dual-region-germany1`   | SSD: 15,000 HDD: 1,000                  | SSD: 2,700 HDD: 2,700               |
-| `dual-region-india1`     | SSD: 15,000 HDD: 1,000                  | SSD: 2,700 HDD: 2,700               |
-| `dual-region-japan1`     | SSD: 15,000 HDD: 1,000                  | SSD: 2,700 HDD: 2,700               |
+| Base configuration name     | Approximate peak reads (QPS per region) | Approximate peak writes (QPS total) |
+|-----------------------------|-----------------------------------------|-------------------------------------|
+| `dual-region-australia1`    | SSD: 15,000 HDD: 1,000                  | SSD: 2,700 HDD: 2,700               |
+| `dual-region-europe-north1` | SSD: 15,000 HDD: 1,000                  | SSD: 2,700 HDD: 2,700               |
+| `dual-region-germany1`      | SSD: 15,000 HDD: 1,000                  | SSD: 2,700 HDD: 2,700               |
+| `dual-region-india1`        | SSD: 15,000 HDD: 1,000                  | SSD: 2,700 HDD: 2,700               |
+| `dual-region-japan1`        | SSD: 15,000 HDD: 1,000                  | SSD: 2,700 HDD: 2,700               |
 
 The read guidance applies per region because any region can serve reads, whereas the write guidance applies to the entire configuration. This guidance assumes that you read and write single rows at 1 KB of data per row.
 

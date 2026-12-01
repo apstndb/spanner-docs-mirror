@@ -16,15 +16,32 @@ Before you can generate predictions from a Spanner instance, you must prepare yo
 
 ### Configure access for Spanner Agent Platform integration to Agent Platform endpoints
 
-Spanner creates the service agent and grants the necessary permissions automatically when Spanner executes the first MODEL DDL statement. If both the Spanner database and the Gemini Enterprise Agent Platform endpoint are in the same project, no additional setup is required.
+When you execute the first `MODEL` DDL statement in a GoogleSQL database, Spanner automatically creates the [service agent](https://docs.cloud.google.com/iam/docs/service-agents) account ( `service- `` PROJECT_NUMBER `` @gcp-sa-spanner.iam.gserviceaccount.com` ) and grants it the [`roles/spanner.serviceAgent`](https://docs.cloud.google.com/iam/docs/roles-permissions/spanner#spanner.serviceAgent) role, which includes the necessary prediction permissions ( `aiplatform.endpoints.predict` ). If both the Spanner database and the Gemini Enterprise Agent Platform endpoint are in the same project, no additional permission setup is required.
 
-If the Spanner service agent account doesn't exist for your Spanner project, [create](https://docs.cloud.google.com/sdk/gcloud/reference/beta/services/identity/create) it by running the following command:
+> **Note:** Newly created service agents and IAM permissions might take 1 to 2 minutes to propagate. If `ML.PREDICT` returns a `PERMISSION_DENIED` error that mentions `aiplatform.endpoints.predict` immediately after you register a model, wait 1 to 2 minutes, and then run the query again.
+
+If you use PostgreSQL (which doesn't use `CREATE MODEL` ) or the service agent doesn't exist for your project, [create it](https://docs.cloud.google.com/sdk/gcloud/reference/beta/services/identity/create) by running the following command:
 
 ```
-gcloud beta services identity create --service=spanner.googleapis.com --project={PROJECT}`
+gcloud beta services identity create \
+    --service=spanner.googleapis.com \
+    --project=PROJECT_ID
 ```
 
-Follow the steps described in the [Grant a single role](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access#iam-grant-single-role-gcloud) to grant the [`Spanner API Service Agent`](https://docs.cloud.google.com/iam/docs/roles-permissions/spanner#spanner.serviceAgent) role to the Spanner [service agent](https://docs.cloud.google.com/iam/docs/service-agents) account `service- `` PROJECT_NUMBER `` @gcp-sa-spanner.iam.gserviceaccount.com` on your Agent Platform project.
+Replace `PROJECT_ID` with the ID of the Google Cloud project that contains your Spanner database.
+
+If the Spanner database and the Agent Platform endpoint are in different projects, grant the [`roles/spanner.serviceAgent`](https://docs.cloud.google.com/iam/docs/roles-permissions/spanner#spanner.serviceAgent) role to the Spanner service agent in the project hosting the endpoint:
+
+```
+gcloud projects add-iam-policy-binding ENDPOINT_PROJECT_ID \
+    --member="serviceAccount:service-SPANNER_PROJECT_NUMBER@gcp-sa-spanner.iam.gserviceaccount.com" \
+    --role="roles/spanner.serviceAgent"
+```
+
+Replace the following:
+
+- `ENDPOINT_PROJECT_ID` : the project ID where the endpoint is hosted.
+- `SPANNER_PROJECT_NUMBER` : the project number of the Google Cloud project that contains your Spanner database.
 
 ### Select a model
 
@@ -62,19 +79,19 @@ Replace the following:
 
 - `MODEL_NAME` : the name you want to give your model
 
-- `INPUT_COLUMN_NAME` : the name of your input column. For example, if using the `gemini-pro` model, the input column name is `prompt` .
+- `INPUT_COLUMN_NAME` : the name of your input column. For example, if using a Gemini model (such as `gemini-3.8-flash` ), the input column name is `prompt` .
 
 - `INPUT_COLUMN_TYPE` : the data type for `INPUT_COLUMN_NAME`
 
-- `OUTPUT_COLUMN_NAME` : the name of your output column. For example, if using the `gemini-pro` model, the output column name is `content` .
+- `OUTPUT_COLUMN_NAME` : the name of your output column. For example, if using a Gemini model (such as `gemini-3.8-flash` ), the output column name is `content` .
 
 - `OUTPUT_COLUMN_TYPE` : the data type for `OUTPUT_COLUMN_NAME`
 
 - `PROJECT_ID` : the ID of your Google Cloud project
 
-- `REGION_ID` : the ID of the Google Cloud region that the model is located in—for example, `us-central1`
+- `REGION_ID` : the ID of the Google Cloud region or multi-region where the model endpoint is located—for example, `global` , `us` , or `eu` for Gemini models, or a regional ID such as `us-central1` for custom models.
 
-- `MODEL_ID` : the ID of the ML model you want to use—for example, `gemini-pro`
+- `MODEL_ID` : the ID of the ML model you want to use—for example, `gemini-3.8-flash`
 
   For more information about models, see [Model API reference for Generative AI](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/inference) .
 
@@ -115,9 +132,9 @@ Replace the following:
 
 - `PROJECT_ID` : the ID of your Google Cloud project
 
-- `REGION_ID` : the ID of the Google Cloud region that the model is located in—for example, `us-central1`
+- `REGION_ID` : the ID of the Google Cloud region or multi-region where the model endpoint is located—for example, `global` , `us` , or `eu` for Gemini models, or a regional ID such as `us-central1` for custom models.
 
-- `MODEL_ID` : the ID of the ML model you want to use—for example, `gemini-pro`
+- `MODEL_ID` : the ID of the ML model you want to use—for example, `gemini-3.8-flash`
 
   For more information about models, see [Model API reference for Generative AI](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/inference) .
 
@@ -148,7 +165,7 @@ OUTPUT (
 )
 REMOTE
 OPTIONS (
-  endpoint = '//aiplatform.googleapis.com/projects/PROJECT/locations/LOCATION/endpoints/ENDPOINT_ID'
+  endpoint = '//aiplatform.googleapis.com/projects/PROJECT_ID/locations/LOCATION/endpoints/ENDPOINT_ID'
 )
 ```
 
@@ -158,7 +175,7 @@ Replace the following:
 
 - `LOCATION` : the ID of the Google Cloud region that the model is located in—for example, `us-central1`
 
-- `ENDPOINT_ID` : the ID of the ML model you want to use—for example, `gemini-pro`
+- `ENDPOINT_ID` : the numeric ID of the deployed model endpoint—for example, `1234567890123456789`
 
   For more information about models, see [Model API reference for Generative AI](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/inference) .
 
@@ -214,42 +231,41 @@ This query produces a JSON response. For more information about the model's JSON
 >
 > This feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the [Service Specific Terms](https://docs.cloud.google.com/terms/service-terms#1) . Pre-GA features are available "as is" and might have limited support. For more information, see the [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages) .
 
-The following example uses the [gemini-pro](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/inference) model, from Model Garden, to generate text based on a short prompt that is provided as an argument. This model is available as part of Gemini in Spanner.
+The following example uses the `gemini-3.8-flash` model, from Model Garden, to generate text based on a short prompt that is provided as an argument. This model is available as part of Gemini in Spanner.
 
 ### GoogleSQL
 
-**Register the `gemini-pro` model**
+**Register the `gemini-3.8-flash` model**
 
 ```
-CREATE MODEL GeminiPro
+CREATE MODEL GeminiFlash
 INPUT (prompt STRING(MAX))
 OUTPUT (content STRING(MAX))
 REMOTE
 OPTIONS (
-  endpoint = '//aiplatform.googleapis.com/projects/PROJECT/locations/LOCATION/publishers/google/models/gemini-pro',
+  endpoint = '//aiplatform.googleapis.com/projects/PROJECT/locations/global/publishers/google/models/gemini-3.8-flash',
   default_batch_size = 1
 );
 ```
 
-Replace the following:
+Replace `PROJECT` with your Google Cloud project ID.
 
-- `PROJECT` : the project ID
-- `LOCATION` : the region where you are using Agent Platform
+This example uses the global endpoint ( `locations/global` ). If you have data-residency requirements, you can replace `global` with a supported multi-region endpoint (such as `us` or `eu` ). Single-region endpoints (such as `us-central1` ) aren't supported for this model.
 
 **Run the model**
 
 ```
 SELECT content
 FROM ML.PREDICT(
-  MODEL GeminiPro,
+  MODEL GeminiFlash,
   (SELECT "Is 7 a prime number?" AS prompt),
-  STRUCT(256 AS maxOutputTokens, 0.2 AS temperature, 40 as topK, 0.95 AS topP)
+  STRUCT(1024 AS maxOutputTokens)
 );
 ```
 
 **Expected output**
 
-The expected out is as follows:
+The expected output is as follows:
 
 ```
 +--------------------+
@@ -266,19 +282,21 @@ The expected out is as follows:
 ```
 select spanner.ml_predict_row(
   '{
-    "endpoint": "projects/PROJECT_ID/locations/us-central1/publishers/google/models/gemini-pro",
+    "endpoint": "projects/PROJECT_ID/locations/global/publishers/google/models/gemini-3.8-flash",
     "default_batch_size": 1
    }'::jsonb,
   '{
     "instances":[{"prompt": "Is 7 a prime number?"}],
-    "parameters":{"maxOutputTokens":256, "topK": 40, "topP":0.96, "temperature":0.2}
-    }'
+    "parameters":{"maxOutputTokens":1024}
+   }'
 );
 ```
 
+This example uses the global endpoint ( `locations/global` ). If you have data-residency requirements, you can replace `global` with a supported multi-region endpoint (such as `us` or `eu` ). Single-region endpoints (such as `us-central1` ) aren't supported for this model.
+
 **Expected output**
 
-The expected out is the following:
+The expected output is as follows:
 
 ```
 +--------------------+

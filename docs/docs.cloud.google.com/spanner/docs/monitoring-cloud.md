@@ -265,6 +265,76 @@ To create an alerting policy, do the following:
 
 > **Note:** Spanner usage amounts are calculated in *binary terabytes* , where 1 TB is 2 <sup>40</sup> bytes. This unit of measurement is also known as a [tebibyte (TiB)](https://en.wikipedia.org/wiki/Tebibyte) .
 
+## Monitor metrics for geo-partitioned databases
+
+If you use [geo-partitioning](https://docs.cloud.google.com/spanner/docs/geo-partitioning) , then you can monitor resources such as data placements and instance partitions.
+
+### View placement quotas, limits, and utilization metrics
+
+You can view storage utilization and row placement utilization values on the **Instance partitions** page of the Google Cloud console.
+
+1.  In the Google Cloud console, go to the **Spanner Instances** page.
+
+2.  Select an instance.
+
+3.  In the navigation menu, click **Instance partitions** . On the **Instance partitions** page, you can view the **Storage utilization** and **Row placement utilization** values.
+
+### View instance partition details
+
+Spanner provides several metrics to help you monitor your instance partitions. After you've created an additional partition, you see an additional filter for **Instance partitions** on the **System insights** page in the Google Cloud console. The default selection is to show metrics for all instance partitions. You can filter the metrics for a specific instance partition.
+
+To see metrics for a specific instance partition:
+
+1.  In the Google Cloud console, go to the **Spanner Instances** page.
+
+2.  Select an instance.
+
+3.  In the navigation menu, click **System insights** .
+
+4.  Select the partition.
+
+5.  Optional: Specify metric types in the filter menu.
+
+To view resource metrics for a specific partition, you can filter using the `instance_config` label in the Metrics Explorer. The following Spanner metrics support grouping by instance partition using this label:
+
+- `instance/backup/used_bytes`
+- `instance/cpu/smoothed_utilization`
+- `instance/cpu/utilization`
+- `instance/cpu/utilization_by_operation_type`
+- `instance/cpu/utilization_by_priority`
+- `instance/leader_percentage_by_region`
+- `instance/node_count`
+- `instance/placement_row_limit`
+- `instance/placement_row_limit_per_processing_unit`
+- `instance/placement_rows`
+- `instance/processing_units`
+- `instance/storage/limit_bytes`
+- `instance/storage/limit_bytes_per_processing_unit`
+- `instance/storage/used_bytes`
+- `instance/storage/utilization`
+
+### Monitor a partition with a custom query
+
+To build a custom query to monitor your partition through Metrics Explorer:
+
+1.  In the Google Cloud console, go to the **Metrics Explorer** page.
+
+2.  Filter the metrics that you want to view:
+
+    1.  In the **Metric** field, choose a Spanner resource metric to query (for example, [`spanner.googleapis.com/instance/node_count`](http://spanner.googleapis.com/instance/node_count) ).
+    2.  Specify any filters that you need using the **Filter** field.
+    3.  To group metrics by each partition in your instance, in the **Aggregation** field, select **Sum** for the `instance_config` value. Optionally, you can add other grouping labels.
+
+### Monitor latency for geo-partitioning
+
+You can monitor latency for your geo-partitioned database by viewing metrics for partitions and read request latency. You can also view [transaction statistics](https://docs.cloud.google.com/spanner/docs/introspection/transaction-statistics#table_schema) and [lock statistics](https://docs.cloud.google.com/spanner/docs/introspection/lock-statistics) to investigate performance issues.
+
+To learn about choosing the right index for latency optimization, see [General guidelines for choosing an index type for optimal latency](https://docs.cloud.google.com/spanner/docs/index-geo-partitioning#choose-index-latency) .
+
+To identify the high-level components involved in a Spanner request and how each component can affect latency, see [Latency points in a Spanner request](https://docs.cloud.google.com/spanner/docs/latency-points) .
+
+You can also use [Spanner trace collection](https://docs.cloud.google.com/spanner/docs/tracing-overview) with OpenTelemetry to help you understand and debug latency issues.
+
 ## What's next
 
 - Understand the [CPU utilization](https://docs.cloud.google.com/spanner/docs/cpu-utilization) and [latency](https://docs.cloud.google.com/spanner/docs/latency-guide) metrics for Spanner.

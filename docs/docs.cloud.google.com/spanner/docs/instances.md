@@ -33,7 +33,7 @@ Spanner offers different editions to support your various business and applicati
 An instance configuration defines the geographic placement and replication of the databases in that instance. When you create an instance, you must configure it as one of the following:
 
 - *Regional* : All resources are contained within a single Google Cloud [region](https://docs.cloud.google.com/docs/geography-and-regions) .
-- *Dual-region* : Resources span two regions in a single country.
+- *Dual-region* : Resources span two regions in a single country or geographic area.
 - *Multi-region* : Resources span across multiple regions
 
 You make this choice by selecting an instance configuration, which determines where your data is stored for that instance.

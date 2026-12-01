@@ -58,6 +58,10 @@ The `ML.PREDICT` and `spanner.ML_PREDICT_ROW` functions require a model that use
 
 In GoogleSQL, the `CREATE MODEL` statement doesn't verify publisher `predict` endpoints when you register the model. In PostgreSQL, the `spanner.ML_PREDICT_ROW` function doesn't register a model. In both dialects, a model ID, version, or location that Agent Platform doesn't serve fails at query time with a `NOT_FOUND` error. In GoogleSQL, an `OUTPUT` clause that doesn't match the response fails with an `INVALID_ARGUMENT` error. After you register or choose a model, run a test query to confirm that the model and location work. For more information, see [Troubleshoot Spanner Agent Platform integration](https://docs.cloud.google.com/spanner/docs/ml-troubleshoot) .
 
+## Before you begin
+
+If the Spanner database and the Agent Platform endpoint are in different projects, or you use PostgreSQL, configure access for the Spanner service agent first. For more information, see [Configure access for Spanner Agent Platform integration to Agent Platform endpoints](https://docs.cloud.google.com/spanner/docs/ml-tutorial#setup) .
+
 ## Generate and store text embeddings
 
 Depending on the model you use, generating embeddings might take some time. For more performance sensitive workloads, the best practice is to avoid generating embeddings in read-write transactions. Instead, generate the embeddings in a [read-only transaction](https://docs.cloud.google.com/spanner/docs/samples/spanner-read-only-transaction) using the following SQL examples.
@@ -93,7 +97,7 @@ Replace the following:
 - `LOCATION` : the location of the Agent Platform endpoint
 - `PUBLISHER_MODEL_ID` : the publisher model ID from [Supported models and endpoint locations](https://docs.cloud.google.com/spanner/docs/ml-tutorial-embeddings#choose-model-location) , such as `gemini-embedding-001`
 
-Spanner grants appropriate permissions automatically. If it doesn't, review the [model endpoint access control](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#model_endpoint_access_control) .
+Spanner grants appropriate permissions automatically when the database and endpoint are in the same project. If `ML.PREDICT` returns a `PERMISSION_DENIED` error that mentions `aiplatform.endpoints.predict` , see [Configure access for Spanner Agent Platform integration to Agent Platform endpoints](https://docs.cloud.google.com/spanner/docs/ml-tutorial#setup) .
 
 Schema discovery and validation is not available for Generative AI models. You must provide `INPUT` and `OUTPUT` clauses that match the model's schema. The text embeddings API returns each prediction as an object with an `embeddings` field, which contains a `statistics` object and a `values` array. The preceding `OUTPUT` clause therefore declares the `embeddings` column as a `STRUCT` (with `values` and optional `statistics` ), not as an `ARRAY<FLOAT64>` type. The `values` field holds the embedding vector, so the queries in this tutorial select `embeddings.values` . If the `OUTPUT` clause doesn't match the response, the `ML.PREDICT` call fails at query time with an `INVALID_ARGUMENT` error. For the response format, see [Text embeddings API](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/text-embeddings-api#response_body) .
 
