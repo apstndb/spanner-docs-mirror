@@ -240,7 +240,7 @@ A common use of a SQL query is to read multiple rows from Spanner based on a lis
 
 The following best practices help you write efficient queries when fetching data by a range of keys:
 
-- If the list of keys is sparse and not adjacent, use query parameters and `UNNEST` to construct your query.
+- If the list of keys is sparse and not adjacent, then pass the keys in a single array query parameter. Use `IN UNNEST` in GoogleSQL or `= ANY` in PostgreSQL.
 
   For example, if your key list is `{1, 5, 1000}` , write the query like this:
 
@@ -249,7 +249,7 @@ The following best practices help you write efficient queries when fetching data
   ```
   SELECT *
   FROM Table AS t
-  WHERE t.Key IN UNNEST (@KeyList)
+  WHERE t.Key IN UNNEST(@KeyList)
   ```
 
   ### PostgreSQL
@@ -257,16 +257,25 @@ The following best practices help you write efficient queries when fetching data
   ```
   SELECT *
   FROM Table AS t
-  WHERE t.Key IN UNNEST ($1)
+  WHERE t.Key = ANY($1)
   ```
 
   Notes:
 
-  - The array [UNNEST](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#unnest) operator flattens an input array into rows of elements.
+  - To match a value against the elements of an array, use the [`IN` operator](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/operators#in_operators) with the [`UNNEST` operator](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#unnest_operator) in GoogleSQL, or the [`= ANY` construct](https://docs.cloud.google.com/spanner/docs/reference/postgresql/arrays#scanning_for_specific_values) in PostgreSQL. PostgreSQL-dialect databases don't support the `IN UNNEST` syntax.
 
   - The query parameter, which is `@KeyList` for GoogleSQL and `$1` for PostgreSQL, can speed up your query as discussed in the [preceding best practice](https://docs.cloud.google.com/spanner/docs/sql-best-practices#use_query_parameters_to_speed_up_frequently_executed_queries) .
 
-  - It is better to use an UNNEST with a single parameter, rather than OR with multiple parameters.
+  - Use a single array parameter with `IN UNNEST` or `= ANY` rather than multiple scalar parameters joined with `OR` .
+
+  - If the filtered column is nullable and is indexed by a null-filtered index, then also add an `IS NOT NULL` condition on that column and on every other nullable column that the index filters. Otherwise, Spanner can't use the null-filtered index and might scan the entire table instead. Foreign key [backing indexes](https://docs.cloud.google.com/spanner/docs/foreign-keys/overview#backing-indexes) are null-filtered when any of the foreign key columns is nullable.
+
+    For example, if `Key` is nullable, use one of the following conditions:
+
+    - GoogleSQL: `WHERE t.Key IN UNNEST(@KeyList) AND t.Key IS NOT NULL`
+    - PostgreSQL: `WHERE t.Key = ANY($1) AND t.Key IS NOT NULL`
+
+    The `IS NOT NULL` condition is required because the query optimizer doesn't treat an `IN UNNEST` or `= ANY` condition on an array parameter as excluding `NULL` values. For more information, see [Disable indexing of `NULL` values](https://docs.cloud.google.com/spanner/docs/secondary-indexes#null-indexing-disable) .
 
 - If the list of keys is adjacent and within a range, specify the lower and higher limits of the key range in the `WHERE` clause.
 

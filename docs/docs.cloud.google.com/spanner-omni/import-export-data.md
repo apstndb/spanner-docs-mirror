@@ -2,11 +2,11 @@
 name: documents/docs.cloud.google.com/spanner-omni/import-export-data
 uri: https://docs.cloud.google.com/spanner-omni/import-export-data
 title: Import and export data
-description: Learn how to import and export data in Spanner Omni using Avro and CSV formats with Amazon S3, Google Cloud Storage, and local file systems.
+description: Learn how to import and export data in Spanner Omni using Avro and CSV formats with Amazon S3, Cloud Storage, Azure Blob Storage, and local file systems.
 data_source: docs.cloud.google.com
 ---
 
-This document describes how to migrate, back up, and transfer data in Spanner Omni using Avro and CSV formats. Use the Spanner Omni CLI to move database content between Spanner Omni and storage solutions such as Cloud Storage, Amazon Simple Storage Service (Amazon S3), S3-compatible local storage, or local file systems (NFS). The import and export data flows in Spanner Omni don't support models, locality groups, or placements.
+This document describes how to migrate, back up, and transfer data in Spanner Omni using Avro and CSV formats. Use the Spanner Omni CLI to move database content between Spanner Omni and storage solutions such as Cloud Storage, Amazon Simple Storage Service (Amazon S3), S3-compatible local storage, Azure Blob Storage, or local file systems (NFS). The import and export data flows in Spanner Omni don't support models, locality groups, or placements.
 
 Import and export operations run on Spanner Omni servers and share available system resources. Importing is resource-intensive and can cause high RAM, CPU, and disk usage, which might affect active workloads. While these tasks usually run at a lower priority than regular traffic, you should monitor your deployment for potential performance impacts.
 
@@ -39,19 +39,21 @@ For more information about Identity and Access Management (IAM) in Spanner Omni,
 
 ### Data source and destination
 
-You can store data in an Amazon Simple Storage Service (Amazon S3) bucket, Cloud Storage bucket, Amazon S3-compatible local storage (such as MinIO), or a local file system (NFS). If you use a local file system, ensure the data is available at the same path on all servers in the deployment.
+You can store data in an Amazon Simple Storage Service (Amazon S3) bucket, Cloud Storage bucket, Amazon S3-compatible local storage (such as MinIO), Azure Blob Storage container, or local file system (NFS). If you use a local file system, ensure the data is available at the same path on all servers in the deployment.
 
 You can provide access to the datastore in two ways:
 
-- Add external storage to the deployment: This is the preferred method if you plan to reuse a bucket.
+- Add external storage to the deployment: This method is preferred if you plan to reuse a bucket or container, and it's required for Azure Blob Storage. For more information, see [External storage](https://docs.cloud.google.com/spanner-omni/backups#external-storage) .
 
-- Create one-time credentials: Ensure these credentials last longer than the duration of the import or export operation (for example, 48 hours).
+- Create one-time credentials (Cloud Storage and Amazon S3 only): Ensure these credentials last longer than the duration of the import or export operation (for example, 48 hours).
 
-The credentials must provide permissions to list and read objects in the bucket for imports. For exports to Amazon S3, you need the following additional Amazon S3 permissions:
+The credentials must provide permissions to list and read objects in the bucket or container for imports. For exports to Amazon S3, you need the following additional Amazon S3 permissions:
 
 - `s3:PutObject`
 - `s3:AbortMultipartUpload`
 - `s3:ListBucketMultipartUploads`
+
+For Azure Blob Storage, the Microsoft Entra ID identity that backs the external storage needs the Storage Blob Data Contributor role (or equivalent permissions) on the container. To configure Azure Blob Storage, see [Create Azure Blob Storage external storage](https://docs.cloud.google.com/spanner-omni/backups#create-azure-blob-storage) .
 
 For more information, see [IAM permissions](https://docs.cloud.google.com/spanner-omni/iam#permissions) .
 
@@ -77,13 +79,17 @@ Identify the path to the folder containing the exported data. The folder contain
 
 - All Avro files listed in the manifest files.
 
-If you've already added the datastore as external storage, you don't need to include credentials in the path. You can provide the path directly. If you're using one-time credentials, use the following URL formats:
+If you've already added the datastore as external storage, you don't need to include credentials in the path. You can provide the path directly. Use the following URL formats (include one-time credentials only for Cloud Storage and Amazon S3):
 
 - Cloud Storage: `gs:// `` BUCKET_NAME `` / `` BASE_FOLDER `` [?accesskey= `` ACCESS_KEY `` &secret= `` SECRET_KEY `` ]` . Use HMAC credentials. For more information, see [HMAC keys](https://docs.cloud.google.com/storage/docs/authentication/hmackeys) .
 
 - Amazon S3: `s3:// `` S3_BUCKET `` / `` BASE_FOLDER `` [?accesskey= `` ACCESS_KEY `` &secret= `` SECRET_KEY `` [&sessiontoken= `` SESSION_TOKEN `` ]]`
 
-- Local file folde\*: `file:/// `` PATH_TO_DIR`
+- Azure Blob Storage: `azure:// `` STORAGE_ACCOUNT_NAME `` .blob.core.windows.net/ `` CONTAINER_NAME `` / `` BASE_FOLDER` . Before you run the command, configure the storage account and container as [external storage](https://docs.cloud.google.com/spanner-omni/backups#create-azure-blob-storage) . Don't include query parameters in the URL. `abfs://` URLs aren't supported.
+
+- Local file folder: `file:/// `` PATH_TO_DIR`
+
+For Cloud Storage, Amazon S3, and Azure Blob Storage URLs, specify a non-empty subfolder path for `BASE_FOLDER` . You can't use the reserved `backup` folder.
 
 To start the import, run the following command:
 
@@ -185,7 +191,7 @@ The following is an example manifest:
 }
 ```
 
-The URL in the following The CSV file does not contain a header rowimport command must point to the folder containing a manifest file in JSON format, as described in the [example manifest](https://docs.cloud.google.com/spanner-omni/import-export-data#example-manifest) . This file can be located in Cloud Storage, Amazon S3, or a local file folder, using the same URL format for credentials as described in [Avro import instructions](https://docs.cloud.google.com/spanner-omni/import-export-data#avro-instructions) . To start the import, run the following command:
+The URL in the following import command must point to the folder containing a manifest file in JSON format, as described in the [example manifest](https://docs.cloud.google.com/spanner-omni/import-export-data#example-manifest) . This file can be located in Cloud Storage, Amazon S3, Azure Blob Storage, or a local file folder, using the same URL format described in [Avro import instructions](https://docs.cloud.google.com/spanner-omni/import-export-data#avro-instructions) . To start the import, run the following command:
 
 ```
 spanner databases import DATABASE_ID --url="URL" --format=csv

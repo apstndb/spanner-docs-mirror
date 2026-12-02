@@ -179,7 +179,7 @@ For more information, see [Spanner Omni backups](https://docs.cloud.google.com/s
 
 #### Total backup storage
 
-The **Total backup storage** section displays the cumulative size of all backups that you store in your external storage (for example, Amazon Simple Storage Service (Amazon S3), Cloud Storage, or Amazon S3-compatible local storage).
+The **Total backup storage** section displays the cumulative size of all backups that you store in your external storage (for example, Amazon Simple Storage Service (Amazon S3), Cloud Storage, Amazon S3-compatible local storage, or Azure Blob Storage).
 
 #### Backups table
 

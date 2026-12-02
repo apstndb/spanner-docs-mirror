@@ -1691,6 +1691,28 @@ SELECT FirstName, LastName
     WHERE FirstName = 'John' AND LastName IS NOT NULL;
 ```
 
+The query must also exclude `NULL` rows when you filter a nullable indexed column by using an array query parameter. The query optimizer doesn't recognize an `IN UNNEST` condition in GoogleSQL or an `= ANY` condition in PostgreSQL on an array parameter as excluding `NULL` values. To use the null-filtered index, also add an `IS NOT NULL` condition on that column. The query must still exclude `NULL` values on every other nullable column that the index filters:
+
+### GoogleSQL
+
+```
+SELECT FirstName, LastName
+    FROM Singers@{FORCE_INDEX=SingersByFirstLastNameNoNulls}
+    WHERE FirstName IN UNNEST(@FirstNames)
+    AND FirstName IS NOT NULL AND LastName IS NOT NULL;
+```
+
+### PostgreSQL
+
+```
+SELECT FirstName, LastName
+    FROM Singers /*@ FORCE_INDEX = SingersByFirstLastNameNoNulls */
+    WHERE FirstName = ANY($1)
+    AND FirstName IS NOT NULL AND LastName IS NOT NULL;
+```
+
+By contrast, an `IN` list of scalar values or parameters excludes `NULL` values for the filtered column. Examples of such lists are `FirstName IN (@FirstName1, @FirstName2)` in GoogleSQL and `FirstName IN ($1, $2)` in PostgreSQL. In those examples, the query doesn't need a `FirstName IS NOT NULL` condition. The query still needs a `LastName IS NOT NULL` condition to use the `SingersByFirstLastNameNoNulls` index.
+
 ## Index proto fields
 
 Use [generated columns](https://docs.cloud.google.com/spanner/docs/generated-column/how-to) to index fields in protocol buffers stored in `PROTO` columns, as long as the fields being indexed use the primitive or `ENUM` data types.

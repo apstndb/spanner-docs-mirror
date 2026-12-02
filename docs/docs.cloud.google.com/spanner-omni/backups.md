@@ -32,11 +32,13 @@ Spanner Omni backups provide data consistency, resilient external replication, a
 
 ## External storage
 
-External storage represents remote storage that is outside of the Spanner Omni deployment. You can configure Amazon Simple Storage Service (Amazon S3), Cloud Storage, or any Amazon S3-compatible storage as external storage. Spanner Omni stores the backup files in this external storage.
+External storage represents remote storage that is outside of the Spanner Omni deployment. You can configure Amazon Simple Storage Service (Amazon S3), Cloud Storage, any Amazon S3-compatible storage, or Azure Blob Storage as external storage. Spanner Omni stores the backup files in this external storage.
 
 ### External storage management
 
 Manage external storage by creating, deleting, and listing storage locations for your backups.
+
+> **Note:** Each deployment can have only one external storage, and Spanner Omni stores all of the deployment's backups in it. To use a different external storage location, you must first [delete the existing external storage](https://docs.cloud.google.com/spanner-omni/backups#delete-external-storage) .
 
 #### Create external storage
 
@@ -50,8 +52,6 @@ spanner external-storages create EXTERNAL_STORAGE_ID \
 ```
 
 #### Create Cloud Storage external storage
-
-> **Note:** Each deployment can have only one external storage, and Spanner Omni stores all of the deployment's backups in it. To use a different Cloud Storage bucket, you must first [delete the existing external storage](https://docs.cloud.google.com/spanner-omni/backups#delete-external-storage) .
 
 Before you configure Cloud Storage external storage, ensure that you have these items:
 
@@ -81,6 +81,51 @@ spanner external-storages create EXTERNAL_STORAGE_ID \
     --s3-compatible-endpoint=ENDPOINT \
     --s3-compatible-credential-file-path=FILE
 ```
+
+#### Create Azure Blob Storage external storage
+
+Before you configure Azure Blob Storage external storage, ensure that you have these items:
+
+- An Azure storage account and a dedicated Azure Blob container.
+- A Microsoft Entra ID identity (such as a user-assigned managed identity or an app registration) with the Storage Blob Data Contributor role (or equivalent Blob read, write, list, and delete permissions) on the target storage account or container.
+
+> **Note:** Spanner Omni does not support storage accounts with hierarchical namespace (Azure Data Lake Storage Gen2) enabled, immutable storage policies, legal holds, or blobs in the archive access tier. Don't configure Azure lifecycle management rules that delete backup blobs or move them to the archive tier.
+
+By default, Spanner Omni connects to `https:// `` STORAGE_ACCOUNT_NAME `` .blob.core.windows.net` , which also works with Azure private endpoints that use private DNS. For token exchange, each Spanner Omni server needs outbound HTTPS access to `https://login.microsoftonline.com` , even when you access Azure Blob Storage through a private endpoint. If you override the Microsoft Entra ID authority by setting the `AZURE_AUTHORITY_HOST` environment variable to a full `https://` URL (for example, `https://login.microsoftonline.us` ), the servers need access to that URL instead.
+
+Configure authentication with Microsoft Entra ID workload identity federation and register your Azure Blob container in one of the following ways:
+
+- **Server environment variables** : Configure each Spanner Omni server pod with `AZURE_CLIENT_ID` , `AZURE_TENANT_ID` , and `AZURE_FEDERATED_TOKEN_FILE` (such as with Azure Workload Identity on Azure Kubernetes Service), and omit all Azure authentication flags when registering the external storage. This command works only when those environment variables are configured on each server pod:
+
+  ```
+  spanner external-storages create EXTERNAL_STORAGE_ID \
+    --azure-storage-account=STORAGE_ACCOUNT_NAME \
+    --azure-container=CONTAINER_NAME
+  ```
+
+- **Explicit authentication flags** : Pass both `--azure-client-id` and `--azure-tenant-id` when you register the external storage. These flags override the `AZURE_CLIENT_ID` and `AZURE_TENANT_ID` environment variables on the pod and don't fall back to them, so you can't pass only one of the two flags.
+
+  Configure a federated identity credential on the Microsoft Entra ID identity with audience `api://AzureADTokenExchange` that trusts your workload's OpenID Connect (OIDC) issuer and subject. For example, on Google Kubernetes Engine (GKE) or Compute Engine, use issuer `https://accounts.google.com` , audience `api://AzureADTokenExchange` , and your Google Cloud service account's numeric unique ID as the subject.
+
+  Spanner Omni reads the federated token from the `KUBERNETES_SERVICE_ACCOUNT_TOKEN_PATH` , `AWS_WEB_IDENTITY_TOKEN_FILE` , or `AZURE_FEDERATED_TOKEN_FILE` environment variable, or from the Google Cloud metadata server on GKE or Compute Engine. If none of those sources provides an Azure-compatible token, also pass `--azure-federated-token-file` with a path relative to each Spanner Omni server's credentials directory ( `BASE_DIR `` /creds` ). The following command includes that optional flag:
+
+  ```
+  spanner external-storages create EXTERNAL_STORAGE_ID \
+    --azure-storage-account=STORAGE_ACCOUNT_NAME \
+    --azure-container=CONTAINER_NAME \
+    --azure-client-id=CLIENT_ID \
+    --azure-tenant-id=TENANT_ID \
+    --azure-federated-token-file=FEDERATED_TOKEN_FILE
+  ```
+
+Replace the following:
+
+- `EXTERNAL_STORAGE_ID` : a unique identifier for the external storage configuration, for example, `azure-blob-backup-target` .
+- `STORAGE_ACCOUNT_NAME` : the name of your target Azure storage account.
+- `CONTAINER_NAME` : the name of your target Azure Blob container.
+- `CLIENT_ID` : the Microsoft Entra ID application (client) ID UUID.
+- `TENANT_ID` : the Microsoft Entra ID directory (tenant) ID UUID.
+- `FEDERATED_TOKEN_FILE` : optional path to the OIDC federated token file, relative to `BASE_DIR `` /creds` . Omit this flag if the server reads the token from `KUBERNETES_SERVICE_ACCOUNT_TOKEN_PATH` , `AWS_WEB_IDENTITY_TOKEN_FILE` , `AZURE_FEDERATED_TOKEN_FILE` , or the Google Cloud metadata server.
 
 #### Delete external storage
 
@@ -195,7 +240,7 @@ To recover a database in another Spanner Omni deployment—for example, to recov
 
 > **Caution:** Importing a backup doesn't copy the backup files. The imported backup and the source backup reference the same files in external storage. When either backup is deleted or expires, Spanner Omni deletes the files, and the other backup can no longer be restored. If the original deployment still exists, don't delete the source backup or let it expire until the database that you restore in the new deployment is in the `READY` state.
 
-1.  Create external storage in the new deployment that uses the same Amazon S3 or Cloud Storage bucket as the original deployment, for example:
+1.  Create external storage in the new deployment that uses the same Amazon S3 bucket, Amazon S3-compatible bucket, Cloud Storage bucket, or Azure Blob container as the original deployment, for example:
 
     ```
     spanner external-storages create EXTERNAL_STORAGE_ID \

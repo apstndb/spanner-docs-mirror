@@ -243,6 +243,22 @@ For more information, see the [PostgreSQL `JSONB` documentation](https://www.pos
 <td><p>Builds a <code>jsonb</code> object out of a variadic argument list. The argument list consists of alternating keys and values. The keys are of type <code>text</code> .</p></td>
 </tr>
 <tr class="even">
+<td><code>jsonb_extract_path(from_json jsonb, VARIADIC path_elems text[]) → jsonb</code></td>
+<td><p><code>jsonb_extract_path('{"f2":{"f3":1},"f4":{"f5":99,"f6":"foo"}}'::jsonb, 'f4', 'f6') → "foo"</code></p>
+<p><code>jsonb_extract_path('{"a": [10, 20]}'::jsonb, 'a', '-1') → 20</code></p>
+<p><code>jsonb_extract_path('{"a": {"b": 1}}'::jsonb, VARIADIC ARRAY['a', 'b']) → 1</code></p></td>
+<td><p>Extracts a JSON sub-object at the specified path. This function is equivalent to the <code>#&gt;</code> operator. You can pass the path as a variadic list of arguments, or as a <code>text[]</code> array using the <code>VARIADIC</code> keyword. For more information, see <a href="https://docs.cloud.google.com/spanner/docs/reference/postgresql/operators#jsonb-operators">JSONB operators</a> .</p>
+<p>Path elements can be either field keys or array indexes. Negative integers that appear in the path count from the end of JSON arrays. Returns SQL <code>NULL</code> if any of the arguments or path elements are <code>NULL</code> , or if the specified path doesn't exist.</p></td>
+</tr>
+<tr class="odd">
+<td><code>jsonb_extract_path_text(from_json jsonb, VARIADIC path_elems text[]) → text</code></td>
+<td><p><code>jsonb_extract_path_text('{"f2":{"f3":1},"f4":{"f5":99,"f6":"foo"}}'::jsonb, 'f4', 'f6') → foo</code></p>
+<p><code>jsonb_extract_path_text('{"a": [10, 20]}'::jsonb, 'a', '-1') → 20</code></p>
+<p><code>jsonb_extract_path_text('{"a": {"b": 1}}'::jsonb, VARIADIC ARRAY['a', 'b']) → 1</code></p></td>
+<td><p>Extracts a JSON sub-object at the specified path as <code>text</code> . This function is equivalent to the <code>#&gt;&gt;</code> operator. You can pass the path as a variadic list of arguments, or as a <code>text[]</code> array using the <code>VARIADIC</code> keyword. For more information, see <a href="https://docs.cloud.google.com/spanner/docs/reference/postgresql/operators#jsonb-operators">JSONB operators</a> .</p>
+<p>Path elements can be either field keys or array indexes. Negative integers that appear in the path count from the end of JSON arrays. Returns SQL <code>NULL</code> if any of the arguments or path elements are <code>NULL</code> , if the specified path doesn't exist, or if the extracted JSON value is a JSON <code>null</code> .</p></td>
+</tr>
+<tr class="even">
 <td><code>jsonb_insert(target jsonb, path text[], new_value jsonb [, insert_after bool]) → jsonb</code></td>
 <td><p><code>jsonb_insert('{"a": [0,1,2]}', '{a, 1}', '"new_value"') → {"a": [0, "new_value", 1, 2]}</code></p>
 <p><code>jsonb_insert('{"a": [0,1,2]}', '{a, 1}', '"new_value"', true) → {"a": [0, 1, "new_value", 2]}</code></p></td>

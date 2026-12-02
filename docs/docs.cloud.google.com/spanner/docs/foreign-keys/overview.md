@@ -457,15 +457,28 @@ Foreign keys don't use user-created indexes. Instead, they create their own back
 
 - For informational foreign keys, Spanner can create up to one backing index when needed for the referenced columns. Informational foreign keys don't create a backing index for the referencing columns.
 
-For both enforced and informational foreign keys, a foreign key usually references the primary keys of the referenced table, so an index for the referenced table is typically not needed. Because of this, informational foreign keys typically have zero backing indexes. When needed, the backing index created for the *referenced* table is a `UNIQUE NULL_FILTERED` index. The creation of the foreign key fails if any existing data violates the index's uniqueness constraint.
+For both enforced and informational foreign keys, a foreign key usually references the primary keys of the referenced table, so an index for the referenced table is typically not needed. Because of this, informational foreign keys typically have zero backing indexes. When needed, the backing index created for the *referenced* table is a `UNIQUE` index. The creation of the foreign key fails if any existing data violates the index's uniqueness constraint.
 
-Informational foreign keys don't have a backing index for the *referencing* table. For enforced foreign keys, the backing index for the referencing table is `NULL_FILTERED` .
+Informational foreign keys don't have a backing index for the *referencing* table. For enforced foreign keys, Spanner creates a backing index for the referencing table.
+
+A backing index for either table is `NULL_FILTERED` when any of the foreign key columns is nullable. If all of the foreign key columns are `NOT NULL` , then the backing index isn't null-filtered.
 
 If two or more foreign keys require the same backing index, Spanner creates a single index for each of them. The backing indexes are dropped when the foreign keys using them are dropped. You can't alter or drop the backing indexes.
 
 Spanner uses the [information schema](https://docs.cloud.google.com/spanner/docs/information-schema) of each database to store metadata about backing indexes. Rows within [`INFORMATION_SCHEMA.INDEXES`](https://docs.cloud.google.com/spanner/docs/information-schema#indexes) that have a `SPANNER_IS_MANAGED` value of `true` describe backing indexes.
 
 Outside of SQL queries that directly invoke the information schema, the Google Cloud console doesn't display any information about a database's backing indexes.
+
+### Query null-filtered backing indexes
+
+If you filter a nullable foreign key column by using an array query parameter, then also add an `IS NOT NULL` condition on that column and on every other nullable column in the foreign key. Otherwise, Spanner can't use the null-filtered backing index and might scan the entire table instead. This requirement applies to backing indexes for both referencing and referenced columns.
+
+For example, if `CustomerId` is a nullable foreign key column, use one of the following conditions:
+
+- GoogleSQL: `WHERE CustomerId IN UNNEST(@CustomerIds) AND CustomerId IS NOT NULL`
+- PostgreSQL: `WHERE CustomerId = ANY($1) AND CustomerId IS NOT NULL`
+
+The `IS NOT NULL` condition is required because a query can use a null-filtered index only if the query excludes rows in which any indexed column is `NULL` . The query optimizer doesn't treat an `IN UNNEST` or `= ANY` condition on an array parameter as excluding `NULL` values. For more information, see [Disable indexing of `NULL` values](https://docs.cloud.google.com/spanner/docs/secondary-indexes#null-indexing-disable) .
 
 ## Long-running schema changes
 
