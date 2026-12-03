@@ -30,7 +30,6 @@ https://docs.cloud.google.com/sdk/gcloud/reference/spanner/databases/ddl	2026-05
 https://docs.cloud.google.com/sdk/gcloud/reference/spanner/databases/ddl/describe	2026-05-27T16:48:34Z
 https://docs.cloud.google.com/sdk/gcloud/reference/spanner/databases/ddl/update	2026-05-27T16:46:19Z
 https://docs.cloud.google.com/sdk/gcloud/reference/spanner/databases/delete	2026-05-27T16:46:34Z
-https://docs.cloud.google.com/sdk/gcloud/reference/spanner/databases/describe	2026-05-27T16:48:43Z
 https://docs.cloud.google.com/sdk/gcloud/reference/spanner/databases/execute-sql	2026-05-27T16:47:10Z
 https://docs.cloud.google.com/sdk/gcloud/reference/spanner/databases/get-iam-policy	2026-05-27T16:48:37Z
 https://docs.cloud.google.com/sdk/gcloud/reference/spanner/databases/list	2026-05-27T16:48:03Z
@@ -77,7 +76,6 @@ https://docs.cloud.google.com/sdk/gcloud/reference/spanner/operations/list	2026-
 https://docs.cloud.google.com/sdk/gcloud/reference/spanner/rows	2026-05-27T16:46:36Z
 https://docs.cloud.google.com/sdk/gcloud/reference/spanner/rows/delete	2026-05-27T16:46:39Z
 https://docs.cloud.google.com/sdk/gcloud/reference/spanner/rows/insert	2026-05-27T16:46:48Z
-https://docs.cloud.google.com/sdk/gcloud/reference/spanner/rows/update	2026-05-27T16:47:04Z
 https://docs.cloud.google.com/sdk/gcloud/reference/spanner/samples	2026-05-27T16:48:37Z
 https://docs.cloud.google.com/sdk/gcloud/reference/spanner/samples/backend	2026-05-27T16:46:58Z
 https://docs.cloud.google.com/sdk/gcloud/reference/spanner/samples/init	2026-05-27T16:48:07Z
@@ -241,7 +239,7 @@ https://docs.cloud.google.com/spanner/docs/encryption-in-transit	2026-10-28T23:5
 https://docs.cloud.google.com/spanner/docs/endpoints	2026-10-07T09:39:47Z
 https://docs.cloud.google.com/spanner/docs/error-codes	2026-10-07T09:39:47Z
 https://docs.cloud.google.com/spanner/docs/export	2026-10-28T23:59:56Z
-https://docs.cloud.google.com/spanner/docs/fgac-about	2026-10-28T23:59:56Z
+https://docs.cloud.google.com/spanner/docs/fgac-about	2026-12-02T22:21:30Z
 https://docs.cloud.google.com/spanner/docs/fgac-change-streams	2026-10-28T23:59:56Z
 https://docs.cloud.google.com/spanner/docs/fgac-models	2026-10-28T23:59:56Z
 https://docs.cloud.google.com/spanner/docs/fgac-privileges	2026-10-28T23:59:56Z
@@ -335,7 +333,7 @@ https://docs.cloud.google.com/spanner/docs/index-geo-partitioning	2026-11-17T23:
 https://docs.cloud.google.com/spanner/docs/information-schema	2026-11-16T21:05:31Z
 https://docs.cloud.google.com/spanner/docs/information-schema-pg	2026-11-16T21:05:31Z
 https://docs.cloud.google.com/spanner/docs/install-mysql-functions	2026-10-07T09:39:33Z
-https://docs.cloud.google.com/spanner/docs/instance-configurations	2026-12-01T19:20:14Z
+https://docs.cloud.google.com/spanner/docs/instance-configurations	2026-12-02T22:30:17Z
 https://docs.cloud.google.com/spanner/docs/instances	2026-12-01T00:26:32Z
 https://docs.cloud.google.com/spanner/docs/integrate-google-cloud-platform	2026-11-12T18:33:43Z
 https://docs.cloud.google.com/spanner/docs/introspection	2026-10-07T09:40:19Z
@@ -345,10 +343,10 @@ https://docs.cloud.google.com/spanner/docs/introspection/hot-split-statistics	20
 https://docs.cloud.google.com/spanner/docs/introspection/investigate-cpu-utilization	2026-10-07T09:39:54Z
 https://docs.cloud.google.com/spanner/docs/introspection/lock-statistics	2026-11-18T21:47:11Z
 https://docs.cloud.google.com/spanner/docs/introspection/oldest-active-queries	2026-10-07T09:39:54Z
-https://docs.cloud.google.com/spanner/docs/introspection/query-statistics	2026-11-09T23:28:26Z
+https://docs.cloud.google.com/spanner/docs/introspection/query-statistics	2026-12-02T20:30:11Z
 https://docs.cloud.google.com/spanner/docs/introspection/read-statistics	2026-10-07T09:39:54Z
 https://docs.cloud.google.com/spanner/docs/introspection/table-operations-statistics	2026-10-07T09:39:54Z
-https://docs.cloud.google.com/spanner/docs/introspection/table-sizes-statistics	2026-10-27T21:34:32Z
+https://docs.cloud.google.com/spanner/docs/introspection/table-sizes-statistics	2026-12-02T20:39:14Z
 https://docs.cloud.google.com/spanner/docs/introspection/transaction-statistics	2026-11-18T21:47:11Z
 https://docs.cloud.google.com/spanner/docs/introspection/troubleshooting-with-tags	2026-10-07T09:39:54Z
 https://docs.cloud.google.com/spanner/docs/introspection/vector-index-statistics	2026-10-01T01:24:07Z
@@ -702,7 +700,7 @@ https://docs.cloud.google.com/spanner/docs/reference/standard-sql/conditional_ex
 https://docs.cloud.google.com/spanner/docs/reference/standard-sql/conversion_functions	2026-10-10T21:29:04Z
 https://docs.cloud.google.com/spanner/docs/reference/standard-sql/conversion_rules	2026-10-28T00:26:28Z
 https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language	2026-11-25T20:53:36Z
-https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types	2026-11-26T01:25:07Z
+https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types	2026-12-02T20:29:00Z
 https://docs.cloud.google.com/spanner/docs/reference/standard-sql/date_functions	2026-10-01T01:23:56Z
 https://docs.cloud.google.com/spanner/docs/reference/standard-sql/debugging_functions	2026-10-01T01:23:56Z
 https://docs.cloud.google.com/spanner/docs/reference/standard-sql/dml-syntax	2026-10-01T01:23:56Z

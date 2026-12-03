@@ -281,7 +281,7 @@ Boolean values are sorted in this order, from least to greatest:
 |---------|------------------------------|
 | `BYTES` | Variable-length binary data. |
 
-String and bytes are separate types that can't be used interchangeably. Most functions on strings are also defined on bytes. The bytes version operates on raw bytes rather than Unicode characters. Casts between string and bytes enforce that the bytes are encoded using UTF-8.
+You can't use `STRING` and `BYTES` data types interchangeably. For more information about shared functions and casting between `STRING` and `BYTES` , see [String type](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types#string_type) .
 
 You can convert a base64-encoded `STRING` expression into the `BYTES` format using the [`FROM_BASE64` function](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/string_functions#from_base64) . You can also convert a sequence of `BYTES` into a base64-encoded `STRING` expression using the [`TO_BASE64` function](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/string_functions#to_base64) .
 

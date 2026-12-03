@@ -68,7 +68,7 @@ These tables have the following properties:
 
 - If Spanner is unable to store all queries run during the interval, the system prioritizes queries with the highest CPU usage during the specified interval.
 
-- Tracked queries include those that completed, failed, or were canceled by the user.
+- Tracked queries include completed queries, failed queries, and queries that the client canceled.
 
 - A subset of statistics is specific to queries that ran but did not complete:
 
@@ -76,7 +76,7 @@ These tables have the following properties:
 
   - Execution count for queries that timed out.
 
-  - Execution count for queries that were canceled by the user or failed due to network connectivity issues.
+  - Execution count for queries that the client canceled or that failed due to network connectivity issues.
 
 - All columns in the tables are nullable.
 
@@ -87,6 +87,18 @@ Query statistics for previously executed [partitioned DML](https://docs.cloud.go
 - `ALL_FAILED_EXECUTION_COUNT` , `ALL_FAILED_AVG_LATENCY_SECONDS` , `CANCELLED_OR_DISCONNECTED_EXECUTION_COUNT` , and `TIMED_OUT_EXECUTION_COUNT` statistics aren't tracked for partitioned DMLs.
 
 - The statistics for each previously executed partitioned DML statement might appear in different intervals. `SPANNER_SYS.QUERY_STATS_TOP_10MINUTE` and `SPANNER_SYS.QUERY_STATS_TOP_HOUR` provide an aggregated view for partitioned DML statements that complete within 10 minutes and 1 hour, respectively. To view statistics for statements whose duration is longer than 1 hour, see [query example](https://docs.cloud.google.com/spanner/docs/introspection/query-statistics#pdml-example) .
+
+For DML statements and batch DML requests, query statistics have the following properties:
+
+- Spanner groups DML statements by request tag or text, the same way that it groups queries. Partitioned DML statements are the exception: Spanner groups them by text, even if they have a request tag.
+
+- Each batch DML request counts as one execution of a single entry. For that entry, `STATEMENT_COUNT` shows the number of statements in the batch, and `AVG_ROWS_WRITTEN` and `AVG_BYTES_WRITTEN` are totals across all statements in the batch. For more information, see [Use batch DML](https://docs.cloud.google.com/spanner/docs/dml-tasks#use-batch) .
+
+- If a batch DML request has no request tag, Spanner groups the request by the sequence of statement texts in the batch and counts consecutive identical statements once. For example, untagged batches of 5 and 50 identical `INSERT` statements share an entry.
+
+- `AVG_LATENCY_SECONDS` and `AVG_CPU_SECONDS` include the work to apply the statement's changes, such as maintaining secondary indexes, enforcing foreign keys, and computing generated columns.
+
+- `AVG_ROWS_SCANNED` counts only the rows that the statement scans to evaluate its `WHERE` clause and subqueries. This count excludes rows that Spanner reads on the statement's behalf, such as rows that it reads to maintain secondary indexes.
 
 ### Table schema
 
@@ -135,7 +147,7 @@ Statistics for multiple queries that have the same tag string are grouped in a s
 <tr class="odd">
 <td><code>TEXT_TRUNCATED</code></td>
 <td><code>BOOL</code></td>
-<td>Whether or not the query text was truncated.</td>
+<td>Whether the query text was truncated. For batch DML, this value is also <code>TRUE</code> if Spanner removed consecutive identical statements from <code>TEXT</code> .</td>
 <td></td>
 </tr>
 <tr class="even">
@@ -159,19 +171,19 @@ Statistics for multiple queries that have the same tag string are grouped in a s
 <tr class="odd">
 <td><code>AVG_ROWS</code></td>
 <td><code>FLOAT64</code></td>
-<td>Average number of rows that the query returned.</td>
+<td>Average number of rows that the query returned. For DML statements, this value counts only the rows that a <a href="https://docs.cloud.google.com/spanner/docs/dml-tasks#client-library-dml-return"><code>THEN RETURN</code> (GoogleSQL) or <code>RETURNING</code> (PostgreSQL) clause</a> returned. For DML statements without one of these clauses, this value is <code>0</code> .</td>
 <td></td>
 </tr>
 <tr class="even">
 <td><code>AVG_BYTES</code></td>
 <td><code>FLOAT64</code></td>
-<td>Average number of data bytes that the query returned, excluding transmission encoding overhead.</td>
+<td>Average number of data bytes that the query returned, excluding transmission encoding overhead. For DML statements, this value counts only the bytes that a <code>THEN RETURN</code> or <code>RETURNING</code> clause returned. For DML statements without one of these clauses, this value is <code>0</code> .</td>
 <td></td>
 </tr>
 <tr class="odd">
 <td><code>AVG_ROWS_SCANNED</code></td>
 <td><code>FLOAT64</code></td>
-<td>Average number of rows that the query scanned, excluding deleted values.</td>
+<td>Average number of rows that the query scanned, excluding deleted values. For DML statements, this value excludes rows that Spanner read on the statement's behalf, such as rows read to maintain secondary indexes.</td>
 <td></td>
 </tr>
 <tr class="even">
@@ -195,7 +207,7 @@ Statistics for multiple queries that have the same tag string are grouped in a s
 <tr class="odd">
 <td><code>CANCELLED_OR_DISCONNECTED_EXECUTION_COUNT</code></td>
 <td><code>INT64</code></td>
-<td>Number of times the query was canceled by the user or failed due to broken network connection during the interval.</td>
+<td>Number of times during the interval that the client canceled the query or that the query failed due to a broken network connection.</td>
 <td></td>
 </tr>
 <tr class="even">
@@ -207,19 +219,19 @@ Statistics for multiple queries that have the same tag string are grouped in a s
 <tr class="odd">
 <td><code>AVG_BYTES_WRITTEN</code></td>
 <td><code>FLOAT64</code></td>
-<td>Average number of bytes written by the statement.</td>
+<td>Average number of bytes that the DML statement wrote, including changes that Spanner made on the statement's behalf, such as secondary index updates and change stream records. Unlike <code>AVG_ROWS_WRITTEN</code> , this value includes these indirect changes.</td>
 <td></td>
 </tr>
 <tr class="even">
 <td><code>AVG_ROWS_WRITTEN</code></td>
 <td><code>FLOAT64</code></td>
-<td>Average number of rows modified by the statement.</td>
+<td>Average number of rows that the DML statement modified directly. This value excludes rows that Spanner modified on the statement's behalf, such as secondary index entries and rows removed by cascading deletes.</td>
 <td></td>
 </tr>
 <tr class="odd">
 <td><code>STATEMENT_COUNT</code></td>
 <td><code>INT64</code></td>
-<td>The sum of the statements aggregated into this entry. For regular queries and DML, this is equal to the execution count. For batch DML, Spanner captures the number of statements in the batch.</td>
+<td>The sum of the statements aggregated into this entry. For regular queries and DML, this value equals the execution count. For batch DML, Spanner captures the number of statements in the batch.</td>
 <td></td>
 </tr>
 <tr class="even">
@@ -389,7 +401,7 @@ These tables have the following properties:
   - **10 minute** : 11:40:00–11:49:59 AM
   - **1 hour** : 10:00:00–10:59:59 AM
 
-- Each row contains statistics for **all** queries executed over the database during the specified interval, aggregated together. There is only one row per time interval and it includes completed queries, failed queries, and queries canceled by the user.
+- Each row contains statistics for **all** queries executed over the database during the specified interval, aggregated together. There is only one row per time interval and it includes completed queries, failed queries, and queries that the client canceled.
 
 - The statistics captured in the `TOTAL` tables might include queries that Spanner did not capture in the `TOP` tables.
 
@@ -439,17 +451,17 @@ These tables have the following properties:
 <tr class="even">
 <td><code>AVG_ROWS</code></td>
 <td><code>FLOAT64</code></td>
-<td>Average number of rows that the query returned.</td>
+<td>Average number of rows that the query returned. For DML statements, this value counts only the rows that a <a href="https://docs.cloud.google.com/spanner/docs/dml-tasks#client-library-dml-return"><code>THEN RETURN</code> (GoogleSQL) or <code>RETURNING</code> (PostgreSQL) clause</a> returned. For DML statements without one of these clauses, this value is <code>0</code> .</td>
 </tr>
 <tr class="odd">
 <td><code>AVG_BYTES</code></td>
 <td><code>FLOAT64</code></td>
-<td>Average number of data bytes that the query returned, excluding transmission encoding overhead.</td>
+<td>Average number of data bytes that the query returned, excluding transmission encoding overhead. For DML statements, this value counts only the bytes that a <code>THEN RETURN</code> or <code>RETURNING</code> clause returned. For DML statements without one of these clauses, this value is <code>0</code> .</td>
 </tr>
 <tr class="even">
 <td><code>AVG_ROWS_SCANNED</code></td>
 <td><code>FLOAT64</code></td>
-<td>Average number of rows that the query scanned, excluding deleted values.</td>
+<td>Average number of rows that the query scanned, excluding deleted values. For DML statements, this value excludes rows that Spanner read on the statement's behalf, such as rows read to maintain secondary indexes.</td>
 </tr>
 <tr class="odd">
 <td><code>AVG_CPU_SECONDS</code></td>
@@ -469,7 +481,7 @@ These tables have the following properties:
 <tr class="even">
 <td><code>CANCELLED_OR_DISCONNECTED_EXECUTION_COUNT</code></td>
 <td><code>INT64</code></td>
-<td>Number of times the query was canceled by the user or failed due to broken network connection during the interval.</td>
+<td>Number of times during the interval that the client canceled the query or that the query failed due to a broken network connection.</td>
 </tr>
 <tr class="odd">
 <td><code>TIMED_OUT_EXECUTION_COUNT</code></td>
@@ -479,12 +491,12 @@ These tables have the following properties:
 <tr class="even">
 <td><code>AVG_BYTES_WRITTEN</code></td>
 <td><code>FLOAT64</code></td>
-<td>Average number of bytes written by the statement.</td>
+<td>Average number of bytes that the DML statement wrote, including changes that Spanner made on the statement's behalf, such as secondary index updates and change stream records. Unlike <code>AVG_ROWS_WRITTEN</code> , this value includes these indirect changes.</td>
 </tr>
 <tr class="odd">
 <td><code>AVG_ROWS_WRITTEN</code></td>
 <td><code>FLOAT64</code></td>
-<td>Average number of rows modified by the statement.</td>
+<td>Average number of rows that the DML statement modified directly. This value excludes rows that Spanner modified on the statement's behalf, such as secondary index entries and rows removed by cascading deletes.</td>
 </tr>
 <tr class="even">
 <td><code>RUN_IN_RW_TRANSACTION_EXECUTION_COUNT</code></td>
@@ -610,9 +622,9 @@ group by text, request_tag, interval_end
 ORDER BY interval_end DESC;
 ```
 
-### List the queries with the highest CPU usage
+### List the queries and DML statements with the highest CPU usage
 
-The following query returns the queries with the highest CPU usage in the previous hour:
+The following query returns the queries and DML statements with the highest CPU usage in the previous hour:
 
 ```
 SELECT text,
@@ -620,13 +632,16 @@ SELECT text,
        execution_count AS count,
        avg_latency_seconds AS latency,
        avg_cpu_seconds AS cpu,
-       execution_count * avg_cpu_seconds AS total_cpu
+       execution_count * avg_cpu_seconds AS total_cpu,
+       avg_rows_written
 FROM spanner_sys.query_stats_top_hour
 WHERE interval_end =
   (SELECT MAX(interval_end)
    FROM spanner_sys.query_stats_top_hour)
 ORDER BY total_cpu DESC;
 ```
+
+For DML statements, the `avg_rows_written` column shows the average number of rows that each execution modified. For batch DML, each execution is one batch.
 
 ### Find the total execution count in a given time period
 

@@ -8,19 +8,19 @@ data_source: docs.cloud.google.com
 
 Spanner fine-grained access control combines the benefits of [Identity and Access Management (IAM)](https://docs.cloud.google.com/iam/docs) with SQL role-based access control. With fine-grained access control, you define database roles, grant privileges to the roles, and create IAM policies to grant permissions on database roles to IAM principals. This page describes how to use fine-grained access control with Spanner for GoogleSQL-dialect databases and PostgreSQL-dialect databases.
 
-As an administrator, you must enable fine-grained access control for individual IAM principals. Principals for whom fine-grained access control is enabled ("fine-grained access control users") must assume a database role to access Spanner resources.
+As an administrator, you must enable fine-grained access control for individual IAM principals. Principals for whom fine-grained access control is enabled ("fine-grained access control users") must specify a database role to access database objects, unless they also have database-level IAM roles. For details, see [Access a database with fine-grained access control](https://docs.cloud.google.com/spanner/docs/access-with-fgac) .
 
 Resource access for users who are are not fine-grained access control users is governed by IAM database-level roles. Fine-grained access control is fully compatible and can co-exist with existing IAM database-level access control. You can use it to access individual database objects. To control access to the entire database, use [IAM roles](https://docs.cloud.google.com/spanner/docs/iam) .
 
 > **Note:** Spanner relies on IAM for identity management rather than managing user credentials within the database.
 
-With fine-grained access control, you can control access to tables, columns, views, and change streams.
+With fine-grained access control, you can control access to tables, columns, views, change streams, sequences, models (GoogleSQL only), queues, and schemas.
 
 To manage fine-grained access control, you use the following DDL statements:
 
-- `CREATE` and `DROP` statements for creating and dropping database roles. Database roles are collections of privileges. You can create up to 100 roles for a database.
+- `CREATE ROLE` and `DROP ROLE` statements for creating and dropping database roles. Database roles are collections of privileges. You can create up to 100 roles for a database.
 
-- `GRANT` and `REVOKE` statements to grant and revoke privileges to and from database roles. Privileges include `SELECT` , `INSERT` , `UPDATE` , `DELETE` , and `EXECUTE` . Privilege names correspond to the like-named SQL statements. For example, a role with the `INSERT` privilege can execute the `INSERT` SQL statement on the tables that are specified in the `GRANT` statement.
+- `GRANT` and `REVOKE` statements to grant and revoke privileges to and from database roles. Privileges include `SELECT` , `INSERT` , `UPDATE` , `DELETE` , `EXECUTE` , and `USAGE` . Most privilege names correspond to the like-named SQL statements. For example, a role with the `INSERT` privilege can execute the `INSERT` SQL statement on the tables that are specified in the `GRANT` statement.
 
   The following DDL statements grant `SELECT` on table `employees` to the `hr_rep` database role.
 
@@ -70,7 +70,7 @@ Yes: You can access the table.
 > **Note:** You can use `ALL` to bulk grant privileges on all objects that use the same type in the schema. If you later add objects, you must grant privileges to the new objects as you add them.
 
 Tables  
-You can grant the `SELECT` , `INSERT` , `UPDATE` , and `DELETE` privileges on tables to database roles. For interleaved tables, a privilege granted on the parent table doesn't propagate to the child table.
+You can grant the `SELECT` , `INSERT` , `UPDATE` , and `DELETE` privileges on tables to database roles. For interleaved tables, privileges granted on the parent table don't propagate to child tables. However, if a child table specifies `ON DELETE CASCADE` , deleting a parent row deletes the corresponding child rows without requiring `DELETE` on the child table. For more information, see [`DELETE` privilege](https://docs.cloud.google.com/spanner/docs/fgac-privileges#delete) .
 
 Columns  
 You can grant `SELECT` , `INSERT` , and `UPDATE` on a subset of columns in a table. The privilege is then valid only for those columns. `DELETE` is not permitted at the column level.
@@ -86,6 +86,9 @@ You can grant `SELECT` and `UPDATE` on sequences. For information, see [Fine-gra
 
 Models  
 You can grant `EXECUTE` on models. For information, see [Fine-grained access control for models](https://docs.cloud.google.com/spanner/docs/fgac-models) .
+
+Queues  
+You can grant `INSERT` , `SELECT` , and `DELETE` on queues. To let a role receive messages or extend message leases, grant `EXECUTE` on the queue's receive and lease-renewal table-valued functions. Those functions don't require `SELECT` on the queue. For information, see [Fine-grained access control for queues](https://docs.cloud.google.com/spanner/docs/fgac-queues) .
 
 ## Fine-grained access control system roles
 
@@ -143,7 +146,7 @@ You must be granted the `roles/spanner.admin` or `roles/spanner.databaseAdmin` I
 ## Limitations
 
 - Export operations don't export database roles and privileges, and import operations can't import them. You must manually set up roles and privileges after your import is complete.
-- The **Data** tab on the **TABLE** page in the Google Cloud console is not available for fine-grained access control users.
+- A table's **Data** page in the Google Cloud console isn't available to fine-grained access control users.
 
 ## What's next
 
@@ -156,3 +159,4 @@ You must be granted the `roles/spanner.admin` or `roles/spanner.databaseAdmin` I
 - [PostgreSQL `GRANT` and `REVOKE` statements](https://docs.cloud.google.com/spanner/docs/reference/postgresql/data-definition-language#grant_and_revoke_statements)
 - [Fine-grained access control for sequences](https://docs.cloud.google.com/spanner/docs/fgac-sequences)
 - [Fine-grained access control for models](https://docs.cloud.google.com/spanner/docs/fgac-models)
+- [Fine-grained access control for queues](https://docs.cloud.google.com/spanner/docs/fgac-queues)

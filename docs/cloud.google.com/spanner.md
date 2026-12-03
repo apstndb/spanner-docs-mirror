@@ -213,7 +213,7 @@ Modernize your sharded MySQL and Cassandra workloads to superpower your developm
 - [](https://cloud.google.com/spanner/docs/migrating-mysql-to-spanner) [MySQL to Spanner](https://cloud.google.com/spanner/docs/migrating-mysql-to-spanner) migration guide
 - [](https://cloud.google.com/spanner/docs/non-relational/migrate-from-cassandra-to-spanner) [Cassandra to Spanner](https://cloud.google.com/spanner/docs/non-relational/migrate-from-cassandra-to-spanner) migration guide
 
-![{msg desc="Alternative text for a build icon"}build{/msg}](https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/build/wght100fill1/20px.svg)
+![build](https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/build/wght100fill1/20px.svg)
 
 #### Tutorials, quickstarts, & labs
 
@@ -239,7 +239,7 @@ Build truly resilient, high-availability architectures that extend beyond the bo
 - [](https://cloud.google.com/blog/products/databases/introducing-spanner-omni) [Read the blog](https://cloud.google.com/blog/products/databases/introducing-spanner-omni) to learn more
 - [Take a](https://docs.cloud.google.com/spanner-omni) [deeper dive](https://docs.cloud.google.com/spanner-omni)
 
-![{msg desc="Alternative text for a build icon"}build{/msg}](https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/build/wght100fill1/20px.svg)
+![build](https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/build/wght100fill1/20px.svg)
 
 #### Tutorials, quickstarts, & labs
 
@@ -265,7 +265,7 @@ User profile management is a critical function that requires Spanner's scalabili
 - [Build a](https://codelabs.developers.google.com/codelabs/cloud-spanner-game-tradepost#0) [sample gaming trade post](https://codelabs.developers.google.com/codelabs/cloud-spanner-game-tradepost#0) with Spanner
 - [Read this](https://cloud.google.com/blog/products/databases/how-spanner-makes-multiplayer-game-development-easier) [whitepaper on building multiplayer games](https://cloud.google.com/blog/products/databases/how-spanner-makes-multiplayer-game-development-easier) with Spanner
 
-![{msg desc="Alternative text for a build icon"}build{/msg}](https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/build/wght100fill1/20px.svg)
+![build](https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/build/wght100fill1/20px.svg)
 
 #### Tutorials, quickstarts, & labs
 
@@ -291,7 +291,7 @@ Unify financial transactions, trades, settlements, and positions across the glob
 - [Learn how CERC has disrupted the](https://youtu.be/IQAy2H3fwp4?t=827) [**exchange receivables**](https://youtu.be/IQAy2H3fwp4?t=827) market with new Spanner innovations
 - [](https://github.com/GoogleCloudPlatform/cloud-spanner-samples/tree/main/finance) [Sample code](https://github.com/GoogleCloudPlatform/cloud-spanner-samples/tree/main/finance) for a financial application on GitHub
 
-![{msg desc="Alternative text for a build icon"}build{/msg}](https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/build/wght100fill1/20px.svg)
+![build](https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/build/wght100fill1/20px.svg)
 
 #### Tutorials, quickstarts, & labs
 
@@ -317,7 +317,7 @@ Consumers expect access to their critical financial data on their devices outsid
 - [Whitepaper: How Spanner is enabling](https://services.google.com/fh/files/misc/future_proofing_retail_banking_with_spanner_paper.pdf) [next-generation financial services](https://services.google.com/fh/files/misc/future_proofing_retail_banking_with_spanner_paper.pdf)
 - [Learn how Minna Bank built a](https://cloud.google.com/blog/products/databases/minna-bank-colopl-and-7-eleven-japan-build-apps-on-spanner) [digital-native banking application](https://cloud.google.com/blog/products/databases/minna-bank-colopl-and-7-eleven-japan-build-apps-on-spanner) with Spanner
 
-![{msg desc="Alternative text for a build icon"}build{/msg}](https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/build/wght100fill1/20px.svg)
+![build](https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/build/wght100fill1/20px.svg)
 
 #### Tutorials, quickstarts, & labs
 
@@ -341,7 +341,7 @@ Track customer participation and preferences in a loyalty program to analyze tre
 
 - [Learn how REWE Group uses Spanner to optimize for](https://cloud.google.com/blog/products/databases/rewe-uses-cloud-spanner-to-optimize-for-speed-and-performance?) [speed and performance](https://cloud.google.com/blog/products/databases/rewe-uses-cloud-spanner-to-optimize-for-speed-and-performance?)
 
-![{msg desc="Alternative text for a build icon"}build{/msg}](https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/build/wght100fill1/20px.svg)
+![build](https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/build/wght100fill1/20px.svg)
 
 #### Tutorials, quickstarts, & labs
 
@@ -365,7 +365,7 @@ Spanner provides a high-performance, single source of truth for retail inventory
 - [Check out how Walmart](https://www.youtube.com/watch?v=ID77EyMpfZ8) [modernized its data management platform](https://www.youtube.com/watch?v=ID77EyMpfZ8) with Spanner
 - [Learn how Mahindra](https://cloud.google.com/blog/products/infrastructure/how-mahindra-reimagined-the-suv-buying-process-with-google-cloud) [reimagined the selling process](https://cloud.google.com/blog/products/infrastructure/how-mahindra-reimagined-the-suv-buying-process-with-google-cloud) and sold 100,000 SUVs in 30 mins
 
-![{msg desc="Alternative text for a build icon"}build{/msg}](https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/build/wght100fill1/20px.svg)
+![build](https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/build/wght100fill1/20px.svg)
 
 #### Tutorials, quickstarts, & labs
 
@@ -388,7 +388,7 @@ With [Spanner Graph](https://cloud.google.com/products/spanner/graph), you can d
 - [](https://codelabs.developers.google.com/codelabs/spanner-graph-getting-started#0) [Get started](https://codelabs.developers.google.com/codelabs/spanner-graph-getting-started#0) with Spanner Graph
 - [Watch the latest](https://youtu.be/tIYO0aTmv20) [capabilities](https://youtu.be/tIYO0aTmv20) in Spanner Graph
 
-![{msg desc="Alternative text for a build icon"}build{/msg}](https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/build/wght100fill1/20px.svg)
+![build](https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/build/wght100fill1/20px.svg)
 
 #### Tutorials, quickstarts, & labs
 

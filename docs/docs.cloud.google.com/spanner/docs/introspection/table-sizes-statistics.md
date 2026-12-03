@@ -251,9 +251,10 @@ Where:
 | `INTERVAL_END`   | `TIMESTAMP` | End of time interval in which the table sizes were collected. |
 | `TABLE_NAME`     | `STRING`    | Name of the table or the index.                               |
 | `LOCALITY_GROUP` | `STRING`    | Name of the locality group.                                   |
-| `USED_BYTES`     | `FLOAT64`   | Table size in bytes.                                          |
-| `USED_SSD_BYTES` | `FLOAT64`   | SSD storage used by table in bytes.                           |
-| `USED_HDD_BYTES` | `FLOAT64`   | HDD storage used by table in bytes.                           |
+| `USED_SSD_BYTES` | `FLOAT64`   | SSD row-based storage used by table or index in bytes.        |
+| `USED_HDD_BYTES` | `FLOAT64`   | HDD row-based storage used by table or index in bytes.        |
+
+> **Note:** The `TABLE_SIZES_STATS_PER_LOCALITY_GROUP_1HOUR` table doesn't have a combined `USED_BYTES` column. To get the total row-based storage that a table or index uses in a locality group, add the `USED_SSD_BYTES` and `USED_HDD_BYTES` columns.
 
 ## Data retention
 
