@@ -19,7 +19,7 @@ Because of these risks, avoid a deployment that's not configured with TLS encryp
 
 To prepare for the deployment, complete these requirements:
 
-- Create multiple Kubernetes clusters in each location for your deployment. Clusters can be zonal if you deploy in only one zone in that cluster. Spanner Omni supports Helm chart configuration for Google Kubernetes Engine (GKE) and Amazon Elastic Kubernetes Service (Amazon EKS) environments. Other environments might require custom configurations.
+- Create multiple Kubernetes clusters in each location for your deployment. Clusters can be zonal if you deploy in only one zone in that cluster. Spanner Omni supports Helm chart configuration for Google Kubernetes Engine (GKE), Amazon Elastic Kubernetes Service (Amazon EKS), and Azure Kubernetes Service (AKS) environments. Other environments might require custom configurations.
 
 - Get access to the container image hosted in Artifact Registry.
 
@@ -84,6 +84,8 @@ locations:
 
 # Remaining configuration like storage, resources, isn't included in this sample.
 ```
+
+> **Note:** To deploy in Amazon EKS or AKS, set `global.platform` to `eks` or `aks` . For a multi-cloud deployment that spans different providers, omit `global.platform` from the shared configuration file and pass `--set global.platform= `` PLATFORM` when you install the Helm chart in each cluster.
 
 ## Configure `kubectl` to connect with multiple clusters
 
@@ -253,18 +255,20 @@ If the logs indicate that the deployment can't reach all servers, ensure the DNS
 
 If you are using an [external DNS](https://github.com/kubernetes-sigs/external-dns) with your Kubernetes cluster and it manages DNS entries for [headless services](https://kubernetes.io/docs/concepts/services-networking/service/#headless-services) , you can skip this step.
 
-Spanner uses the pod hostname for all internal communication. Configure the DNS so that pods can resolve hostnames even when running in different Kubernetes clusters. To do this, expose the `kube-dns` service in each cluster so that other clusters can reach it by running the `dns-setup.sh` script.
-
-This script deploys a load balancer service in each cluster for the `kube-dns` application, and updates the DNS configuration to point to the load balancer services. While `dns-setup.sh` configures `kube-dns` and `CoreDNS` across GKE and Amazon EKS, you might need to configure it for your environment.
+Spanner uses the pod hostname for all internal communication. Configure the DNS so that pods can resolve hostnames even when running in different Kubernetes clusters. When you set `deployment.multiCluster: true` , the Helm chart creates a `spanner-dns` load balancer service in each cluster that exposes the `kube-dns` service to the other clusters. The `dns-setup.sh` script then updates the DNS configuration in each cluster to forward lookups for the other clusters' namespaces to those load balancer services. Although `dns-setup.sh` configures `kube-dns` and `CoreDNS` across GKE, Amazon EKS, and AKS, you might need to configure it for your environment.
 
 To configure the cluster DNS service:
 
-1.  If you haven't already, download the `dns-setup.sh` script from the `spanner-omni` Cloud Storage bucket.
+1.  If you haven't already, clone the [Spanner Omni GitHub repository](https://github.com/GoogleCloudPlatform/spanner-omni) . The script is at `SpannerOmni/scripts/dns-setup.sh` .
+
+    ```
+    git clone https://github.com/GoogleCloudPlatform/spanner-omni.git
+    ```
 
 2.  Run the `dns-setup.sh` script:
 
     ```
-    dns-setup.sh -n CSV_NAME_SPACE_LIST CONTEXTS
+    ./spanner-omni/SpannerOmni/scripts/dns-setup.sh -n CSV_NAME_SPACE_LIST CONTEXTS
     ```
 
     - Replace ` CSV_NAME_SPACE_LIST ` with a comma-separated list of your namespaces.
@@ -274,7 +278,7 @@ To configure the cluster DNS service:
     The following is an example of using the `dns-setup.sh` script:
 
     ```
-    dns-setup.sh -n spanner-ns-usw1,spanner-ns-usw2,spanner-ns-usw3 ctx-usw1 ctx-usw2 ctx-usw3
+    ./spanner-omni/SpannerOmni/scripts/dns-setup.sh -n spanner-ns-usw1,spanner-ns-usw2,spanner-ns-usw3 ctx-usw1 ctx-usw2 ctx-usw3
     ```
 
 After running the script, check the logs from the deployment job. Messages indicate that deployment is progressing, and a `Deployment created successfully` message appears.

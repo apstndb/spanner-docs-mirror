@@ -48,7 +48,7 @@ For Maven, add the following new dependency under the `<dependencies>` section:
 <dependency>
     <groupId>com.google.cloud</groupId>
     <artifactId>google-cloud-spanner-cassandra</artifactId>
-    <version>1.2.0</version>
+    <version>2.0.0</version>
 </dependency>
 ```
 
@@ -56,7 +56,7 @@ For Gradle, add the following:
 
 ```
 dependencies {
-    implementation 'com.google.cloud:google-cloud-spanner-cassandra:1.2.0'
+    implementation 'com.google.cloud:google-cloud-spanner-cassandra:2.0.0'
 }
 ```
 

@@ -1,3 +1,1 @@
-200 https://docs.cloud.google.com/sdk/gcloud/reference/spanner/databases/describe
-200 https://docs.cloud.google.com/sdk/gcloud/reference/spanner/rows/update
-200 https://docs.cloud.google.com/spanner/docs/getting-started/rust
+

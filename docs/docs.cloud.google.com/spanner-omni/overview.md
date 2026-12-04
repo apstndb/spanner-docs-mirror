@@ -10,7 +10,7 @@ data_source: docs.cloud.google.com
 
 [Video](https://www.youtube.com/watch?v=qSofdwoow2c)
 
-Spanner Omni is a deploy-anywhere version of Spanner that lets you run Google's distributed database technology across on-premises data centers, public clouds, such as Google Cloud, Amazon Web Services (AWS), and on your laptop. It delivers core Spanner capabilities, including horizontal scalability, high availability, ACID compliance, and strong external consistency, by using Paxos-based replication, automatic sharding, and the software-defined TrueTime API.
+Spanner Omni is a deploy-anywhere version of Spanner that lets you run Google's distributed database technology across on-premises data centers, public clouds, such as Google Cloud, Amazon Web Services (AWS), and Microsoft Azure, and on your laptop. It delivers core Spanner capabilities, including horizontal scalability, high availability, ACID compliance, and strong external consistency, by using Paxos-based replication, automatic sharding, and the software-defined TrueTime API.
 
 Spanner Omni integrates relational, graph, vector, and key-value data models with full-text and operational analytics capabilities. Like Spanner, Spanner Omni supports [GoogleSQL](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/overview) , [PostgreSQL](https://docs.cloud.google.com/spanner/docs/reference/postgresql/overview) , and [Spanner Graph Language](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-intro) . You can achieve cross environment resilience, application portability, and a consistent development stack across various environments. Spanner Omni supports deployment options that include:
 
@@ -22,7 +22,7 @@ Spanner Omni integrates relational, graph, vector, and key-value data models wit
 
 Spanner Omni provides the following features:
 
-- **Deployment flexibility** : Run Spanner Omni on Linux or macOS. Spanner Omni supports public cloud environments, such as Google Cloud (Google Kubernetes Engine (GKE) and Cloud Storage) and Amazon Elastic Kubernetes Service (Amazon EKS) and Amazon Elastic Compute Cloud (Amazon EC2), on-premises, and laptops.
+- **Deployment flexibility** : Run Spanner Omni on Linux or macOS. Spanner Omni supports public cloud environments, such as Google Cloud (Google Kubernetes Engine (GKE) and Compute Engine), Amazon Web Services (Amazon Elastic Kubernetes Service and Amazon Elastic Compute Cloud), and Microsoft Azure (Azure Kubernetes Service and Azure Virtual Machines), as well as on-premises environments and laptops.
 
 - **High scalability** : Spanner Omni can automatically shard your data and balance the shards to achieve elastic scaling for reads and writes.
 
@@ -50,11 +50,11 @@ Spanner Omni uses a hierarchy of regions, zones, and servers to define its deplo
 
 To optimize performance, use the following minimum recommended requirements for server deployments:
 
-| Environment                   | OS or platform            | Hardware recommendation                     |
-|-------------------------------|---------------------------|---------------------------------------------|
-| On-premises                   | Linux (RHEL 9, Ubuntu 22) | 4 GB RAM per vCPU, 20+ GB disk space        |
-| Cloud (Google Cloud and AWS)  | VMs or Kubernetes pods    | 4 vCPUs, 16 GB RAM per VM or Kubernetes pod |
-| Developer (laptops, desktops) | macOS (M1, M2, M3)        | 4 GB RAM, 10 GB disk space                  |
+| Environment                                    | OS or platform            | Hardware recommendation                     |
+|------------------------------------------------|---------------------------|---------------------------------------------|
+| On-premises                                    | Linux (RHEL 9, Ubuntu 22) | 4 GB RAM per vCPU, 20+ GB disk space        |
+| Cloud (Google Cloud, AWS, and Microsoft Azure) | VMs or Kubernetes pods    | 4 vCPUs, 16 GB RAM per VM or Kubernetes pod |
+| Developer (laptops, desktops)                  | macOS (M1, M2, M3)        | 4 GB RAM, 10 GB disk space                  |
 
 For storage, dedicated solid-state drive (SSD) storage with an ext4 file system is recommended.
 

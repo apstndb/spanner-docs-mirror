@@ -10,6 +10,14 @@ This page documents production updates to Spanner Omni. Check this page for anno
 
 You can see the latest product updates for all of Google Cloud on the [Google Cloud](https://docs.cloud.google.com/release-notes) page, browse and filter all release notes in the [Google Cloud console](https://console.cloud.google.com/release-notes) , or programmatically access release notes in [BigQuery](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=google_cloud_release_notes&t=release_notes&page=table) .
 
+## November 22, 2026
+
+Fixed
+
+Spanner Omni patch release `2026.r5.2` is available. This patch includes security and other critical bug fixes.
+
+In deployments with TLS encryption, `2026.r5.2` also requires TLS (with `ca-otlp.crt` , and `jaeger-tls` when using Helm chart version 2.0.0) to export traces to remote collectors. For more information, see [Export traces over TLS](https://docs.cloud.google.com/spanner-omni/monitoring-overview#export-traces-tls) , [Container image versions](https://docs.cloud.google.com/spanner-omni/download#container_image_versions) , and [Upgrade a deployment](https://docs.cloud.google.com/spanner-omni/upgrade-deployment) .
+
 ## November 20, 2026
 
 Breaking
@@ -27,6 +35,12 @@ For the Jaeger collector that the Helm chart installs, use Helm chart version 2.
 - Helm chart version 2.0.0 requires Spanner Omni release `2026.r4-lts.3` or later. With earlier releases, use Helm chart version 1.x.
 
 For more information, see [Export traces over TLS](https://docs.cloud.google.com/spanner-omni/monitoring-overview#export-traces-tls) and [Upgrade a deployment](https://docs.cloud.google.com/spanner-omni/upgrade-deployment) .
+
+Fixed
+
+Spanner Omni patch release `2026.r4-lts.3` is available. This patch includes security and other critical bug fixes.
+
+For more information, see [Upgrade a deployment](https://docs.cloud.google.com/spanner-omni/upgrade-deployment) .
 
 ## October 29, 2026
 

@@ -6,13 +6,9 @@ description: Learn how to visually design and build optimized graph schemas for 
 data_source: docs.cloud.google.com
 ---
 
-> **Preview — Spanner Graph visual management**
->
-> This feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the [Service Specific Terms](https://docs.cloud.google.com/terms/service-terms#1) . Pre-GA features are available "as is" and might have limited support. For more information, see the [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages) .
-
 > **Note:** This feature is available with the Spanner Enterprise edition and Enterprise Plus edition. For more information, see the [Spanner editions overview](https://docs.cloud.google.com/spanner/docs/editions-overview) .
 
-This document provides a guide on managing Spanner Graph schemas visually in the Spanner Studio. Visual modeling simplifies graph design by enabling you to map nodes and edges through an intuitive interface instead of creating manual DDL statements. This feature makes it easier to design, understand, and collaborate with others. Additionally, this approach automatically applies [Spanner Graph schema best practices](https://docs.cloud.google.com/spanner/docs/graph/best-practices-designing-schema) , ensuring it is optimized from the start.
+This document explains how to create and manage Spanner Graph schemas visually in Spanner Studio. You can visually design schema-based property graphs or use a guided workflow to create schemaless property graphs instead of writing manual DDL statements. For elements built from scratch, Spanner Studio generates DDL statements that follow [Spanner Graph schema best practices](https://docs.cloud.google.com/spanner/docs/graph/best-practices-designing-schema) .
 
 Spanner Graph schemas can also be [created and edited with DDL](https://docs.cloud.google.com/spanner/docs/graph/create-update-drop-schema) . For more information about property graph schemas, see the [Spanner Graph schema overview](https://docs.cloud.google.com/spanner/docs/graph/schema-overview) . If you encounter errors when you create a property graph schema, see [Troubleshoot Spanner Graph](https://docs.cloud.google.com/spanner/docs/graph/troubleshoot) .
 
@@ -20,7 +16,7 @@ Spanner Graph schemas can also be [created and edited with DDL](https://docs.clo
 
 ## Create a graph
 
-To get started, navigate to Spanner Studio and click **Create graph** on the homepage. The graph modeling tool provides the flexibility to build your graph in several ways:
+To get started with a schema-based property graph, go to Spanner Studio, click **Create Graph** on the homepage, and then click **Create graph visually** . You can also select **Create graph visually** from the **Graphs** menu in the object explorer. The graph modeling tool lets you build your graph in several ways:
 
 - **From scratch:** design nodes and edges entirely through the visual interface. Spanner auto-generates the necessary DDLs and performance-optimizing schema objects.
 
@@ -103,6 +99,32 @@ You can load an existing property graph into Spanner Studio to update its struct
 3.  Update the properties of existing nodes and edges. You can use available columns from the underlying tables, or add new properties and the corresponding columns are automatically added to the underlying table.
 4.  Remove nodes or edges from the graph definition.
 
+## Create a schemaless graph
+
+You can create a schemaless property graph backed by a single node table and a single edge table through a guided workflow in Spanner Studio. For conceptual background on schemaless graphs, see [Manage schemaless data](https://docs.cloud.google.com/spanner/docs/graph/manage-schemaless-data) .
+
+1.  In Spanner Studio, click **Create Graph** on the homepage, and then click **Create schemaless graph** . You can also select **Create schemaless graph** from the **Graphs** menu in the object explorer.
+2.  In the **Overview** step, review the two-table schemaless graph model.
+3.  In the **Name your graph** step, enter a unique name in the **Property graph name** field.
+4.  In the **Configure node table** step, select **New** to create a node table from scratch or **Existing table** to map an existing table, and then configure the following fields:
+    - **Node table name** : enter a name for the table (when creating a table from scratch) or select an existing table.
+    - **Primary key column** : define or select at least one element key column for the node table. Click **Add element key** to define a composite key.
+    - **Label column** ( **Existing table** only): select the `STRING` column used for [dynamic labels](https://docs.cloud.google.com/spanner/docs/graph/manage-schemaless-data#dynamic-label) . When you select **New** , Spanner Studio automatically generates a `label STRING(MAX) NOT NULL` column.
+    - **Use dynamic properties (JSON)?** : optionally select **Yes** and specify the `JSON` **Properties column** for [dynamic properties](https://docs.cloud.google.com/spanner/docs/graph/manage-schemaless-data#dynamic-properties) , or select **No** to omit dynamic properties.
+    - **Other schema defined properties** : optionally click **Add static property** to include typed static properties. When mapping an existing table, Spanner generates `ALTER TABLE ADD COLUMN` statements for added static properties.
+5.  In the **Configure edge table** step, select **New** or **Existing table** (using a different table than the node table), and then configure the following fields:
+    - **Edge table name** : enter a name for the table or select an existing table. Edge tables created from scratch are interleaved in the parent node table.
+    - **Edge element keys (Primary key)** : verify or select the **Source node key** and **Destination node key** columns matching the node primary key types, and configure at least one column under **Additional edge keys** so multiple edges can connect the same pair of nodes.
+    - **Label column** ( **Existing table** only): select the `STRING` column used for dynamic labels. When you select **New** , Spanner Studio automatically generates a `label STRING(MAX) NOT NULL` column.
+    - **Use dynamic properties (JSON)?** and **Other schema defined properties** : configure optional dynamic properties and optional static properties for the edge table.
+6.  Click **Generate DDL** , review the generated statements in the Spanner Studio editor, and run them to commit the changes.
+
+When you build schemaless tables from scratch, Spanner also generates the following schema objects alongside `CREATE TABLE` and `CREATE PROPERTY GRAPH` :
+
+- `ALTER TABLE ADD CONSTRAINT` : adds a `NOT ENFORCED` foreign key constraint on the edge table for forward edge traversal, plus `CHECK` constraints that enforce lowercase dynamic labels and (when enabled) lowercase top-level `JSON` property keys.
+- `CREATE INDEX` : creates an interleaved reverse edge index on the edge table.
+- `CREATE SEARCH INDEX` : creates a `JSON` search index on the node table when dynamic properties are enabled.
+
 ## Review and generate DDL
 
 When your modeling is complete, Spanner generates the following DDL statements based on your model.
@@ -124,12 +146,13 @@ Commit the graph changes by following these steps:
 - **Additive changes only:** for safety the tool does not generate `DROP TABLE` or `DROP COLUMN` statements. Removing a node, edge, or property only updates the `PROPERTY GRAPH` definition. It does not drop the underlying tables and columns.
 - **Some unsupported schema objects:** this tool does not automatically generate all possible schema objects, column data types, or their qualifiers. However, you can manually edit the generated DDL statements in the editor before committing them.
 - **No support for saving drafts:** when you model a graph, the progress is not saved if you close the page.
-- **No support for schemaless data:** this tool only generates graphs with formal structure. If your use case requires schemaless data, you can use [this schema example](https://docs.cloud.google.com/spanner/docs/graph/manage-schemaless-data#schema-example) as a foundation to create your schemaless data graph.
+- **No visual editing for schemaless graphs:** you can create a schemaless property graph with the guided **Create schemaless graph** workflow, but **View/modify visually** isn't supported for schemaless graphs. To modify an existing schemaless graph, use [DDL statements](https://docs.cloud.google.com/spanner/docs/graph/create-update-drop-schema) .
 - **No support for views and named schema tables:** you cannot select database views or named schema tables as a data source when mapping nodes and edges to existing data sources.
 - **No mapped edge constraints or indexes:** the tool does not generate foreign key constraints or reverse edge indexes for edges mapped from existing tables. See [best practices](https://docs.cloud.google.com/spanner/docs/graph/best-practices-designing-schema#optimize-edge-traversal) for manual creation.
 
 ## What's next
 
+- [Manage schemaless data](https://docs.cloud.google.com/spanner/docs/graph/manage-schemaless-data) .
 - [Manage Spanner Graph data](https://docs.cloud.google.com/spanner/docs/graph/insert-update-delete-data) .
 - [Learn about Spanner Graph queries](https://docs.cloud.google.com/spanner/docs/graph/queries-overview) .
 - [Learn best practices for tuning Spanner Graph queries](https://docs.cloud.google.com/spanner/docs/graph/best-practices-tuning-queries) .

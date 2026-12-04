@@ -179,6 +179,8 @@ helm upgrade --install spanner-omni HELM_CHART_PATH \
   -n NAMESPACE
 ```
 
+> **Note:** To scale a deployment in Amazon Elastic Kubernetes Service (Amazon EKS) or Azure Kubernetes Service (AKS), update `global.platform` to `eks` or `aks` , and use the zone names of your cluster's nodes, such as `us-east-1a` on Amazon EKS or `centralus-1` on AKS.
+
 Add the zone `us-east1-c` to this configuration by performing the following steps:
 
 1.  Launch the pods in the new zone by running the `helm upgrade` command and passing an updated JSON block that includes the new location zone:

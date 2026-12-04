@@ -201,7 +201,7 @@ ORDER BY dst.id;</code></pre></td>
 
 #### Variable-length pattern: list of elements
 
-Spanner Graph lets you directly access the variables used in path quantifications. In the following example, `e` in Spanner Graph is the same as `edges(p)` in openCypher.
+Spanner Graph lets you directly access the variables used in path quantifications. In the following example, `e` in Spanner Graph is the same as `relationships(p)` in openCypher.
 
 <table>
 <colgroup>
@@ -218,7 +218,7 @@ Spanner Graph lets you directly access the variables used in path quantification
 <tr class="odd">
 <td><pre data-fenced=""><code>MATCH p=(src:Account)-[:Transfers*1..3]-&gt;(dst:Account)
 WHERE src.id = 16
-RETURN edges(p);</code></pre></td>
+RETURN relationships(p);</code></pre></td>
 <td><pre data-fenced=""><code>GRAPH FinGraph
 MATCH (src:Account) -[e:Transfers]-&gt;{1,3} (dst:Account)
 WHERE src.id = 16
@@ -382,11 +382,11 @@ The following sections compare openCypher data types with Spanner Graph data typ
 
 #### Structural type
 
-| openCypher | Spanner Graph                                                                                                 |
-|------------|---------------------------------------------------------------------------------------------------------------|
-| Node       | [Node](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-data-types#graph_element_type) |
-| Edge       | [Edge](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-data-types#graph_element_type) |
-| Path       | [Path](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-data-types#graph_path_type)    |
+| openCypher   | Spanner Graph                                                                                                 |
+|--------------|---------------------------------------------------------------------------------------------------------------|
+| Node         | [Node](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-data-types#graph_element_type) |
+| Relationship | [Edge](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-data-types#graph_element_type) |
+| Path         | [Path](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-data-types#graph_path_type)    |
 
 #### Property type
 
@@ -489,16 +489,16 @@ Node and Edge</td>
 <tr class="odd">
 <td>Path</td>
 <td><code>length</code></td>
-<td>Not supported.</td>
+<td><a href="https://docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-gql-functions#path_length"><code>PATH_LENGTH</code></a></td>
 </tr>
 <tr class="even">
 <td><code>nodes</code></td>
-<td>Not supported.</td>
+<td><a href="https://docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-gql-functions#nodes"><code>NODES</code></a></td>
 <td></td>
 </tr>
 <tr class="odd">
 <td><code>relationships</code></td>
-<td>Not supported.</td>
+<td><a href="https://docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-gql-functions#edges"><code>EDGES</code></a></td>
 <td></td>
 </tr>
 <tr class="even">

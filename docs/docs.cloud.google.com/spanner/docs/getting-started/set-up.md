@@ -37,7 +37,7 @@ You might also be able to get the required permissions through [custom roles](ht
     gcloud config set project MY_PROJECT_ID
     ```
 
-2.  [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project) .
+2.  Verify that [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 
 You can also [learn about Spanner pricing](https://cloud.google.com/spanner/pricing) .
 

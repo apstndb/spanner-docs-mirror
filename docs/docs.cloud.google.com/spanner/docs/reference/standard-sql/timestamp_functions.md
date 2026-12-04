@@ -338,7 +338,7 @@ The format string fully supports most format elements, except for `%g` , `%G` , 
 
 The following additional considerations apply when using the `PARSE_TIMESTAMP` function:
 
-- Unspecified fields. Any unspecified field is initialized from `1970-01-01 00:00:00.0` . This initialization value uses the time zone specified by the function's time zone argument, if present. If not, the initialization value uses the default time zone, America/Los_Angeles. For instance, if the year is unspecified then it defaults to `1970` , and so on.
+- Unspecified fields. Any unspecified field is initialized from `1970-01-01 00:00:00.0` . This initialization value uses the time zone specified by the function's time zone argument, if present. If not, the initialization value uses the default time zone, which is America/Los_Angeles unless you set a different time zone for the database. For instance, if the year is unspecified then it defaults to `1970` , and so on.
 - Case insensitivity. Names, such as `Monday` , `February` , and so on, are case insensitive.
 - Whitespace. One or more consecutive white spaces in the format string matches zero or more consecutive white spaces in the timestamp string. In addition, leading and trailing white spaces in the timestamp string are always allowed, even if they aren't in the format string.
 - Format precedence. When two (or more) format elements have overlapping information (for example both `%F` and `%Y` affect the year), the last one generally overrides any earlier ones, with some exceptions (see the descriptions of `%s` , `%C` , and `%y` ).
@@ -448,7 +448,7 @@ TIMESTAMP(date_expression[, time_zone])
 - `string_expression[, time_zone]` : Converts a string to a timestamp. `string_expression` must include a timestamp literal. If `string_expression` includes a time zone in the timestamp literal, don't include an explicit `time_zone` argument.
 - `date_expression[, time_zone]` : Converts a date to a timestamp. The value returned is the earliest timestamp that falls within the given date.
 
-This function supports an optional parameter to [specify a time zone](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/timestamp_functions#timezone_definitions) . If no time zone is specified, the default time zone, America/Los_Angeles, is used.
+This function supports an optional parameter to [specify a time zone](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/timestamp_functions#timezone_definitions) . If no time zone is specified, the default time zone, which is America/Los_Angeles unless you set a different time zone for the database, is used.
 
 **Return Data Type**
 
@@ -771,7 +771,7 @@ Truncates a `TIMESTAMP` value at a particular granularity.
 
 - `timestamp_granularity` : The truncation granularity for a `TIMESTAMP` value. [Date granularities](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/timestamp_functions#timestamp_trunc_granularity_date) and [time granularities](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/timestamp_functions#timestamp_trunc_granularity_time) can be used.
 
-- `time_zone` : A time zone to use with the `TIMESTAMP` value. [Time zone parts](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/timestamp_functions#timestamp_time_zone_parts) can be used. Use this argument if you want to use a time zone other than the default time zone, America/Los_Angeles, as part of the truncate operation.
+- `time_zone` : A time zone to use with the `TIMESTAMP` value. [Time zone parts](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/timestamp_functions#timestamp_time_zone_parts) can be used. Use this argument if you want to use a time zone other than the default time zone, which is America/Los_Angeles unless you set a different time zone for the database, as part of the truncate operation.
 
   > **Note:** When truncating a timestamp to `MINUTE` or `HOUR` parts, this function determines the civil time of the timestamp in the specified (or default) time zone and subtracts the minutes and seconds (when truncating to `HOUR` ) or the seconds (when truncating to `MINUTE` ) from that timestamp. While this provides intuitive results in most cases, the result is non-intuitive near daylight savings transitions that aren't hour-aligned.
 
@@ -969,7 +969,7 @@ SELECT UNIX_SECONDS(TIMESTAMP "1970-01-01 00:00:01.8+00") AS seconds;
 
 A timestamp represents an absolute point in time, independent of any time zone. However, when a timestamp value is displayed, it's usually converted to a human-readable format consisting of a civil date and time (YYYY-MM-DD HH:MM:SS) and a time zone. This isn't the internal representation of the `TIMESTAMP` ; it's only a human-understandable way to describe the point in time that the timestamp represents.
 
-Some timestamp functions have a time zone argument. A time zone is needed to convert between civil time (YYYY-MM-DD HH:MM:SS) and the absolute time represented by a timestamp. A function like `PARSE_TIMESTAMP` takes an input string that represents a civil time and returns a timestamp that represents an absolute time. A time zone is needed for this conversion. A function like `EXTRACT` takes an input timestamp (absolute time) and converts it to civil time in order to extract a part of that civil time. This conversion requires a time zone. If no time zone is specified, the default time zone, America/Los_Angeles, is used.
+Some timestamp functions have a time zone argument. A time zone is needed to convert between civil time (YYYY-MM-DD HH:MM:SS) and the absolute time represented by a timestamp. A function like `PARSE_TIMESTAMP` takes an input string that represents a civil time and returns a timestamp that represents an absolute time. A time zone is needed for this conversion. A function like `EXTRACT` takes an input timestamp (absolute time) and converts it to civil time in order to extract a part of that civil time. This conversion requires a time zone. If no time zone is specified, the default time zone, which is America/Los_Angeles unless you set a different time zone for the database, is used.
 
 Certain date and timestamp functions allow you to override the default time zone and specify a different one. You can specify a time zone by either supplying the time zone name (for example, `America/Los_Angeles` ) or time zone offset from UTC (for example, -08).
 

@@ -445,9 +445,9 @@ A timestamp literal can include a numerical suffix to indicate the time zone:
 TIMESTAMP '2014-09-27 12:30:00.45-08'
 ```
 
-If this suffix is absent, the default time zone, America/Los_Angeles, is used.
+If this suffix is absent, the default time zone, which is America/Los_Angeles unless you set a different time zone for the database, is used.
 
-For example, the following timestamp represents 12:30 p.m. on September 27, 2014 in the default time zone, America/Los_Angeles:
+For example, the following timestamp represents 12:30 p.m. on September 27, 2014 in the default time zone, which is America/Los_Angeles unless you set a different time zone for the database:
 
 ```
 TIMESTAMP '2014-09-27 12:30:00.45'

@@ -825,6 +825,8 @@ Run change stream queries using the [`ExecuteStreamingSql`](https://docs.cloud.g
 
 All other [`TransactionOptions`](https://docs.cloud.google.com/spanner/docs/reference/rest/v1/TransactionOptions) are invalid for change stream queries. In addition, if `TransactionOptions.read_only.return_read_timestamp` is set to `true` , a special value of `kint64max - 1` is returned in the `Transaction` message that describes the transaction, instead of a valid read timestamp. This special value should be discarded and not used for any subsequent queries.
 
+> **Caution:** In the Python client library ( `google-cloud-spanner` ), calling the `database.snapshot().execute_sql()` function to query the `READ_<ChangeStream>` change stream can fail with the `OverflowError: date value out of range` error. This error occurs because the high-level `snapshot()` method implementation attempts to parse the sentinel `kint64max - 1` read timestamp value into a datetime object. To stream the `READ_<ChangeStream>` change stream in Python, call the `spanner_v1.SpannerClient.execute_streaming_sql()` method on a multiplexed session with a `single_use` strong read, as demonstrated in the `spanner_read_change_stream` sample.
+
 Each change stream query can return any number of rows, each containing either a data change record, heartbeat record, or child partitions record. There is no need to set a deadline for the request.
 
 ### Example change stream query workflow

@@ -12,9 +12,9 @@ The notebook and third-party tools listed on this page are integrated with Spann
 
 The [Spanner Graph notebook](https://github.com/cloudspannerecosystem/spanner-graph-notebook) tool is an open-source visualization package that you run in notebook tools like Colaboratory and Jupyter Notebooks. The tool provides a similar user experience to [Spanner Studio graph visualization](https://docs.cloud.google.com/spanner/docs/graph/work-with-visualizations) .
 
-## G.V()
+## gdotv
 
-[G.V()](https://gdotv.com/) is a database client that interacts with Spanner Graph. G.V() can create visualizations of your Spanner Graph query results to help you learn about your graph data. You can use the no-code Graph Data Explorer to search and modify your graph data. Visit the [G.V() documentation](https://gdotv.com/google-cloud-spanner-graph-visualization-tool/) to learn more.
+You can use [gdotv](https://gdotv.com/) for AI-first graph visualization, exploration, and analytics with Spanner Graph. The gdotv product line supports Spanner Graph workloads with both a developer workbench and a governed, enterprise-ready analytics platform. To try gdotv, see [gdotv Team on Google Cloud Marketplace](https://console.cloud.google.com/marketplace/product/gdotv-public/gdotv-team) . For more information, see the [gdotv products page](https://gdotv.com/products/) .
 
 ## Graphistry
 

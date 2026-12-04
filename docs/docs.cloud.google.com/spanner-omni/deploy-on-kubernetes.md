@@ -14,7 +14,7 @@ This document explains how create a Spanner Omni deployment on Kubernetes. This 
 
 Before deploying Spanner Omni, ensure that your environment meets the following requirements:
 
-- Create a Kubernetes cluster. The configuration supports Google Kubernetes Engine (GKE) and Amazon Elastic Kubernetes Service (Amazon EKS). You might need to customize the configuration to work in other environments.
+- Create a Kubernetes cluster. The configuration supports Google Kubernetes Engine (GKE), Amazon Elastic Kubernetes Service (Amazon EKS), and Azure Kubernetes Service (AKS). You might need to customize the configuration to work in other environments.
 
 - Ensure the Kubernetes cluster can access the Artifact Registry artifact that hosts the Spanner Omni container.
 
@@ -43,12 +43,13 @@ To run Spanner Omni on a single server on GKE with the monitoring stack, run the
   helm upgrade --install spanner-omni oci://us-docker.pkg.dev/spanner-omni/charts/spanner-omni --version 2.0.0 \
     --set global.platform=gke \
     --set deployment.singleServer=true \
+    --set 'deployment.listenAddresses=0.0.0.0\,[::]' \
     --set monitoring.enabled=true \
     --namespace spanner-ns \
     --create-namespace
 ```
 
-> **Note:** Update the platform to `eks` to deploy Spanner Omni in Amazon EKS.
+> **Note:** To deploy Spanner Omni in Amazon EKS or AKS, update `global.platform` to `eks` or `aks` . In single-server mode, the server listens only on `localhost` unless you set `deployment.listenAddresses` . Setting `deployment.listenAddresses` to `0.0.0.0,[::]` lets Kubernetes probes and clients reach the server. Escape the comma in the `--set` flag so that Helm doesn't split the value.
 
 ### Example 2: Run Spanner Omni on multiple servers in GKE
 
@@ -66,7 +67,7 @@ To run Spanner Omni on multiple servers in a single zone ( `us-central1-a` ) in 
     --create-namespace
 ```
 
-> **Note:** To deploy in Amazon EKS, Update `global.platform` to `eks` and `locations` to the AWS zone where your Amazon EKS cluster is created.
+> **Note:** To deploy in Amazon EKS or AKS, update `global.platform` to `eks` or `aks` , and update `locations` to the region and availability zone where your cluster runs. Set the location `name` to the region and the zone `name` to the value of the `topology.kubernetes.io/zone` label on your nodes. For example, on AKS, use `centralus` as the location name and `centralus-1` , not `1` , as the zone name. On Amazon EKS, use `us-east-1` and `us-east-1a` .
 
 The number of root servers per zone must be an odd number between one and nine, inclusive, to ensure quorum for consistency. If the number of servers is an even number, deployments might fail. When configuring your zones, designate servers as root servers. We recommend that you use one for development or testing and three for highly available production zones.
 
@@ -83,6 +84,8 @@ This deployment keeps three copies of data, allowing Spanner Omni to continue wo
     --namespace spanner-ns \
     --create-namespace
 ```
+
+> **Note:** To deploy in Amazon EKS or AKS, update `global.platform` to `eks` or `aks` , and update `locations` to your cluster's region and three availability zones. For example, on AKS, use `centralus` with the zones `centralus-1` , `centralus-2` , and `centralus-3` . On Amazon EKS, use `us-east-1` with the zones `us-east-1a` , `us-east-1c` , and `us-east-1d` .
 
 ## Check the status of the pods
 

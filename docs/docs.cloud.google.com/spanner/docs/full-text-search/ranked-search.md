@@ -38,7 +38,7 @@ ORDER BY spanner.score(albumtitle_tokens, 'fifth symphony') DESC
 
 The [`SCORE`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/search_functions#score) function computes a score for each query term and then combines the scores. The per-term score is roughly based on [term frequency–inverse document frequency (TF/IDF)](https://en.wikipedia.org/wiki/Tf%E2%80%93idf) . The score is one component of the final ordering for a record. The query combines it with other signals, such as the freshness modulating the topicality score.
 
-In the current implementation, the IDF part of TF/IDF is only available when `enhance_query=>true` is used. It calculates the relative frequency of words based on the full web corpus used by Google Search, rather than a specific search index. If rquery enhancement isn't enabled, the scoring only uses the term frequency (TF) component (that is, the IDF term is set to 1).
+In the current implementation, the IDF part of TF/IDF is only available when `enhance_query=>true` is used. It calculates the relative frequency of words based on the full web corpus used by Google Search, rather than a specific search index. If query enhancement isn't enabled, the scoring only uses the term frequency (TF) component (that is, the IDF term is set to 1).
 
 The `SCORE` function returns values that serve as relevance scores that Spanner uses to establish a sort order. They have no standalone meaning. The higher the score, the better it matches the query.
 

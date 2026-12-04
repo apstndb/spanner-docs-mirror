@@ -13,7 +13,7 @@ When you call a function, specific rules may apply. You can also add the `SAFE.`
 The following rules apply to all built-in GoogleSQL functions unless explicitly indicated otherwise in the function description:
 
 - If an operand is `NULL` , the function result is `NULL` .
-- For functions that are time zone sensitive, the default time zone, America/Los_Angeles, is used when a time zone isn't specified.
+- For functions that are time zone sensitive, the default time zone, which is America/Los_Angeles unless you set a different time zone for the database, is used when a time zone isn't specified.
 
 ## Lambdas
 

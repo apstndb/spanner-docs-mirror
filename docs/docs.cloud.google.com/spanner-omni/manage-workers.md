@@ -107,7 +107,7 @@ For more information about configuring certificates and secure deployments, see 
 
 ## Deploy workers on Kubernetes
 
-In Kubernetes environments such as Google Kubernetes Engine (GKE) or Amazon Elastic Kubernetes Service (Amazon EKS), you deploy workers as part of your existing Spanner Omni Helm release in the same namespace as your cluster. The Helm chart deploys workers as a Kubernetes `StatefulSet` with a headless Service, giving each worker pod a stable network identity and [PersistentVolumeClaims](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) (PVCs), which lets root servers communicate reliably with each worker.
+In Kubernetes environments such as Google Kubernetes Engine (GKE), Amazon Elastic Kubernetes Service (Amazon EKS), or Azure Kubernetes Service (AKS), you deploy workers as part of your existing Spanner Omni Helm release in the same namespace as your cluster. The Helm chart deploys workers as a Kubernetes `StatefulSet` with a headless Service, giving each worker pod a stable network identity and [PersistentVolumeClaims](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) (PVCs), which lets root servers communicate reliably with each worker.
 
 By default, the Helm chart schedules worker pods only on nodes labeled `spanner-role=workers` , tolerates the `spanner-role=workers:NoSchedule` taint, and runs at most one worker pod per node. Before you enable workers, add a node pool with this label and taint that has at least as many nodes as `workers.replicas` . Each node needs enough allocatable CPU and memory for one worker pod, as set by `workers.resources.cpu` and `workers.resources.memory` . Kubernetes reserves part of each node's capacity for system components, so choose nodes larger than these values. To use a different label, set `workers.nodeLabelKey` and `workers.nodeLabelValue` . To remove the label requirement, set `workers.nodeLabelKey=""` . To replace the default scheduling rules, set `workers.affinity` .
 
@@ -145,7 +145,7 @@ Optional configuration settings include:
 
 - `--set workers.storage.size= `` STORAGE_SIZE` : The storage capacity for each worker. The default is `20Gi` .
 
-- `--set workers.storage.storageClassName= `` STORAGE_CLASS` : The storage class to use for worker storage—for example, `hyperdisk-balanced-rwo` on GKE or `aws-gp3` on Amazon EKS. The default is an empty string, which inherits the cluster default storage class.
+- `--set workers.storage.storageClassName= `` STORAGE_CLASS` : The storage class to use for worker storage—for example, `hyperdisk-balanced-rwo` on GKE, `aws-gp3` on Amazon EKS, or `azure-premium-lrs` on AKS. The default is an empty string, which inherits the cluster default storage class.
 
 - `--set workers.port= `` WORKER_PORT` : The network port the worker listens on. The default is `deployment.basePort` , which is `15000` .
 

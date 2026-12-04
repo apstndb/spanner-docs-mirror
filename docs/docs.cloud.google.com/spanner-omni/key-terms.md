@@ -58,7 +58,7 @@ The permanent storage attached to the server.
 
 ### Zone
 
-A group of one or more servers. For data replication, you should create one zone per replica. For on-premises deployments, we recommend minimizing infrastructure sharing (VMs, disks) between zones. For cloud deployments, align zones to the availability zones in AWS, or zones in Google Cloud.
+A group of one or more servers. For data replication, you should create one zone per replica. For on-premises deployments, we recommend minimizing infrastructure sharing (VMs, disks) between zones. For cloud deployments, align zones to the availability zones in AWS or Microsoft Azure, or zones in Google Cloud.
 
 ### Worker
 

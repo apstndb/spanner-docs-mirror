@@ -6,7 +6,7 @@ description: Discover patterns and steps to configure cross-cloud data replicati
 data_source: docs.cloud.google.com
 ---
 
-This document describes patterns, configuration steps, and operational guidance for setting up disaster recovery topologies between managed Spanner on Google Cloud and Spanner Omni in an external environment like AWS or an on-premises data center.
+This document describes patterns, configuration steps, and operational guidance for setting up disaster recovery topologies between managed Spanner on Google Cloud and Spanner Omni in an external environment like AWS, Microsoft Azure, or an on-premises data center.
 
 By combining transaction streaming using change streams and dedicated network connectivity through Cross-Cloud Interconnect, you can achieve low recovery point objectives (RPO) and recovery time objectives (RTO) across cloud boundaries.
 
@@ -68,7 +68,7 @@ Setting `retention_period` to `'7d'` retains change stream records for up to sev
 
 ### Step 2: Deploy a change data capture pipeline
 
-To stream changes from Spanner to Spanner Omni, deploy a continuous change data capture (CDC) pipeline using Dataflow with Apache Beam, or run custom worker pods on Google Kubernetes Engine (GKE) or Amazon EKS.
+To stream changes from Spanner to Spanner Omni, deploy a continuous change data capture (CDC) pipeline using Dataflow with Apache Beam, or run custom worker pods on Google Kubernetes Engine (GKE), Amazon EKS, or Azure Kubernetes Service (AKS).
 
 A production replication pipeline performs these tasks:
 

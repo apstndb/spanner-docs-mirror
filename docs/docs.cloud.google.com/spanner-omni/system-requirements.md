@@ -196,3 +196,30 @@ An EKS-based deployment requires nodes with 4 vCPU and 16 GB. For storage, use S
 #### VM-based deployment on AWS
 
 A VM-based deployment on AWS requires a minimum of 4 vCPUs and 16 GB RAM. For storage, use SSD-backed EBS (Zonal, `io2` Block Express or `gp3` ) volumes.
+
+### Microsoft Azure
+
+To deploy Spanner Omni on Azure Kubernetes Service (AKS) or Azure Virtual Machines, meet these resource and storage requirements. Proper configuration across Azure's infrastructure helps ensure high availability and performance for your database instances.
+
+#### AKS-based deployment
+
+An AKS-based deployment has the following requirements:
+
+- Nodes with at least 4 vCPUs and at least 16 GB RAM. Each Spanner Omni pod requests 4 CPU and 16 GiB of memory, so use nodes that have that much allocatable capacity after the AKS system reservations.
+- Azure Disk Storage (Premium SSD LRS) volumes for storage. The Helm chart's `aks` platform defaults create and use the `azure-premium-lrs` storage class. To use Ultra Disk instead, enable Ultra Disk on the AKS node pool and configure a custom `StorageClass` .
+
+#### VM-based deployment on Azure
+
+A VM-based deployment has the following requirements:
+
+- VM with 4 vCPUs, 16 GB RAM
+- Azure Disk Storage (Premium SSD LRS or Ultra SSD LRS) volumes for storage
+
+#### Azure Blob Storage external storage
+
+You can use Azure Blob Storage as external storage for backups and import or export operations from a Spanner Omni deployment on Azure or on another supported cloud. Spanner Omni authenticates with Microsoft Entra ID workload identity federation and reads the federated token from one of the following sources:
+
+- A token file on the server, such as the one that Azure Workload Identity projects into AKS pods.
+- The Google Cloud metadata server, for deployments on GKE or Compute Engine.
+
+Azure Virtual Machines managed identity through the Azure Instance Metadata Service isn't supported. For more information, see [Create Azure Blob Storage external storage](https://docs.cloud.google.com/spanner-omni/backups#create-azure-blob-storage) .

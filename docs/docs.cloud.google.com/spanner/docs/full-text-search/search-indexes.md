@@ -14,6 +14,11 @@ This page describes how to add and use search indexes. The [full-text search](ht
 
 You can create a *search index* on any columns that you want to make available for full-text searches. To create a search index, use the [`CREATE SEARCH INDEX`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#create-search-index) DDL statement. To update an index use the [`ALTER SEARCH INDEX`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#alter-search-index) DDL statement. Spanner automatically builds and maintains the search index, including adding and updating data in the search index as soon as it changes in the database.
 
+`CREATE SEARCH INDEX` doesn't support the `IF NOT EXISTS` clause. If a search index with the same name already exists, the statement fails. If you script idempotent DDL statements, you can do one of the following:
+
+- Before you run `CREATE SEARCH INDEX` , verify that the search index doesn't already exist by querying [`INFORMATION_SCHEMA.INDEXES` for GoogleSQL](https://docs.cloud.google.com/spanner/docs/information-schema#indexes) or [`information_schema.indexes` for PostgreSQL](https://docs.cloud.google.com/spanner/docs/information-schema-pg#indexes) .
+- Drop the existing index using [`DROP SEARCH INDEX IF EXISTS` for GoogleSQL](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#drop-search-index) or [`DROP SEARCH INDEX IF EXISTS` for PostgreSQL](https://docs.cloud.google.com/spanner/docs/reference/postgresql/data-definition-language#drop-search-index) . Dropping and recreating an existing search index requires Spanner to rebuild and backfill the index.
+
 ## Search index partitions
 
 A search index can be *partitioned* or *unpartitioned* , depending upon the type of queries that you want to accelerate.

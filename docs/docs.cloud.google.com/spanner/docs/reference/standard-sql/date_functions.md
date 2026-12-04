@@ -55,7 +55,7 @@ Returns the current date as a `DATE` object. Parentheses are optional when calle
 
 This function supports the following arguments:
 
-- `time_zone_expression` : A `STRING` expression that represents a [time zone](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/timestamp_functions#timezone_definitions) . If no time zone is specified, the default time zone, America/Los_Angeles, is used. If this expression is used and it evaluates to `NULL` , this function returns `NULL` .
+- `time_zone_expression` : A `STRING` expression that represents a [time zone](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/timestamp_functions#timezone_definitions) . If no time zone is specified, the default time zone, which is America/Los_Angeles unless you set a different time zone for the database, is used. If this expression is used and it evaluates to `NULL` , this function returns `NULL` .
 
 The current date value is set at the start of the query statement that contains this function. All invocations of `CURRENT_DATE()` within a query statement yield the same value.
 
@@ -135,7 +135,7 @@ This function supports the following arguments:
 - `month` : The `INT64` value for month.
 - `day` : The `INT64` value for day.
 - `timestamp_expression` : A `TIMESTAMP` expression that contains the date.
-- `time_zone_expression` : A `STRING` expression that represents a [time zone](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/timestamp_functions#timezone_definitions) . If no time zone is specified with `timestamp_expression` , the default time zone, America/Los_Angeles, is used.
+- `time_zone_expression` : A `STRING` expression that represents a [time zone](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/timestamp_functions#timezone_definitions) . If no time zone is specified with `timestamp_expression` , the default time zone, which is America/Los_Angeles unless you set a different time zone for the database, is used.
 
 **Return Data Type**
 

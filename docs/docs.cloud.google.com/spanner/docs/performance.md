@@ -60,6 +60,7 @@ Each 1,000 processing units (1 node) of compute capacity provides the following 
 | Base configuration name     | Approximate peak reads (QPS per region) | Approximate peak writes (QPS total) |
 |-----------------------------|-----------------------------------------|-------------------------------------|
 | `dual-region-australia1`    | SSD: 15,000 HDD: 1,000                  | SSD: 2,700 HDD: 2,700               |
+| `dual-region-canada1`       | SSD: 15,000 HDD: 1,000                  | SSD: 2,700 HDD: 2,700               |
 | `dual-region-europe-north1` | SSD: 15,000 HDD: 1,000                  | SSD: 2,700 HDD: 2,700               |
 | `dual-region-germany1`      | SSD: 15,000 HDD: 1,000                  | SSD: 2,700 HDD: 2,700               |
 | `dual-region-india1`        | SSD: 15,000 HDD: 1,000                  | SSD: 2,700 HDD: 2,700               |

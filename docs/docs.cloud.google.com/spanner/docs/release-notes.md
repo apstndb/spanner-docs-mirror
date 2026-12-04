@@ -98,6 +98,12 @@ Libraries
 
 - fix typos ( [\#18979](https://github.com/googleapis/google-cloud-python/issues/18979) ) ( [5c8baeb](https://github.com/googleapis/google-cloud-python/commit/5c8baeb753c29e5bf00428a4471d530179b50649) )
 
+## November 13, 2026
+
+Feature
+
+You can create dual-region Spanner instances in Northern Europe by using the `dual-region-europe-north1` configuration, which replicates data across Hamina, Finland ( `europe-north1` ) and Stockholm, Sweden ( `europe-north2` ). This configuration is available in the Spanner Enterprise Plus edition. For more information, see [Dual-region configurations](https://docs.cloud.google.com/spanner/docs/instance-configurations#dual-region-configurations) and [Spanner pricing](https://cloud.google.com/spanner/pricing) .
+
 ## November 10, 2026
 
 Feature

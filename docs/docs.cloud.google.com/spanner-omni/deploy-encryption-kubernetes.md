@@ -12,7 +12,7 @@ Spanner Omni uses TLS 1.3 to encrypt data that flows between the client and serv
 
 Ensure that you meet the following requirements:
 
-- Create a Kubernetes cluster. The configuration supports Google Kubernetes Engine (GKE) and Amazon Elastic Kubernetes Service (Amazon EKS). You might need to customize the configuration to work in other environments.
+- Create a Kubernetes cluster. The configuration supports Google Kubernetes Engine (GKE), Amazon Elastic Kubernetes Service (Amazon EKS), and Azure Kubernetes Service (AKS). You might need to customize the configuration to work in other environments.
 
 - Ensure the Kubernetes cluster can access the Artifact Registry artifact that hosts the Spanner Omni container.
 
@@ -292,6 +292,8 @@ helm upgrade --install spanner-omni oci://us-docker.pkg.dev/spanner-omni/charts/
   --namespace NAMESPACE \
   --set monitoring.enabled=true
 ```
+
+> **Note:** To deploy in Amazon EKS or AKS, update `global.platform` to `eks` or `aks` . If your cluster isn't in the platform's default region and zones, also override `locations` in your Helm chart configuration. Otherwise, the zonal node selector leaves the pods in the `Pending` state. The default zones are `us-east1-b` , `us-east1-c` , and `us-east1-d` for GKE; `us-east-1a` , `us-east-1c` , and `us-east-1d` for Amazon EKS; and `centralus-1` , `centralus-2` , and `centralus-3` for AKS.
 
 The command triggers a bootstrap job. You can track the progress by watching the logs of this job:
 

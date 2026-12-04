@@ -365,6 +365,14 @@ completed locally without sending lots of data across the network.
 
 - For queries that are critical for your workload, specify the most performant join method and join order in your SQL statements for more consistent performance.
 
+## Minimize cross-split traffic by filtering early
+
+Spanner stores data in [splits](https://docs.cloud.google.com/spanner/docs/schema-and-data-model#database-splits) that different servers can serve. When a query reads from many splits, [distributed operators](https://docs.cloud.google.com/spanner/docs/query-operators-distributed) , such as distributed union and distributed apply, send subqueries to remote servers and combine the results.
+
+The query optimizer pushes filters below distributed operators when it can. If your application logic lets you add a filter or aggregation that the optimizer can't infer, include it in the query so that Spanner evaluates it on the remote servers before the results are combined. The fewer rows that the remote subqueries return, the less data Spanner transfers between servers, which can reduce query latency and CPU usage.
+
+To check where filters and aggregations are applied, examine the distributed operators in the [query execution plan](https://docs.cloud.google.com/spanner/docs/query-execution-plans) . Check whether filters or aggregations run below the distributed operators rather than only above them, and check the **Remote calls** statistic on distributed union and distributed apply operators. A high number of remote calls can indicate that the query makes a remote call for each row, which adds network latency. On a distributed apply operator, compare remote calls to the number of input rows. On a distributed union operator, compare remote calls to the number of rows returned.
+
 ## Optimize queries with timestamp predicate pushdown
 
 Timestamp predicate pushdown is a query optimization technique used in Spanner to improve the efficiency of queries that use timestamps and data with an [age-based tiered storage policy](https://docs.cloud.google.com/spanner/docs/create-manage-locality-groups#create-age-based-policy) . When you enable this optimization, the filtering operations on timestamp columns are performed as early as possible in the query execution plan. This can significantly reduce the amount of data that is processed and improves overall query performance.

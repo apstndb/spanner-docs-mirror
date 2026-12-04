@@ -1539,6 +1539,11 @@ and options_clause is:
 
 You can use `CREATE SEARCH INDEX` to create search indexes for `TOKENLIST` columns. Adding a search index on a column makes it more efficient to search data in the source column of the `TOKENLIST` .
 
+`CREATE SEARCH INDEX` doesn't support the `IF NOT EXISTS` clause. If a search index with the same name already exists, the statement fails. If you script idempotent DDL statements, you can do one of the following:
+
+- Before you run `CREATE SEARCH INDEX` , verify that the search index doesn't already exist by querying [`INFORMATION_SCHEMA.INDEXES`](https://docs.cloud.google.com/spanner/docs/information-schema#indexes) .
+- Drop the existing index using [`DROP SEARCH INDEX IF EXISTS`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#drop-search-index) . Dropping and recreating an existing search index requires Spanner to rebuild and backfill the index.
+
 #### Parameters
 
 ***`index_name`***

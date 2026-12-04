@@ -24,6 +24,8 @@ For more information about when to use schemaless data management, see [Consider
 
 Spanner Graph lets you create a graph from tables that maps rows to [nodes and edges](https://docs.cloud.google.com/spanner/docs/graph/schema-overview#mapping-row-input-table-node-graph) . Instead of using separate tables for each element type, schemaless data modeling typically employs a single node table and a single edge table with a `STRING` column for the label and a `JSON` column for properties.
 
+You can create a schemaless property graph using the guided **Create schemaless graph** workflow in Spanner Studio, or define the tables and graph manually with DDL as shown in the following sections. For step-by-step Spanner Studio instructions, see [Create a schemaless graph](https://docs.cloud.google.com/spanner/docs/graph/create-update-drop-schema-visually#create-schemaless-graph) .
+
 ### Create input tables
 
 You can create a single `GraphNode` table and a single `GraphEdge` table to store schemaless data, as shown in the following example. Table names are for illustrative purposes—you can choose your own.
@@ -841,6 +843,7 @@ This query returns the following:
 
 ## What's next
 
+- [Create and manage a Spanner Graph schema visually](https://docs.cloud.google.com/spanner/docs/graph/create-update-drop-schema-visually) .
 - To learn more about JSON, see [Modify JSON data](https://docs.cloud.google.com/spanner/docs/working-with-json#modify) , [Compare and sort JSON data](https://docs.cloud.google.com/spanner/docs/working-with-json#comparison-and-sorting) , and [JSON functions list](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/json_functions#categories) .
 - [Compare Spanner Graph and openCypher](https://docs.cloud.google.com/spanner/docs/graph/opencypher-reference) .
 - [Migrate to Spanner Graph](https://docs.cloud.google.com/spanner/docs/graph/migrate) .
