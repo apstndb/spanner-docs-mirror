@@ -12,6 +12,29 @@ You can see the latest product updates for all of Google Cloud on the [Google Cl
 
 To get the latest product updates delivered to you, add the URL of this page to your [feed reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators) , or add the [feed URL](https://docs.cloud.google.com/feeds/spanner-release-notes.xml) directly.
 
+## December 01, 2026
+
+Feature
+
+Visual graph modeling in Spanner Studio is generally available ( [GA](https://cloud.google.com/products#product-launch-stages) ). You can also use it to model schemaless property graphs. Visual modeling supports the following approaches:
+
+- For schema-based property graphs, you can visually create and modify schemas from scratch, from existing tables, or from a combination of both. Spanner generates DDL statements that follow [Best practices for designing a Spanner Graph schema](https://docs.cloud.google.com/spanner/docs/graph/best-practices-designing-schema) .
+- For schemaless property graphs, you can use a guided workflow that creates a node table and an edge table, or maps existing tables. The workflow configures [dynamic labels](https://docs.cloud.google.com/spanner/docs/graph/manage-schemaless-data#dynamic-label) and, optionally, [dynamic properties](https://docs.cloud.google.com/spanner/docs/graph/manage-schemaless-data#dynamic-properties) and static properties.
+
+For more information, see [Create and manage a Spanner Graph schema visually](https://docs.cloud.google.com/spanner/docs/graph/create-update-drop-schema-visually) , [Create a schemaless graph](https://docs.cloud.google.com/spanner/docs/graph/create-update-drop-schema-visually#create-schemaless-graph) , and [Manage schemaless data](https://docs.cloud.google.com/spanner/docs/graph/manage-schemaless-data) .
+
+## November 30, 2026
+
+Libraries
+
+### Node.js
+
+#### [9.1.1](https://github.com/googleapis/google-cloud-node/compare/spanner-v9.1.0...spanner-v9.1.1) (2026-11-23)
+
+##### Bug Fixes
+
+- **spanner:** Respect universeDomain and custom endpoints in metrics ( [\#9957](https://github.com/googleapis/google-cloud-node/issues/9957) ) ( [\#9964](https://github.com/googleapis/google-cloud-node/issues/9964) ) ( [441be8a](https://github.com/googleapis/google-cloud-node/commit/441be8ae6dc8dd0692174ba6cd4251abec522ca1) )
+
 ## November 23, 2026
 
 Libraries

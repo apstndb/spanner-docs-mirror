@@ -252,7 +252,7 @@ CREATE TABLE student (
 ```
 CREATE TABLE Student (
   StudentIdHash bigint GENERATED ALWAYS AS
-  (FARM_FINGERPRINT(cast(StudentId AS varchar))) STORED,
+  (spanner.farm_fingerprint(cast(StudentId AS varchar))) STORED,
   StudentId bigint NOT NULL,
   Info varchar(2048),
   PRIMARY KEY (StudentIdHash, StudentId)

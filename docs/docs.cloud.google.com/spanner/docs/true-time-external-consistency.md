@@ -34,7 +34,7 @@ Spanner depends on TrueTime to generate monotonically increasing timestamps. Spa
 
 ### What consistency guarantees does Spanner provide?
 
-By default, Spanner provides external consistency, which is the strictest consistency property for transaction-processing systems. All transactions in Spanner that use serializability isolation satisfy this consistency property, not just those within a partition. For more information, see [Isolation levels overview](https://docs.cloud.google.com/spanner/docs/isolation-levels) .
+By default, Spanner provides external consistency, which is the strictest consistency property for transaction-processing systems. All transactions in Spanner that use serializable isolation satisfy this consistency property, not just those within a partition. For more information, see [Isolation levels overview](https://docs.cloud.google.com/spanner/docs/isolation-levels) .
 
 External consistency states that Spanner executes transactions in a manner that is indistinguishable from a system in which the transactions are executed serially, and furthermore, that the serial order is consistent with the order in which transactions can be observed to commit. Because the timestamps generated for transactions correspond to the serial order, if any client sees a transaction T <sub>2</sub> start to commit after another transaction T <sub>1</sub> finishes, the system will assign a timestamp to T <sub>2</sub> that is higher than T <sub>1</sub> 's timestamp.
 
@@ -60,7 +60,7 @@ A replication protocol exhibits strong consistency if the replicated objects are
 
 Spanner provides external consistency, which is a much stronger property than eventual consistency. Eventual consistency trades weaker guarantees for higher performance. Eventual consistency is problematic because it means that readers can observe the database in a state that never existed (for example, a read could observe a state where Transaction B is committed but Transaction A is not, even though A happened before B).
 
-Spanner provides [stale reads](https://docs.cloud.google.com/spanner/docs/timestamp-bounds#bounded_staleness) , which offer similar performance benefits as eventual consistency but with much stronger consistency guarantees. A stale read returns data from an earlier timestamp, which can't block writes because previous versions of data are immutable.
+Spanner provides [stale reads](https://docs.cloud.google.com/spanner/docs/timestamp-bounds) , which offer similar performance benefits as eventual consistency but with much stronger consistency guarantees. A stale read returns data from an earlier timestamp, which can't block writes because previous versions of data are immutable.
 
 ## What's next
 
@@ -69,6 +69,6 @@ Spanner provides [stale reads](https://docs.cloud.google.com/spanner/docs/timest
 
 ## Notes
 
-<sup>1</sup> *J. C. Corbett, J. Dean, M. Epstein, A. Fikes, C. Frost, J. Furman, S. Ghemawat, A. Gubarev, C. Heiser, P. Hochschild, W. Hsieh, S. Kanthak, E. Kogan, H. Li, A. Lloyd, S. Melnik, D. Mwaura, D. Nagle, S. Quinlan, R. Rao, L. Rolig, Y. Saito, M. Szymaniak, C. Taylor, R. Wang, and D. Woodford. [Spanner: Google's Globally-Distributed Database](https://research.google.com/archive/spanner.html) . In Tenth USENIX Symposium on Operating Systems Design and Implementation (OSDI 12), pp. 261–264, Hollywood, CA, Oct. 2012.*
+<sup>1</sup> *J. C. Corbett, J. Dean, M. Epstein, A. Fikes, C. Frost, J. Furman, S. Ghemawat, A. Gubarev, C. Heiser, P. Hochschild, W. Hsieh, S. Kanthak, E. Kogan, H. Li, A. Lloyd, S. Melnik, D. Mwaura, D. Nagle, S. Quinlan, R. Rao, L. Rolig, Y. Saito, M. Szymaniak, C. Taylor, R. Wang, and D. Woodford. [Spanner: Google's Globally-Distributed Database](https://research.google/pubs/spanner-googles-globally-distributed-database/) . In Tenth USENIX Symposium on Operating Systems Design and Implementation (OSDI 12), pp. 251-264, Hollywood, CA, Oct. 2012.*
 
 <sup>2</sup> *Gifford, D. K. Information Storage in a Decentralized Computer System. PhD thesis, Stanford University, 1981.*

@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types
 uri: https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types
 title: Data types in GoogleSQL
-description: A managed, mission-critical, globally consistent and scalable relational database service.
+description: Review GoogleSQL data types in Spanner, including value ranges, valid column and key types, storage size, and ordering and comparison rules.
 data_source: docs.cloud.google.com
 ---
 
@@ -12,7 +12,7 @@ This page provides an overview of all GoogleSQL for Spanner data types, includin
 
 | Name                                                                                                                      | Summary                                                                                                                                                                                                                                                                                                      |
 |---------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [Array type](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types#array_type)                     | An ordered list of zero or more elements of non-array values. SQL type name: `ARRAY`                                                                                                                                                                                                                         |
+| [Array type](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types#array_type)                     | An ordered list of zero or more elements of any non-array type. SQL type name: `ARRAY`                                                                                                                                                                                                                       |
 | [Boolean type](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types#boolean_type)                 | A value that can be either `TRUE` or `FALSE` . SQL type name: `BOOL` SQL aliases: `BOOLEAN`                                                                                                                                                                                                                  |
 | [Bytes type](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types#bytes_type)                     | Variable-length binary data. SQL type name: `BYTES`                                                                                                                                                                                                                                                          |
 | [Date type](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types#date_type)                       | A Gregorian calendar date, independent of time zone. SQL type name: `DATE`                                                                                                                                                                                                                                   |
@@ -132,11 +132,11 @@ Notes:
 
 ## Array type
 
-| Name    | Description                                                  |
-|---------|--------------------------------------------------------------|
-| `ARRAY` | Ordered list of zero or more elements of any non-array type. |
+| Name    | Description                                                     |
+|---------|-----------------------------------------------------------------|
+| `ARRAY` | An ordered list of zero or more elements of any non-array type. |
 
-An array is an ordered list of zero or more elements of non-array values. Elements in an array must share the same type.
+Elements in an array must share the same type.
 
 Arrays of arrays aren't allowed. Queries that would produce an array of arrays return an error. Instead, a struct must be inserted between the arrays using the `SELECT AS STRUCT` construct.
 
@@ -148,7 +148,7 @@ To learn more about using arrays in GoogleSQL, see [Work with arrays](https://do
 
 An empty array and a `NULL` array are two distinct values. Arrays can contain `NULL` elements.
 
-### Declaring an array type
+### Declare an array type
 
 ```
 ARRAY<T>
@@ -158,18 +158,18 @@ Array types are declared using the angle brackets ( `<` and `>` ). The type of t
 
 **Examples**
 
-| Type Declaration                      | Meaning                                                                                                                                                                                                 |
-|---------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `ARRAY<INT64>`                        | Simple array of 64-bit integers.                                                                                                                                                                        |
-| `ARRAY<STRUCT<INT64, INT64>>`         | An array of structs, each of which contains two 64-bit integers.                                                                                                                                        |
-| `ARRAY<ARRAY<INT64>>` (not supported) | This is an **invalid** type declaration which is included here just in case you came looking for how to create a multi-level array. Arrays can't contain arrays directly. Instead see the next example. |
-| `ARRAY<STRUCT<ARRAY<INT64>>>`         | An array of arrays of 64-bit integers. Notice that there is a struct between the two arrays because arrays can't hold other arrays directly.                                                            |
+| Type declaration                      | Meaning                                                                                                                                      |
+|---------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|
+| `ARRAY<INT64>`                        | Simple array of 64-bit integers.                                                                                                             |
+| `ARRAY<STRUCT<INT64, INT64>>`         | An array of structs, each of which contains two 64-bit integers.                                                                             |
+| `ARRAY<ARRAY<INT64>>` (not supported) | Invalid. Arrays can't contain arrays. See the next row.                                                                                      |
+| `ARRAY<STRUCT<ARRAY<INT64>>>`         | An array of arrays of 64-bit integers. Notice that there is a struct between the two arrays because arrays can't hold other arrays directly. |
 
-### Constructing an array
+### Construct an array
 
 You can construct an array using array literals or array functions.
 
-#### Using array literals
+#### Use array literals
 
 You can build an array literal in GoogleSQL using brackets ( `[` and `]` ). Each element in an array is separated by a comma.
 
@@ -213,11 +213,11 @@ SELECT [1, 2, 3] AS numbers;
 
 You can write an empty array of a specific type using `ARRAY<type>[]` . You can also write an untyped empty array using `[]` , in which case GoogleSQL attempts to infer the array type from the surrounding context. If GoogleSQL can't infer a type, the default type `ARRAY<INT64>` is used.
 
-#### Using generated values
+#### Use generated values
 
 You can also construct an `ARRAY` with generated values.
 
-##### Generating arrays of integers
+##### Generate arrays of integers
 
 [`GENERATE_ARRAY`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/array_functions#generate_array) generates an array of values from a starting and ending value and a step value. For example, the following query generates an array that contains all of the odd integers from 11 to 33, inclusive:
 
@@ -243,7 +243,7 @@ SELECT GENERATE_ARRAY(21, 14, -1) AS countdown;
  +----------------------------------*/
 ```
 
-##### Generating arrays of dates
+##### Generate arrays of dates
 
 [`GENERATE_DATE_ARRAY`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/array_functions#generate_date_array) generates an array of `DATE` s from a starting and ending `DATE` and a step `INTERVAL` .
 
@@ -343,7 +343,7 @@ A graph element is either a node or an edge, representing data from a matching n
 
 Graph elements with dynamic properties enabled can store properties beyond those defined in the schema. A schema change isn't needed to manage dynamic properties because the property names and values are based on the input column's values. You can access dynamic properties with their names in the same way as defined properties. For information about how to model dynamic properties, see [dynamic properties definition](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-schema-statements#dynamic_properties_definition) .
 
-If a property isn't defined in the schema, accessing it through the [field-access-operator](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/operators#field_access_operator) returns the `JSON` type if the dynamic property exists, or `NULL` if the property doesn't exist.
+If a graph element has dynamic properties enabled, the [field access operator](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/operators#field_access_operator) returns `JSON` for any property that isn't defined in the schema. If no dynamic property with that name exists, the operator returns SQL `NULL` .
 
 > **Note:** Names uniquely identify all properties in a graph element, case-insensitively. A defined property takes precedence over any dynamic property when their names conflict.
 
@@ -510,10 +510,12 @@ Expect these canonicalization behaviors when creating a value of JSON type:
 - Whitespace characters aren't preserved.
 - A JSON value can store integers in the range of -9,223,372,036,854,775,808 (minimum signed 64-bit integer) to 18,446,744,073,709,551,615 (maximum unsigned 64-bit integer) and floating point numbers within a domain of `FLOAT64` .
 - The order of elements in an array is preserved exactly.
-- The order of the members of an object is lexicographically ordered.
+- Object members are sorted lexicographically by key.
 - If an object has duplicate keys, the first key that's found is preserved.
 - Up to 80 levels can be nested.
-- The format of the original string representation of a JSON number may not be preserved.
+- The original formatting of a JSON number might not be preserved.
+
+JSON values can't contain comments. A query or transaction that includes a JSON value with comments fails.
 
 To learn more about the literal representation of a JSON type, see [JSON literals](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/lexical#json_literals) .
 
@@ -546,10 +548,7 @@ For the `IN` operator, GoogleSQL only supports the list-based syntax: `json_expr
 
 Supported non-JSON types for equality coercion include:
 
-- Scalars: [Boolean type](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types#boolean_type) , [Numeric types](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types#numeric_types) , `DATE` ,
-
-  `TIMESTAMP` , `UUID` , `STRING` , `ENUM` , and `BYTES` .
-
+- Scalars: [`BOOL`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types#boolean_type) , [numeric types](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types#numeric_types) , `DATE` , `TIMESTAMP` , `UUID` , `STRING` , `ENUM` , and `BYTES` .
 - Non-scalars: `ARRAY` (if their element types are supported).
 
 #### Implicit coercion for ordering
@@ -566,13 +565,10 @@ For the `BETWEEN` operator, the first operand must be a `JSON` expression, for e
 
 Supported non-JSON types for ordering coercion include:
 
-- Scalars: [Boolean type](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types#boolean_type) , [Numeric types](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types#numeric_types) , `DATE` ,
-
-  `TIMESTAMP` , `UUID` , and `STRING` .
-
+- Scalars: [`BOOL`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types#boolean_type) , [numeric types](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types#numeric_types) , `DATE` , `TIMESTAMP` , `UUID` , and `STRING` .
 - Non-scalars: `ARRAY` (if its element type is supported).
 
-`BYTES` , `RANGE` , and `ENUM` types aren't supported for ordering coercion because they don't preserve order when cast to JSON.
+`BYTES` and `ENUM` types aren't supported for ordering coercion because they don't preserve order when cast to JSON.
 
 ## Numeric types
 
@@ -664,15 +660,15 @@ For more information about how these values are ordered and grouped, see [Orderi
 |---------|---------------------------------|
 | `PROTO` | An instance of protocol buffer. |
 
-Protocol buffers provide structured data types with a defined serialization format and cross-language support libraries. Protocol buffer message types can contain optional, required, or repeated fields, including nested messages. For more information, see the [Protocol Buffers Developer Guide](https://developers.google.com/protocol-buffers/docs/overview) .
+Protocol buffers provide structured data types with a defined serialization format and cross-language support libraries. Protocol buffer message types can contain optional, required, or repeated fields, including nested messages. For more information, see the [Protocol Buffers Developer Guide](https://protobuf.dev/overview/) .
 
-Protocol buffer message types behave similarly to [struct types](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types#struct_type) , and support similar operations like reading field values by name. Protocol buffer types are always named types, and can be referred to by their fully-qualified protocol buffer name (i.e. `package.ProtoName` ). Protocol buffers support some additional behavior beyond structs, like default field values, defining a column type, and checking for the presence of optional fields.
+Protocol buffer message types behave similarly to [struct types](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types#struct_type) , and support similar operations like reading field values by name. Protocol buffer types are always named types, and can be referred to by their fully qualified protocol buffer name (that is, `package.ProtoName` ). Protocol buffers support some additional behavior beyond structs, like default field values, use as a column type, and presence checks for optional fields.
 
-Protocol buffer [enum types](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types#enum_type) are also available and can be referenced using the fully-qualified enum type name.
+Protocol buffer [enum types](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types#enum_type) are also available and can be referenced using the fully qualified enum type name.
 
 To learn more about using protocol buffers in GoogleSQL, see [Work with protocol buffers](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/protocol-buffers) .
 
-### Constructing a protocol buffer
+### Construct a protocol buffer
 
 You can construct a protocol buffer using the [`NEW`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/operators#new_operator) operator or the [`SELECT AS typename`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#select_as_typename) statement. Regardless of the method that you choose, the resulting protocol buffer is the same.
 
@@ -769,12 +765,12 @@ Non-literal expressions as values:
 ```
 SELECT
   NEW googlesql.examples.music.Chart {
-    rank: (SELECT COUNT(*) FROM TableName WHERE foo = 'bar')
+    rank: (SELECT COUNT(*) FROM Singers WHERE SingerInfo.nationality = 'Canadian')
     chart_name: CONCAT('best', 'hits')
   }
 ```
 
-The following examples infers the protocol buffer data type from context:
+The following examples infer the protocol buffer data type from context:
 
 - From `ARRAY` constructor:
 
@@ -789,8 +785,8 @@ The following examples infers the protocol buffer data type from context:
 
   ```
   SELECT
-    STRUCT<STRING, googlesql.examples.music.Chart, INT64>(
-      'foo', { rank: 1 chart_name: '2' }, 7)[1]
+    STRUCT<STRING, chart googlesql.examples.music.Chart, INT64>(
+      'New Moon', { rank: 1 chart_name: '2' }, 7).chart
   ```
 
 - From column names through `SET` :
@@ -859,7 +855,7 @@ The [`SELECT AS typename`](https://docs.cloud.google.com/spanner/docs/reference/
 Direct comparison of protocol buffers isn't supported. There are a few alternative solutions:
 
 - One way to compare protocol buffers is to do a pair-wise comparison between the fields of the protocol buffers. This can also be used to `GROUP BY` or `ORDER BY` protocol buffer fields.
-- To get a simple approximation comparison, cast protocol buffer to string. This applies lexicographical ordering for numeric fields.
+- To get an approximate comparison, cast the protocol buffer to a string. This approach applies lexicographical ordering for numeric fields.
 
 ## String type
 

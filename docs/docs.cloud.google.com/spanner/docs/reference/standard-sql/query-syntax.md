@@ -3196,9 +3196,9 @@ The following query statement hints are supported:
 </tr>
 <tr class="odd">
 <td><code>ALLOW_TIMESTAMP_PREDICATE_PUSHDOWN</code></td>
-<td><code>TRUE</code><br />
-| <code>FALSE</code> (default)</td>
-<td>If set to <code>TRUE</code> , the query execution engine uses the timestamp predicate pushdown optimization technique. This technique improves the efficiency of queries that use timestamps and data with an age-based tiered storage policy. For more information, see <a href="https://docs.cloud.google.com/spanner/docs/sql-best-practices#optimize-timestamp-predicate-pushdown">Optimize queries with timestamp predicate pushdown</a> .</td>
+<td><code>TRUE</code> (default)<br />
+| <code>FALSE</code></td>
+<td>If set to <code>TRUE</code> , the query execution engine uses the timestamp predicate pushdown optimization technique. This technique improves the efficiency of queries that use timestamps and data with an age-based tiered storage policy. To turn off this optimization for a query, set the hint to <code>FALSE</code> . For more information, see <a href="https://docs.cloud.google.com/spanner/docs/sql-best-practices#optimize-timestamp-predicate-pushdown">Optimize queries with timestamp predicate pushdown</a> .</td>
 </tr>
 <tr class="even">
 <td><code>AUTO_PARAMETER</code></td>

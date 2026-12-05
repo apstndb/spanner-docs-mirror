@@ -6,7 +6,7 @@ description: Follow SQL best practices for Spanner to write efficient and perfor
 data_source: docs.cloud.google.com
 ---
 
-As described in [Query execution plans](https://docs.cloud.google.com/spanner/docs/query-execution-plans) , SQL compiler transforms a SQL statement into a query execution plan, which is used to obtain the results of the query. This page describes best practices for constructing SQL statements to help Spanner find efficient execution plans. Refer to the \[Query Tuning\]\[query_tuning\] Guide for assistance in improving query performance.
+As described in [Query execution plans](https://docs.cloud.google.com/spanner/docs/query-execution-plans) , SQL compiler transforms a SQL statement into a query execution plan, which is used to obtain the results of the query. This page describes best practices for constructing SQL statements to help Spanner find efficient execution plans. Refer to the [Query Tuning](https://docs.cloud.google.com/spanner/docs/query-tuning) Guide for assistance in improving query performance.
 
 The example SQL statements shown in this page use the following sample schema:
 
@@ -40,16 +40,15 @@ CREATE TABLE Singers (
  FirstName  VARCHAR(1024),
  LastName   VARCHAR(1024),
  SingerInfo BYTEA,
- BirthDate  TIMESTAMPTZ
+ BirthDate  DATE
 );
 
 CREATE TABLE Albums (
  SingerId        BIGINT NOT NULL,
  AlbumId         BIGINT NOT NULL,
- AlbumTitle      VARCHAR(1024),
+ AlbumTitle      VARCHAR,
  ReleaseDate     DATE,
- PRIMARY KEY(SingerId, AlbumId),
- FOREIGN KEY (SingerId) REFERENCES Singers(SingerId)
+ PRIMARY KEY(SingerId, AlbumId)
 ) INTERLEAVE IN PARENT Singers ON DELETE CASCADE;
 ```
 
@@ -69,7 +68,7 @@ In summary, query parameters support query execution in the following ways:
 
 To improve performance, Spanner converts literal values hardcoded in SQL into parameters if the optimal query execution plan doesn't depend on the specific literal values. This lets Spanner reduce latency and CPU costs by caching and reusing the query plan. However, this doesn't offer the same SQL injection protections and simpler query composition benefits. Using query parameters in the application code is the best practice.
 
-> **Note:** Queries where the optimal query plan might depend on the values of literals are not automatically converted to parameterized SQL. To force the conversion of literals into parameters, use the [auto_parameter hint](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#statement_hints) .
+> **Note:** Queries where the optimal query plan might depend on the values of literals are not automatically converted to parameterized SQL. To force the conversion of literals into parameters, set the `AUTO_PARAMETER` statement hint to the string `'ON'` . For more information, see [GoogleSQL statement hints](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#statement_hints) and [PostgreSQL statement hints](https://docs.cloud.google.com/spanner/docs/reference/postgresql/query-syntax#statement-hints) .
 
 ## Understand how Spanner executes queries
 
@@ -89,8 +88,7 @@ To get a query execution plan for a specific query using the Google Cloud consol
 
 4.  Type the query in the text field, and then click **Run query** .
 
-5.  Click **Explanation**  
-    . The Google Cloud console displays a visual execution plan for your query.
+5.  Click **Explanation** . The Google Cloud console displays a visual execution plan for your query.
 
     ![Screenshot of visual execution plan in Cloud console](https://docs.cloud.google.com/static/spanner/docs/images/console/plan-visual-after-expanded.png)
 
@@ -120,7 +118,9 @@ CREATE INDEX SingersByLastName ON Singers (LastName);
 
 Because the secondary index `SingersByLastName` contains the indexed table column `LastName` and the primary key column `SingerId` , Spanner can fetch all the data from the much smaller index table instead of scanning the full `Singers` table.
 
-In this scenario, Spanner automatically uses the secondary index `SingersByLastName` when executing the query (as long as three days have passed since database creation; see [A note about new databases](https://docs.cloud.google.com/spanner/docs/troubleshooting-query-performance-regressions#a_note_about_new_databases) ). However, it's best to explicitly tell Spanner to use that index by specifying an [index directive](https://docs.cloud.google.com/spanner/docs/secondary-indexes#index_directive) in the `FROM` clause:
+In this scenario, Spanner automatically uses the secondary index `SingersByLastName` when executing the query. On a newly created database, the query optimizer might not select the index until it has collected statistics, which can take up to three days unless you construct a statistics package manually. For more information, see [Optimizer statistics for newly created databases](https://docs.cloud.google.com/spanner/docs/troubleshooting-query-performance-regressions#new-database-statistics) .
+
+For queries that are critical for your workload, you can explicitly tell Spanner to use the index for more consistent performance. To do so, specify an [index directive](https://docs.cloud.google.com/spanner/docs/secondary-indexes#index_directive) in the `FROM` clause:
 
 ### GoogleSQL
 
@@ -152,7 +152,7 @@ FROM NAMED_SCHEMA_NAME.TABLE_NAME@{FORCE_INDEX="NAMED_SCHEMA_NAME.TABLE_INDEX_NA
 FROM NAMED_SCHEMA_NAME.TABLE_NAME /*@ FORCE_INDEX = TABLE_INDEX_NAME */
 ```
 
-Now suppose you also wanted to fetch the singer's first name in addition to the ID. Even though the `FirstName` column is not contained in the index, you should still specify the index directive as before:
+Now suppose you also wanted to fetch the singer's first name in addition to the ID. Even though the `FirstName` column is not contained in the index, you can still specify the index directive as before:
 
 ### GoogleSQL
 
@@ -221,13 +221,13 @@ ORDER BY a.ReleaseDate, a.AlbumTitle DESC;
 
 ```
 SELECT a.AlbumTitle, a.ReleaseDate
-FROM Albums /*@ FORCE_INDEX=AlbumsByReleaseDateTitleDesc */ AS s
+FROM Albums /*@ FORCE_INDEX=AlbumsByReleaseDateTitleDesc */ AS a
 ORDER BY a.ReleaseDate, a.AlbumTitle DESC;
 ```
 
 This query and index definition meet both of the following criteria:
 
-- To remove the sorting step, ensure that the column list in the `ORDER BY` clause is a prefix of the index key list.
+- To remove the sorting step, ensure that the column list in the `ORDER BY` clause is a prefix of the index key list, and that each column has the same sort direction ( `ASC` or `DESC` ) as the corresponding index key column.
 - To avoid joining back from the base table to fetch any missing columns, ensure that the index covers all columns in the table that the query uses.
 
 Although secondary indexes can speed up common queries, adding secondary indexes can add latency to your commit operations, because each secondary index typically requires involving an extra node in each commit. For most workloads, having a few secondary indexes is fine. However, you should consider whether you care more about read or write latency, and consider which operations are most critical for your workload. Benchmark your workload to ensure that it's performing as you expect.
@@ -240,7 +240,7 @@ A common use of a SQL query is to read multiple rows from Spanner based on a lis
 
 The following best practices help you write efficient queries when fetching data by a range of keys:
 
-- If the list of keys is sparse and not adjacent, then pass the keys in a single array query parameter. Use `IN UNNEST` in GoogleSQL or `= ANY` in PostgreSQL.
+- If the list of keys is sparse and not adjacent, then pass the keys in a single array query parameter. Use the `IN UNNEST` operator in GoogleSQL or the `= ANY` operator in PostgreSQL.
 
   For example, if your key list is `{1, 5, 1000}` , write the query like this:
 
@@ -248,16 +248,16 @@ The following best practices help you write efficient queries when fetching data
 
   ```
   SELECT *
-  FROM Table AS t
-  WHERE t.Key IN UNNEST(@KeyList)
+  FROM Singers AS s
+  WHERE s.SingerId IN UNNEST(@KeyList)
   ```
 
   ### PostgreSQL
 
   ```
   SELECT *
-  FROM Table AS t
-  WHERE t.Key = ANY($1)
+  FROM Singers AS s
+  WHERE s.SingerId = ANY($1)
   ```
 
   Notes:
@@ -266,7 +266,7 @@ The following best practices help you write efficient queries when fetching data
 
   - The query parameter, which is `@KeyList` for GoogleSQL and `$1` for PostgreSQL, can speed up your query as discussed in the [preceding best practice](https://docs.cloud.google.com/spanner/docs/sql-best-practices#use_query_parameters_to_speed_up_frequently_executed_queries) .
 
-  - Use a single array parameter with `IN UNNEST` or `= ANY` rather than multiple scalar parameters joined with `OR` .
+  - Use a single array parameter with the `IN UNNEST` or `= ANY` operator rather than multiple scalar parameters joined with the `OR` operator.
 
   - If the filtered column is nullable and is indexed by a null-filtered index, then also add an `IS NOT NULL` condition on that column and on every other nullable column that the index filters. Otherwise, Spanner can't use the null-filtered index and might scan the entire table instead. Foreign key [backing indexes](https://docs.cloud.google.com/spanner/docs/foreign-keys/overview#backing-indexes) are null-filtered when any of the foreign key columns is nullable.
 
@@ -285,8 +285,8 @@ The following best practices help you write efficient queries when fetching data
 
   ```
   SELECT *
-  FROM Table AS t
-  WHERE t.Key BETWEEN @min AND @max
+  FROM Singers AS s
+  WHERE s.SingerId BETWEEN @min AND @max
   ```
 
   > **Note:** Here, `@min` and `@max` are query parameters that are bound to the values 1 and 5, respectively.
@@ -295,8 +295,8 @@ The following best practices help you write efficient queries when fetching data
 
   ```
   SELECT *
-  FROM Table AS t
-  WHERE t.Key BETWEEN $1 AND $2
+  FROM Singers AS s
+  WHERE s.SingerId BETWEEN $1 AND $2
   ```
 
   > **Note:** Here, `$1` and `$2` are query parameters that are bound to the values 1 and 5, respectively.
@@ -349,19 +349,19 @@ completed locally without sending lots of data across the network.
 
   ```
   SELECT *
-  FROM Singers s JOIN@{JOIN_METHOD=HASH_JOIN} Albums AS a
-  ON a.SingerId = a.SingerId
+  FROM Singers AS s JOIN@{JOIN_METHOD=HASH_JOIN} Albums AS a
+  ON s.SingerId = a.SingerId
   ```
 
   ### PostgreSQL
 
   ```
   SELECT *
-  FROM Singers s JOIN/*@ JOIN_METHOD=HASH_JOIN */ Albums AS a
-  ON a.SingerId = a.SingerId
+  FROM Singers AS s JOIN/*@ JOIN_METHOD=HASH_JOIN */ Albums AS a
+  ON s.SingerId = a.SingerId
   ```
 
-- If you're using a `HASH JOIN` or `APPLY JOIN` and if you have a `WHERE` clause that is highly selective on one side of your `JOIN` , put the table that produces the smallest number of rows as the first table in the `FROM` clause of the join. This structure helps because in `HASH JOIN` , Spanner always picks the left-hand side table as build and the right-hand side table as probe. Similarly, for `APPLY JOIN` , Spanner picks the left-hand side table as outer and the right-hand side table as inner. See more about these join types: \[Hash join\]\[hash_join\] and \[Apply join\]\[apply_join\].
+- If you set the `FORCE_JOIN_ORDER` join hint to `TRUE` for a hash join or an apply join, and you have a `WHERE` clause that is highly selective on one side of the join, put the table that produces the smallest number of rows as the first table in the `FROM` clause of the join. With a forced join order, Spanner uses the left-hand side table as the build side and the right-hand side table as the probe side of a hash join. Similarly, for an apply join, Spanner uses the left-hand side table as the outer side and the right-hand side table as the inner side. Without a forced join order, the query optimizer can swap the join inputs based on cost. To choose the build side of a hash join directly, use the `HASH_JOIN_BUILD_SIDE` join hint together with the `JOIN_METHOD` join hint set to `HASH_JOIN` . For more information, see [GoogleSQL join hints](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#join_hints) , [PostgreSQL join hints](https://docs.cloud.google.com/spanner/docs/reference/postgresql/query-syntax#join-hints) , [Hash join](https://docs.cloud.google.com/spanner/docs/query-operators-binary#hash-join) , and [Apply join](https://docs.cloud.google.com/spanner/docs/query-operators-binary#apply-join) .
 
 - For queries that are critical for your workload, specify the most performant join method and join order in your SQL statements for more consistent performance.
 
@@ -375,28 +375,28 @@ To check where filters and aggregations are applied, examine the distributed ope
 
 ## Optimize queries with timestamp predicate pushdown
 
-Timestamp predicate pushdown is a query optimization technique used in Spanner to improve the efficiency of queries that use timestamps and data with an [age-based tiered storage policy](https://docs.cloud.google.com/spanner/docs/create-manage-locality-groups#create-age-based-policy) . When you enable this optimization, the filtering operations on timestamp columns are performed as early as possible in the query execution plan. This can significantly reduce the amount of data that is processed and improves overall query performance.
+Timestamp predicate pushdown is a query optimization technique used in Spanner to improve the efficiency of queries that use timestamps and data with an [age-based tiered storage policy](https://docs.cloud.google.com/spanner/docs/create-manage-locality-groups#create-age-based-policy) . With this optimization, the filtering operations on timestamp columns are performed as early as possible in the query execution plan. This can significantly reduce the amount of data that is processed and improves overall query performance.
 
 With timestamp predicate pushdown, the database engine analyzes the query and identifies the timestamp filter. It then "pushes down" this filter to the storage layer, so that only the relevant data based on the timestamp criteria is read from SSD. This minimizes the amount of data that is processed and transferred, resulting in faster query execution.
 
 To optimize queries to only access data stored on SSD, the following must apply:
 
-- The query must have the timestamp predicate pushdown enabled. For more information, see [GoogleSQL statement hints](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#statement_hints) and [PostgreSQL statement hints](https://docs.cloud.google.com/spanner/docs/reference/postgresql/query-syntax#statement-hints)
+- The query must allow timestamp predicate pushdown. Spanner applies this optimization by default, unless you set the `ALLOW_TIMESTAMP_PREDICATE_PUSHDOWN` statement hint to `FALSE` . For more information, see [GoogleSQL statement hints](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#statement_hints) and [PostgreSQL statement hints](https://docs.cloud.google.com/spanner/docs/reference/postgresql/query-syntax#statement-hints) .
 
-- The query must use an age-based restriction equal to or less than the age specified in the data's spill policy (set with the `ssd_to_hdd_spill_timespan` option in the `CREATE LOCALITY GROUP` or `ALTER LOCALITY GROUP` DDL statement). For more information, see [GoogleSQL `LOCALITY GROUP` statements](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#locality-group-statements) and [PostgreSQL `LOCALITY GROUP` statements](https://docs.cloud.google.com/spanner/docs/reference/postgresql/data-definition-language#locality-group-statements) .
+- The query must use an age-based restriction equal to or less than the age specified in the data's spill policy (set with the `ssd_to_hdd_spill_timespan` setting in the `CREATE LOCALITY GROUP` or `ALTER LOCALITY GROUP` DDL statement). For more information, see [GoogleSQL `LOCALITY GROUP` statements](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#locality-group-statements) and [PostgreSQL `LOCALITY GROUP` statements](https://docs.cloud.google.com/spanner/docs/reference/postgresql/data-definition-language#locality-group-statements) .
 
-  - The column being filtered in the query must be a timestamp column that contains the commit timestamp. For details on how to create a commit timestamp column, see [Commit timestamps in GoogleSQL](https://docs.cloud.google.com/spanner/docs/commit-timestamp) and [Commit timestamps in PostgreSQL](https://docs.cloud.google.com/spanner/docs/commit-timestamp-postgresql) . These columns must be updated alongside the timestamp column, and reside within the same the same locality group, which has an age-based tiered storage policy.
+- The column being filtered in the query must be a timestamp column that contains the commit timestamp. For details on how to create a commit timestamp column, see [Commit timestamps in GoogleSQL](https://docs.cloud.google.com/spanner/docs/commit-timestamp) and [Commit timestamps in PostgreSQL](https://docs.cloud.google.com/spanner/docs/commit-timestamp-postgresql) . The columns that the query reads must be updated together with the commit timestamp column, and reside within the same locality group, which has an age-based tiered storage policy.
 
-    If, for a given row, some of the columns being queried reside on SSD and some of the columns reside on HDD (due to columns being updated at different times and aging to HDD at different times), then the performance of the query might be worse when you use the hint. This is because the query has to fill in data from the different storage layers. As a result of using the hint, Spanner ages data at the individual cell-level (row-and-column granularity level) based on the commit timestamp of each cell, slowing down the query. To prevent this issue, make sure to routinely update all columns being queried using this optimization technique in the same transaction so all columns share the same commit timestamp and benefit from the optimization.
+  If some of the columns that the query reads for a row reside on SSD and others reside on HDD, then the performance of the query might be worse with this optimization. Age-based tiered storage moves each cell to HDD based on that cell's commit timestamp, so columns that are updated at different times can age to HDD at different times. In this case, the query has to fill in the older column values from HDD for each matching row, which slows down the query. To prevent this issue, routinely update all the columns that the query reads in the same transaction, so that all columns share the same commit timestamp and benefit from the optimization.
 
-To enable timestamp predicate pushdown at the statement level, use a statement hint in your query. For example:
+The following example queries read singer information that was updated in the last 12 hours. The examples assume that the `Singers` table has a commit timestamp column named `ModificationTime` and uses a locality group with an age-based tiered storage policy. The statement hint makes the optimization explicit for the query:
 
 ### GoogleSQL
 
 ```
 @{allow_timestamp_predicate_pushdown=TRUE}
 SELECT s.SingerInfo
-FROM Singers s
+FROM Singers AS s
 WHERE s.ModificationTime > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 12 HOUR);
 ```
 
@@ -405,15 +405,17 @@ WHERE s.ModificationTime > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 12 HOUR);
 ```
 /*@allow_timestamp_predicate_pushdown=TRUE*/
 SELECT s.SingerInfo
-FROM Singers s
+FROM Singers AS s
 WHERE s.ModificationTime > CURRENT_TIMESTAMP - INTERVAL '12 hours';
 ```
+
+If this optimization slows down a query because the query has to fill in data from HDD, set the hint to `FALSE` for that query.
 
 ## Avoid large reads inside read-write transactions
 
 [Read-write transactions](https://docs.cloud.google.com/spanner/docs/transactions#read-write_transactions) allow a sequence of zero or more reads or SQL queries, and can include a set of mutations, before a call to commit. To maintain the consistency of your data, Spanner acquires locks when reading and writing rows in your tables and indexes. For more information about locking, see [Life of Reads and Writes](https://docs.cloud.google.com/spanner/docs/whitepapers/life-of-reads-and-writes) .
 
-Because of the way locking works in Spanner, performing a read or SQL query that reads a large number of rows (for example `SELECT * FROM Singers` ) means that no other transactions can write to the rows that you've read until your transaction is either committed or aborted.
+With the default serializable isolation level and pessimistic concurrency control, reads in a read-write transaction acquire locks. In this mode, performing a read or SQL query that reads a large number of rows (for example `SELECT * FROM Singers` ) means that no other transactions can write to the rows that you've read until your transaction is either committed or aborted. Reads don't acquire locks when you use [optimistic concurrency control](https://docs.cloud.google.com/spanner/docs/concurrency-control#optimistic_concurrency_control) . By default, reads also don't acquire locks when you use [repeatable read isolation](https://docs.cloud.google.com/spanner/docs/isolation-levels#repeatable-read) . However, if you use repeatable read isolation with pessimistic concurrency control, reads with the `FOR UPDATE` clause or the `LOCK_SCANNED_RANGES` hint set to `exclusive` acquire exclusive locks. For more information, see [Read-write transactions](https://docs.cloud.google.com/spanner/docs/transactions#read-write_transactions) .
 
 Furthermore, because your transaction is processing a large number of rows, it's likely to take longer than a transaction that reads a much smaller range of rows (for example `SELECT LastName FROM Singers WHERE SingerId = 7` ), which further exacerbates the problem and reduces system throughput.
 
@@ -451,7 +453,9 @@ Spanner does not guarantee that the results of this query will be in primary key
 
 Because Spanner does not evaluate parameterized `LIKE` patterns until execution time, Spanner must read all rows and evaluate them against the `LIKE` expression to filter out rows that don't match.
 
-When a `LIKE` pattern has the form `foo%` (for example, it starts with a fixed string and ends with a single wildcard percent) and the column is indexed, use `STARTS_WITH` instead of `LIKE` . This option allows Spanner t more effectively optimize the query execution plan.
+When a parameterized `LIKE` pattern has the form `foo%` (that is, it starts with a fixed string and ends with a single wildcard percent) and the column is indexed, use the `STARTS_WITH` function with a prefix parameter instead of the `LIKE` operator. This option lets Spanner more effectively optimize the query execution plan. Spanner optimizes `LIKE` patterns of this form when you write them as constant literals.
+
+The `STARTS_WITH` function matches every character in the prefix literally. Unlike the `LIKE` operator, it doesn't treat the percent sign ( `%` ) or the underscore ( `_` ) as a wildcard, or the backslash (\`\`) as an escape character.
 
 Not recommended:
 
@@ -488,10 +492,10 @@ WHERE STARTS_WITH(a.AlbumTitle, @prefix);
 
 ```
 SELECT a.AlbumTitle FROM Albums a
-WHERE STARTS_WITH(a.AlbumTitle, $2);
+WHERE STARTS_WITH(a.AlbumTitle, $1);
 ```
 
-> **Note:** This example assumes `$2` is bound to `'Love'` . This query is more efficient than the previous query. It runs faster if an index is defined on `Albums.AlbumTitle` .
+> **Note:** This example assumes `$1` is bound to `'Love'` . This query is more efficient than the previous query. It runs faster if an index is defined on `Albums.AlbumTitle` .
 
 ## Use commit timestamps
 

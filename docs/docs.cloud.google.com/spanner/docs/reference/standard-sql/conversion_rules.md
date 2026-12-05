@@ -137,8 +137,10 @@ A supertype is a common type to which two or more expressions can be coerced. Su
 <td><code>GRAPH_ELEMENT</code></td>
 <td><code>GRAPH_ELEMENT</code> . Graph element <code>a</code> is a supertype of graph element <code>b</code> if the following are true:
 <ul>
+<li>Graph elements <code>a</code> and <code>b</code> belong to the same property graph.</li>
 <li>Graph element <code>a</code> and <code>b</code> are the same element kind.</li>
 <li>Graph element <code>a</code> 's property type list is a compatible superset of graph element <code>b</code> 's property type list. This means that properties with the same name must also have the same type.</li>
+<li>If graph element <code>b</code> has dynamic properties enabled, graph element <code>a</code> also has dynamic properties enabled.</li>
 </ul></td>
 </tr>
 <tr class="odd">
@@ -147,7 +149,6 @@ A supertype is a common type to which two or more expressions can be coerced. Su
 <ul>
 <li>The node type for <code>a</code> is a supertype of the node type for <code>b</code> .</li>
 <li>The edge type for <code>a</code> is a supertype of the edge type for <code>b</code> .</li>
-<li>Graph path <code>a</code> 's property type list is a compatible superset of graph path <code>b</code> 's property type list. This means that properties with the same name must also have the same type.</li>
 </ul></td>
 </tr>
 </tbody>

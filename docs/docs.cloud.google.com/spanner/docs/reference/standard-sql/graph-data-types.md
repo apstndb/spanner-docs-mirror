@@ -31,7 +31,7 @@ A graph element is either a node or an edge, representing data from a matching n
 
 Graph elements with dynamic properties enabled can store properties beyond those defined in the schema. A schema change isn't needed to manage dynamic properties because the property names and values are based on the input column's values. You can access dynamic properties with their names in the same way as defined properties. For information about how to model dynamic properties, see [dynamic properties definition](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-schema-statements#dynamic_properties_definition) .
 
-If a property isn't defined in the schema, accessing it through the [field-access-operator](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/operators#field_access_operator) returns the `JSON` type if the dynamic property exists, or `NULL` if the property doesn't exist.
+If a graph element has dynamic properties enabled, the [field access operator](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/operators#field_access_operator) returns `JSON` for any property that isn't defined in the schema. If no dynamic property with that name exists, the operator returns SQL `NULL` .
 
 > **Note:** Names uniquely identify all properties in a graph element, case-insensitively. A defined property takes precedence over any dynamic property when their names conflict.
 

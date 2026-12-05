@@ -10,6 +10,12 @@ This page documents production updates to Spanner Omni. Check this page for anno
 
 You can see the latest product updates for all of Google Cloud on the [Google Cloud](https://docs.cloud.google.com/release-notes) page, browse and filter all release notes in the [Google Cloud console](https://console.cloud.google.com/release-notes) , or programmatically access release notes in [BigQuery](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=google_cloud_release_notes&t=release_notes&page=table) .
 
+## December 02, 2026
+
+Feature
+
+Spanner Omni supports deployments on Microsoft Azure, including Azure Kubernetes Service (AKS) and Azure Virtual Machines. Spanner Omni also supports Azure Blob Storage as external storage for backups, restores, and bulk import and export operations. For more information, see [Spanner Omni overview](https://docs.cloud.google.com/spanner-omni/overview) , [Spanner Omni system requirements](https://docs.cloud.google.com/spanner-omni/system-requirements#azure) , [Create a Helm chart configuration for Spanner Omni](https://docs.cloud.google.com/spanner-omni/create-helm-configuration) , and [Create Azure Blob Storage external storage](https://docs.cloud.google.com/spanner-omni/backups#create-azure-blob-storage) .
+
 ## November 22, 2026
 
 Fixed

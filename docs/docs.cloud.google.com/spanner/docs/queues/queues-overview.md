@@ -43,9 +43,9 @@ The following comparison provides guidance on choosing the right mechanism for d
 </ul>
 <p><strong>Key characteristics</strong></p>
 <ul>
-<li>Captures all record fragments (up to 10MB)</li>
-<li>Pull-based streaming using partition tokens</li>
-<li>Includes heartbeats and checkpointing</li>
+<li>Capture of inserts, updates, and deletes on watched tables and columns</li>
+<li>Partitioned reads tracked with partition tokens</li>
+<li>Heartbeat records and client-managed checkpointing</li>
 </ul></td>
 </tr>
 </tbody>
@@ -60,7 +60,7 @@ Spanner queues offer several advantages:
 - **Durable:** messages that can't be delivered are stored in the database. Spanner continually attempts delivery with backoff until the message is explicitly acknowledged or deleted.
 - **Queryable:** messages are built on the same primitives as Spanner tables and are stored as rows. You can query, join, or filter them like standard tables.
 - **Scalable:** built with the same scalability as Spanner tables, message processing scales alongside the rest of your database.
-- **Reliable:** Spanner queues inherit all of Spanner's high availability primitives, making message sending and processing fault-tolerant and resilient to zonal or regional failures.
+- **Reliable:** Spanner queues inherit the high-availability primitives of Spanner. Message sending and processing are fault-tolerant and resilient to zonal failures in regional configurations and to regional failures in multi-region configurations. In dual-region configurations, writes resume after automatic or manual [failover](https://docs.cloud.google.com/spanner/docs/instance-configurations#failover-failback) to the healthy region. For more information, see [Regional, dual-region, and multi-region configurations](https://docs.cloud.google.com/spanner/docs/instance-configurations) .
 - **Schedulable:** messages can be scheduled for future delivery, allowing you to defer task execution to a specific future timestamp.
 - **Atomic:** message sending ( `INSERT` or mutation APIs) and acknowledgment ( `DELETE` or mutation APIs) execute atomically within transactions, ensuring consistency with database state.
 - **Extendable:** message leases can be extended to support extremely long processing times by combining future delivery and manual leasing mechanisms.
@@ -79,11 +79,11 @@ Spanner queues are useful for orchestrating deferred tasks within a transaction.
 
 A typical workflow for Spanner queues follows these steps:
 
-- **Create a queue:** define a queue using DDL, similar to a table. It must include a `Payload` column ( `payload` in PostgreSQL) and a primary key.
-- **Send messages:** enqueue messages using standard DML ( `INSERT` ) or mutation APIs, transactionally with other database operations.
+- **Create a queue:** define a queue using DDL, similar to a table. It must include a primary key and a `Payload` column ( `payload` in PostgreSQL) declared `NOT NULL` . Every other user-defined column in the queue must be part of the primary key.
+- **Send messages:** enqueue messages using standard DML ( `INSERT` ) or the `Send` mutation, transactionally with other database operations.
 - **Receive messages:** use the `ExecuteStreamingSQL` API to call a table-valued function (TVF) named `RECEIVE_ `` QUEUE_NAME `` ()` . This function streams messages to your client as a long-running query.
 - **Process messages:** consume the messages received from the TVF with your application logic.
-- **Acknowledge messages:** remove messages from the queue using DML ( `DELETE` ) or mutation APIs (such as `ack` ). This is typically done after processing is complete, within a transaction.
+- **Acknowledge messages:** remove messages from the queue using DML ( `DELETE` ) or the `Ack` mutation. This is typically done after processing is complete, within a transaction.
 - **Manage leases:** manage message leases to ensure that Spanner queues don't redeliver messages on lease timeout. The most common method is to use the `RENEWLEASE_ `` QUEUE_NAME `` ()` TVF.
 
 Additionally, keep in mind these core behaviors of Spanner queues:
@@ -95,12 +95,11 @@ Additionally, keep in mind these core behaviors of Spanner queues:
 
 Spanner queues have the following limitations:
 
-- **Maximum receivers:** there is a limit of 1000 active receive queries with the same arguments per queue
-- **Concurrent receive TVF quota limit:** there is a [quota limit](https://docs.cloud.google.com/spanner/quotas#queue-limits) of 2000 concurrent receive TVFs per project per region. To increase the quota limit, fill out the [Request a Quota Increase for your Cloud Spanner project](https://docs.google.com/forms/d/e/1FAIpQLSczQOE6S_1MUTf4KBpF_i-cJVMQloUEZQ71KcNQzbAkWDDuVw/viewform) form.
-- **Manual splitting:** the `AddSplits` API is not supported for queues. Workload distribution relies entirely on load-based splitting. Interleaving the queue in a table is recommended so that users can add split points to the table.
+- **Recommended maximum receivers:** use fewer than 1,000 active receive queries with the same arguments per queue. Spanner doesn't enforce this limit, but throughput might not scale if you exceed it.
+- **Concurrent receive TVF quota:** there is a [quota](https://docs.cloud.google.com/spanner/quotas#queue-limits) of 2,000 concurrent receive TVFs per project per region. To request a quota increase, see [Increase your quotas](https://docs.cloud.google.com/spanner/quotas#increase-quotas) .
+- **Manual splitting:** the [`AddSplitPoints` method](https://docs.cloud.google.com/spanner/docs/create-manage-split-points) doesn't support queues. Workload distribution relies entirely on load-based splitting. To add split points, interleave the queue in a parent table and add split points to the parent table.
 - **Geo-partitioning compliance:** geo-partitioned queues are not data residency compliant after executing a `DROP PARTITION` operation.
-- **Queue count limits:** instances are limited to 100 queues for instances with 1 or more nodes. The limit scales down proportionally for granular instances (for example, instances with 200 processing units are limited to 20 queues).
-- **PostgreSQL column naming:** Spanner exposes both the `deliver_time` and `DeliverTime` columns for the delivery time of a message. We recommend using the `deliver_time` column to align with standard PostgreSQL naming conventions, and because the `DeliverTime` column will be hidden from the information schema in a future release.
+- **Queue count limits:** an instance can have 10 queues per 100 processing units, up to 100 queues. For more information, see [Queue limits](https://docs.cloud.google.com/spanner/quotas#queue-limits) .
 - **Named schema:** queues cannot be created in named schemas.
 
 ## What's next
