@@ -163,7 +163,7 @@ https://docs.cloud.google.com/spanner/docs/authentication	2026-12-04T23:12:27Z
 https://docs.cloud.google.com/spanner/docs/autoscaler-tool-overview	2026-10-01T01:24:09Z
 https://docs.cloud.google.com/spanner/docs/autoscaling-overview	2026-10-07T09:40:22Z
 https://docs.cloud.google.com/spanner/docs/backfill-embeddings	2026-11-09T21:09:31Z
-https://docs.cloud.google.com/spanner/docs/backup	2026-10-07T09:40:19Z
+https://docs.cloud.google.com/spanner/docs/backup	2026-12-07T16:57:43Z
 https://docs.cloud.google.com/spanner/docs/backup/create-backups	2026-10-07T09:41:07Z
 https://docs.cloud.google.com/spanner/docs/backup/create-manage-backup-schedules	2026-10-07T09:41:07Z
 https://docs.cloud.google.com/spanner/docs/backup/disaster-recovery-overview	2026-10-07T09:41:07Z
