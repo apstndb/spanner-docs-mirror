@@ -6,7 +6,7 @@ description: Review GoogleSQL data types in Spanner, including value ranges, val
 data_source: docs.cloud.google.com
 ---
 
-This page provides an overview of all GoogleSQL for Spanner data types, including information about their value domains. For information on data type literals and constructors, see [Lexical Structure and Syntax](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/lexical#literals) .
+This page provides an overview of all GoogleSQL for Spanner data types, including information about their value domains. For information on data type literals and constructors, see [Lexical structure and syntax](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/lexical#literals) .
 
 ## Data type list
 
@@ -30,44 +30,11 @@ This page provides an overview of all GoogleSQL for Spanner data types, includin
 
 ## Data type properties
 
-When storing and querying data, it's helpful to keep the following data type properties in mind:
-
-### Valid column types
-
-All data types are valid column types, except for:
-
-- `STRUCT`
-- `INTERVAL`
-
-### Valid key column types
-
-All data types are valid key column types for primary keys, foreign keys, and secondary indexes, except for:
-
-- `FLOAT32`
-- `ARRAY`
-- `JSON`
-- `STRUCT`
-
-### Storage size for data types
-
-Each data type includes 8 bytes of storage overhead, in addition to the following values:
-
-- `ARRAY` : The sum of the size of its elements.
-- `BOOL` : 1 byte.
-- `BYTES` : The number of bytes.
-- `DATE` : 4 bytes.
-- `FLOAT32` : 4 bytes.
-- `FLOAT64` : 8 bytes.
-- `INT64` : 8 bytes.
-- `JSON` : The number of bytes in UTF-8 encoding of the JSON-formatted string equivalent after canonicalization.
-- `NUMERIC` : A function of both the precision and scale of the value being stored. The value `0` is stored as 1 byte. The storage size for all other values varies between 6 and 22 bytes.
-- `STRING` : The number of bytes in its UTF-8 encoding.
-- `STRUCT` : The sum of its parts.
-- `TIMESTAMP` : 12 bytes.
+When you store and query data, the following properties apply to data types.
 
 ### Nullable data types
 
-For nullable data types, `NULL` is a valid value. Currently, all existing data types are nullable.
+All data types are nullable, which means that `NULL` is a valid value.
 
 ### Orderable data types
 
@@ -99,7 +66,7 @@ Floating point values are sorted in this order, from least to greatest:
 
 ### Groupable data types
 
-Can generally appear in an expression following `GROUP BY` and `DISTINCT` . All data types are supported except for:
+Groupable data types can generally appear in an expression following `GROUP BY` and `DISTINCT` . All data types are supported except for:
 
 - `PROTO`
 - `ARRAY`
@@ -128,7 +95,56 @@ Notes:
 
 - Equality comparisons for array data types are supported as long as the element types are the same, and the element types are comparable. Less than and greater than comparisons aren't supported.
 - Equality comparisons for structs are supported field by field, in field order. Field names are ignored. Less than and greater than comparisons aren't supported.
-- All types that support comparisons can be used in a `JOIN` condition. See [JOIN Types](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#join_types) for an explanation of join conditions.
+- Equality comparisons for graph elements are supported. Less than and greater than comparisons aren't supported.
+- Equality comparisons for graph paths are supported. Less than and greater than comparisons aren't supported.
+- All types that support comparisons can be used in a `JOIN` condition. For more information about join conditions, see [Join operation](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#join_types) .
+
+## Spanner data type rules
+
+The following sections describe column type rules and storage sizes for data types in Spanner tables and indexes.
+
+### Valid column types
+
+All data types are valid column types, except for:
+
+- `STRUCT`
+- `INTERVAL`
+- `GRAPH_ELEMENT`
+- `GRAPH_PATH`
+
+### Valid key column types
+
+All data types are valid key column types for primary keys, foreign keys, and secondary indexes, except for:
+
+- `FLOAT32`
+- `ARRAY`
+- `JSON`
+- `STRUCT`
+- `PROTO`
+- `INTERVAL`
+- `GRAPH_ELEMENT`
+- `GRAPH_PATH`
+
+`NaN` values aren't allowed in `FLOAT64` key columns.
+
+### Storage size for data types
+
+Each data type includes 8 bytes of storage overhead, in addition to the following values:
+
+- `ARRAY` : The sum of the size of its elements.
+- `BOOL` : 1 byte.
+- `BYTES` : The number of bytes.
+- `DATE` : 4 bytes.
+- `ENUM` : 4 bytes.
+- `FLOAT32` : 4 bytes.
+- `FLOAT64` : 8 bytes.
+- `INT64` : 8 bytes.
+- `JSON` : The number of bytes in UTF-8 encoding of the JSON-formatted string equivalent after canonicalization.
+- `NUMERIC` : A function of both the precision and scale of the value being stored. The value `0` is stored as 1 byte. The storage size for all other values varies between 6 and 22 bytes.
+- `PROTO` : The number of bytes in the serialized protocol buffer.
+- `STRING` : The number of bytes in its UTF-8 encoding.
+- `TIMESTAMP` : 12 bytes.
+- `UUID` : 16 bytes.
 
 ## Array type
 

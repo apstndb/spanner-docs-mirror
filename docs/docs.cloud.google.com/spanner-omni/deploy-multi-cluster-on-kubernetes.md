@@ -25,6 +25,8 @@ To prepare for the deployment, complete these requirements:
 
 - Install and configure the [`kubectl` command-line tool](https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/) and [Helm](https://helm.sh/docs/intro/install/) .
 
+- Download and extract the Spanner Omni CLI from the `spanner-omni` Cloud Storage bucket. Run the certificate commands on this page from the directory where you extracted the CLI. For more information, see [Spanner Omni CLI binaries](https://docs.cloud.google.com/spanner-omni/download#cli_binaries) .
+
 - If you set up the Kubernetes environment on vSphere virtualization platform machines, disable Time Stamp Counter (TSC) virtualization by adding `monitor_control.virtual_rdtsc = FALSE` to the virtual machine's `.vmx` configuration file. This helps TrueTime work correctly.
 
 - Configure the Kubernetes cluster network so that pods in one cluster can connect with pods in another cluster. By default, Spanner Omni uses TCP ports 15000 to 15025 for internal communication. To enable communication between pods in these clusters, open these ports for traffic.
@@ -95,11 +97,13 @@ Before proceeding, create clusters with `kubectl` contexts. For example, in your
 
 If you are setting up a deployment without encryption, skip to [Install a Helm chart for each cluster](https://docs.cloud.google.com/spanner-omni/deploy-multi-cluster-on-kubernetes#install-helm-cluster) .
 
-To configure TLS encryption on a multi-cluster deployment, you must create a Certificate Authority (CA) and generate certificates for each cluster. For more information, see [Add TLS encryption to your Kubernetes deployment](https://docs.cloud.google.com/spanner-omni/deploy-encryption-kubernetes) .
+To configure TLS encryption on a multi-cluster deployment, create an internal server certificate authority (CA) and a separate API and client CA, and then generate certificates that cover all clusters. For more information, see [Add TLS encryption to your Kubernetes deployment](https://docs.cloud.google.com/spanner-omni/deploy-encryption-kubernetes) .
 
 ### Generate the certificates
 
-Create the CA and certificates for the server and API. The server and API certificates must include the hosts from all clusters.
+To create an internal server CA ( `certs/ca.crt` ) and a separate API and client CA ( `api-certs/ca.crt` , copied to `certs/ca-api.crt` ), follow the steps in [Create certificate authorities](https://docs.cloud.google.com/spanner-omni/deploy-encryption-kubernetes#create-ca) . The linked steps write the API CA private key to `$HOME/.spanner/api-private-keys/ca.key` . The API certificate commands on this page read the key from that directory.
+
+Then generate the server and API certificates. Both certificates must include the hosts from all clusters.
 
 #### Create the Spanner Omni server certificate
 
@@ -109,18 +113,26 @@ To create the server certificate, run the following. Replace ` SERVER_LIST ` wit
 
 ```
 SERVER_NAMES=*.pod.spanner-ns-usw1,*.pod.spanner-ns-usw2,*.pod.spanner-ns-usw3
-Spanner Omni CLI certificates create-server --hostnames=${SERVER_NAMES} --ca-certificate-directory certs --output-directory certs
+./google/spanner/bin/spanner certificates create-server \
+    --hostnames=${SERVER_NAMES} \
+    --ca-certificate-directory=certs \
+    --output-directory=certs
 ```
 
 #### Create the API certificate
 
-API certificates encrypt communication from systems interacting with the deployment.
+API certificates encrypt communication from systems interacting with the deployment. Sign the API certificate with the API and client CA ( `api-certs/ca.crt` ), not with the internal server CA ( `certs/ca.crt` ).
 
 To create the API certificate, run the following. Replace ` OMNI_ENDPOINT ` with the service endpoints for each cluster.
 
 ```
 OMNI_ENDPOINT=spanner.spanner-ns-usw1,spanner.spanner-ns-usw2,spanner.spanner-ns-usw3
-Spanner Omni CLI certificates create-server --filename-prefix=api --hostnames=${OMNI_ENDPOINT} --ca-certificate-directory certs --output-directory certs
+./google/spanner/bin/spanner certificates create-server \
+    --filename-prefix=api \
+    --hostnames=${OMNI_ENDPOINT} \
+    --ca-certificate-directory=api-certs \
+    --ca-private-key-directory=$HOME/.spanner/api-private-keys \
+    --output-directory=certs
 ```
 
 #### Create the trace collector CA and certificate
@@ -297,15 +309,19 @@ To implement TLS encryption, you must update the API certificate with the extern
     kubectl get service spanner -n spanner-ns-usw3 --context ctx-usw3
     ```
 
-2.  Update the API certificate with the external IP addresses:
+2.  Update the API certificate to include the external IP addresses or DNS names of the load balancers:
 
     ```
-    # Replace <var>EXTERNAL_IP_USW1</var>, <var>EXTERNAL_IP_USW2</var>, and <var>EXTERNAL_IP_USW3</var>
-    # with the actual external IP addresses or DNS names.
-
-    OMNI_ENDPOINT=<var>EXTERNAL_IP_USW1</var>,<var>EXTERNAL_IP_USW2</var>,<var>EXTERNAL_IP_USW3</var>,spanner.spanner-ns.svc
-    Spanner Omni CLI certificates update --filename_prefix=api --hostnames=${OMNI_ENDPOINT} --ca-certificate-directory certs --output_directory certs --overwrite
+    OMNI_ENDPOINT=EXTERNAL_IP_USW1,EXTERNAL_IP_USW2,EXTERNAL_IP_USW3
+    ./google/spanner/bin/spanner certificates update \
+        --certificate-file=certs/api.crt \
+        --certificate-key-file=certs/api.key \
+        --hostnames=${OMNI_ENDPOINT} \
+        --ca-certificate-directory=api-certs \
+        --ca-private-key-directory=$HOME/.spanner/api-private-keys
     ```
+
+    Replace ` EXTERNAL_IP_USW1 ` , ` EXTERNAL_IP_USW2 ` , and ` EXTERNAL_IP_USW3 ` with the external IP addresses or DNS names of the `spanner` load balancer service in each cluster.
 
 3.  Update the secrets in each Kubernetes cluster with the new API certificate:
 

@@ -1710,6 +1710,141 @@ Use the `DROP VIEW` statement to remove a view from the database. Unless the `IF
 
 - The name of the view to drop.
 
+## FUNCTION statements
+
+This section has information about the `CREATE FUNCTION` and `DROP FUNCTION` statements.
+
+### CREATE FUNCTION
+
+Use the `CREATE FUNCTION` statement to define a function.
+
+#### Syntax
+
+```
+CREATE [ OR REPLACE ] FUNCTION function_name ( [ function_parameter [, ...] ] )
+[ RETURNS data_type ]
+[ { IMMUTABLE | STABLE | VOLATILE | NOT DETERMINISTIC } ]
+[ { LANGUAGE language_name | REMOTE } ]
+[ OPTIONS (function_options) ]
+
+where
+
+function_parameter is:
+  param_name param_type
+
+function_options is:
+  {
+      endpoint = '{endpoint_address}',
+      endpoints = [ '{endpoint_address}' [, ...] ],
+      max_batching_rows = int64_value
+  }
+```
+
+#### Description
+
+`CREATE FUNCTION` defines a new function in the current database. If a function named *`function_name`* exists, the `CREATE FUNCTION` statement fails. If the `OR REPLACE` clause is specified, the function is replaced with new definition.
+
+For detailed examples of how to create `REMOTE` functions see [Spanner Remote Functions](https://docs.cloud.google.com/spanner/docs/cloud-run-remote-function) .
+
+#### Parameters
+
+***`function_name`***
+
+- The name of the function to be created. For naming rules, see [Names](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#names) .
+
+- User defined functions can be created only in user schemas.
+
+***`function_parameter`***
+
+- A comma-separated list of function parameters. Functions can have any number of parameters, including zero.
+
+***`param_name`***
+
+- The name of the function parameter. The implementation can use this name to reference the parameter's value.
+
+***`param_type`***
+
+- The type of the function parameter. See [Data Types](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types) .
+
+***`data_type`***
+
+- The type of data returned by the function. See [Data Types](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types) .
+
+`{ VOLATILE | NOT DETERMINISTIC }`
+
+- The determinism of the function.
+
+- `SQL` must omit this clause.
+
+- `REMOTE` functions must specify `VOLATILE` or `NOT DETERMINISTIC` .
+
+***`language_name`***
+
+- The language in which the function implementation is provided.
+
+- Supported values: `REMOTE` .
+
+- SQL functions should omit the language clause.
+
+`[ REMOTE ]`
+
+- Alternative syntax for `LANGUAGE REMOTE` .
+
+***`function_options`***
+
+Options exclusive to `REMOTE` functions:
+
+- ***endpoint*** is the address of a Cloud Run endpoint to connect to.
+
+  - Supported formats:
+    - `https://REGION-PROJECT_ID.cloudfunctions.net/FUNCTION_NAME`
+    - `https://SERVICE_NAME-PROJECT_HASH-REGION_CODE.a.run.app`
+    - `https://[TAG---]SERVICE_NAME-PROJECT_NUMBER.REGION.run.app`
+  - Only one of ***endpoint*** and ***endpoints*** is required for `REMOTE` functions.
+  - For production workloads, we recommend using the ***endpoints*** option instead.
+
+- ***endpoints*** is a list of addresses of Cloud Run endpoints to connect to.
+
+  - Supported formats:
+    - `https://REGION-PROJECT_ID.cloudfunctions.net/FUNCTION_NAME`
+    - `https://SERVICE_NAME-PROJECT_HASH-REGION_CODE.a.run.app`
+    - `https://[TAG---]SERVICE_NAME-PROJECT_NUMBER.REGION.run.app`
+  - Only one of ***endpoint*** and ***endpoints*** is required for `REMOTE` functions.
+  - Spanner will evaluate endpoints in the order they are specified, falling back to the next endpoint if the current one fails.
+  - For production workloads with high availability requirement, it is recommended to specify multiple endpoints in different regions for higher availability and resistance to regional endpoint failures.
+
+- ***max_batching_rows*** specifies the maximum number of rows sent in a single call to Cloud Run endpoint.
+
+  - The value must be between 1 and 5000.
+  - If not specified, the default of 50 is used.
+  - Allows to control throughput and latency for a specific function. Bigger batches help amortize network overhead, but might also reduce parallelism and increase latency.
+
+### DROP FUNCTION
+
+Removes a function.
+
+#### Syntax
+
+```
+DROP FUNCTION [ IF EXISTS ] function_name
+```
+
+#### Description
+
+Use the `DROP FUNCTION` statement to remove a function from the database. Unless the `IF EXISTS` clause is specified, the statement fails if the function doesn't exist.
+
+#### Parameters
+
+***`IF EXISTS`***
+
+- If the function doesn't exist, the `DROP` statement has no effect and doesn't generate an error.
+
+***`function_name`***
+
+- The name of the function to drop.
+
+- If the function is referenced by other functions or views, the statement will fail.
+
 ## QUEUE statements
 
 This section has information about the `CREATE QUEUE` , `ALTER QUEUE` , and `DROP QUEUE` statements.

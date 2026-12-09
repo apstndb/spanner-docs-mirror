@@ -16,25 +16,11 @@ JSON is useful to supplement a relational schema for data that is sparse or has 
 
 ## Specifications
 
-Spanner JSON type stores a normalized representation of the input JSON document.
+The Spanner `JSON` data type stores a normalized representation of the input JSON document. For canonicalization and parsing rules, including nesting depth, whitespace, comments, key ordering, duplicate keys, and numeric ranges, see [JSON type](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types#json_type) . The maximum permitted size of the normalized document is 10 MB.
 
-- JSON can be nested to a maximum of 80 levels.
-- Whitespace is not preserved.
-- Comments are not supported. Transactions or queries with comments will fail.
-- Members of a JSON object are sorted lexicographically.
-- JSON array elements have their order preserved.
-- If a JSON object has duplicate keys, only the first one is preserved.
-- Primitive types (string, boolean, number, and null) have their type and value preserved.
-  - String type values are preserved exactly.
-  - Number type values are preserved, but may have their textual representation changed as a result of the normalization process. For example, an input number of 10000 may have a normalized representation of 1e+4. Number value preservation semantics are as follows:
-    - Signed integers in the range of \[INT64_MIN, INT64_MAX\] are preserved.
-    - Unsigned integers in the range of \[0, UINT64_MAX\] are preserved.
-    - Double values that can be roundtripped from string to double to string without decimal precision loss are preserved. If a double value cannot round trip in this manner, the transaction or query fails.
-      - For example, `SELECT JSON '2.2412421353246235436'` fails.
-      - A functional workaround is `PARSE_JSON('2.2412421353246235436', wide_number_mode=>'round')` , which returns `JSON '2.2412421353246237'` .
-- Use the [`TO_JSON()`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/json_functions#to_json) , [`JSON_OBJECT()`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/json_functions#json_object) , and the [`JSON_ARRAY()`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/json_functions#json_array) functions to construct JSON documents in SQL. These functions implement the necessary quoting and escaping characters.
+If JSON input contains a number that Spanner can't store without losing precision (a *wide number* ), the transaction or query fails. For example, `SELECT JSON '2.2412421353246235436'` fails. To round wide numbers instead, use the [`PARSE_JSON` function](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/json_functions#parse_json) with the `wide_number_mode` argument set to `'round'` . For example, `SELECT PARSE_JSON('2.2412421353246235436', wide_number_mode=>'round')` returns `JSON '2.2412421353246237'` .
 
-The maximum permitted size of the normalized document is 10 MB.
+To construct JSON documents in SQL with proper quoting and escaping, use the [`TO_JSON`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/json_functions#to_json) , [`JSON_OBJECT`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/json_functions#json_object) , and [`JSON_ARRAY`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/json_functions#json_array) functions.
 
 ### Nullability
 

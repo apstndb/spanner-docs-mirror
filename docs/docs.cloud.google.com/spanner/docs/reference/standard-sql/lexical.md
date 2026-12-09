@@ -640,6 +640,29 @@ JSON '
 
 A JSON literal represents a constant value of the [JSON data type](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types#json_type) .
 
+### UUID literals
+
+There's no syntax for UUID literals. GoogleSQL implicitly coerces string literals to the `UUID` type when necessary. You can also explicitly cast a string literal or a 16-byte bytes literal to `UUID` by using the `CAST` function.
+
+Examples:
+
+```
+-- Explicit cast from a string literal to UUID
+SELECT CAST('f81d4fae-7dec-11d0-a765-00a0c91e6bf6' AS UUID);
+```
+
+```
+-- Explicit cast from a 16-byte bytes literal to UUID
+SELECT CAST(b'\xf8\x1d\x4f\xae\x7d\xec\x11\xd0\xa7\x65\x00\xa0\xc9\x1e\x6b\xf6' AS UUID);
+```
+
+```
+-- Implicit coercion of a string literal when compared to a UUID column
+SELECT * FROM Items WHERE uuid_col = 'f81d4fae-7dec-11d0-a765-00a0c91e6bf6';
+```
+
+For more information, see [Coercion](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/conversion_rules#coercion) and [UUID type](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types#uuid_type) .
+
 ## Case sensitivity
 
 GoogleSQL follows these rules for case sensitivity:

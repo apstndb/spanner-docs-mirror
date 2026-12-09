@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/spanner/docs/open-source-jdbc
 uri: https://docs.cloud.google.com/spanner/docs/open-source-jdbc
 title: Spanner JDBC driver
-description: Connect to Spanner using the open source PostgreSQL JDBC driver with PGAdapter for PostgreSQL interface for Spanner databases.
+description: Review supported features and capabilities for the Google-authored Spanner JDBC driver.
 data_source: docs.cloud.google.com
 ---
 

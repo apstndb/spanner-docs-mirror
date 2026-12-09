@@ -106,7 +106,7 @@ Backups are not re-encrypted. Each backup keeps using the KMS key it was created
 To wait until background re-encryption finishes, run:
 
 ```
-gcloud alpha spanner databases wait-for-reencryption DATABASE --instance=INSTANCE (--kms-keys="KEY1,KEY2" | --clear-kms-keys)
+gcloud beta spanner databases wait-for-reencryption DATABASE --instance=INSTANCE (--kms-keys="KEY1,KEY2" | --clear-kms-keys)
 ```
 
 Or check progress manually with:

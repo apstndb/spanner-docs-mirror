@@ -1141,6 +1141,100 @@ Removes a view. Only the view is dropped; the objects that it references are not
 DROP VIEW name
 ```
 
+## FUNCTION statements
+
+This section has information about `FUNCTION` statements.
+
+### CREATE OR REPLACE FUNCTION
+
+A user-defined function (UDF) lets you create a scalar function using a SQL expression or a separate programming language. These functions accept arguments and perform actions, returning the result of those actions as a value.
+
+```
+CREATE [ OR REPLACE ] FUNCTION
+  function_name ([ [ arg_name ] arg_type [ { DEFAULT | = } default_expr ] [, ...]])
+  RETURNS data_type
+  {
+    LANGUAGE { SQL | REMOTE }
+    | { IMMUTABLE | STABLE | VOLATILE }
+    | { SECURITY INVOKER }
+    | AS definition
+    | sql_body
+  } ...
+```
+
+`OR REPLACE`
+
+- Replaces any function with the same name if it exists.
+
+***`function_name`***
+
+- The name of the function being created.
+
+- Functions can only be created in user schemas (for example, `my_functions.sum` ).
+
+***`arg_name`***
+
+- The name of the function argument.
+
+***`arg_type`***
+
+- The type of the function argument.
+
+***`default_expr`***
+
+- The default value or expression for the function argument.
+
+`[ RETURNS` ***`data_type`*** `]`
+
+- The return type of the function. Optional for `SQL` functions. Required for `REMOTE` functions.
+
+`{ IMMUTABLE | STABLE | VOLATILE }`
+
+- The determinism of the function.
+- Optional for `SQL` functions.
+- `REMOTE` functions must specify `VOLATILE` .
+
+`{ SECURITY INVOKER | SECURITY DEFINER }`
+
+- Indicates the authority under which the function is executed.
+- `INVOKER` functions execute using the authority of the user who called the function.
+- `DEFINER` functions execute using the authority of the user who created the function.
+- This clause is optional for `SQL` functions and defaults to `INVOKER` .
+- For `REMOTE` functions this clause must be omitted. `REMOTE` functions always execute using the authority of the Spanner service agent.
+
+`AS` ***`definition`***
+
+- A JSON-formatted string defining the remote function configuration. Can be set only for `REMOTE` functions. The string should contain a JSON object containing the following fields:
+  - `endpoint` - The HTTPS URL of the Cloud Run or Cloud Run functions endpoint hosting the function. Must be a STRING value. One and only one of `endpoint` or `endpoints` must be set.
+  - `endpoints` - The HTTPS URLs of the Cloud Run or Cloud Run functions endpoints hosting the function. Must be an ARRAY of STRING values. One and only one of `endpoint` or `endpoints` must be set.
+  - `max_batching_rows` - The maximum number of rows that can be sent in a single request. Must be an INT64 value.
+
+`sql_body`
+
+- The body for `SQL` language functions.
+
+#### Spanner differences from open source PostgreSQL
+
+`LANGUAGE` ***`lang_name`***
+
+- REMOTE language is supported. See examples in [Spanner remote functions](https://docs.cloud.google.com/spanner/docs/cloud-run-remote-function) .
+
+### DROP FUNCTION
+
+Removes a function.
+
+```
+DROP FUNCTION [ IF EXISTS ] function_name
+```
+
+`[ IF EXISTS ]`
+
+- Don't fail the statement if the function does not exist.
+
+***`function_name`***
+
+- The name of the function to remove (for example, `my_functions.sum` ).
+
 ## QUEUE statements
 
 This section has information about the `CREATE QUEUE` , `ALTER QUEUE` , and `DROP QUEUE` statements.

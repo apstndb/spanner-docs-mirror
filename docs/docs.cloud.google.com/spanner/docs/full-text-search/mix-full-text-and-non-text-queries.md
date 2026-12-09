@@ -51,9 +51,9 @@ CREATE TABLE albums (
   genres character varying NOT NULL,
   likes bigint,
   cover bytea,
-  title_tokens spanner.tokenlist AS (spanner.tokenize_fulltext(title)) VIRTUAL HIDDEN,
-  rating_tokens spanner.tokenlist AS (spanner.tokenize_number(rating)) VIRTUAL HIDDEN,
-  genres_tokens spanner.tokenlist AS (spanner.token(genres)) VIRTUAL HIDDEN,
+  title_tokens spanner.tokenlist GENERATED ALWAYS AS (spanner.tokenize_fulltext(title)) VIRTUAL HIDDEN,
+  rating_tokens spanner.tokenlist GENERATED ALWAYS AS (spanner.tokenize_number(rating)) VIRTUAL HIDDEN,
+  genres_tokens spanner.tokenlist GENERATED ALWAYS AS (spanner.token(genres)) VIRTUAL HIDDEN,
 PRIMARY KEY(albumid));
 
 CREATE SEARCH INDEX albumsindex

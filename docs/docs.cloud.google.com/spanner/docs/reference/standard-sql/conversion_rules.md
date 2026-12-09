@@ -18,26 +18,26 @@ There are also conversions that have their own function names, such as `PARSE_DA
 
 The following table summarizes all possible cast and coercion possibilities for GoogleSQL data types. The *Coerce to* column applies to all expressions of a given data type, (for example, a column).
 
-| From type       | Cast to                                                                                                | Coerce to                            |
-|-----------------|--------------------------------------------------------------------------------------------------------|--------------------------------------|
-| `INT64`         | `BOOL` `INT64` `NUMERIC` `FLOAT32` `FLOAT64` `STRING` `ENUM` `JSON`                                    | `NUMERIC` `FLOAT64`                  |
-| `NUMERIC`       | `INT64` `NUMERIC` `FLOAT32` `FLOAT64` `STRING` `JSON`                                                  | `FLOAT64`                            |
-| `FLOAT32`       | `INT64` `NUMERIC` `FLOAT32` `FLOAT64` `STRING` `JSON`                                                  | `FLOAT64`                            |
-| `FLOAT64`       | `INT64` `NUMERIC` `FLOAT32` `FLOAT64` `STRING` `JSON`                                                  |                                      |
-| `BOOL`          | `BOOL` `INT64` `STRING` `JSON`                                                                         |                                      |
-| `STRING`        | `BOOL` `INT64` `NUMERIC` `FLOAT32` `FLOAT64` `STRING` `BYTES` `DATE` `TIMESTAMP` `ENUM` `PROTO` `JSON` |                                      |
-| `BYTES`         | `STRING` `BYTES` `PROTO` `JSON`                                                                        |                                      |
-| `DATE`          | `STRING` `DATE` `TIMESTAMP` `JSON`                                                                     |                                      |
-| `TIMESTAMP`     | `STRING` `DATE` `TIMESTAMP` `JSON`                                                                     |                                      |
-| `INTERVAL`      | `JSON`                                                                                                 |                                      |
-| `ARRAY`         | `ARRAY` `JSON`                                                                                         |                                      |
-| `ENUM`          | `ENUM` (with the same `ENUM` name) `INT64` `STRING` `JSON`                                             | `ENUM` (with the same `ENUM` name)   |
-| `UUID`          | `JSON`                                                                                                 |                                      |
-| `JSON`          | `JSON`                                                                                                 |                                      |
-| `STRUCT`        | `STRUCT` `JSON`                                                                                        |                                      |
-| `PROTO`         | `PROTO` (with the same `PROTO` name) `STRING` `BYTES` `JSON`                                           | `PROTO` (with the same `PROTO` name) |
-| `GRAPH_ELEMENT` | `JSON`                                                                                                 |                                      |
-| `GRAPH_PATH`    | `JSON`                                                                                                 |                                      |
+| From type       | Cast to                                                                                                       | Coerce to                            |
+|-----------------|---------------------------------------------------------------------------------------------------------------|--------------------------------------|
+| `INT64`         | `BOOL` `INT64` `NUMERIC` `FLOAT32` `FLOAT64` `STRING` `ENUM` `JSON`                                           | `NUMERIC` `FLOAT64`                  |
+| `NUMERIC`       | `INT64` `NUMERIC` `FLOAT32` `FLOAT64` `STRING` `JSON`                                                         | `FLOAT64`                            |
+| `FLOAT32`       | `INT64` `NUMERIC` `FLOAT32` `FLOAT64` `STRING` `JSON`                                                         | `FLOAT64`                            |
+| `FLOAT64`       | `INT64` `NUMERIC` `FLOAT32` `FLOAT64` `STRING` `JSON`                                                         |                                      |
+| `BOOL`          | `BOOL` `INT64` `STRING` `JSON`                                                                                |                                      |
+| `STRING`        | `BOOL` `INT64` `NUMERIC` `FLOAT32` `FLOAT64` `STRING` `BYTES` `DATE` `TIMESTAMP` `ENUM` `PROTO` `UUID` `JSON` |                                      |
+| `BYTES`         | `STRING` `BYTES` `PROTO` `UUID` `JSON`                                                                        |                                      |
+| `DATE`          | `STRING` `DATE` `TIMESTAMP` `JSON`                                                                            |                                      |
+| `TIMESTAMP`     | `STRING` `DATE` `TIMESTAMP` `JSON`                                                                            |                                      |
+| `INTERVAL`      | `JSON`                                                                                                        |                                      |
+| `ARRAY`         | `ARRAY` `JSON`                                                                                                |                                      |
+| `ENUM`          | `ENUM` (with the same `ENUM` name) `INT64` `STRING` `JSON`                                                    | `ENUM` (with the same `ENUM` name)   |
+| `UUID`          | `STRING` `BYTES` `UUID` `JSON`                                                                                |                                      |
+| `JSON`          | `JSON`                                                                                                        |                                      |
+| `STRUCT`        | `STRUCT` `JSON`                                                                                               |                                      |
+| `PROTO`         | `PROTO` (with the same `PROTO` name) `STRING` `BYTES` `JSON`                                                  | `PROTO` (with the same `PROTO` name) |
+| `GRAPH_ELEMENT` | `JSON`                                                                                                        |                                      |
+| `GRAPH_PATH`    | `JSON`                                                                                                        |                                      |
 
 ### Casting
 
@@ -50,6 +50,10 @@ GoogleSQL coerces the result type of an argument expression to another type if n
 #### JSON comparison coercion
 
 GoogleSQL supports implicit coercion from non- `JSON` types to `JSON` when comparing a `JSON` value with a non- `JSON` value. For more information about this behavior and the supported types, see the [Implicit coercion](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types#json_type_implicit_coercion) section in the `JSON` type documentation.
+
+#### UUID coercion
+
+GoogleSQL implicitly coerces string literals and query parameters to `UUID` when necessary. You can also explicitly cast a string or bytes value to `UUID` by using the `CAST` function. For more information, see the [UUID type](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types#uuid_type) documentation.
 
 ### Supertypes
 
@@ -150,6 +154,11 @@ A supertype is a common type to which two or more expressions can be coerced. Su
 <li>The node type for <code>a</code> is a supertype of the node type for <code>b</code> .</li>
 <li>The edge type for <code>a</code> is a supertype of the edge type for <code>b</code> .</li>
 </ul></td>
+</tr>
+<tr class="even">
+<td><code>UUID</code></td>
+<td><code>UUID</code><br />
+</td>
 </tr>
 </tbody>
 </table>

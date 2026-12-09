@@ -38,10 +38,10 @@ CREATE TABLE albums (
   title character varying,
   studio character varying,
   title_tokens spanner.tokenlist
-      GENERATED ALWAYS AS (TOKENIZE_FULLTEXT(title)) VIRTUAL HIDDEN,
+      GENERATED ALWAYS AS (spanner.tokenize_fulltext(title)) VIRTUAL HIDDEN,
   studio_tokens spanner.tokenlist
-      GENERATED ALWAYS AS (TOKENIZE_FULLTEXT(studio)) VIRTUAL HIDDEN,
-) PRIMARY KEY(albumid);
+      GENERATED ALWAYS AS (spanner.tokenize_fulltext(studio)) VIRTUAL HIDDEN,
+PRIMARY KEY(albumid));
 
 CREATE SEARCH INDEX albumsindex ON albums(title_tokens, studio_tokens);
 ```

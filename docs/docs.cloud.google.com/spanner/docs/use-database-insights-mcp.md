@@ -43,6 +43,8 @@ Google and Google Cloud remote MCP servers have the following features and benef
 
 For information about other MCP servers and information about security and governance controls available for Google Cloud MCP servers, see [Google Cloud MCP servers overview](https://docs.cloud.google.com/mcp/overview) .
 
+> **Note:** Google also offers the [Developer Knowledge MCP server](https://developers.google.com/knowledge/mcp) , which lets your AI application search official Google developer documentation, including `docs.cloud.google.com` , alongside the Google and Google Cloud remote MCP servers.
+
 ## Before you begin
 
 ### Required roles

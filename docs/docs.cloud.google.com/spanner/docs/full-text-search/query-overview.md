@@ -92,7 +92,7 @@ Queries must meet the following conditions:
 
   For example, if a search index is defined as `PARTITION BY x, y` , the query must have a conjunct in the `WHERE` clause of `x = <parameter or constant> AND y = <parameter or constant>` . That search index isn't considered by the query optimizer if such a condition is missing.
 
-- All `TOKENLIST` columns referenced by `SEARCH` and `SEARCH_SUBSTRING` operators must be indexed in the same search index.
+- All `TOKENLIST` columns referenced by `SEARCH` and `SEARCH_SUBSTRING` operators must be indexed in the same search index. If the query has an `OR` condition, this requirement applies to each branch of the `OR` condition separately. Spanner can evaluate different branches using different search indexes and combine the results, but this is typically less efficient than using a single search index that indexes all of the `TOKENLIST` columns that the query references. For more information, see [Combine multiple indexes](https://docs.cloud.google.com/spanner/docs/query-tuning#combine_multiple_indexes) .
 
   For example, consider the following table and index definition:
 
@@ -126,7 +126,7 @@ Queries must meet the following conditions:
   CREATE SEARCH INDEX albumsstudioindex ON albums(albumstudio_tokens);
   ```
 
-  The following query fails because there's no single search index that indexes both `AlbumTitle_Tokens` and `AlbumStudio_Tokens` :
+  The following query fails because there's no single search index that indexes both `AlbumTitle_Tokens` and `AlbumStudio_Tokens` , and the two `SEARCH` conditions are combined using `AND` :
 
   ### GoogleSQL
 
@@ -146,6 +146,26 @@ Queries must meet the following conditions:
   FROM albums
   WHERE spanner.search(albumtitle_tokens, $1)
       AND spanner.search(albumstudio_tokens, $2)
+  ```
+
+  However, the following query succeeds because each branch of the `OR` condition references a `TOKENLIST` column from only one search index. Spanner uses `AlbumsTitleIndex` for the first branch and `AlbumsStudioIndex` for the second branch, and then combines the results:
+
+  ### GoogleSQL
+
+  ```
+  SELECT AlbumId
+  FROM Albums
+  WHERE SEARCH(AlbumTitle_Tokens, @p1)
+      OR SEARCH(AlbumStudio_Tokens, @p2)
+  ```
+
+  ### PostgreSQL
+
+  ```
+  SELECT albumid
+  FROM albums
+  WHERE spanner.search(albumtitle_tokens, $1)
+      OR spanner.search(albumstudio_tokens, $2)
   ```
 
 - If the sort order column is nullable, both the schema and the query must exclude rows where the sort order column is NULL. For details, see [Search index sort order](https://docs.cloud.google.com/spanner/docs/full-text-search/search-indexes#search-index-sort-order) .
