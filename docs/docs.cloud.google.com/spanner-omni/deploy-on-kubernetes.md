@@ -164,6 +164,8 @@ You can set up Spanner Omni with `monitoring.enabled=true` to configure Promethe
 
 - [Use Grafana dashboards to monitor Spanner Omni](https://docs.cloud.google.com/spanner-omni/grafana-dashboards) .
 
+For a list of the exported metrics, see [Prometheus metrics reference](https://docs.cloud.google.com/spanner-omni/metrics) .
+
 To get the service details, run the following commands:
 
 ```

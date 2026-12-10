@@ -19,7 +19,7 @@ The following operators are distributed operators:
 - [Distributed merge union](https://docs.cloud.google.com/spanner/docs/query-operators-distributed#distributed-merge-union)
 - [Push broadcast hash join](https://docs.cloud.google.com/spanner/docs/query-operators-distributed#push-broadcast-hash-join)
 
-> **PostgreSQL interface note:** The examples in this topic are intended for GoogleSQL-dialect databases. This feature doesn't support PostgreSQL interface.
+> **PostgreSQL interface note:** The examples in this topic are intended for GoogleSQL-dialect databases.
 
 ## Database schema
 

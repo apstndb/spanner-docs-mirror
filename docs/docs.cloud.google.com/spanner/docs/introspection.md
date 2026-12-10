@@ -30,7 +30,7 @@ You can't use other single read methods to query the `SPANNER_SYS` tables.
 
 ## API methods included for each tool
 
-In Spanner there is some overlap between [transactions](https://docs.cloud.google.com/spanner/docs/transactions) , [reads](https://docs.cloud.google.com/spanner/docs/reads) and [queries](https://docs.cloud.google.com/spanner/docs/reads#single_read_methods) . Therefore, it might not be clear which API methods are included when compiling results for each introspection tool. The following table lists the main API methods and their relationship to each tool.
+In Spanner, there is some overlap between [transactions](https://docs.cloud.google.com/spanner/docs/transactions) , [reads](https://docs.cloud.google.com/spanner/docs/reads) and [queries](https://docs.cloud.google.com/spanner/docs/reads#single_read_methods) . Therefore, it might not be clear which API methods are included when compiling results for each introspection tool. The following table lists the main API methods and their relationship to each tool.
 
 | API Methods                     | Transaction Modes                                                    | Query statistics     | Oldest active queries | Read statistics | Transaction statistics | Lock statistics |
 |---------------------------------|----------------------------------------------------------------------|----------------------|-----------------------|-----------------|------------------------|-----------------|

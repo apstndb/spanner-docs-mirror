@@ -1723,14 +1723,16 @@ Use the `CREATE FUNCTION` statement to define a function.
 ```
 CREATE [ OR REPLACE ] FUNCTION function_name ( [ function_parameter [, ...] ] )
 [ RETURNS data_type ]
-[ { IMMUTABLE | STABLE | VOLATILE | NOT DETERMINISTIC } ]
+[ { VOLATILE | NOT DETERMINISTIC } ]
+[ SQL SECURITY INVOKER ]
 [ { LANGUAGE language_name | REMOTE } ]
+[ AS ( function_body ) ]
 [ OPTIONS (function_options) ]
 
 where
 
 function_parameter is:
-  param_name param_type
+  param_name param_type [ DEFAULT default_value ]
 
 function_options is:
   {
@@ -1742,9 +1744,9 @@ function_options is:
 
 #### Description
 
-`CREATE FUNCTION` defines a new function in the current database. If a function named *`function_name`* exists, the `CREATE FUNCTION` statement fails. If the `OR REPLACE` clause is specified, the function is replaced with new definition.
+`CREATE FUNCTION` defines a new function in the current database. If a function named *`function_name`* exists, the `CREATE FUNCTION` statement fails. If the `OR REPLACE` clause is specified, the function is replaced with a new definition.
 
-For detailed examples of how to create `REMOTE` functions see [Spanner Remote Functions](https://docs.cloud.google.com/spanner/docs/cloud-run-remote-function) .
+Spanner supports two kinds of functions: SQL functions, whose body is a SQL expression defined in the `AS` clause, and remote functions, which call an endpoint hosted on Cloud Run and are defined with `LANGUAGE REMOTE` . Some clauses apply to only one kind of function. For detailed information and examples, see [User-defined SQL functions overview](https://docs.cloud.google.com/spanner/docs/user-defined-functions) and [Spanner remote functions](https://docs.cloud.google.com/spanner/docs/cloud-run-remote-function) .
 
 #### Parameters
 
@@ -1752,7 +1754,7 @@ For detailed examples of how to create `REMOTE` functions see [Spanner Remote Fu
 
 - The name of the function to be created. For naming rules, see [Names](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#names) .
 
-- User defined functions can be created only in user schemas.
+- User-defined functions can be created only in user schemas.
 
 ***`function_parameter`***
 
@@ -1766,17 +1768,35 @@ For detailed examples of how to create `REMOTE` functions see [Spanner Remote Fu
 
 - The type of the function parameter. See [Data Types](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types) .
 
+***`default_value`***
+
+- The default value for the parameter, used if the caller doesn't provide an argument for it. Must be a literal or `NULL` . If a parameter has a default value, all parameters that follow it must also have default values.
+
 ***`data_type`***
 
 - The type of data returned by the function. See [Data Types](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types) .
 
-`{ VOLATILE | NOT DETERMINISTIC }`
+- Optional for `SQL` functions. If omitted, Spanner infers the return type from *`function_body`* .
+
+- Required for `REMOTE` functions.
+
+`[ VOLATILE | NOT DETERMINISTIC ]`
 
 - The determinism of the function.
 
-- `SQL` must omit this clause.
+- `SQL` functions must omit this clause. Spanner infers the determinism of a SQL function from its body.
 
 - `REMOTE` functions must specify `VOLATILE` or `NOT DETERMINISTIC` .
+
+`[ SQL SECURITY INVOKER ]`
+
+- Specifies the security context under which the function runs.
+
+- With `INVOKER` , the function runs with the privileges of the principal who calls it.
+
+- Required for `SQL` functions whose body reads from tables or views. Otherwise optional; if omitted, defaults to `INVOKER` .
+
+- `REMOTE` functions must omit this clause. `REMOTE` functions always run using the authority of the Spanner service agent.
 
 ***`language_name`***
 
@@ -1784,11 +1804,19 @@ For detailed examples of how to create `REMOTE` functions see [Spanner Remote Fu
 
 - Supported values: `REMOTE` .
 
-- SQL functions should omit the language clause.
+- `SQL` functions must omit the `LANGUAGE` clause.
 
 `[ REMOTE ]`
 
 - Alternative syntax for `LANGUAGE REMOTE` .
+
+***`function_body`***
+
+- The SQL expression that defines the body of the function.
+
+- Required for `SQL` functions.
+
+- `REMOTE` functions must omit the `AS` clause.
 
 ***`function_options`***
 
@@ -3100,7 +3128,7 @@ and options_def is:
 
 `REBUILD`
 
-- Performs an in-place reindex of the vector index with the same options to refresh its tree structure. Reindexing occurs in the background and allows read and write operations on the index to continue.
+- Performs an in-place reindex of the vector index with the same options to refresh its tree structure. Reindexing occurs in the background and allows read and write operations on the index to continue. If the rebuilt index doesn't show a significant quality improvement over the existing index, Spanner discards it and the rebuild fails with a `FAILED_PRECONDITION` error. For more information, see [Rebuild the vector index](https://docs.cloud.google.com/spanner/docs/vector-index-best-practices#rebuild) .
 
 #### Parameters
 

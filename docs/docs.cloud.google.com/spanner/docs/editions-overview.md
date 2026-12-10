@@ -40,7 +40,7 @@ In general:
 
 - Regional instances upgraded to the Standard edition.
 - Regional instances with additional configurable read-only replicas or those using Enterprise edition features upgraded to the Enterprise edition.
-- Multi-region instances or those using Enterprise Plus edition features upgraded to the Enterprise Plus edition.
+- Dual-region and multi-region instances, or those using Enterprise Plus edition features, upgraded to the Enterprise Plus edition.
 
 If you are a Spanner customer under Google Cloud commitments with discounts on legacy SKUs, **no action is required on your part.** You can continue to use legacy SKUs until the expiration of your contract. You also have the option to upgrade to Spanner editions. We recommend contacting your sales team to understand your existing contractual obligation and renew your contracts to include the new editions SKUs, so you can optimize your total cost of ownership and get access to new capabilities that are only offered in editions.
 
@@ -52,16 +52,15 @@ You can monitor the usage of Enterprise edition and Enterprise Plus edition edit
 - Columnar engine
 - Full-text search
 - Geo-partitioning
-- Incremental backups
+- Incremental backups: includes backup schedules that create incremental backups
 - KNN vector search: includes use of the KNN vector distance functions
 - Managed autoscaler
-- Scheduled backups
 - Spanner Graph
 - Spanner queues
-- Tiered storage
-- Vector search: includes use of the ANN vector distance functions and vector index
+- Tiered storage: includes use of locality groups, including locality groups that only use SSD storage, and changes to the `default` locality group
+- Vector search: includes vector indexes, which ANN vector distance functions use
 
-> **Note:** The Feature usage metric is sampled every 60 seconds, and might take up to 120 seconds to become visible.
+> **Note:** The Feature usage metric is sampled every 60 seconds. After sampling, data might take up to 240 seconds to become visible. Incremental backups usage is reported every 5 minutes.
 
 To view the edition feature usage metric in the Google Cloud console, follow these steps:
 
@@ -85,12 +84,12 @@ To see a full list of Google Cloud metrics, see [Google Cloud metrics](https://d
 
 ## Pricing
 
-For information about Spanner editions pricing, see [Spanner pricing](https://cloud.google.com/spanner/pricing) . To help control cost, it is possible to prevent specific Spanner editions from being created by using an [organization policy constraint](https://docs.cloud.google.com/spanner/docs/spanner-custom-constraints) .
+For information about Spanner editions pricing, see [Spanner pricing](https://cloud.google.com/spanner/pricing) . To help control cost, you can use an [organization policy constraint](https://docs.cloud.google.com/spanner/docs/spanner-custom-constraints) to prevent instances with specific Spanner editions from being created, and to block updates to existing instances that use those editions.
 
 ## Frequently asked questions
 
 **What are the changes if I'm using a Spanner free trial instance?**  
-If you're using a free trial instance, it will default to the Enterprise edition when you [upgrade it to a paid instance](https://docs.cloud.google.com/spanner/docs/free-trial-quickstart#upgrade) . Once in Enterprise edition, you can upgrade the instance to the Enterprise Plus edition, or contact support to downgrade to the Standard edition.
+If you're using a free trial instance, it will default to the Enterprise edition when you [upgrade it to a paid instance](https://docs.cloud.google.com/spanner/docs/free-trial-quickstart#upgrade) . Once in Enterprise edition, you can upgrade the instance to the Enterprise Plus edition, or [downgrade it](https://docs.cloud.google.com/spanner/docs/create-manage-instances#downgrade-edition) to the Standard edition. To downgrade, you must first stop using all Enterprise edition features, including any that the preloaded sample database uses.
 
 <!-- -->
 
@@ -101,7 +100,7 @@ Yes, you can [upgrade your instance](https://docs.cloud.google.com/spanner/docs/
 Yes, you can [downgrade your instance](https://docs.cloud.google.com/spanner/docs/create-manage-instances#downgrade-edition) to a lower-tier edition. You must stop using the higher-tier edition features in order to downgrade. There is no data migration involved when you change the edition of your instance. The edition downgrade takes approximately 10 minutes to complete with zero downtime.
 
 **Will granular instances continue to be supported with editions?**  
-Yes, granular instances is supported in all Spanner editions. The minimum compute capacity you can set is 100 processing units or one node (1000 processing units).
+Yes, granular instances are supported in all Spanner editions. The minimum compute capacity you can set for an instance is 100 processing units. Some features, such as the [managed autoscaler](https://docs.cloud.google.com/spanner/docs/managed-autoscaler) , require at least 1 node (1,000 processing units).
 
 **Will my instance undergo data migration when it upgrades to editions?**  
 No, your instance doesn't undergo data migration when it upgrades to editions. This is a configuration change.
@@ -113,9 +112,12 @@ No, your instance doesn't undergo data migration when it upgrades to editions. T
   - Custom read-only replicas: [Move your instance](https://docs.cloud.google.com/spanner/docs/move-instance) to a regional instance configuration or [delete your instance](https://docs.cloud.google.com/spanner/docs/create-manage-instances#delete-instance) .
   - Spanner Graph: [Delete all property graph schemas](https://docs.cloud.google.com/spanner/docs/graph/create-update-drop-schema#drop-property-graph-schema) in your instance.
   - Full-text search: [Delete all search indexes](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#drop-search-index) in your instance.
-  - Vector search: Stop using all [KNN](https://docs.cloud.google.com/spanner/docs/find-k-nearest-neighbors) and [ANN](https://docs.cloud.google.com/spanner/docs/find-approximate-nearest-neighbors) distance functions, and [delete all vector indexes](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#drop-vector-index) in your instance.
+  - Vector search: Stop using all [KNN](https://docs.cloud.google.com/spanner/docs/find-k-nearest-neighbors) and [ANN](https://docs.cloud.google.com/spanner/docs/find-approximate-nearest-neighbors) distance functions, and [delete all vector indexes](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#drop-vector-index) in your instance. Schema objects that use KNN distance functions, such as views, generated columns, column default values, and check constraints block the downgrade, so you must alter or drop them. KNN distance functions in queries don't block the downgrade, but those queries fail after the downgrade.
   - Managed autoscaler: Change your instance from using the managed autoscaler to [use manual scaling](https://docs.cloud.google.com/spanner/docs/create-manage-instances#remove-managed-autoscaler) .
   - Spanner queues: [Delete all queues](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#drop-queue) in your instance. Deleting a queue also deletes any messages in the queue, so have your receivers process all pending messages first.
+  - Tiered storage and locality groups: Remove locality group assignments from your tables, columns, and indexes, [delete all locality groups](https://docs.cloud.google.com/spanner/docs/create-manage-locality-groups#delete-locality-group) other than `default` , and reset any changes to the `default` locality group. This applies to all locality groups, including locality groups that only use SSD storage.
+  - Incremental backups: [Delete all backup schedules](https://docs.cloud.google.com/spanner/docs/backup/create-manage-backup-schedules#delete-backup-schedule) that create incremental backups. Existing incremental backups don't block the downgrade.
+  - Columnar engine: Clear the `columnar_policy` option on all databases, tables, and indexes in your instance by setting the option to `NULL` . Setting the option to `'disabled'` doesn't clear it. For more information, see [Configure Spanner columnar engine](https://docs.cloud.google.com/spanner/docs/configure-columnar-engine) .
 
 - Enterprise Plus edition only features:
 

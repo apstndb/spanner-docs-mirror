@@ -140,6 +140,10 @@ The Dataflow job can import interleaved tables, letting you to retain parent-chi
 
 If you have foreign key constraints on the Spanner database before the import starts, you might encounter write errors due to referential integrity violations. To avoid write errors, consider dropping any existing foreign keys before initiating the import process.
 
+### A note on importing locality groups
+
+When you import a database from Avro format, Spanner recreates your [locality groups](https://docs.cloud.google.com/spanner/docs/create-manage-locality-groups) and their options. If the exported database uses locality groups, the destination instance must use the Spanner Enterprise edition or Enterprise Plus edition. For more information, including how import affects age-based tiered storage policies, see [Avro files](https://docs.cloud.google.com/spanner/docs/import-export-overview#import-export-avro) in the Spanner import and export overview.
+
 ## Choose a region for your import job
 
 You might want to choose a different region based on the location of your Cloud Storage bucket. To avoid [outbound data transfer charges](https://docs.cloud.google.com/storage/pricing#network-pricing) , choose a region that matches your Cloud Storage bucket's location.

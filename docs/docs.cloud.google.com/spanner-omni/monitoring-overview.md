@@ -29,6 +29,8 @@ The following signals are available for Spanner Omni:
 | Traces            | Request paths through your application.            |
 | Statistics tables | Built-in tables for querying database information. |
 
+For a list of the exported metrics, see [Prometheus metrics reference](https://docs.cloud.google.com/spanner-omni/metrics) .
+
 In Spanner Omni, client-side metrics aren't supported. Client-side metrics include latencies for GFE metrics, client-side metric collection, and custom client-side metric collection. For more information, see [Signal capture overview](https://docs.cloud.google.com/spanner/docs/signal-capture-overview) in the Spanner documentation.
 
 ### Trace collection

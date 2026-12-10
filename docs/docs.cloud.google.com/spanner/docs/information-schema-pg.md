@@ -757,9 +757,9 @@ This view identifies all columns in the current database that are referenced by 
 
 ### `parameters`
 
-This row-filtered view defines the arguments for each user defined and change stream read function. Each row describes one argument for one user defined or change stream read function.
+This row-filtered view defines the arguments for each user-defined and change stream read function. Each row describes one argument for one user-defined or change stream read function.
 
-Principals that have database-level IAM permissions and principals who have been granted access to the `spanner_info_reader` system role or to members of that role can see all rows in this view. All other principals can see only parameters for user defined and change stream read functions on which the `EXECUTE` fine-grained access control privilege is granted to the current database role, to roles of which the current database role is a member, or to `public` .
+Principals that have database-level IAM permissions and principals who have been granted access to the `spanner_info_reader` system role or to members of that role can see all rows in this view. All other principals can see only parameters for user-defined and change stream read functions on which the `EXECUTE` fine-grained access control privilege is granted to the current database role, to roles of which the current database role is a member, or to `public` .
 
 <table>
 <colgroup>
@@ -940,12 +940,12 @@ Principals that have database-level IAM permissions and principals who have been
 <tr class="even">
 <td><code>parameter_default</code></td>
 <td><code>character varying</code></td>
-<td>Not used. The value is always <code>NULL</code> .</td>
+<td>The default value of the parameter, or <code>NULL</code> for parameters that don't have a default value.</td>
 </tr>
 <tr class="odd">
 <td><code>spanner_type</code></td>
 <td><code>character varying</code></td>
-<td>The detailed return type of the routine. Includes the subtype if an <code>ARRAY</code> is returned.</td>
+<td>The detailed type of the parameter, including the element type if it's an <code>ARRAY</code> .</td>
 </tr>
 </tbody>
 </table>
@@ -1156,7 +1156,7 @@ The view includes the `SELECT` , `INSERT` , and `UPDATE` privileges that the col
 
 ### `role_routine_grants`
 
-This row-filtered view lists the `EXECUTE` privileges granted on all change stream read functions to any database role, including `public` . Principals that have database-level IAM permissions and principals who have been granted access to the `spanner_info_reader` system role or to members of that role can see all rows in this view. All other principals can see only privileges granted on change stream read functions to the current database role and to roles of which the current database role is a member, not including `public` .
+This row-filtered view lists the `EXECUTE` privileges granted on all user-defined and change stream read functions to any database role, including `public` . Principals that have database-level IAM permissions and principals who have been granted access to the `spanner_info_reader` system role or to members of that role can see all rows in this view. All other principals can see only privileges granted on user-defined and change stream read functions to the current database role and to roles of which the current database role is a member, not including `public` .
 
 | Column name        | Type                | Description                                                                                   |
 |--------------------|---------------------|-----------------------------------------------------------------------------------------------|
@@ -1188,9 +1188,9 @@ This row-filtered view lists all fine-grained access control privileges granted 
 
 ### `routine_options`
 
-This row-filtered view contains one row for each option for each defined change stream read function.
+This row-filtered view contains one row for each option for each remote function and change stream read function. SQL functions don't have options.
 
-Principals that have database-level IAM permissions and principals who have been granted access to the `spanner_info_reader` system role or to members of that role can see all rows in this view. All other principals can see only options for change stream read functions on which the `EXECUTE` fine-grained access control privilege is granted to the current database role, to roles of which the current database role is a member, or to `public` .
+Principals that have database-level IAM permissions and principals who have been granted access to the `spanner_info_reader` system role or to members of that role can see all rows in this view. All other principals can see only options for user-defined and change stream read functions on which the `EXECUTE` fine-grained access control privilege is granted to the current database role, to roles of which the current database role is a member, or to `public` .
 
 <table>
 <colgroup>
@@ -1248,7 +1248,7 @@ Principals that have database-level IAM permissions and principals who have been
 
 ### `routine_privileges`
 
-This row-filtered view lists all fine-grained access control privileges granted on all change stream read functions to any database role, including `public` . Principals that have database-level IAM permissions and principals who have been granted access to the `spanner_info_reader` system role or to members of that role can see all rows in this view. All other principals can see only privileges granted on change stream read functions to the current database role, to roles of which the current database role is a member, or to `public` .
+This row-filtered view lists all fine-grained access control privileges granted on all user-defined and change stream read functions to any database role, including `public` . Principals that have database-level IAM permissions and principals who have been granted access to the `spanner_info_reader` system role or to members of that role can see all rows in this view. All other principals can see only privileges granted on user-defined and change stream read functions to the current database role, to roles of which the current database role is a member, or to `public` .
 
 | Column name        | Type                | Description                                                                                   |
 |--------------------|---------------------|-----------------------------------------------------------------------------------------------|
@@ -1265,7 +1265,7 @@ This row-filtered view lists all fine-grained access control privileges granted 
 
 ### `routines`
 
-This row-filtered view lists all of a database's user defined and change stream read functions. Principals that have database-level IAM permissions and principals who have been granted access to the `spanner_info_reader` system role or to members of that role can see all rows in this view. All other principals can see only user defined and change stream read functions on which the `EXECUTE` fine-grained access control privilege is granted to the current database role, to roles of which the current database role is a member, or to `public` .
+This row-filtered view lists all of a database's user-defined and change stream read functions. Principals that have database-level IAM permissions and principals who have been granted access to the `spanner_info_reader` system role or to members of that role can see all rows in this view. All other principals can see only user-defined and change stream read functions on which the `EXECUTE` fine-grained access control privilege is granted to the current database role, to roles of which the current database role is a member, or to `public` .
 
 <table>
 <colgroup>

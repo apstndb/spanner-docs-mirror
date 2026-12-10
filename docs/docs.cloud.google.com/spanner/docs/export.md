@@ -131,6 +131,10 @@ Sequences ( [GoogleSQL](https://docs.cloud.google.com/spanner/docs/reference/sta
 
 At import, the sequence starts from this new counter instead of the counter found in the schema. Alternatively, you can use the `ALTER SEQUENCE` ( [GoogleSQL](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#alter-sequence) , [PostgreSQL](https://docs.cloud.google.com/spanner/docs/reference/postgresql/data-definition-language#alter_sequence) ) statement to update the sequence with a new counter.
 
+### A note on exporting locality groups
+
+When you export a database to Avro format, Spanner includes your [locality groups](https://docs.cloud.google.com/spanner/docs/create-manage-locality-groups) and their options in the exported schema. For information about importing a database that uses locality groups, see [Avro files](https://docs.cloud.google.com/spanner/docs/import-export-overview#import-export-avro) in the Spanner import and export overview.
+
 ### View your export in Cloud Storage
 
 To view the folder that contains your exported database in the Google Cloud console, navigate to the Cloud Storage browser and choose the bucket you selected previously:

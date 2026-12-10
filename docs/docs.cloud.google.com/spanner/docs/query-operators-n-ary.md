@@ -10,7 +10,7 @@ An *N-ary* operator has more than two relational children. The following operato
 
 - [Union all](https://docs.cloud.google.com/spanner/docs/query-operators-n-ary#union_all)
 
-> **PostgreSQL interface note:** The examples in this topic are intended for GoogleSQL-dialect databases. This feature doesn't support PostgreSQL interface.
+> **PostgreSQL interface note:** The examples in this topic are intended for GoogleSQL-dialect databases.
 
 ## Database schema
 

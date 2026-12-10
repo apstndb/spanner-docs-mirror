@@ -996,32 +996,33 @@ This row-filtered table lists all fine-grained access control privileges granted
 
 ### `ROUTINES`
 
-This row-filtered table lists all of a database's change stream read functions. Principals with database-level IAM permissions and principals who have been granted access to the `spanner_info_reader` system role or to members of that role can see all rows in this view. All other principals can see only change stream read functions on which the `EXECUTE` fine-grained access control privilege is granted to the current database role, to roles of which the current database role is a member, or to `public` .
+This row-filtered table lists all of a database's user-defined and change stream read functions. Principals with database-level IAM permissions and principals who have been granted access to the `spanner_info_reader` system role or to members of that role can see all rows in this view. All other principals can see only user-defined and change stream read functions on which the `EXECUTE` fine-grained access control privilege is granted to the current database role, to roles of which the current database role is a member, or to `public` .
 
-| Column name          | Type     | Description                                                                              |
-|----------------------|----------|------------------------------------------------------------------------------------------|
-| `SPECIFIC_CATALOG`   | `STRING` | The name of the routine's catalog. Always an empty string.                               |
-| `SPECIFIC_SCHEMA`    | `STRING` | The name of the routine's schema. Always an empty string.                                |
-| `SPECIFIC_NAME`      | `STRING` | The name of the routine. Uniquely identifies the routine even if its name is overloaded. |
-| `ROUTINE_CATALOG`    | `STRING` | The name of the routine's catalog. Always an empty string.                               |
-| `ROUTINE_SCHEMA`     | `STRING` | The name of the routine's schema. Always an empty string.                                |
-| `ROUTINE_NAME`       | `STRING` | The name of the routine. (Might be duplicated in case of overloading.)                   |
-| `ROUTINE_TYPE`       | `STRING` | The type of the routine ( `FUNCTION` or `PROCEDURE` ). Always `FUNCTION`                 |
-| `DATA_TYPE`          | `STRING` | The data type that the routine returns                                                   |
-| `ROUTINE_BODY`       | `STRING` | The type of the routine body ( `SQL` or `EXTERNAL` ).                                    |
-| `ROUTINE_DEFINITION` | `STRING` | The definition for the `ROUTINE_BODY` .                                                  |
-| `SECURITY_TYPE`      | `STRING` | The security type of the routine. Always `INVOKER` .                                     |
+| Column name          | Type     | Description                                                                                |
+|----------------------|----------|--------------------------------------------------------------------------------------------|
+| `SPECIFIC_CATALOG`   | `STRING` | The name of the routine's catalog. Always an empty string.                                 |
+| `SPECIFIC_SCHEMA`    | `STRING` | The name of the routine's schema. An empty string if the routine is in the default schema. |
+| `SPECIFIC_NAME`      | `STRING` | The name of the routine. Uniquely identifies the routine even if its name is overloaded.   |
+| `ROUTINE_CATALOG`    | `STRING` | The name of the routine's catalog. Always an empty string.                                 |
+| `ROUTINE_SCHEMA`     | `STRING` | The name of the routine's schema. An empty string if the routine is in the default schema. |
+| `ROUTINE_NAME`       | `STRING` | The name of the routine. (Might be duplicated in case of overloading.)                     |
+| `ROUTINE_TYPE`       | `STRING` | The type of the routine ( `FUNCTION` or `PROCEDURE` ). Always `FUNCTION`                   |
+| `DATA_TYPE`          | `STRING` | The data type that the routine returns                                                     |
+| `ROUTINE_BODY`       | `STRING` | The type of the routine body ( `SQL` or `EXTERNAL` ).                                      |
+| `ROUTINE_DEFINITION` | `STRING` | The definition for the `ROUTINE_BODY` .                                                    |
+| `SECURITY_TYPE`      | `STRING` | The security type of the routine. Always `INVOKER` .                                       |
+| `SPANNER_TYPE`       | `STRING` | The detailed return type of the routine. Includes the subtype if an `ARRAY` is returned.   |
 
 ### `ROUTINE_OPTIONS`
 
-This row-filtered table contains one row for each option for each defined change stream read function.
+This row-filtered table contains one row for each option for each remote function and change stream read function. SQL functions don't have options.
 
-Principals with database-level IAM permissions and principals who have been granted access to the `spanner_info_reader` system role or to members of that role can see all rows in this view. All other principals can see only options for change stream read functions on which the `EXECUTE` fine-grained access control privilege is granted to the current database role, to roles of which the current database role is a member, or to `public` .
+Principals with database-level IAM permissions and principals who have been granted access to the `spanner_info_reader` system role or to members of that role can see all rows in this view. All other principals can see only options for user-defined and change stream read functions on which the `EXECUTE` fine-grained access control privilege is granted to the current database role, to roles of which the current database role is a member, or to `public` .
 
 | Column name        | Type     | Description                                                                                                      |
 |--------------------|----------|------------------------------------------------------------------------------------------------------------------|
 | `SPECIFIC_CATALOG` | `STRING` | The name of the routine's catalog. Always an empty string.                                                       |
-| `SPECIFIC_SCHEMA`  | `STRING` | The name of the routine's schema. Always an empty string.                                                        |
+| `SPECIFIC_SCHEMA`  | `STRING` | The name of the routine's schema. An empty string if the routine is in the default schema.                       |
 | `SPECIFIC_NAME`    | `STRING` | The name of the routine. Uniquely identifies the routine in case of name overloading.                            |
 | `OPTION_NAME`      | `STRING` | A SQL identifier that uniquely identifies the option.                                                            |
 | `OPTION_TYPE`      | `STRING` | The data type of `OPTION_VALUE` .                                                                                |
@@ -1029,31 +1030,32 @@ Principals with database-level IAM permissions and principals who have been gran
 
 ### `PARAMETERS`
 
-This row-filtered table defines the arguments for each change stream read function. Each row describes one argument for one change stream read function.
+This row-filtered table defines the arguments for each user-defined and change stream read function. Each row describes one argument for one user-defined or change stream read function.
 
-Principals with database-level IAM permissions and principals who have been granted access to the `spanner_info_reader` system role or to members of that role can see all rows in this view. All other principals can see only parameters for change stream read functions on which the `EXECUTE` fine-grained access control privilege is granted to the current database role, to roles of which the current database role is a member, or to `public` .
+Principals with database-level IAM permissions and principals who have been granted access to the `spanner_info_reader` system role or to members of that role can see all rows in this view. All other principals can see only parameters for user-defined and change stream read functions on which the `EXECUTE` fine-grained access control privilege is granted to the current database role, to roles of which the current database role is a member, or to `public` .
 
 | Column name         | Type     | Description                                                                                  |
 |---------------------|----------|----------------------------------------------------------------------------------------------|
 | `SPECIFIC_CATALOG`  | `STRING` | The name of the routine's catalog. Always an empty string.                                   |
-| `SPECIFIC_SCHEMA`   | `STRING` | The name of the routine's schema. Always an empty string.                                    |
+| `SPECIFIC_SCHEMA`   | `STRING` | The name of the routine's schema. An empty string if the routine is in the default schema.   |
 | `SPECIFIC_NAME`     | `STRING` | The name of the routine. Uniquely identifies the routine in case of name overloading.        |
 | `ORDINAL_POSITION`  | `INT64`  | The ordinal position of the parameter in the routine, starting with a value of 1.            |
 | `PARAMETER_NAME`    | `STRING` | The name of the parameter.                                                                   |
 | `DATA_TYPE`         | `STRING` | The data type of the parameter.                                                              |
 | `PARAMETER_DEFAULT` | `STRING` | The default value of the parameter or `NULL` for parameters that don't have a default value. |
+| `SPANNER_TYPE`      | `STRING` | The detailed type of the parameter, including the element type if it's an `ARRAY` .          |
 
 ### `ROUTINE_PRIVILEGES`
 
-This row-filtered table lists all fine-grained access control privileges granted on all change stream read functions to any database role, including `public` . Principals with database-level IAM permissions and principals who have been granted access to the `spanner_info_reader` system role or to members of that role can see all rows in this view. All other principals can see only privileges granted on change stream read functions to the current database role, to roles of which the current database role is a member, or to `public` .
+This row-filtered table lists all fine-grained access control privileges granted on all user-defined and change stream read functions to any database role, including `public` . Principals with database-level IAM permissions and principals who have been granted access to the `spanner_info_reader` system role or to members of that role can see all rows in this view. All other principals can see only privileges granted on user-defined and change stream read functions to the current database role, to roles of which the current database role is a member, or to `public` .
 
-| Column name        | Type     | Description                                                                           |
-|--------------------|----------|---------------------------------------------------------------------------------------|
-| `SPECIFIC_CATALOG` | `STRING` | The name of the routine's catalog. Always an empty string.                            |
-| `SPECIFIC_SCHEMA`  | `STRING` | The name of the routine's schema. Always an empty string.                             |
-| `SPECIFIC_NAME`    | `STRING` | The name of the routine. Uniquely identifies the routine in case of name overloading. |
-| `PRIVILEGE_TYPE`   | `STRING` | Always `EXECUTE` .                                                                    |
-| `GRANTEE`          | `STRING` | The name of the database role to which this privilege is granted.                     |
+| Column name        | Type     | Description                                                                                |
+|--------------------|----------|--------------------------------------------------------------------------------------------|
+| `SPECIFIC_CATALOG` | `STRING` | The name of the routine's catalog. Always an empty string.                                 |
+| `SPECIFIC_SCHEMA`  | `STRING` | The name of the routine's schema. An empty string if the routine is in the default schema. |
+| `SPECIFIC_NAME`    | `STRING` | The name of the routine. Uniquely identifies the routine in case of name overloading.      |
+| `PRIVILEGE_TYPE`   | `STRING` | Always `EXECUTE` .                                                                         |
+| `GRANTEE`          | `STRING` | The name of the database role to which this privilege is granted.                          |
 
 ### `ROLE_TABLE_GRANTS`
 
@@ -1114,7 +1116,7 @@ This row-filtered table lists all fine-grained access control privileges granted
 
 ### `ROLE_ROUTINE_GRANTS`
 
-This row-filtered table lists the `EXECUTE` privileges granted on all change stream read functions to any database role, including `public` . Principals with IAM database-level permissions and principals who have been granted access to the `spanner_info_reader` system role or to members of that role can see all rows in this view. All other principals can see only privileges granted on change stream read functions to the current database role and to roles of which the current database role is a member, not including `public` .
+This row-filtered table lists the `EXECUTE` privileges granted on all user-defined and change stream read functions to any database role, including `public` . Principals with IAM database-level permissions and principals who have been granted access to the `spanner_info_reader` system role or to members of that role can see all rows in this view. All other principals can see only privileges granted on user-defined and change stream read functions to the current database role and to roles of which the current database role is a member, not including `public` .
 
 | Column name        | Type     | Description                                                                           |
 |--------------------|----------|---------------------------------------------------------------------------------------|

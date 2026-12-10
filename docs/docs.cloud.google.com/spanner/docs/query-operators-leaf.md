@@ -15,7 +15,7 @@ A *leaf* operator has no children. The types of leaf operators are:
 - [Scan](https://docs.cloud.google.com/spanner/docs/query-operators-leaf#scan)
 - [Filter scan](https://docs.cloud.google.com/spanner/docs/query-operators-leaf#filter_scan)
 
-> **PostgreSQL interface note:** The examples in this topic are intended for GoogleSQL-dialect databases. This feature doesn't support PostgreSQL interface.
+> **PostgreSQL interface note:** The examples in this topic are intended for GoogleSQL-dialect databases.
 
 ## Database schema
 

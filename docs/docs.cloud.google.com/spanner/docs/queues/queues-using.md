@@ -1,7 +1,7 @@
 ---
 name: documents/docs.cloud.google.com/spanner/docs/queues/queues-using
 uri: https://docs.cloud.google.com/spanner/docs/queues/queues-using
-title: Use Spanner queues
+title: Use queues
 description: Create and manage Spanner queues, send and receive messages, extend message leases, and acknowledge messages.
 data_source: docs.cloud.google.com
 ---
@@ -348,7 +348,7 @@ The following are best practices for using Spanner queues:
 - **Lease management:** extend leases for tasks that might exceed the default message lease of 10 seconds. Failure to extend message leases can cause redeliveries and potential double processing.
 - **Error handling:** Spanner queues retry messages that fail processing with back-off within the first hour, and older messages will be retried once per hour. Consider moving messages that fail permanently to a separate queue.
 - **Monitoring:** monitor queue depths and oldest unacknowledged message age to ensure your receivers aren't limiting your pipeline intake.
-- **Idempotency:** design your message processors to tolerate repeat operations, because at-least-once delivery means occasional duplicates are possible. See the [Exactly-once processing and at-most-once acknowledgment](https://docs.cloud.google.com/spanner/docs/queues/queues-exactly-once-processing) page for more information.
+- **Idempotency:** design your message processors to tolerate repeat operations, because at-least-once delivery means occasional duplicates are possible. For more information, see [Exactly-once processing and at-most-once acknowledgment](https://docs.cloud.google.com/spanner/docs/queues/queues-at-most-once) .
 - **Table-value function duration:** avoid both extremely short and excessively long durations for table-valued functions. A moderate duration, such as 20 minutes, is recommended.
 - **Batch sizing:** tune `max_batch_size` to your workload. Use smaller batches for high fan-out events to avoid lock contention on shared rows. Use larger batches for independent, high queries-per-second tasks. Acknowledge or extend message leases for a batch in a single transaction for the best performance.
 

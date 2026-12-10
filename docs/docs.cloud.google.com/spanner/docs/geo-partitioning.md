@@ -73,7 +73,7 @@ The following limitations apply during the [Preview](https://cloud.google.com/pr
 - You can't create an instance partition using a [dual-region configuration](https://docs.cloud.google.com/spanner/docs/geo-partitioning#limitations) .
 - For each instance partition, the compute capacity must be at least one node (1000 processing units).
 - For a given instance, you can't create more than one instance partition that uses the same base instance configuration. For example, within `test-instance` , you can't create two partitions, `partition-1` and `partition-2` that both use `us-central1` as the instance partition configuration.
-- For every node in your instance partition, you can place a maximum of 100 million placement rows. You can view the number of placement rows that have been placed in each of your instance partitions on the Instance partitions page of the Google Cloud console.
+- For every node in your instance partition, you can place a maximum of 100 million placement rows. You can view the number of placement rows that have been placed in each of your instance partitions on the **Instance partitions** page of the Google Cloud console.
 - For every node in your destination instance partition, Spanner can [move](https://docs.cloud.google.com/spanner/docs/create-manage-data-placements#move-row) around 10 placement rows per second.
 - You can't create [incremental backups](https://docs.cloud.google.com/spanner/docs/backup#incremental-backups) or [copy the backup](https://docs.cloud.google.com/spanner/docs/backup#how-backup-copy-works) .
 - You can't enable [asymmetric read-only autoscaling](https://docs.cloud.google.com/spanner/docs/managed-autoscaler#asymmetric-read-only-autoscaling) on non-default instance partitions.
@@ -95,7 +95,7 @@ For information on how to grant Spanner IAM permissions, see [Apply IAM permissi
 
 ## Monitoring
 
-Spanner provides several metrics to help you monitor your instance partitions. After you've created an additional instance partition, you see an additional drop-down filter for *Instance partitions* on the System insights page in the Google Cloud console. The default selection is to show metrics for *All* instance partitions. You can use the drop-down to filter the metrics for a specific instance partition.
+Spanner provides several metrics to help you monitor your instance partitions. After you've created an additional instance partition, you can also filter metrics by instance partitions on the **System insights** page in the Google Cloud console. The default selection is to show metrics for all instance partitions. You can use the filter to view metrics for a specific instance partition.
 
 To learn more about monitoring your Spanner resources, see [Monitor instances with Cloud Monitoring](https://docs.cloud.google.com/spanner/docs/monitoring-cloud) .
 
@@ -115,6 +115,22 @@ Usage notes:
 ## Managed autoscaler
 
 You can enable the [managed autoscaler](https://docs.cloud.google.com/spanner/docs/managed-autoscaler) on instance partitions. When you enable the managed autoscaler, Spanner automatically adjusts the size of your instance partition for you. The managed autoscaler reacts to changes in your instance partition's workload or storage needs as your load increases or decreases. The managed autoscaler either scales up, adding compute capacity to the instance partition, or it scales down, removing compute capacity from the instance partition.
+
+## Fetch placement-related schema metadata
+
+You can fetch schema metadata for your placements by querying tables in the `INFORMATION_SCHEMA` .
+
+The following information schema tables contain metadata related to placements:
+
+### GoogleSQL
+
+- [`PLACEMENTS`](https://docs.cloud.google.com/spanner/docs/information-schema#placements) : This table lists the placements in the database.
+- [`PLACEMENT_OPTIONS`](https://docs.cloud.google.com/spanner/docs/information-schema#placement-options) : For each placement, this table lists the options that you set on the placement in the `OPTIONS` clause of the [`CREATE PLACEMENT`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#create-placement) statement.
+
+### PostgreSQL
+
+- [`placements`](https://docs.cloud.google.com/spanner/docs/information-schema-pg#placements) : This table lists the placements in the database.
+- [`placement_options`](https://docs.cloud.google.com/spanner/docs/information-schema-pg#placement-options) : For each placement, this table lists the options that you set on the placement in the `OPTIONS` clause of the [`CREATE PLACEMENT`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/data-definition-language#create-placement) statement.
 
 ## Pricing
 

@@ -6,7 +6,7 @@ description: Learn about struct constructors used in Spanner query plans.
 data_source: docs.cloud.google.com
 ---
 
-> **PostgreSQL interface note:** The examples in this topic are intended for GoogleSQL-dialect databases. This feature doesn't support PostgreSQL interface.
+> **PostgreSQL interface note:** The examples in this topic are intended for GoogleSQL-dialect databases.
 
 ## Database schema
 

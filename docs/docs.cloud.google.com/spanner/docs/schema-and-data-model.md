@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 This page discusses Spanner schema requirements, how to use the schema to create hierarchical relationships, and schema features. It also introduces interleaved tables, which can improve query performance when querying tables in a parent-child relationship.
 
-A schema is a namespace that contains database objects, such as tables, views, indexes, and functions. You use schemas to organize objects, apply fine-grained access control privileges, and avoid naming collisions. You must define a schema for each database in Spanner.
+A schema is a namespace that contains database objects, such as tables, views, indexes, and functions. You use schemas to organize objects, apply fine-grained access control privileges, and avoid naming collisions. Every Spanner database has a default schema. You can optionally define tables, indexes, and [named schemas](https://docs.cloud.google.com/spanner/docs/schema-and-data-model#named-schemas) by using data definition language (DDL) when you create the database or later.
 
 You can also further segment and store rows in your database table across different geographic regions. For more information, see the [Geo-partitioning overview](https://docs.cloud.google.com/spanner/docs/geo-partitioning) .
 
@@ -18,7 +18,7 @@ Data in Spanner is strongly typed. Data types include scalar and complex types, 
 
 ### Choose a primary key
 
-Spanner databases can contain one or more tables. Tables are structured as rows and columns. The table schema defines one or more table columns as the table's *primary key* which uniquely identifies each row. Primary keys are always indexed for quick row lookup. If you want to update or delete existing rows in a table, then the table must have a primary key. A table with no primary key columns can only have one row. Only GoogleSQL-dialect databases can have tables without a primary key.
+Spanner databases can contain one or more tables. Tables are structured as rows and columns. The table schema defines one or more table columns as the table's *primary key* which uniquely identifies each row. Primary keys are always indexed for quick row lookup. Every table has a primary key. In both GoogleSQL-dialect databases and PostgreSQL-dialect databases, if you omit the `PRIMARY KEY` clause in a `CREATE TABLE` statement, Spanner automatically adds a hidden, auto-generated `rowid` `IDENTITY` column as the primary key. In GoogleSQL-dialect databases, you can also specify an empty `PRIMARY KEY ()` clause to define a zero-column primary key for a table that stores at most one row. For more information about omitting the `PRIMARY KEY` clause, see [Create a table without defining a primary key](https://docs.cloud.google.com/spanner/docs/primary-key-default-value#tables-without-primary-keys) .
 
 Often your application already has a field that's a natural fit for use as the primary key. For example, for a `Customers` table, there might be an application-supplied `CustomerId` that serves well as the primary key. In other cases, you might need to generate a primary key when inserting the row. This would typically be a unique integer value with no business significance (a *surrogate primary key* ).
 
@@ -26,7 +26,7 @@ In all cases, you should be careful not to create hotspots with the choice of yo
 
 - [Hash the key](https://docs.cloud.google.com/spanner/docs/schema-design#fix_hash_the_key) and store it in a column. Use the hash column (or the hash column and the unique key columns together) as the primary key.
 - [Swap the order](https://docs.cloud.google.com/spanner/docs/schema-design#fix_swap_key_order) of the columns in the primary key.
-- [Use a Universally Unique Identifier (UUID)](https://docs.cloud.google.com/spanner/docs/schema-design#uuid_primary_key) . Version 4 [UUID](https://tools.ietf.org/html/rfc4122) is recommended, because it uses random values in the high-order bits. Don't use a UUID algorithm (such as version 1 UUID) that stores the timestamp in the high order bits.
+- [Use a Universally Unique Identifier (UUID)](https://docs.cloud.google.com/spanner/docs/schema-design#uuid_primary_key) . Google recommends version 4 UUIDs ( [RFC 9562](https://datatracker.ietf.org/doc/html/rfc9562) ) because they use random values in the high-order bits. Don't use a UUID algorithm such as version 1 that stores the timestamp in the high-order bits. You can store UUIDs in a `UUID` column and generate them with `NEW_UUID()` in GoogleSQL, or store them in a `uuid` column and generate them with `gen_random_uuid()` in PostgreSQL.
 - [Bit-reverse](https://docs.cloud.google.com/spanner/docs/schema-design#bit_reverse_primary_key) sequential values.
 
 ## Parent-child table relationships
@@ -45,7 +45,7 @@ Google recommends that you choose to represent parent-child relationships either
 
 ### Primary keys in interleaved tables
 
-For interleaving, every table must have a primary key. If you declare a table to be an interleaved child of another table, the table must have a composite primary key that includes all of the components of the parent's primary key, in the same order, and, typically, one or more additional child table columns.
+For interleaving, every table must have a primary key. If you declare a table as an interleaved child of another table, the child table's primary key must start with all of the parent table's primary key columns in the same order. Each inherited key column must match the parent column's name, data type (including any length), sort order ( `ASC` or `DESC` ), and nullability. The child table's primary key typically includes one or more additional child key columns.
 
 Spanner stores rows in sorted order by primary key values, with child rows inserted between parent rows. See an illustration of interleaved rows in [Create interleaved tables](https://docs.cloud.google.com/spanner/docs/schema-and-data-model#create-interleaved-tables) later in this page.
 
@@ -53,7 +53,9 @@ In summary, Spanner can physically colocate rows of related tables. The [schema 
 
 ### Database splits
 
-You can define hierarchies of interleaved parent-child relationships up to seven layers deep, which means that you can colocate rows of seven independent tables. If the size of the data in your tables is small, a single Spanner server can probably handle your database. But what happens when your related tables grow and start reaching the resource limits of an individual server? Spanner is a distributed database, which means that as your database grows, Spanner divides your data into chunks called "splits." Individual splits can move independently from each other and get assigned to different servers, which can be in different physical locations. A split holds a range of contiguous rows. The start and end keys of this range are called "split boundaries". Spanner automatically adds and removes split boundaries based on size and load, which changes the number of splits in the database.
+You can define hierarchies of interleaved tables up to seven tables deep (a top-level parent table and up to six levels of descendant tables), colocating related rows from all seven tables. For more information, see [Table limits](https://docs.cloud.google.com/spanner/quotas#tables) .
+
+If the size of the data in your tables is small, a single Spanner server can probably handle your database. But what happens when your related tables grow and start reaching the resource limits of an individual server? Spanner is a distributed database, which means that as your database grows, Spanner divides your data into chunks called "splits." Individual splits can move independently from each other and get assigned to different servers, which can be in different physical locations. A split holds a range of contiguous rows. The start and end keys of this range are called "split boundaries". Spanner automatically adds and removes split boundaries based on size and load, which changes the number of splits in the database.
 
 #### Load-based splitting
 
@@ -69,30 +71,27 @@ Named schemas, like other database objects, are managed using DDL.
 
 Spanner named schemas permit you to use fully qualified names (FQNs) to query for data. FQNs let you combine the schema name and the object name to identify database objects. For example, you could create a schema called `warehouse` for the warehouse business unit. The tables that use this schema could include: `product` , `order` , and `customer information` . Or you could create a schema called `fulfillment` for the fulfillment business unit. This schema could also have tables called `product` , `order` , and `customer information` . In the first example, the FQN is `warehouse.product` and in the second example, the FQN is `fulfillment.product` . This prevents confusion in situations where multiple objects share the same name.
 
-In the `CREATE SCHEMA` DDL, table objects are given both an FQN, for example, `sales.customers` , and a short name, for example, `sales` .
+To reference a database object in a non-default named schema, you must use its FQN, such as `warehouse.product` . Spanner doesn't support unqualified object names or schema search paths for named schemas.
 
 The following database objects support named schemas:
 
-- `TABLE`
-  - `CREATE`
-  - `INTERLEAVE IN [PARENT]`
-  - `FOREIGN KEY`
-  - `SYNONYM`
-- `VIEW`
-- `INDEX`
-- `SEARCH INDEX`
-- `FOREIGN KEY`
-- `SEQUENCE`
+- Tables, including table synonyms, `CHECK` constraints, and `FOREIGN KEY` constraints
+- Views
+- Secondary indexes
+- Search indexes (requires Spanner Enterprise edition or Enterprise Plus edition)
+- Sequences
+- User-defined functions (UDFs), including [remote functions](https://docs.cloud.google.com/spanner/docs/cloud-run-remote-function) . You must create UDFs in a named schema.
+- [Property graphs](https://docs.cloud.google.com/spanner/docs/graph/create-update-drop-schema#create-property-graph-named-schema) (GoogleSQL-dialect databases only; requires Spanner Enterprise edition or Enterprise Plus edition)
 
-For more information about using named schemas, see [Manage named schemas](https://docs.cloud.google.com/spanner/docs/named-schemas) .
+For more information about using named schemas, see [Create and manage named schemas](https://docs.cloud.google.com/spanner/docs/named-schemas) .
 
 ### Use fine-grained access control with named schemas
 
 Named schemas let you grant schema-level access to each object in the schema. This applies to schema objects that exist at the time that you grant access. You must grant access to objects that are added later.
 
-Fine-grained access control limits access to entire groups of database objects, such as tables, columns, and rows in the table.
+Fine-grained access control lets you control access to schemas and to individual database objects, such as tables, columns, views, change streams, sequences, and models.
 
-For more information, see [Grant fine-grained access control privileges to named schemas](https://docs.cloud.google.com/spanner/docs/named-schemas#add-fgac-to-named-schema) .
+For more information, see [Add fine-grained access control to a named schema](https://docs.cloud.google.com/spanner/docs/named-schemas#add-fgac-to-named-schema) .
 
 ## Schema examples
 
@@ -135,7 +134,7 @@ Note the following about the example schema:
 - `Singers` is a table at the root of the database hierarchy (because it's not defined as an interleaved child of another table).
 - For GoogleSQL-dialect databases, primary key columns are usually annotated with `NOT NULL` (though you can omit this annotation if you want to allow `NULL` values in key columns. For more information, see [Key Columns](https://docs.cloud.google.com/spanner/docs/schema-and-data-model#notes_about_key_columns) ).
 - Columns that are not included in the primary key are called non-key columns, and they can have an optional `NOT NULL` annotation.
-- Columns that use the `STRING` or `BYTES` type in GoogleSQL must be defined with a length, which represents the maximum number of Unicode characters that can be stored in the field. The length specification is optional for the PostgreSQL `varchar` and `character varying` types. For more information, see [Scalar Data Types](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#scalars) for GoogleSQL-dialect databases and [PostgreSQL data types](https://docs.cloud.google.com/spanner/docs/reference/postgresql/data-types) for PostgreSQL-dialect databases.
+- Columns that use the `STRING` or `BYTES` type in GoogleSQL must be defined with a length or the `MAX` keyword. For `STRING` columns, the length is the maximum number of Unicode characters that can be stored in the column. For `BYTES` columns, the length is the maximum number of bytes. The length specification is optional for the PostgreSQL `varchar` and `character varying` types. For more information, see [Scalar Data Types](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#scalars) for GoogleSQL-dialect databases and [PostgreSQL data types](https://docs.cloud.google.com/spanner/docs/reference/postgresql/data-types) for PostgreSQL-dialect databases.
 
 What does the physical layout of the rows in the `Singers` table look like? The following diagram shows rows of the `Singers` table stored by primary key ("Singers(1)", and then "Singers(2)", where the number in parentheses is the primary key value.
 
@@ -286,7 +285,7 @@ CREATE TABLE Resources (
 ```
 CREATE TABLE Projects (
   ProjectId   BIGINT PRIMARY KEY,
-  ProjectName VARCHAR(1024),
+  ProjectName VARCHAR(1024)
 );
 
 CREATE TABLE Resources (
@@ -447,10 +446,10 @@ CREATE TABLE Albums (
 
 ### Disallowed types
 
-The following columns cannot be of type `ARRAY` :
+Some column data types can't be used directly in primary keys, foreign keys, or secondary index keys:
 
-- A table's key columns.
-- An index's key columns.
+- In GoogleSQL-dialect databases, key columns can't use the `ARRAY` , `FLOAT32` , `JSON` , `PROTO` , or `TOKENLIST` types, and `FLOAT64` key columns can't store `NaN` values. To define a key on a protocol buffer field, extract the field by using a stored generated column. For more information, see [Valid key column types](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types#valid_key_column_types) and [Protocol buffer fields as primary key](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/protocol-buffers#proto_primary_keys) .
+- In PostgreSQL-dialect databases, key columns can't use the `array` , `numeric` , `float4` , `jsonb` , or `spanner.tokenlist` types, and `float8` key columns can't store `NaN` values. For more information, see [Supported PostgreSQL data types](https://docs.cloud.google.com/spanner/docs/reference/postgresql/data-types#supported) .
 
 ## Design for multi-tenancy
 
@@ -499,10 +498,10 @@ Spanner multi-tenancy database
 If you must have separate databases for each tenant, there are constraints to be aware of:
 
 - There are [limits](https://docs.cloud.google.com/spanner/quotas) on the number of databases per instance and the number of tables and indexes per database. Depending on the number of customers, it might not be possible to have separate databases or tables.
-- Adding new tables and non-interleaved indexes [can take a long time](https://docs.cloud.google.com/spanner/docs/schema-updates#schema_update_performance) . You might not be able to get the performance you want if your schema design depends on adding new tables and indexes.
+- Adding new tables and non-interleaved indexes [can take a long time](https://docs.cloud.google.com/spanner/docs/schema-updates#performance) . You might not be able to get the performance you want if your schema design depends on adding new tables and indexes.
 
-If you want to create separate databases, you might have more success if you distribute your tables across databases in such a way that each database has a [low number of schema changes per week](https://docs.cloud.google.com/spanner/docs/schema-updates#frequency) .
+If you want to create separate databases, you might have more success if you distribute your tables across databases in such a way that each database has a [low number of schema changes per week](https://docs.cloud.google.com/spanner/docs/schema-updates-best-practices#frequency) .
 
-If you create separate tables and indexes for each customer of your application, don't put all of the tables and indexes in the same database. Instead, split them across many databases, to mitigate the [performance issues](https://docs.cloud.google.com/spanner/docs/schema-updates#large-updates) with creating a large number of indexes.
+If you create separate tables and indexes for each customer of your application, don't put all of the tables and indexes in the same database. Instead, split them across many databases, to mitigate the [performance issues](https://docs.cloud.google.com/spanner/docs/schema-updates-best-practices#large-updates) with creating a large number of indexes.
 
-To learn more about other data management patterns and application design for multi-tenancy, see [Implementing Multi-Tenancy in Spanner](https://medium.com/google-cloud/implementing-multi-tenancy-in-cloud-spanner-3afe19605d8e)
+To learn more about other data management patterns and application design for multi-tenancy, see [Implement multi-tenancy in Spanner](https://docs.cloud.google.com/spanner/docs/implement-multi-tenancy) .

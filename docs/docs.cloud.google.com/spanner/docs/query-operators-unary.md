@@ -26,7 +26,7 @@ The following operators are unary operators:
 - [TVF](https://docs.cloud.google.com/spanner/docs/query-operators-unary#tvf)
 - [Union input](https://docs.cloud.google.com/spanner/docs/query-operators-unary#union_input)
 
-> **PostgreSQL interface note:** The examples in this topic are intended for GoogleSQL-dialect databases. This feature doesn't support PostgreSQL interface.
+> **PostgreSQL interface note:** The examples in this topic are intended for GoogleSQL-dialect databases.
 
 ## Database schema
 

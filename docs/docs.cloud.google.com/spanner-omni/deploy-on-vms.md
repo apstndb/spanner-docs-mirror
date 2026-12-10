@@ -251,6 +251,8 @@ scrape_configs:
       - targets: ['HOST1:15012', 'HOST2:15012', 'HOSTN:15012']
 ```
 
+For a list of the exported metrics, see [Prometheus metrics reference](https://docs.cloud.google.com/spanner-omni/metrics) .
+
 ### Set up Grafana
 
 To view monitoring data in Grafana:

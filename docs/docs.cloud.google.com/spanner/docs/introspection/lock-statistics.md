@@ -277,12 +277,14 @@ ORDER BY s.lock_wait_seconds DESC;
 
 ##### Query output
 
-| row_range_start_key                        | total_lock_wait_seconds | lock_wait_seconds | frac_of_total | sample_lock_requests                                                                                                    |
-|--------------------------------------------|-------------------------|-------------------|---------------|-------------------------------------------------------------------------------------------------------------------------|
-| Songs(2,1,1)                               | 2.37                    | 1.76              | 0.7426        | LOCK_MODE: ReaderShared COLUMN: Singers.SingerInfo LOCK_MODE: WriterShared COLUMN: Singers.SingerInfo                   |
-| Users(3, 2020-11-01 12:34:56.426426+00:00) | 2.37                    | 0.61              | 0.2573        | LOCK_MODE: ReaderShared COLUMN: users.\_exists <sup>1</sup> LOCK_MODE: WriterShared COLUMN: users.\_exists <sup>1</sup> |
+| row_range_start_key                          | total_lock_wait_seconds | lock_wait_seconds | frac_of_total | sample_lock_requests                                                                                                                                                                             |
+|----------------------------------------------|-------------------------|-------------------|---------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `Songs(2,1,1)`                               | 2.37                    | 1.76              | 0.7426        | LOCK_MODE: ReaderShared COLUMN: Singers.SingerInfo TRANSACTION_TAG: app=product,service=shipping LOCK_MODE: WriterShared COLUMN: Singers.SingerInfo TRANSACTION_TAG: app=product,service=payment |
+| `Users(3, 2020-11-01 12:34:56.426426+00:00)` | 2.37                    | 0.61              | 0.2573        | LOCK_MODE: ReaderShared COLUMN: users.\_exists <sup>1</sup> TRANSACTION_TAG: \[empty string\] LOCK_MODE: WriterShared COLUMN: users.\_exists <sup>1</sup> TRANSACTION_TAG: \[empty string\]      |
 
 <sup>1</sup> `_exists` is an internal field that is used to check whether a certain row exists or not.
+
+If a transaction doesn't have a transaction tag, the `TRANSACTION_TAG` field is an empty string.
 
 ## Data retention
 
@@ -363,11 +365,11 @@ WHERE
   t.interval_end = "2020-11-12T22:50:00Z" and s.interval_end = t.interval_end;
 ```
 
-| row_range_start_key | total_lock_wait_seconds | lock_wait_seconds | frac_of_total | sample_lock_requests                                                                                  |
-|---------------------|-------------------------|-------------------|---------------|-------------------------------------------------------------------------------------------------------|
-| Singers(32)         | 780.193                 | 780.193           | 1             | LOCK_MODE: WriterShared COLUMN: Singers.SingerInfo LOCK_MODE: ReaderShared COLUMN: Singers.SingerInfo |
+| row_range_start_key | total_lock_wait_seconds | lock_wait_seconds | frac_of_total | sample_lock_requests                                                                                                                                                                      |
+|---------------------|-------------------------|-------------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `Singers(32)`       | 780.193                 | 780.193           | 1             | LOCK_MODE: WriterShared COLUMN: Singers.SingerInfo TRANSACTION_TAG: app=cart,service=order LOCK_MODE: ReaderShared COLUMN: Singers.SingerInfo TRANSACTION_TAG: app=cart,service=inventory |
 
-From this table of results, we can see the conflict happened on the `Singers` table at key **SingerId=32** . The `Singers.SingerInfo` is the column where the lock conflict happened between `ReaderShared` and `WriterShared` .
+From this table of results, we can see the conflict happened on the `Singers` table at key **SingerId=32** . The `Singers.SingerInfo` is the column where the lock conflict happened between `ReaderShared` and `WriterShared` . If your transactions use transaction tags, the `TRANSACTION_TAG` field identifies the contending services ( `app=cart,service=order` and `app=cart,service=inventory` ). If your transactions aren't tagged, continue to the next step to identify them by column name.
 
 This is a common type of the conflict when there's one transaction trying to read a certain cell and the other transaction is trying to write to the same cell. We now know the exact data cell for which the transactions are contending the lock, so in the next step we'll identify the transactions that are contending for the locks.
 

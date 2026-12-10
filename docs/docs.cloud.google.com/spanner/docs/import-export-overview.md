@@ -60,11 +60,12 @@ When exporting to Avro format, you can specify a [list of tables to export](http
 
 When importing from Avro format, Spanner recreates the exported database's whole schema, including all tables. Tables included in the original export receive all their exported data; all other tables remain empty.
 
+Avro export and import preserve your [locality groups](https://docs.cloud.google.com/spanner/docs/create-manage-locality-groups) . The export includes your locality groups and their options, and the import recreates them. When you import a database that uses locality groups, consider the following:
+
+- The destination instance must use the Spanner Enterprise edition or Enterprise Plus edition. If the destination instance uses the Standard edition, the import fails.
+- Imported data receives new commit timestamps at import time. In locality groups that use [age-based policies](https://docs.cloud.google.com/spanner/docs/create-manage-locality-groups#create-age-based-policy) , all imported data is first written to SSD storage, including data that was in HDD storage in the source database. The data moves to HDD storage after the specified age passes, measured from the import time. Plan for the additional SSD storage when you import large databases.
+
 The Spanner page of the Google Cloud console offers limited Avro-format import and export options. For example, you can't set network and subnetwork options. For a wider set of options, use [Dataflow](https://docs.cloud.google.com/dataflow/docs/overview) instead.
-
-#### Limitations
-
-You can't export and import [locality groups](https://docs.cloud.google.com/spanner/docs/create-manage-locality-groups) to the Avro format.
 
 ### CSV files
 

@@ -79,6 +79,10 @@ To refresh your vector index without downtime, choose one of the following optio
   REINDEX INDEX CONCURRENTLY incidentvectorindex;
   ```
 
+  A rebuild temporarily requires additional storage for the rebuilt index. While a rebuild is in progress, you can't alter or drop that vector index.
+
+  Before swapping in the rebuilt index, Spanner evaluates it against the existing index. If the rebuilt index doesn't show a significant quality improvement, Spanner discards it and the rebuild fails with a `FAILED_PRECONDITION` error. Your existing index continues to serve queries. Because each rebuild re-clusters and backfills the entire index, and retrying on largely unchanged data is likely to produce the same result, don't automatically retry on this error. Instead, rebuild again after you add or update a significant number of vectors.
+
 - **Option 2: Manually reindex with modified options**
 
   If you need to change index options (such as `num_leaves` , `tree_depth` , etc.), complete the following steps:

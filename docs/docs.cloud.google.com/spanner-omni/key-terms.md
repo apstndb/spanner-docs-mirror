@@ -26,7 +26,19 @@ The equivalent of region in Google Cloud terms. The network latency between two 
 
 ### Process
 
-The Spanner server forks and manages multiple processes. For example, TimeServer, spanserver are all processes in Spanner. Individual processes may have monitoring statistics like CPU and memory usage. A process can open ports to communicate with other servers in the deployment.
+The Spanner Omni server forks and manages multiple processes. Individual processes can have monitoring statistics such as CPU and memory usage. A process can open ports to communicate with other servers in the deployment.
+
+Spanner Omni metrics identify the following processes by name:
+
+- `base_services`
+- `server`
+- `time_prober`
+- `worker`
+- `zonal_server`
+- `zonal_zone_services`
+- `zone_services`
+
+For the metrics that each process exports, see [Prometheus metrics reference](https://docs.cloud.google.com/spanner-omni/metrics) .
 
 ### Replica
 

@@ -1626,6 +1626,14 @@ Partitioned transactions don't support commits or rollbacks. Spanner executes an
 
 To reduce lock contention, partitioned DML acquires read locks only on rows that match the `WHERE` clause. Smaller, independent transactions used for each partition also hold locks for less time.
 
+## Optimize latency with the `lastStatement` option
+
+When the last statement in a read-write transaction is a DML statement, you can set the `lastStatement` request option in the [`executeSql`](https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.databases.sessions/executeSql) and [`executeStreamingSql`](https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.databases.sessions/executeStreamingSql) query APIs to mark the end of the transaction. This option reduces latency by deferring certain validation steps, such as unique constraint validation, until [`commit`](https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.databases.sessions/commit) .
+
+After you set this option, Spanner rejects any further reads, queries, or DML statements in the same transaction. This option isn't compatible with mutations.
+
+For a list of supported client libraries and drivers, and for code samples, see [Use the `last_statement` option to reduce DML latency](https://docs.cloud.google.com/spanner/docs/dml-best-practices#use-last-statement) .
+
 ## Old read timestamps and version garbage collection
 
 Spanner performs version garbage collection to collect deleted or overwritten data and reclaim storage. By default, data older than one hour is reclaimed. Spanner can't perform reads at timestamps older than the configured `VERSION_RETENTION_PERIOD` , which defaults to one hour but can be configured to up to one week. When reads become too old during execution, they fail and return the `FAILED_PRECONDITION` error.

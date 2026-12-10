@@ -413,7 +413,7 @@ REINDEX INDEX CONCURRENTLY index_name
 
 #### Description
 
-Performs an in-place reindex of a vector index with the same options to refresh its tree structure. Reindexing occurs in the background and allows read and write operations on the index to continue. You must specify `CONCURRENTLY` .
+Performs an in-place reindex of a vector index with the same options to refresh its tree structure. Reindexing occurs in the background and allows read and write operations on the index to continue. You must specify `CONCURRENTLY` . If the rebuilt index doesn't show a significant quality improvement over the existing index, Spanner discards it and the rebuild fails with a `FAILED_PRECONDITION` error. For more information, see [Rebuild the vector index](https://docs.cloud.google.com/spanner/docs/vector-index-best-practices#rebuild) .
 
 > **Note:** `REINDEX` is supported only for vector indexes.
 
@@ -1149,6 +1149,8 @@ This section has information about `FUNCTION` statements.
 
 A user-defined function (UDF) lets you create a scalar function using a SQL expression or a separate programming language. These functions accept arguments and perform actions, returning the result of those actions as a value.
 
+For detailed information and examples, see [User-defined SQL functions overview](https://docs.cloud.google.com/spanner/docs/user-defined-functions) and [Spanner remote functions](https://docs.cloud.google.com/spanner/docs/cloud-run-remote-function) .
+
 ```
 CREATE [ OR REPLACE ] FUNCTION
   function_name ([ [ arg_name ] arg_type [ { DEFAULT | = } default_expr ] [, ...]])
@@ -1156,9 +1158,9 @@ CREATE [ OR REPLACE ] FUNCTION
   {
     LANGUAGE { SQL | REMOTE }
     | { IMMUTABLE | STABLE | VOLATILE }
-    | { SECURITY INVOKER }
+    | SECURITY INVOKER
     | AS definition
-    | sql_body
+    | RETURN function_body
   } ...
 ```
 
@@ -1182,25 +1184,32 @@ CREATE [ OR REPLACE ] FUNCTION
 
 ***`default_expr`***
 
-- The default value or expression for the function argument.
+- The default value for the function argument, used if the caller doesn't provide a value for it. Must be a literal, optionally with a single cast (for example, `'{}'::bigint[]` ). If an argument has a default value, all arguments that follow it must also have default values.
 
-`[ RETURNS` ***`data_type`*** `]`
+`RETURNS` ***`data_type`***
 
-- The return type of the function. Optional for `SQL` functions. Required for `REMOTE` functions.
+- The return type of the function.
+
+`LANGUAGE { SQL | REMOTE }`
+
+- The language of the function. `REMOTE` indicates that the function calls an endpoint hosted on Cloud Run or Cloud Run functions.
+- Required for `REMOTE` functions. Optional for `SQL` functions.
 
 `{ IMMUTABLE | STABLE | VOLATILE }`
 
-- The determinism of the function.
-- Optional for `SQL` functions.
+- The volatility of the function. Spanner verifies that the function body is consistent with the declared volatility.
+- `IMMUTABLE` : returns the same result for the same arguments. The body can use only immutable expressions and functions, including built-in functions and other UDFs.
+- `STABLE` : returns the same result for the same arguments within a single statement. The body can't use `VOLATILE` functions.
+- `VOLATILE` : can return different results on successive calls with the same arguments.
+- Optional for `SQL` functions. If omitted, defaults to `VOLATILE` . To use a function in a `STORED` generated column or a check constraint, declare it `IMMUTABLE` .
 - `REMOTE` functions must specify `VOLATILE` .
 
-`{ SECURITY INVOKER | SECURITY DEFINER }`
+`SECURITY INVOKER`
 
 - Indicates the authority under which the function is executed.
-- `INVOKER` functions execute using the authority of the user who called the function.
-- `DEFINER` functions execute using the authority of the user who created the function.
-- This clause is optional for `SQL` functions and defaults to `INVOKER` .
-- For `REMOTE` functions this clause must be omitted. `REMOTE` functions always execute using the authority of the Spanner service agent.
+- `INVOKER` functions run using the authority of the principal who called the function.
+- Optional for `SQL` functions. If omitted, defaults to `INVOKER` .
+- For `REMOTE` functions, this clause must be omitted. `REMOTE` functions always run using the authority of the Spanner service agent.
 
 `AS` ***`definition`***
 
@@ -1209,15 +1218,17 @@ CREATE [ OR REPLACE ] FUNCTION
   - `endpoints` - The HTTPS URLs of the Cloud Run or Cloud Run functions endpoints hosting the function. Must be an ARRAY of STRING values. One and only one of `endpoint` or `endpoints` must be set.
   - `max_batching_rows` - The maximum number of rows that can be sent in a single request. Must be an INT64 value.
 
-`sql_body`
+`RETURN` ***`function_body`***
 
-- The body for `SQL` language functions.
+- The SQL expression that defines the body of the function. Required for `SQL` functions.
+- `REMOTE` functions must omit this clause.
 
 #### Spanner differences from open source PostgreSQL
 
-`LANGUAGE` ***`lang_name`***
+`LANGUAGE`
 
-- REMOTE language is supported. See examples in [Spanner remote functions](https://docs.cloud.google.com/spanner/docs/cloud-run-remote-function) .
+- The `REMOTE` language is supported. For examples, see [Spanner remote functions](https://docs.cloud.google.com/spanner/docs/cloud-run-remote-function) .
+- For `SQL` functions, `LANGUAGE SQL` is optional. You must define the body using `RETURN` *`function_body`* ; `AS` isn't supported for `SQL` functions. For examples, see [User-defined SQL functions overview](https://docs.cloud.google.com/spanner/docs/user-defined-functions) .
 
 ### DROP FUNCTION
 

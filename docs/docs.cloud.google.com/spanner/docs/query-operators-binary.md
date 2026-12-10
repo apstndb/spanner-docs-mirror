@@ -17,7 +17,7 @@ A *binary* operator has two relational children. The following operators are bin
 - [Merge join](https://docs.cloud.google.com/spanner/docs/query-operators-binary#merge-join)
 - [Recursive union](https://docs.cloud.google.com/spanner/docs/query-operators-binary#recursive-union)
 
-> **PostgreSQL interface note:** The examples in this topic are intended for GoogleSQL-dialect databases. This feature doesn't support PostgreSQL interface.
+> **PostgreSQL interface note:** The examples in this topic are intended for GoogleSQL-dialect databases.
 
 ## Database schema
 
