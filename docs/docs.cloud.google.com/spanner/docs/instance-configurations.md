@@ -312,15 +312,13 @@ For more information about moving a Spanner instance, see [Move an instance](htt
 
 ## Configure the default leader region
 
-To change the location of your database's default leader region to be closer to connecting clients to reduce application latency, you can change the leader region for any Spanner instance that uses a dual-region or multi-region configuration. For instructions on changing the location of the leader region, see [Change the leader region of a database](https://docs.cloud.google.com/spanner/docs/modifying-leader-region#change-leader-region) . The only regions eligible to become the default leader region for your database are the read-write regions in your [dual-region](https://docs.cloud.google.com/spanner/docs/instance-configurations#available-configurations-dual) or [multi-region](https://docs.cloud.google.com/spanner/docs/instance-configurations#available-configurations-multi-region) configuration.
-
-The leader region is responsible for handling all database writes, therefore if most of your traffic comes from one geographic region, you can move it to that region to reduce latency. Updating the default leader region is a metadata operation that doesn't move data between regions. The new value takes a few minutes to take effect.
+In a Spanner instance that uses a dual-region or multi-region configuration, the leader region handles all database writes. If most of your traffic comes from one geographic region, then you can reduce application latency by setting that region as your database's default leader region. When you change the default leader region, Spanner updates only metadata and doesn't move data between regions. The change takes a few minutes to apply.
 
 The only regions eligible to become the default leader region for your database are the read-write regions in your [dual-region](https://docs.cloud.google.com/spanner/docs/instance-configurations#available-configurations-dual) or [multi-region](https://docs.cloud.google.com/spanner/docs/instance-configurations#available-configurations-multi-region) configuration. For instructions, see [Change the leader region of a database](https://docs.cloud.google.com/spanner/docs/modifying-leader-region#change-leader-region) .
 
 > **Note:** In the event that the default leader region fails or isn't available, Spanner automatically places your database's leader replicas in the second read-write region of your instance configuration, ensuring high availability and no impact to your application.
 
-Changing the default leader region is a metadata operation that uses a long-running operation. If needed, you can [check the progress of the long-running operation](https://docs.cloud.google.com/spanner/docs/manage-and-observe-long-running-operations#check_the_progress_of_a_long-running_schema_update_operation) .
+Spanner changes the default leader region in a long-running operation. If needed, you can [check the progress of the long-running operation](https://docs.cloud.google.com/spanner/docs/manage-and-observe-long-running-operations#check_the_progress_of_a_long-running_schema_update_operation) .
 
 ## Trade-offs: regional versus dual-region versus multi-region configurations
 

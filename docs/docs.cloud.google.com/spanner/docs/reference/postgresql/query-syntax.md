@@ -264,7 +264,13 @@ For more information, see [Use SELECT FOR UPDATE](https://docs.cloud.google.com/
 
 ## Spanner query hint extensions to open source PostgreSQL
 
-Spanner has extensions for [statement hints](https://docs.cloud.google.com/spanner/docs/reference/postgresql/query-syntax#statement-hints) , [table hints](https://docs.cloud.google.com/spanner/docs/reference/postgresql/query-syntax#table-hints) , and [join hints](https://docs.cloud.google.com/spanner/docs/reference/postgresql/query-syntax#join-hints) .
+Spanner has extensions for [statement hints](https://docs.cloud.google.com/spanner/docs/reference/postgresql/query-syntax#statement-hints) , [table hints](https://docs.cloud.google.com/spanner/docs/reference/postgresql/query-syntax#table-hints) , [join hints](https://docs.cloud.google.com/spanner/docs/reference/postgresql/query-syntax#join-hints) , and [function hints](https://docs.cloud.google.com/spanner/docs/reference/postgresql/query-syntax#function-hints) .
+
+For more information about hints, see the following:
+
+- [Hints in PostgreSQL](https://docs.cloud.google.com/spanner/docs/reference/postgresql/lexical#hints) : hint syntax rules and examples.
+- [`DELETE` statement](https://docs.cloud.google.com/spanner/docs/reference/postgresql/dml-syntax#delete-statement) and [`UPDATE` statement](https://docs.cloud.google.com/spanner/docs/reference/postgresql/dml-syntax#update-statement) : statement and table hint placement in data manipulation language (DML) statements.
+- [Hints in GoogleSQL](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#hints) : hints in the GoogleSQL dialect.
 
 ### Statement hints
 

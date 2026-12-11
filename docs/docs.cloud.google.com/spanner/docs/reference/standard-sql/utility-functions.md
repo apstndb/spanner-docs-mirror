@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/spanner/docs/reference/standard-sql/utility-functions
 uri: https://docs.cloud.google.com/spanner/docs/reference/standard-sql/utility-functions
 title: Utility functions in GoogleSQL
-description: A managed, mission-critical, globally consistent and scalable relational database service.
+description: See the Utility functions reference for GoogleSQL in Spanner.
 data_source: docs.cloud.google.com
 ---
 

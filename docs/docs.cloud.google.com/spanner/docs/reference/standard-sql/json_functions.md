@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/spanner/docs/reference/standard-sql/json_functions
 uri: https://docs.cloud.google.com/spanner/docs/reference/standard-sql/json_functions
 title: JSON functions in GoogleSQL
-description: A managed, mission-critical, globally consistent and scalable relational database service.
+description: See the JSON functions reference for GoogleSQL in Spanner.
 data_source: docs.cloud.google.com
 ---
 

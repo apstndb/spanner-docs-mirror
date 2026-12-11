@@ -882,7 +882,7 @@ puts "Created database [#{database.name}] with default leader: #{database.defaul
 
 ## View the leader region
 
-#### View the leader region of a database with the Google Cloud console and gcloud
+#### View the leader region of a database with the Google Cloud console and gcloud CLI
 
 ### Console
 

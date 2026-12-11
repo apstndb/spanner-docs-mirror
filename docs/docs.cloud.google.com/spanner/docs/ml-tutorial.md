@@ -18,7 +18,7 @@ Before you can generate predictions from a Spanner instance, you must prepare yo
 
 When you execute the first `MODEL` DDL statement in a GoogleSQL database, Spanner automatically creates the [service agent](https://docs.cloud.google.com/iam/docs/service-agents) account ( `service- `` PROJECT_NUMBER `` @gcp-sa-spanner.iam.gserviceaccount.com` ) and grants it the [`roles/spanner.serviceAgent`](https://docs.cloud.google.com/iam/docs/roles-permissions/spanner#spanner.serviceAgent) role, which includes the necessary prediction permissions ( `aiplatform.endpoints.predict` ). If both the Spanner database and the Gemini Enterprise Agent Platform endpoint are in the same project, no additional permission setup is required.
 
-> **Note:** Newly created service agents and IAM permissions might take 1 to 2 minutes to propagate. If `ML.PREDICT` returns a `PERMISSION_DENIED` error that mentions `aiplatform.endpoints.predict` immediately after you register a model, wait 1 to 2 minutes, and then run the query again.
+> **Note:** Newly created service agents and Identity and Access Management (IAM) permissions might take 1 to 2 minutes to propagate. If `ML.PREDICT` returns a `PERMISSION_DENIED` error that mentions `aiplatform.endpoints.predict` immediately after you register a model, wait 1 to 2 minutes, and then run the query again.
 
 If you use PostgreSQL (which doesn't use `CREATE MODEL` ) or the service agent doesn't exist for your project, [create it](https://docs.cloud.google.com/sdk/gcloud/reference/beta/services/identity/create) by running the following command:
 

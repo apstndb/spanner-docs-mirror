@@ -34,7 +34,7 @@ A read-write transaction consists of zero or more reads or query statements foll
 
 Using the default serializable isolation level with [pessimistic concurrency](https://docs.cloud.google.com/spanner/docs/concurrency-control#pessimistic_concurrency_control) , read-write transactions atomically read, modify, and write data. This type of transaction is [externally consistent](https://docs.cloud.google.com/spanner/docs/true-time-external-consistency) .
 
-When you use read-write transactions, we recommend that you minimize the time that a transaction is active. Shorter transaction durations result in locks being held for less time, which increases the probability of a successful commit and reduces contention. This is because long-held locks can lead to deadlocks and transaction aborts. Spanner attempts to keep read locks active as long as the transaction continues to perform reads and the transaction has not terminated through commit or roll back. If the client remains inactive for long periods of time, Spanner might release the transaction's locks and abort the transaction.
+When you use read-write transactions, we recommend that you minimize the time that a transaction is active. Shorter transaction durations result in locks being held for less time, which increases the probability of a successful commit and reduces contention. This is because long-held locks can lead to deadlocks and transaction aborts. Spanner attempts to keep read locks active as long as the transaction continues to perform reads and the transaction hasn't ended through commit or rollback. If the client remains inactive for 10 seconds or more, then Spanner might release the transaction's locks and abort the transaction. For more information, see [Idle transactions](https://docs.cloud.google.com/spanner/docs/transactions#idle_transactions) .
 
 To perform a write operation that depends on one or more read operations, use a read-write transaction:
 
@@ -784,6 +784,8 @@ Notes about locks:
 
 - **External resource exclusive access:** Spanner's internal locks are designed for data consistency within the Spanner database itself. Don't use them to guarantee exclusive access to resources outside of Spanner. Spanner can abort transactions for various reasons, including internal system optimizations like data movement across compute resources. If a transaction is retried (either explicitly by your application code or implicitly by client libraries like the Spanner JDBC driver), locks are only guaranteed to have been held during the successful commit attempt.
 
+- **Idle transactions:** Spanner can abort an idle read-write transaction after 10 seconds to prevent it from holding shared or exclusive locks indefinitely. For more information, see [Idle transactions](https://docs.cloud.google.com/spanner/docs/transactions#idle_transactions) .
+
 - **Lock statistics:** to diagnose and investigate lock conflicts within your database, use the [Lock statistics](https://docs.cloud.google.com/spanner/docs/introspection/lock-statistics) introspection tool.
 
 #### Deadlock detection
@@ -801,6 +803,14 @@ Spanner can execute transactions on data that spans multiple servers, though thi
 What types of transactions might be distributed? Spanner can distribute responsibility for database rows across many servers. Typically, a row and its corresponding interleaved table rows are served by the same server, as are two rows in the same table with nearby keys. Spanner can perform transactions across rows on different servers. However, as a general rule, transactions affecting many co-located rows are faster and cheaper than those affecting many rows scattered throughout the database or a large table.
 
 The most efficient transactions in Spanner include only the reads and writes that should be applied atomically. Transactions are fastest when all reads and writes access data in the same part of the key space.
+
+### Idle transactions
+
+The idle transaction timeout applies only to read-write transactions, because read-only transactions don't acquire locks.
+
+Spanner considers a read-write transaction idle if it has no outstanding reads, SQL queries, or DML statements and hasn't started any in the last 10 seconds. Spanner can abort an idle read-write transaction so that it doesn't hold shared or exclusive locks indefinitely. If Spanner aborts an idle transaction, then any subsequent read, query, DML statement, or commit in the transaction fails and returns an `ABORTED` error.
+
+To prevent a read-write transaction from becoming idle, periodically run a small query, such as `SELECT 1` , within the transaction.
 
 ## Read-only transactions
 
@@ -1649,10 +1659,6 @@ All queries on change stream TVFs must be executed using the `sessions.executeSt
 Additionally, if [`TransactionOptions.read_only.return_read_timestamp`](https://docs.cloud.google.com/spanner/docs/reference/rest/v1/TransactionOptions#ReadOnly.FIELDS.return_read_timestamp) is set to `true` , the [`Transaction`](https://docs.cloud.google.com/spanner/docs/reference/rest/v1/Transaction) message describing the transaction returns a special value of `2^63 - 2` instead of a valid read timestamp. You should discard this special value and not use it for any subsequent queries.
 
 For more information, see [Change streams query workflow](https://docs.cloud.google.com/spanner/docs/change-streams/details#query) .
-
-## Idle Transactions
-
-A transaction is considered idle if it has no outstanding reads or SQL queries and hasn't started one in the last 10 seconds. Spanner can abort idle transactions to prevent them from holding locks indefinitely. If an idle transaction is aborted, the commit fails and returns an `ABORTED` error. Periodically executing a small query, such as `SELECT 1` , within the transaction can prevent it from becoming idle.
 
 ## What's next
 

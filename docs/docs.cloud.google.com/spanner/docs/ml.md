@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/spanner/docs/ml
 uri: https://docs.cloud.google.com/spanner/docs/ml
 title: Spanner Agent Platform integration overview
-description: Use Spanner ML to run predictions directly from SQL queries, integrating with Gemini Enterprise Agent Platform.
+description: Use Spanner ML to run predictions directly from SQL queries, integrating with Agent Platform.
 data_source: docs.cloud.google.com
 ---
 

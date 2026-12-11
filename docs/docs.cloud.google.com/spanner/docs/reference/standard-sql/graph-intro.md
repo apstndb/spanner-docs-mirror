@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-intro
 uri: https://docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-intro
 title: GQL overview
-description: A managed, mission-critical, globally consistent and scalable relational database service.
+description: Learn the high-level structure of Graph Query Language (GQL) in Spanner, including statements, clauses, and working tables.
 data_source: docs.cloud.google.com
 ---
 

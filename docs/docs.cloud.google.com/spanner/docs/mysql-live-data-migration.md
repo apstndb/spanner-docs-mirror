@@ -33,7 +33,7 @@ You need to configure the network infrastructure required for data to flow betwe
 
 To plan for the live data migration, you might need your organization's network administrator to perform the following tasks:
 
-- Use the default VPC or create a new VPC in your project with the following requirements:
+- Use the default Virtual Private Cloud (VPC) or create a new VPC in your project with the following requirements:
   - The source MySQL instance must be available on this VPC. You might need to create an egress firewall rule on this VPC, and an ingress firewall rule on the VPC where the source MySQL instance is located.
   - Datastream, Dataflow, Cloud Storage buckets, and the target Spanner database must be available on this VPC.
   - You must create an allowlist on your source MySQL instance to allow connections from the VPC.
@@ -56,7 +56,7 @@ The live migration template performs the CDC migration in two phases:
 - Set up CDC migration to a Cloud Storage bucket using Datastream. You can use a Terraform variable to prevent the template from creating the Dataflow jobs.
 - Migrate the CDC to Spanner from the Cloud Storage bucket using Dataflow. You must perform this phase only after the backfill migration Terraform template is finished with the backfill migration.
 
-The backfill migration terraform template performs the backfill migration from your source MySQL instance to Spanner.
+The backfill migration Terraform template performs the backfill migration from your source MySQL instance to Spanner.
 
 ## Before you begin
 
@@ -394,7 +394,7 @@ To replay corrected DLQ records into Spanner, launch a new Dataflow job using on
 - **`retryDLQ` mode** : Run this mode as a batch job alongside your active streaming pipeline to process error files in the `severe/` directory without halting live CDC replication.
 - **`retryAllDLQ` mode** : If your regular streaming pipeline is stopped, use this mode to process both the `retry/` and `severe/` directories. Don't run `retryAllDLQ` concurrently with an active pipeline, as it will cause file contention and processing conflicts.
 
-To launch a DLQ retry job using the gcloud CLI CLI, run the following command:
+To launch a DLQ retry job using the Google Cloud CLI, run the following command:
 
 ```
 gcloud dataflow flex-template run RETRY_JOB_NAME \

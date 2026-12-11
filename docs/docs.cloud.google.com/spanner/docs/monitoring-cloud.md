@@ -8,19 +8,19 @@ data_source: docs.cloud.google.com
 
 This document describes how to use the Cloud Monitoring console to monitor your Spanner instances.
 
-The Cloud Monitoring console provides several monitoring tools for Spanner:
+The Monitoring console provides several monitoring tools for Spanner:
 
 - A *curated dashboard* , which shows pre-made charts for your Spanner resources
 - *Custom charts* , including [ad-hoc charts in the Metrics Explorer](https://docs.cloud.google.com/monitoring/charts/metrics-explorer) as well as [charts in custom dashboards](https://docs.cloud.google.com/monitoring/charts)
 - *Alerts* , which notify you if a metric exceeds a threshold that you specify
 
-If you prefer to monitor Spanner programmatically, use the [Cloud Client Libraries for Cloud Monitoring](https://docs.cloud.google.com/monitoring/docs/reference/libraries) to retrieve metrics.
+If you prefer to monitor Spanner programmatically, use the [Cloud Client Libraries for Monitoring](https://docs.cloud.google.com/monitoring/docs/reference/libraries) to retrieve metrics.
 
 > **Note:** You can also monitor your instances by [viewing charts in the Google Cloud console](https://docs.cloud.google.com/spanner/docs/monitoring-console) . Use the Google Cloud console to get a quick view of the most important metrics for your instance.
 
-## Use the Cloud Monitoring curated dashboard
+## Use the Monitoring curated dashboard
 
-Cloud Monitoring provides you with a curated dashboard that summarizes key information about your Spanner instances, including:
+Monitoring provides you with a curated dashboard that summarizes key information about your Spanner instances, including:
 
 - *Incidents* : User-created monitoring alerts that are open, active, or resolved
 - *Events* : A list of Spanner [audit logs](https://docs.cloud.google.com/spanner/docs/logs) (if enabled and available)
@@ -45,13 +45,13 @@ From the instance dashboard page, you can also see charts for a specific databas
 
 2.  In the **Select a breakdown** drop-down list, select the database that you want to examine.
 
-    The Cloud Monitoring console displays charts for the database.
+    The Monitoring console displays charts for the database.
 
 ## Create custom charts for Spanner metrics
 
-You can use Cloud Monitoring to create custom charts for Spanner metrics. You can use the Metrics Explorer to create temporary, ad-hoc charts, or you can create charts that appear on custom dashboards.
+You can use Monitoring to create custom charts for Spanner metrics. You can use the Metrics Explorer to create temporary, ad-hoc charts, or you can create charts that appear on custom dashboards.
 
-In particular, Cloud Monitoring lets you create a custom chart that shows whether two or more metrics are correlated with each other. For example, you can check for a correlation between [CPU utilization](https://docs.cloud.google.com/spanner/docs/cpu-utilization) and [latency](https://docs.cloud.google.com/spanner/docs/latency-guide) in a Spanner instance, which might indicate that your instance needs more [compute capacity](https://docs.cloud.google.com/spanner/docs/compute-capacity) or that some of your queries are causing high CPU utilization.
+In particular, Monitoring lets you create a custom chart that shows whether two or more metrics are correlated with each other. For example, you can check for a correlation between [CPU utilization](https://docs.cloud.google.com/spanner/docs/cpu-utilization) and [latency](https://docs.cloud.google.com/spanner/docs/latency-guide) in a Spanner instance, which might indicate that your instance needs more [compute capacity](https://docs.cloud.google.com/spanner/docs/compute-capacity) or that some of your queries are causing high CPU utilization.
 
 To get started with this example, follow these steps:
 
@@ -89,7 +89,7 @@ To add CPU utilization metrics to the chart, follow these steps:
 
 You now have a chart that shows the CPU utilization and latency metrics for a Spanner instance. If both metrics are higher than expected at the same time, you can [take additional steps to correct the issue](https://docs.cloud.google.com/spanner/docs/latency-metrics) .
 
-For more information about creating custom charts, see the [Cloud Monitoring documentation](https://docs.cloud.google.com/monitoring/charts) .
+For more information about creating custom charts, see the [Monitoring documentation](https://docs.cloud.google.com/monitoring/charts) .
 
 ## Create alerts for Spanner metrics
 
@@ -339,4 +339,4 @@ You can also use [Spanner trace collection](https://docs.cloud.google.com/spanne
 
 - Understand the [CPU utilization](https://docs.cloud.google.com/spanner/docs/cpu-utilization) and [latency](https://docs.cloud.google.com/spanner/docs/latency-guide) metrics for Spanner.
 - [Use the Google Cloud console](https://docs.cloud.google.com/spanner/docs/monitoring-console) to get a quick view of the most important metrics for your instance.
-- Learn more about [Cloud Monitoring](https://docs.cloud.google.com/monitoring/docs) .
+- Learn more about [Monitoring](https://docs.cloud.google.com/monitoring/docs) .

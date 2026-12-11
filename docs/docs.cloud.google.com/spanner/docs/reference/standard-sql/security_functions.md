@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/spanner/docs/reference/standard-sql/security_functions
 uri: https://docs.cloud.google.com/spanner/docs/reference/standard-sql/security_functions
 title: Security functions in GoogleSQL
-description: A managed, mission-critical, globally consistent and scalable relational database service.
+description: See the Security functions reference for GoogleSQL in Spanner.
 data_source: docs.cloud.google.com
 ---
 

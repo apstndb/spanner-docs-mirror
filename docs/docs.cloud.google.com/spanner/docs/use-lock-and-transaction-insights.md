@@ -38,9 +38,9 @@ For more information about these tables and data retention, see [Lock statistics
 
 ## Required roles
 
-You need different IAM roles and permissions depending on whether you are an IAM user or a fine-grained access control user.
+You need different Identity and Access Management (IAM) roles and permissions depending on whether you are an IAM user or a fine-grained access control user.
 
-### Identity and Access Management (IAM) user
+### IAM user
 
 To get the permissions that you need to view the Lock and Transaction insights page, ask your administrator to grant you the following IAM roles on the instance:
 

@@ -137,24 +137,25 @@ After the pods are running, you can connect to your deployment and interact with
     To create and interact with a GoogleSQL database, run the following:
 
     ```
-    spanner databases create DATABASE_NAME --deployment-endpoint DEPLOYMENT_ENDPOINT
-    spanner sql --database=DATABASE_NAME --deployment-endpoint DEPLOYMENT_ENDPOINT
+    spanner databases create DATABASE_NAME \
+      --deployment-endpoint=DEPLOYMENT_ENDPOINT
+    spanner sql --database=DATABASE_NAME \
+      --deployment-endpoint=DEPLOYMENT_ENDPOINT
     ```
 
     ### PostgreSQL
 
     To create and interact with a PostgreSQL database, run the following:
 
-    ````
-     spanner databases create POSTGRESQL_DATABASE_NAME --database_dialect POSTGRESQL --deployment-endpoint DEPLOYMENT_ENDPOINT
-     spanner sql --database=POSTGRESQL_DATABASE_NAME --deployment-endpoint DEPLOYMENT_ENDPOINT
-     ```
+    ```
+    spanner databases create POSTGRESQL_DATABASE_NAME \
+      --database-dialect=POSTGRESQL \
+      --deployment-endpoint=DEPLOYMENT_ENDPOINT
+    spanner sql --database=POSTGRESQL_DATABASE_NAME \
+      --deployment-endpoint=DEPLOYMENT_ENDPOINT
+    ```
 
-    You can also interact with a PostgreSQL database by following
-    the instructions in [Connect using PGAdapter](/spanner-omni/pgadapter)
-    to configure PGAdapter and use PostgreSQL tools, such as
-    `psql`, with your PostgreSQL-dialect databases.
-    ````
+    You can also interact with a PostgreSQL database by following the instructions in [Connect using PGAdapter](https://docs.cloud.google.com/spanner-omni/pgadapter) to configure PGAdapter and use PostgreSQL tools, such as `psql` , with your PostgreSQL-dialect databases.
 
 ## Observe the deployment (Optional)
 

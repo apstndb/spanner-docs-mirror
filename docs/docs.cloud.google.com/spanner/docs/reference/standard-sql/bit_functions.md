@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/spanner/docs/reference/standard-sql/bit_functions
 uri: https://docs.cloud.google.com/spanner/docs/reference/standard-sql/bit_functions
 title: Bit functions in GoogleSQL
-description: A managed, mission-critical, globally consistent and scalable relational database service.
+description: See the Bit functions reference for GoogleSQL in Spanner.
 data_source: docs.cloud.google.com
 ---
 

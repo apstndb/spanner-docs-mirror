@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax
 uri: https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax
 title: Query syntax in GoogleSQL
-description: A managed, mission-critical, globally consistent and scalable relational database service.
+description: Learn GoogleSQL query syntax in Spanner, including SELECT, FROM, joins, WHERE, GROUP BY, ORDER BY, set operators, and WITH clauses.
 data_source: docs.cloud.google.com
 ---
 

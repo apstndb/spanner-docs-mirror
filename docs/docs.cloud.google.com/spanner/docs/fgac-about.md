@@ -2,27 +2,38 @@
 name: documents/docs.cloud.google.com/spanner/docs/fgac-about
 uri: https://docs.cloud.google.com/spanner/docs/fgac-about
 title: Fine-grained access control overview
-description: Use fine-grained access control in Spanner to define table and column-level permissions using roles.
+description: Learn how fine-grained access control in Spanner combines IAM with database roles and privileges to control access to tables, columns, and other objects.
 data_source: docs.cloud.google.com
 ---
 
-Spanner fine-grained access control combines the benefits of [Identity and Access Management (IAM)](https://docs.cloud.google.com/iam/docs) with SQL role-based access control. With fine-grained access control, you define database roles, grant privileges to the roles, and create IAM policies to grant permissions on database roles to IAM principals. This page describes how to use fine-grained access control with Spanner for GoogleSQL-dialect databases and PostgreSQL-dialect databases.
+Spanner fine-grained access control combines [Identity and Access Management (IAM)](https://docs.cloud.google.com/iam/docs) with SQL role-based access control to manage access to individual database objects. You can control access to tables, columns, views, change streams, sequences, models (GoogleSQL only), queues, and schemas. This document explains how fine-grained access control works for GoogleSQL-dialect databases and PostgreSQL-dialect databases.
 
-As an administrator, you must enable fine-grained access control for individual IAM principals. Principals for whom fine-grained access control is enabled ("fine-grained access control users") must specify a database role to access database objects, unless they also have database-level IAM roles. For details, see [Access a database with fine-grained access control](https://docs.cloud.google.com/spanner/docs/access-with-fgac) .
+Fine-grained access control works alongside existing database-level IAM access control. Use [IAM roles](https://docs.cloud.google.com/spanner/docs/iam) to control access to an entire database, and use fine-grained access control to control access to individual database objects. To set up fine-grained access control, see [Configure fine-grained access control](https://docs.cloud.google.com/spanner/docs/configure-fgac) .
 
-Resource access for users who are are not fine-grained access control users is governed by IAM database-level roles. Fine-grained access control is fully compatible and can co-exist with existing IAM database-level access control. You can use it to access individual database objects. To control access to the entire database, use [IAM roles](https://docs.cloud.google.com/spanner/docs/iam) .
+## Use cases
 
-> **Note:** Spanner relies on IAM for identity management rather than managing user credentials within the database.
+The following are sample use cases for fine-grained access control:
 
-With fine-grained access control, you can control access to tables, columns, views, change streams, sequences, models (GoogleSQL only), queues, and schemas.
+- An HR information system that has roles for sales compensation analyst, sales management, and HR analyst, each with different access levels on the data. For example, compensation analysts and sales management shouldn't see employees' national ID numbers.
+- A ride-sharing application with different service accounts and privileges for riders and drivers.
+- A ledger that permits `SELECT` and `INSERT` operations but not `UPDATE` and `DELETE` operations.
+
+## How fine-grained access control works
+
+Spanner doesn't manage user credentials in the database. Instead, it relies on IAM for identity. With fine-grained access control, you define database roles, grant privileges to those roles, and grant IAM principals access to the roles:
+
+1.  An administrator creates database roles and grants privileges on database objects to those roles by using DDL statements.
+2.  The administrator enables fine-grained access control for an IAM principal by granting the [Cloud Spanner Fine-grained Access User role](https://docs.cloud.google.com/iam/docs/roles-permissions/spanner#spanner.fineGrainedAccessUser) ( `roles/spanner.fineGrainedAccessUser` ). Principals for whom fine-grained access control is enabled are called *fine-grained access control users* . Enabling fine-grained access control automatically grants the principal access to the `public` system role, which has no privileges by default.
+3.  The administrator grants the principal access to one or more database roles by granting the [Cloud Spanner Database Role User role](https://docs.cloud.google.com/iam/docs/roles-permissions/spanner#spanner.databaseRoleUser) ( `roles/spanner.databaseRoleUser` ). To limit the principal to specific database roles, the administrator adds an IAM condition that names those roles. Without a condition, the principal can use every database role.
+4.  When a fine-grained access control user submits a query, DML statement, or row operation, the client can specify a database role. If the client specifies a role, Spanner checks only that role's privileges and doesn't fall back to database-level IAM roles. If the client doesn't specify a role, Spanner checks database-level IAM roles. For details, see [Access a database with fine-grained access control](https://docs.cloud.google.com/spanner/docs/access-with-fgac) .
 
 To manage fine-grained access control, you use the following DDL statements:
 
-- `CREATE ROLE` and `DROP ROLE` statements for creating and dropping database roles. Database roles are collections of privileges. You can create up to 100 roles for a database.
+- `CREATE ROLE` and `DROP ROLE` statements to create and drop database roles. Database roles are collections of privileges. For the maximum number of roles per database, see [Database limits](https://docs.cloud.google.com/spanner/quotas#roles-per-database) .
 
-- `GRANT` and `REVOKE` statements to grant and revoke privileges to and from database roles. Privileges include `SELECT` , `INSERT` , `UPDATE` , `DELETE` , `EXECUTE` , and `USAGE` . Most privilege names correspond to the like-named SQL statements. For example, a role with the `INSERT` privilege can execute the `INSERT` SQL statement on the tables that are specified in the `GRANT` statement.
+- `GRANT` and `REVOKE` statements to grant and revoke privileges to and from database roles. Privileges include `SELECT` , `INSERT` , `UPDATE` , `DELETE` , `EXECUTE` , and `USAGE` . Most privilege names correspond to the like-named SQL statements. For example, a role with the `INSERT` privilege can run the `INSERT` statement on the tables that are specified in the `GRANT` statement.
 
-  The following DDL statements grant `SELECT` on table `employees` to the `hr_rep` database role.
+  The following statements create the `hr_rep` role and grant it `SELECT` on the `employees` table:
 
   ### GoogleSQL
 
@@ -38,65 +49,39 @@ To manage fine-grained access control, you use the following DDL statements:
   GRANT SELECT ON TABLE employees TO hr_rep;
   ```
 
-  For more information on privileges, see [Fine-grained access control privileges reference](https://docs.cloud.google.com/spanner/docs/fgac-privileges) .
+  For more information about privileges, see [Fine-grained access control privileges](https://docs.cloud.google.com/spanner/docs/fgac-privileges) .
 
-- `GRANT` statements for granting roles to other roles to create hierarchies of roles, with privilege inheritance.
+- `GRANT` statements to grant roles to other roles and create hierarchies of roles with privilege inheritance.
 
-## Use cases
+## Spanner database objects and their privileges
 
-The following are sample use cases for fine-grained access control:
-
-- An HR information system that has roles for sales compensation analyst, sales management, and HR analyst, each with different access levels on the data. For example, compensation analysts and sales management shouldn't see social security numbers.
-- A ride-sharing application with different service accounts and privileges for riders and drivers.
-- A ledger that permits `SELECT` and `INSERT` operations but not `UPDATE` and `DELETE` operations.
-
-## Spanner resources and their privileges
-
-The following is a list of Spanner resources and the [fine-grained access control privileges](https://docs.cloud.google.com/spanner/docs/fgac-privileges) that you can grant for them.
+The following list describes the Spanner database objects and the [fine-grained access control privileges](https://docs.cloud.google.com/spanner/docs/fgac-privileges) that you can grant on them:
 
 Schemas  
-You can grant the `USAGE` privilege on schemas to specific database roles. For a non-default schema, database roles must have the `USAGE` privilege to access the database objects. The privilege check looks like the following:
+You can grant the `USAGE` privilege on schemas to specific database roles. To access an object in a non-default schema, a role needs `USAGE` on the schema and the required privilege on the object.
 
-Do you have `USAGE` on the schema?
-
-No: Reject access.
-
-Yes: Do you also have the appropriate rights on the table?
-
-No: Reject access.
-
-Yes: You can access the table.
-
-> **Note:** You can use `ALL` to bulk grant privileges on all objects that use the same type in the schema. If you later add objects, you must grant privileges to the new objects as you add them.
+To grant a privilege on all existing objects of one type in a schema, use a bulk-grant clause such as `ALL TABLES IN SCHEMA` . For views in GoogleSQL-dialect databases, use the `ALL VIEWS IN SCHEMA` clause. In PostgreSQL-dialect databases, the `ALL TABLES IN SCHEMA` clause covers both tables and views. Objects that you create later need their own grants.
 
 Tables  
 You can grant the `SELECT` , `INSERT` , `UPDATE` , and `DELETE` privileges on tables to database roles. For interleaved tables, privileges granted on the parent table don't propagate to child tables. However, if a child table specifies `ON DELETE CASCADE` , deleting a parent row deletes the corresponding child rows without requiring `DELETE` on the child table. For more information, see [`DELETE` privilege](https://docs.cloud.google.com/spanner/docs/fgac-privileges#delete) .
 
 Columns  
-You can grant `SELECT` , `INSERT` , and `UPDATE` on a subset of columns in a table. The privilege is then valid only for those columns. `DELETE` is not permitted at the column level.
+You can grant `SELECT` , `INSERT` , and `UPDATE` on a subset of columns in a table. The privilege is then valid only for those columns. `DELETE` isn't permitted at the column level.
 
 Views  
-You can grant `SELECT` privilege on a view. Only `SELECT` is supported for views. Spanner supports both invoker's rights views and definer's rights views. If you create a view with invoker's rights, to query the view, the database role or user needs the `SELECT` privilege on the view, and also the `SELECT` privilege on the underlying objects referenced in the view. If you create a view with definer's rights, to query the view, the database role or user only needs the `SELECT` privilege on the view. For more information, see [Views overview](https://docs.cloud.google.com/spanner/docs/views) .
+Views support only the `SELECT` privilege. For invoker's rights views, the database role that queries the view also needs `SELECT` on the underlying objects. For definer's rights views, that role needs `SELECT` only on the view. For more information, see [Views overview](https://docs.cloud.google.com/spanner/docs/views) and [Fine-grained access control privileges](https://docs.cloud.google.com/spanner/docs/fgac-privileges) .
 
 Change streams  
-You can grant `SELECT` on change streams. You must also grant `EXECUTE` on the read function associated with a change stream. For information, see [Fine-grained access control for change streams](https://docs.cloud.google.com/spanner/docs/fgac-change-streams) .
+You can grant `SELECT` on change streams. You must also grant `EXECUTE` on the read function associated with a change stream. For more information, see [Fine-grained access control for change streams](https://docs.cloud.google.com/spanner/docs/fgac-change-streams) .
 
 Sequences  
-You can grant `SELECT` and `UPDATE` on sequences. For information, see [Fine-grained access control for sequences](https://docs.cloud.google.com/spanner/docs/fgac-sequences) .
+You can grant `SELECT` and `UPDATE` on sequences. For more information, see [Fine-grained access control for sequences](https://docs.cloud.google.com/spanner/docs/fgac-sequences) .
 
 Models  
-You can grant `EXECUTE` on models. For information, see [Fine-grained access control for models](https://docs.cloud.google.com/spanner/docs/fgac-models) .
+You can grant `EXECUTE` on models (GoogleSQL only). For more information, see [Fine-grained access control for models](https://docs.cloud.google.com/spanner/docs/fgac-models) .
 
 Queues  
-You can grant `INSERT` , `SELECT` , and `DELETE` on queues. To let a role receive messages or extend message leases, grant `EXECUTE` on the queue's receive and lease-renewal table-valued functions. Those functions don't require `SELECT` on the queue. For information, see [Fine-grained access control for queues](https://docs.cloud.google.com/spanner/docs/fgac-queues) .
-
-## Fine-grained access control system roles
-
-Fine-grained access control has predefined *system roles* for each database. Like user-defined database roles, system roles can control access to Spanner resources.
-
-For example, a fine-grained access control user needs to be granted the `spanner_sys_reader` system role to access Key Visualizer, and needs the `spanner_info_reader` system role to be able to see unfiltered results when querying the `INFORMATION_SCHEMA` tables.
-
-For more information, see [Fine-grained access control system roles](https://docs.cloud.google.com/spanner/docs/fgac-system-roles) .
+You can grant `INSERT` , `SELECT` , and `DELETE` on queues. To let a role receive messages or extend message leases, grant `EXECUTE` on the queue's receive and lease-renewal table-valued functions. Those functions don't require `SELECT` on the queue. For more information, see [Fine-grained access control for queues](https://docs.cloud.google.com/spanner/docs/fgac-queues) .
 
 ## Database role hierarchies and inheritance
 
@@ -118,45 +103,38 @@ GRANT SELECT ON TABLE employees TO pii_access;
 GRANT pii_access TO hr_manager, hr_director;
 ```
 
-`hr_manager` and `hr_director` are members of role `pii_access` , and inherit the `SELECT` privilege on table `employees` .
+The `hr_manager` and `hr_director` roles are members of the `pii_access` role and inherit the `SELECT` privilege on the `employees` table.
 
-![Privilege inheritance](https://docs.cloud.google.com/static/spanner/docs/images/role_hierarchy.png)
+![The hr_manager and hr_director roles are members of the pii_access role and inherit the SELECT privilege on the employees table.](https://docs.cloud.google.com/static/spanner/docs/images/role_hierarchy.png)
 
-`hr_manager` and `hr_director` can also have members, and those members would inherit the `SELECT` privilege on `employees` .
+The `hr_manager` and `hr_director` roles can also have members, and those members inherit the `SELECT` privilege on `employees` .
 
-There are no limits on the depth of role hierarchies, but query performance might degrade with deep and wide role hierarchy structures.
+There are no limits on the depth of role hierarchies, but deep and wide hierarchies can degrade query performance. We recommend keeping role hierarchies as shallow and narrow as practical.
+
+## Fine-grained access control system roles
+
+Fine-grained access control provides three predefined *system roles* for each database to control access to Spanner database objects and metadata:
+
+- `public` : Has no privileges initially. Every fine-grained access control user can use `public` , and all database roles inherit privileges that you grant to it.
+- `spanner_info_reader` : Has the `SELECT` privilege on `INFORMATION_SCHEMA` views (GoogleSQL-dialect databases) and `information_schema` views (PostgreSQL-dialect databases). Without this role, some of these views show only the objects that the current database role has privileges on.
+- `spanner_sys_reader` : Has the `SELECT` privilege on `SPANNER_SYS` tables, which features such as Key Visualizer require.
+
+For more information, see [Fine-grained access control system roles](https://docs.cloud.google.com/spanner/docs/fgac-system-roles) .
 
 ## Backup and restore
 
-Spanner [backups](https://docs.cloud.google.com/spanner/docs/backup) include database role definitions. When a database is restored from backup, database roles are re-created with their granted privileges. However, IAM policies are not a part of database backups, so you must re-grant access to database roles to principals in the restored database.
-
-## Overview of setting up fine-grained access control
-
-The following are the high-level steps that you take to begin securing data with fine-grained access control. For details, see [Configure fine-grained access control](https://docs.cloud.google.com/spanner/docs/configure-fgac) .
-
-You must be granted the `roles/spanner.admin` or `roles/spanner.databaseAdmin` IAM roles to perform these tasks.
-
-1.  Create database roles and grant privileges to the roles.
-2.  Optional: Create role hierarchies with inheritance by granting roles to other roles.
-3.  Perform these steps for each principal who is to be a fine-grained access control user:
-    1.  Enable fine-grained access control for the principal. The principal is then automatically granted the `public` database role, which has no privileges by default. This is a one-time operation for each principal.
-    2.  Grant IAM permissions on one or more database roles to the principal.
-    3.  After the principal is granted all required database roles, if the principal has database-level IAM roles, consider revoking the database-level roles so that the principal's access control is managed by only one method.
+Spanner [backups](https://docs.cloud.google.com/spanner/docs/backup) include database role definitions. When a database is restored from backup, database roles are recreated with their granted privileges. However, IAM allow policies aren't part of database backups. After the restore, grant principals access to database roles again by adding role bindings to the IAM allow policy on the restored database.
 
 ## Limitations
+
+Fine-grained access control has the following limitations:
 
 - Export operations don't export database roles and privileges, and import operations can't import them. You must manually set up roles and privileges after your import is complete.
 - A table's **Data** page in the Google Cloud console isn't available to fine-grained access control users.
 
 ## What's next
 
-- [Access a database with fine-grained access control](https://docs.cloud.google.com/spanner/docs/access-with-fgac)
-- [Fine-grained access control for change streams](https://docs.cloud.google.com/spanner/docs/fgac-change-streams)
 - [Configure fine-grained access control](https://docs.cloud.google.com/spanner/docs/configure-fgac)
-- [Fine-grained access control privileges reference](https://docs.cloud.google.com/spanner/docs/fgac-privileges)
+- [Access a database with fine-grained access control](https://docs.cloud.google.com/spanner/docs/access-with-fgac)
+- [Fine-grained access control privileges](https://docs.cloud.google.com/spanner/docs/fgac-privileges)
 - [Fine-grained access control system roles](https://docs.cloud.google.com/spanner/docs/fgac-system-roles)
-- [GoogleSQL `GRANT` and `REVOKE` statements](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#grant_and_revoke_statements)
-- [PostgreSQL `GRANT` and `REVOKE` statements](https://docs.cloud.google.com/spanner/docs/reference/postgresql/data-definition-language#grant_and_revoke_statements)
-- [Fine-grained access control for sequences](https://docs.cloud.google.com/spanner/docs/fgac-sequences)
-- [Fine-grained access control for models](https://docs.cloud.google.com/spanner/docs/fgac-models)
-- [Fine-grained access control for queues](https://docs.cloud.google.com/spanner/docs/fgac-queues)

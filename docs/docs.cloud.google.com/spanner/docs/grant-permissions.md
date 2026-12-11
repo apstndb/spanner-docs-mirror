@@ -1,24 +1,24 @@
 ---
 name: documents/docs.cloud.google.com/spanner/docs/grant-permissions
 uri: https://docs.cloud.google.com/spanner/docs/grant-permissions
-title: Apply IAM roles
-description: Grant IAM permissions to users and service accounts to control access to your Spanner instances and databases.
+title: Grant IAM roles
+description: Grant IAM roles to users and service accounts to control access to your Spanner instances and databases.
 data_source: docs.cloud.google.com
 ---
 
-This page describes how to grant Spanner Identity and Access Management (IAM) permissions to an account for a Google Cloud project, instance, database, or backup.
+This page describes how to grant Spanner Identity and Access Management (IAM) roles to an account on a Google Cloud project, instance, database, or backup.
 
 For information on Google Cloud roles, see [Understanding roles](https://docs.cloud.google.com/iam/docs/understanding-roles) , and for more information on Spanner roles, see [Access control: roles](https://docs.cloud.google.com/spanner/docs/iam#roles) .
 
-> **Note:** If your account doesn't have sufficient permissions, you won't be able to view some of the items in the following directions. In this case, ask your project's owner to grant you additional permissions.
+> **Note:** If your account doesn't have sufficient permissions, you won't be able to view some of the items in the following directions. In this case, ask your project's owner to grant you additional roles.
 
-## Project-level permissions
+## Grant roles at the project level
 
-You can grant IAM permissions for an entire Google Cloud project to an account in the **IAM** page of the Google Cloud console. Adding permissions at the project level grants the IAM permissions to an account for all Spanner instances, databases, and backups in the project.
+You can grant IAM roles on an entire Google Cloud project to an account on the **IAM** page of the Google Cloud console. Roles that you grant at the project level give the account their permissions on all Spanner instances, databases, and backups in the project.
 
-### Verify that you can add permissions
+### Verify that you can grant roles
 
-Before you attempt to apply project-level permissions, check that you have sufficient permissions to apply roles to another account. You need permissions at the project level.
+Before you grant roles at the project level, check that you have sufficient permissions to grant roles to another account. You need these permissions at the project level.
 
 1.  Go to your project's **IAM** page.
 
@@ -26,9 +26,9 @@ Before you attempt to apply project-level permissions, check that you have suffi
 
 3.  Find your account in the list. If your account is listed as **Owner** or **Editor** in the **Role** column, you have sufficient permissions.
 
-If you don't have sufficient permissions at the project level, ask the project's owner to grant you additional permissions.
+If you don't have sufficient permissions at the project level, ask the project's owner to grant you additional roles.
 
-### Grant permissions to principals
+### Grant roles to principals
 
 1.  Go to your project's **IAM** page.
 
@@ -56,13 +56,13 @@ If you don't have sufficient permissions at the project level, ask the project's
 
 For more information, see [Granting, changing, and revoking access](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
 
-## Instance-level permissions
+## Grant roles at the instance level
 
-You can grant instance-level IAM permissions to an account in the **IAM** page of the Google Cloud console.
+You can grant instance-level IAM roles to an account in the **IAM** page of the Google Cloud console.
 
-### Verify that you can add permissions
+### Verify that you can grant roles
 
-Before you attempt to apply instance-level permissions at the instance level, check that you have sufficient permissions to apply roles to another account. You need permissions at the project or instance level.
+Before you grant roles at the instance level, check that you have sufficient permissions to grant roles to another account. You need these permissions at the project or instance level.
 
 1.  Go to your project's **IAM** page.
 
@@ -76,11 +76,11 @@ Before you attempt to apply instance-level permissions at the instance level, ch
 
 6.  In the **Permissions** tab of the **Info panel** , expand the principal lists and find your account. If your account is listed as **Owner** , **Editor** , or **Spanner Admin** , you have sufficient permissions.
 
-If you don't have sufficient permissions at the project or instance level, ask the project's owner to grant you additional permissions.
+If you don't have sufficient permissions at the project or instance level, ask the project's owner to grant you additional roles.
 
-### Add instance-level permissions
+### Grant instance-level roles
 
-Use the following steps to apply roles for Spanner to an instance in a project.
+Use the following steps to grant Spanner roles on an instance in a project.
 
 1.  Go to the Spanner **Instances** page.
 
@@ -94,13 +94,13 @@ Use the following steps to apply roles for Spanner to an instance in a project.
 
 6.  Click **Add** .
 
-## Database-level permissions
+## Grant roles at the database level
 
-You can grant database-level IAM permissions to an account in the **IAM** page of the Google Cloud console.
+You can grant database-level IAM roles to an account in the **IAM** page of the Google Cloud console.
 
-### Verify that you can add permissions
+### Verify that you can grant roles
 
-Before you attempt to apply database-level permissions, check that you have sufficient permissions to apply roles to another account. You need permissions at the project, instance, or database level.
+Before you grant roles at the database level, check that you have sufficient permissions to grant roles to another account. You need these permissions at the project, instance, or database level.
 
 1.  Go to your project's **IAM** page.
 
@@ -122,11 +122,11 @@ Before you attempt to apply database-level permissions, check that you have suff
 
 10. In the **Permissions** tab of the **Info panel** , expand the principal lists and find your account. If your account is listed as **Owner** , **Editor** , **Spanner Admin** , or **Spanner Database Admin** , you have sufficient permissions.
 
-If you don't have sufficient permissions at the project, instance, or database level, ask the project's owner to grant you additional permissions.
+If you don't have sufficient permissions at the project, instance, or database level, ask the project's owner to grant you additional roles.
 
-### Add database-level permissions
+### Grant database-level roles
 
-Follow these steps to grant access to database-level roles for a principal.
+Follow these steps to grant database-level roles to a principal.
 
 1.  Go to the Spanner **Instances** page.
 
@@ -143,11 +143,11 @@ Follow these steps to grant access to database-level roles for a principal.
 
 7.  Click **Save** .
 
-### Remove database-level permissions
+### Revoke database-level roles
 
-Follow these steps to remove database-level roles from a principal.
+Follow these steps to revoke database-level roles from a principal.
 
-> **Note:** This procedure assumes that you know the role that you want to remove from a principal. If you don't know which roles a principal has, use the IAM Google Cloud console to first view the roles that a principal has, and then revoke the roles. For details, see [Revoke a single role](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access#revoke-single-role) .
+> **Note:** This procedure assumes that you know the role that you want to revoke from a principal. If you don't know which roles a principal has, use the IAM Google Cloud console to first view the roles that a principal has, and then revoke the roles. For details, see [Revoke a single role](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access#revoke-single-role) .
 
 1.  Go to the Spanner **Instances** page.
 
@@ -164,19 +164,19 @@ Follow these steps to remove database-level roles from a principal.
 
 6.  In the confirmation dialog, select the checkbox and click **REMOVE** .
 
-## Backup-level permissions
+## Grant roles at the backup level
 
-You can grant backup-level IAM permissions to an account in the **IAM** page of the Google Cloud console.
+You can grant backup-level IAM roles to an account in the **IAM** page of the Google Cloud console.
 
-### Verify that you can add permissions
+### Verify that you can grant roles
 
-Before you attempt to apply backup-level permissions, check that you have sufficient permissions to apply roles to another account. You need permissions at the project, instance, or backup.
+Before you grant roles at the backup level, check that you have sufficient permissions to grant roles to another account. You need these permissions at the project, instance, or backup level.
 
 1.  Go to your project's **IAM** page.
 
 2.  Select **Principals** as the **View by** option.
 
-3.  Find your account in the list. If your account is listed as **Owner** , **Editor** , **Cloud Spanner Admin** , **Cloud Spanner Backup Admin** in the **Role** column, you have sufficient permissions. If not, continue to th next step.
+3.  Find your account in the list. If your account is listed as **Owner** , **Editor** , **Cloud Spanner Admin** , **Cloud Spanner Backup Admin** in the **Role** column, you have sufficient permissions. If not, continue to the next step.
 
 4.  Go to the Spanner **Instances** page.
 
@@ -192,11 +192,11 @@ Before you attempt to apply backup-level permissions, check that you have suffic
 
 10. In the **Info Panel** find your account. If your account is listed as **Owner** , **Editor** , **Cloud Spanner Admin** , or **Cloud Spanner Backup Admin** in the **Role** column, you have sufficient permissions.
 
-If you don't have sufficient permissions at the project or instance level, ask the project's owner to grant you additional permissions.
+If you don't have sufficient permissions at the project or instance level, ask the project's owner to grant you additional roles.
 
-### Add backup-level permissions
+### Grant backup-level roles
 
-Use the following steps to apply roles for Spanner to an individual backup in a project.
+Use the following steps to grant Spanner roles on an individual backup in a project.
 
 1.  Go to the Spanner **Instances** page.
 

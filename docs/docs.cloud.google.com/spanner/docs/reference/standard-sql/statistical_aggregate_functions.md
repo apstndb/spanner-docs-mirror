@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/spanner/docs/reference/standard-sql/statistical_aggregate_functions
 uri: https://docs.cloud.google.com/spanner/docs/reference/standard-sql/statistical_aggregate_functions
 title: Statistical aggregate functions in GoogleSQL
-description: A managed, mission-critical, globally consistent and scalable relational database service.
+description: See the Statistical aggregate functions reference for GoogleSQL in Spanner.
 data_source: docs.cloud.google.com
 ---
 

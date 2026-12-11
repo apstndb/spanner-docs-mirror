@@ -6,7 +6,7 @@ description: Connect to Spanner PostgreSQL-dialect databases from Go application
 data_source: docs.cloud.google.com
 ---
 
-This page explains how to connect the PostgreSQL pgx driver to a PostgreSQL-dialect database in Spanner. `pgx` is a Golang driver for PostgreSQL.
+This page explains how to connect the PostgreSQL pgx driver to a PostgreSQL-dialect database in Spanner. `pgx` is a Go driver for PostgreSQL.
 
 Verify that PGAdapter is running on the same machine as the application that is connecting using the PostgreSQL pgx driver.
 

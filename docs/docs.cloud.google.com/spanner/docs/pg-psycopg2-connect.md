@@ -6,7 +6,7 @@ description: Connect the psycopg2 Python driver to a PostgreSQL-dialect database
 data_source: docs.cloud.google.com
 ---
 
-This page explains how to connect the PostgreSQL psycopg2 driver to a PostgreSQL-dialect database in Spanner. `psycopg2` is a Python driver for PostgreSQL.
+This page explains how to connect the PostgreSQL psycopg2 driver to a PostgreSQL-dialect database in Spanner. psycopg2 is a Python driver for PostgreSQL.
 
 Verify that PGAdapter is running on the same machine as the application that is connecting using the PostgreSQL psycopg2 driver.
 

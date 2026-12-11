@@ -146,7 +146,7 @@ Liquibase uses the URL that you defined in the `liquibase.properties` file. You 
 
 The updates in the preceding step caused the `Singer` table to be added to your database. Also, the `DATABASECHANGELOG` and `DATABASECHANGELOGLOCK` tables were added (GoogleSQL-dialect database) or updated (PostgreSQL-dialect database).
 
-You can verify the existence of these tables through the Google Cloud console or gcloud CLI. For example, running the SQL query `SELECT * FROM INFORMATION_SCHEMA.TABLES` returns a list of all tables in your database.
+You can verify the existence of these tables through the Google Cloud console or Google Cloud CLI. For example, running the SQL query `SELECT * FROM INFORMATION_SCHEMA.TABLES` returns a list of all tables in your database.
 
 ```
 gcloud spanner databases execute-sql DATABASE_NAME --instance=INSTANCE \

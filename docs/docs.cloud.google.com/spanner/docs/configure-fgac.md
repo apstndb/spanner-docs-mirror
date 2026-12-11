@@ -24,7 +24,9 @@ Fine-grained access control users must then specify a database role to perform q
 
 ## Before you begin
 
-Ensure that each principal who is to be a fine-grained access control user is granted the `Cloud Spanner Viewer` Identity and Access Management (IAM) role ( `roles/spanner.viewer` ). This role is recommended at the project level for users who must interact with Spanner resources in the Google Cloud console.
+To configure fine-grained access control, you need one of the following Identity and Access Management (IAM) roles: [Cloud Spanner Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/spanner#spanner.admin) ( `roles/spanner.admin` ) or [Cloud Spanner Database Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/spanner#spanner.databaseAdmin) ( `roles/spanner.databaseAdmin` ).
+
+Fine-grained access control users who work with Spanner resources in the Google Cloud console need the [Cloud Spanner Viewer role](https://docs.cloud.google.com/iam/docs/roles-permissions/spanner#spanner.viewer) ( `roles/spanner.viewer` ). We recommend granting this role at the project level.
 
 For instructions, see [Grant permissions to principals](https://docs.cloud.google.com/spanner/docs/grant-permissions#grant_permissions_to_principals) .
 

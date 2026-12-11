@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/spanner/docs/reference/standard-sql/functions-reference
 uri: https://docs.cloud.google.com/spanner/docs/reference/standard-sql/functions-reference
 title: Function calls in GoogleSQL
-description: A managed, mission-critical, globally consistent and scalable relational database service.
+description: See the Function calls reference for GoogleSQL in Spanner.
 data_source: docs.cloud.google.com
 ---
 

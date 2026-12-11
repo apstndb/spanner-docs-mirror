@@ -42,7 +42,7 @@ Reverse replication runs as a continuous streaming Dataflow job. The job reads c
 
 - Verify that the MySQL user has `INSERT` , `UPDATE` , and `DELETE` privileges on the MySQL database.
 
-- Verify that you have the required IAM permissions to run a Dataflow flex template. For more information, see [Build and run a flex template](https://docs.cloud.google.com/dataflow/docs/guides/templates/using-flex-templates#before-you-begin) .
+- Verify that you have the required Identity and Access Management (IAM) permissions to run a Dataflow flex template. For more information, see [Build and run a flex template](https://docs.cloud.google.com/dataflow/docs/guides/templates/using-flex-templates#before-you-begin) .
 
 - Verify that the port `12345` is open for communication between the Dataflow worker VMs.
 
@@ -168,7 +168,7 @@ To replay corrected DLQ records into MySQL, launch a new Dataflow job by using o
 - **`retryDLQ` mode** : Run this mode as a batch job alongside your active streaming pipeline to process error files in the `severe/` directory without halting live reverse replication. Run this mode after resolving the root causes of your severe errors.
 - **`retryAllDLQ` mode** : If your regular streaming pipeline is stopped, use this mode to process both the `retry/` and `severe/` directories. Don't run `retryAllDLQ` concurrently with an active pipeline, as it will cause file contention and processing conflicts.
 
-To launch a reverse replication DLQ retry job by using the gcloud CLI CLI, run the following command:
+To launch a reverse replication DLQ retry job by using the Google Cloud CLI, run the following command:
 
 ```
 gcloud dataflow flex-template run "spanner-to-sourcedb-retry-job" \

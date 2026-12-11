@@ -40,13 +40,13 @@ To use [Spring Data R2DBC](https://spring.io/projects/spring-data-r2dbc) feature
 </dependency>
 ```
 
-To learn how to use its template and repositories, see the [Spring Data R2DBC reference](https://docs.spring.io/spring-data/r2dbc/docs/current/reference/html/) . To see which objects are automatically configured for your, see the [Spring Boot reference](https://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/#boot-features-r2dbc) .
+To learn how to use its template and repositories, see the [Spring Data R2DBC reference](https://docs.spring.io/spring-data/r2dbc/docs/current/reference/html/) . To see which objects are automatically configured for you, see the [Spring Boot reference](https://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/#boot-features-r2dbc) .
 
 For more information, see the [Spanner Spring Data R2DBC GitHub repository](https://github.com/GoogleCloudPlatform/cloud-spanner-r2dbc/tree/main/cloud-spanner-spring-data-r2dbc) .
 
 ## Spring Boot configuration
 
-Regardless of which R2DBC dependency you use, if your application is based on Spring Boot, the framework will attempt to automatically configure and provide a connection factory for you.
+Regardless of which R2DBC dependency you use, if your application is based on Spring Boot, the framework attempts to automatically configure and provide a connection factory for you.
 
 Provide a `spring.r2dbc.url` property to let autoconfiguration take care of R2DBC connection factory configuration. The format is shown in the following sample `application.properties` entry:
 

@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/spanner/docs/reference/standard-sql/protocol-buffers
 uri: https://docs.cloud.google.com/spanner/docs/reference/standard-sql/protocol-buffers
 title: Work with protocol buffers in GoogleSQL
-description: A managed, mission-critical, globally consistent and scalable relational database service.
+description: Learn how to construct, query, and index protocol buffers with GoogleSQL in Spanner.
 data_source: docs.cloud.google.com
 ---
 

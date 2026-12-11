@@ -12,7 +12,7 @@ This page explains how to connect the PostgreSQL node-postgres driver to a Postg
 
     For more information, see [Start PGAdapter](https://docs.cloud.google.com/spanner/docs/pgadapter-start) .
 
-2.  Specify the database server host and port in the `node-postgres` connection properties:
+2.  Specify the database server host and port in the node-postgres connection properties:
 
     ```
     const { Client } = require('pg');

@@ -24,7 +24,7 @@ This document provides instructions on how to load a small amount of data in the
 
 ## Load sample data to Spanner
 
-The following instructions are performed using the [BigQuery reverse ETL](https://docs.cloud.google.com/bigquery/docs/export-to-spanner) workflow and the [Google Cloud CLI](https://docs.cloud.google.com/sdk) .
+The following instructions are performed using the [BigQuery reverse ETL](https://docs.cloud.google.com/bigquery/docs/export-to-spanner) workflow and the [gcloud CLI](https://docs.cloud.google.com/sdk) .
 
 1.  Set a default project on the gcloud CLI using the following command:
 

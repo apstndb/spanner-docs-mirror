@@ -252,7 +252,7 @@ You use an AWS Lambda function to stream database changes to Pub/Sub.
     Created topic [projects/your-project/topics/spanner-migration].
     ```
 
-3.  Create an IAM service account to push table updates to the Pub/Sub topic.
+3.  Create an Identity and Access Management (IAM) service account to push table updates to the Pub/Sub topic.
 
     ```
     gcloud iam service-accounts create spanner-migration \

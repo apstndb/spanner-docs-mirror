@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/spanner/docs/reference/standard-sql/aggregate_functions
 uri: https://docs.cloud.google.com/spanner/docs/reference/standard-sql/aggregate_functions
 title: Aggregate functions in GoogleSQL
-description: A managed, mission-critical, globally consistent and scalable relational database service.
+description: See the Aggregate functions reference for GoogleSQL in Spanner.
 data_source: docs.cloud.google.com
 ---
 

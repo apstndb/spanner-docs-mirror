@@ -68,7 +68,7 @@ When you create or edit an instance or instance partition and choose to enable t
 | Storage utilization target           | The percentage of storage on a node that you can use before Spanner scales up. This target ensures that you always have enough compute capacity to handle fluctuations in the amount of data that you store. This value must be between 10-99%. For more information, see [Determine the storage utilization target](https://docs.cloud.google.com/spanner/docs/managed-autoscaler#determine-storage) .                                                                                                                                             |
 | Minimum limit                        | The lowest amount of compute capacity that Spanner scales the instance down to. The minimum value can't be lower than 10% of the value you set for the maximum limit. For example, if the maximum limit is 40 nodes, the minimum limit must be at least 4 nodes. The 10% requirement is a hard limit. For more information, see [Determine the minimum limit](https://docs.cloud.google.com/spanner/docs/managed-autoscaler#determine-minimum) .                                                                                                    |
 | Maximum limit                        | The highest amount of compute capacity that Spanner scales the instance up to. For nodes, this value must be greater than 1 node (or 1000 processing units) and equal to or greater than the minimum number of nodes or processing units. The value can't be more than 10 times the number that you choose for the minimum amount of compute capacity. This 10 times requirement is a hard limit. For more information, see [Determine the maximum limit](https://docs.cloud.google.com/spanner/docs/managed-autoscaler#determine-maximum) .        |
-| Disable downscaling                  | Prevents the autoscaler from reducing the number of nodes or processing units. When set to `True` , all the downscaling behaviors are disabled, including both instance and instance partition downscaling. This option can only be set with Google Cloud CLI. For more information, see [Google Cloud CLI parameter flags and limitations](https://docs.cloud.google.com/spanner/docs/managed-autoscaler#google-cloud-cli-parameter-flags-limitations) .                                                                                           |
+| Disable downscaling                  | Prevents the autoscaler from reducing the number of nodes or processing units. When set to `True` , all the downscaling behaviors are disabled, including both instance and instance partition downscaling. This option can only be set with Google Cloud CLI. For more information, see [gcloud CLI parameter flags and limitations](https://docs.cloud.google.com/spanner/docs/managed-autoscaler#google-cloud-cli-parameter-flags-limitations) .                                                                                                 |
 
 ### Configure the managed autoscaler
 
@@ -161,9 +161,9 @@ If you increase the value for the minimum compute capacity on an instance, Spann
 
 After you first configure managed autoscaler, and periodically thereafter, test your instance to ensure that it works at the minimum size.
 
-### Google Cloud CLI parameter flags and limitations
+### gcloud CLI parameter flags and limitations
 
-When you use Google Cloud CLI to configure the managed autoscaler, there are some required flags you must set. There are optional flags that you use to indicate whether you want to use nodes or processing units. For more information about creating a new instance or instance partition with the managed autoscaler, or enabling managed autoscaler on an existing instance or instance partition, see the following how-to guides:
+When you use the gcloud CLI to configure the managed autoscaler, there are some required flags you must set. There are optional flags that you use to indicate whether you want to use nodes or processing units. For more information about creating a new instance or instance partition with the managed autoscaler, or enabling managed autoscaler on an existing instance or instance partition, see the following how-to guides:
 
 - [Create an instance](https://docs.cloud.google.com/spanner/docs/create-manage-instances#gcloud)
 - [Enable or modify the managed autoscaler on an instance](https://docs.cloud.google.com/spanner/docs/create-manage-instances#gcloud_4)
@@ -190,7 +190,7 @@ If you choose to use processing units, you must also use both of the following f
 
 You can use the `--disable-downscaling` boolean flag to prevent the autoscaler from reducing the number of nodes or processing units. When setting this flag to `true` , upscaling continues to function normally to meet increased demand. To enable downscaling after disabling it, use the `--no-disable-downscaling flag` .
 
-The following limitations apply when adding the managed autoscaler to an existing instance using Google Cloud CLI:
+The following limitations apply when adding the managed autoscaler to an existing instance using the gcloud CLI:
 
 - You can't use the `--nodes` flag with the `--autoscaling-min-nodes` or `--autoscaling-max-nodes` flags because using `--nodes` sets a specific number of nodes rather than a scaling range. Similarly, you can't use the `--processing-units` flag with the `autoscaling-min-processing-units` or `autoscaling-max-processing-units` flags because using `--processing-units` sets a specific number of processing units rather than a scaling range.
 - You can't mix the flags for nodes and processing units together. For example, you can't use `--autoscaling-max-nodes` with `autoscaling-min-processing-units` .
@@ -248,9 +248,9 @@ To configure the managed autoscaler, you need to be a principal in a role that h
 
 ## Monitoring
 
-Spanner provides several metrics to help you understand how well the managed autoscaler is working as it scales up and down to meet workload requirements. The metrics can also help you gauge whether your settings are optimal to meet your business's workload and cost requirements. For example, if you observe that the node count for an instance or instance partition is often close to the maximum number of nodes, you might consider raising the maximum. To learn more about monitoring your Spanner resources, see [Monitor instances with Cloud Monitoring](https://docs.cloud.google.com/spanner/docs/monitoring-cloud) .
+Spanner provides several metrics to help you understand how well the managed autoscaler is working as it scales up and down to meet workload requirements. The metrics can also help you gauge whether your settings are optimal to meet your business's workload and cost requirements. For example, if you observe that the node count for an instance or instance partition is often close to the maximum number of nodes, you might consider raising the maximum. To learn more about monitoring your Spanner resources, see [Monitor instances with Monitoring](https://docs.cloud.google.com/spanner/docs/monitoring-cloud) .
 
-The following metrics are [displayed in graphs](https://docs.cloud.google.com/spanner/docs/monitoring-console) on the **System insights** page in the Google Cloud console. You can also view these metrics using [Cloud Monitoring](https://docs.cloud.google.com/spanner/docs/monitoring-cloud) .
+The following metrics are [displayed in graphs](https://docs.cloud.google.com/spanner/docs/monitoring-console) on the **System insights** page in the Google Cloud console. You can also view these metrics using [Monitoring](https://docs.cloud.google.com/spanner/docs/monitoring-cloud) .
 
 - `spanner.googleapis.com/instance/autoscaling/min_node_count`
 - `spanner.googleapis.com/instance/autoscaling/max_node_count`
@@ -320,7 +320,7 @@ You can also view logs using Logs Explorer:
 
 The **Query results** pane displays the logs for the last hour.
 
-To learn more about viewing logs, see [Cloud Logging](https://docs.cloud.google.com/logging/docs/overview) . You can set up [log-based alerts](https://docs.cloud.google.com/logging/docs/alerting/log-based-alerts#lba-definition) in the **Logs explorer** page in the Google Cloud or by using the [Cloud Monitoring API](https://docs.cloud.google.com/logging/docs/alerting/log-based-alerts#lba-by-api) .
+To learn more about viewing logs, see [Cloud Logging](https://docs.cloud.google.com/logging/docs/overview) . You can set up [log-based alerts](https://docs.cloud.google.com/logging/docs/alerting/log-based-alerts#lba-definition) on the **Logs Explorer** page in the Google Cloud console or by using the [Cloud Monitoring API](https://docs.cloud.google.com/logging/docs/alerting/log-based-alerts#lba-by-api) .
 
 ## What's next
 

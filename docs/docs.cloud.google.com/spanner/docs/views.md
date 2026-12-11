@@ -140,3 +140,5 @@ Using views has a very small impact on the cost of an instance:
 ## What's next
 
 - Learn how to [Create and manage views](https://docs.cloud.google.com/spanner/docs/create-manage-views) .
+
+- Learn how to [list views on the **Views** tab](https://docs.cloud.google.com/spanner/docs/create-manage-views#list-views-console) of the database **Overview** page in the Google Cloud console.

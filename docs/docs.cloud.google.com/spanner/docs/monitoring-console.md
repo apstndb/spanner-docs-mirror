@@ -313,7 +313,7 @@ Transaction latency by database<br />
 <td><br />
 The amount of time that Spanner took to process a transaction.<br />
 <br />
-The major difference between the Latency chart and the Transaction latency by database chart is that the Transaction latency by database chart lets you see the leader involvement for the read-only type. Reads that involve the leader might experience higher latency. You can use this chart to evaluate if you should use stale reads without communicating with the leader, assuming the <a href="https://docs.cloud.google.com/spanner/docs/timestamp-bounds">timestamp bound</a> is at least 15 seconds. For read-write transactions, the leader is always involved in the transaction, so the data shown on the chart always includes the time it took for the request to reach the leader and receive a response. The location corresponds to the region of the <a href="https://docs.cloud.google.com/spanner/docs/latency-points#spanner-api-requests/">Cloud Spanner API frontend</a> .<br />
+The major difference between the Latency chart and the Transaction latency by database chart is that the Transaction latency by database chart lets you see the leader involvement for the read-only type. Reads that involve the leader might experience higher latency. You can use this chart to evaluate if you should use stale reads without communicating with the leader, assuming the <a href="https://docs.cloud.google.com/spanner/docs/timestamp-bounds">timestamp bound</a> is at least 15 seconds. For read-write transactions, the leader is always involved in the transaction, so the data shown on the chart always includes the time it took for the request to reach the leader and receive a response. The location corresponds to the region of the <a href="https://docs.cloud.google.com/spanner/docs/latency-points#spanner-api-requests">Cloud Spanner API frontend</a> .<br />
 <br />
 You can view metrics for the 50th and 99th percentile latencies by using the view list on this chart.</td>
 <td><br />
@@ -331,7 +331,7 @@ Transaction latency by API method<br />
 <td><br />
 The amount of time that Spanner took to process a transaction.<br />
 <br />
-The major difference between the Latency chart and the Transaction latency by API method chart is that the Transaction latency by API method chart lets you see the leader involvement for the read-only type. Reads which involve the leader might experience higher latency. You can use this chart to evaluate if you should use stale reads without communicating with the leader, assuming the <a href="https://docs.cloud.google.com/spanner/docs/timestamp-bounds">timestamp bound</a> is at least 15 seconds. For read-write transactions, the leader is always involved in the transaction so the data shown on the chart always include the time it took for the request to reach the leader and receive a response. The location corresponds to the region of the <a href="https://docs.cloud.google.com/spanner/docs/latency-points#spanner-api-requests/">Cloud Spanner API frontend</a> .</td>
+The major difference between the Latency chart and the Transaction latency by API method chart is that the Transaction latency by API method chart lets you see the leader involvement for the read-only type. Reads which involve the leader might experience higher latency. You can use this chart to evaluate if you should use stale reads without communicating with the leader, assuming the <a href="https://docs.cloud.google.com/spanner/docs/timestamp-bounds">timestamp bound</a> is at least 15 seconds. For read-write transactions, the leader is always involved in the transaction so the data shown on the chart always include the time it took for the request to reach the leader and receive a response. The location corresponds to the region of the <a href="https://docs.cloud.google.com/spanner/docs/latency-points#spanner-api-requests">Cloud Spanner API frontend</a> .</td>
 <td><br />
 </td>
 <td><br />
@@ -885,5 +885,5 @@ To view the system insights dashboard, follow these steps:
 ## What's next
 
 - Understand the [CPU utilization](https://docs.cloud.google.com/spanner/docs/cpu-utilization) and [latency](https://docs.cloud.google.com/spanner/docs/latency-guide) metrics for Spanner.
-- [Set up customized charts and alerts](https://docs.cloud.google.com/spanner/docs/monitoring-cloud) with Monitoring.
+- [Set up customized charts and alerts](https://docs.cloud.google.com/spanner/docs/monitoring-cloud) with Cloud Monitoring.
 - Get details about [types of Spanner instances](https://docs.cloud.google.com/spanner/docs/instances) .

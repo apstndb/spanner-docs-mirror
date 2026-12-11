@@ -6,13 +6,13 @@ description: Control access to your Spanner resources using IAM, granting granul
 data_source: docs.cloud.google.com
 ---
 
-[Identity and Access Management](https://docs.cloud.google.com/iam/docs/overview) (IAM) lets you control user and group access to Spanner resources at the project, Spanner instance, Spanner database, backup, and backup schedule levels. For example, you can specify that a user has full control of a specific database in a specific instance in your project, but cannot create, modify, or delete any instances in your project. Using access control with IAM lets you grant a permission to a user or group without having to modify each Spanner instance or database permission individually.
+[Identity and Access Management](https://docs.cloud.google.com/iam/docs/overview) (IAM) lets you control user and group access to Spanner resources at the project, Spanner instance, Spanner database, backup, and backup schedule levels. For example, you can specify that a user has full control of a specific database in a specific instance in your project, but can't create, modify, or delete any instances in your project. With IAM, you can grant a role to a user or group once instead of changing access on each Spanner instance or database individually.
 
-This document focuses on the IAM *permissions* relevant to Spanner and the IAM *roles* that grant those permissions. For a detailed description of IAM and its features, see the [IAM](https://docs.cloud.google.com/iam/docs/overview) developer's guide. In particular, see the [Managing IAM policies](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) section.
+This document focuses on the IAM *permissions* relevant to Spanner and the IAM *roles* that include those permissions. For a detailed description of IAM and its features, see the [IAM overview](https://docs.cloud.google.com/iam/docs/overview) . In particular, see [Manage access to projects, folders, and organizations](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
 
 ## Permissions
 
-Permissions allow users to perform specific actions on Spanner resources. For example, the `spanner.databases.read` permission allows a user to read from a database using Spanner's read API, while `spanner.databases.select` allows a user to execute a SQL select statement on a database. You don't directly give users permissions; instead, you grant them [predefined roles](https://docs.cloud.google.com/spanner/docs/iam#roles) or [custom roles](https://docs.cloud.google.com/spanner/docs/iam#custom-roles) , which have one or more permissions bundled within them.
+Permissions allow users to perform specific actions on Spanner resources. For example, the `spanner.databases.read` permission lets a user read from a database by using the Spanner [read API](https://docs.cloud.google.com/spanner/docs/reads) , which reads rows by key instead of with SQL. The `spanner.databases.select` permission lets a user run a SQL `SELECT` statement on a database. You don't directly give users permissions; instead, you grant them [predefined roles](https://docs.cloud.google.com/spanner/docs/iam#roles) or [custom roles](https://docs.cloud.google.com/spanner/docs/iam#custom-roles) , which have one or more permissions bundled within them.
 
 The following tables list the IAM permissions that are associated with Spanner.
 
@@ -53,16 +53,16 @@ The following permissions apply to Spanner instances. For more information, see 
 | `spanner.instances.delete`            | Delete an instance.                                                             |
 | `spanner.instances.deleteTagBinding`  | Detach a tag from an instance.                                                  |
 | `spanner.instances.get`               | Get the configuration of a specific instance.                                   |
-| `spanner.instances.getIamPolicy`      | Get an instance's IAM Policy.                                                   |
+| `spanner.instances.getIamPolicy`      | Get an instance's IAM policy.                                                   |
 | `spanner.instances.list`              | List instances.                                                                 |
 | `spanner.instances.listEffectiveTags` | List the tags that are attached to or inherited by an instance.                 |
 | `spanner.instances.listTagBindings`   | List the tags that are attached directly to an instance.                        |
-| `spanner.instances.setIamPolicy`      | Set an instance's IAM Policy.                                                   |
+| `spanner.instances.setIamPolicy`      | Set an instance's IAM policy.                                                   |
 | `spanner.instances.update`            | Update an instance.                                                             |
 
 ### Instance operations
 
-The following permissions apply to Spanner instance operations. For more information, see the instance references for [REST](https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.operations) and [RPC](https://docs.cloud.google.com/spanner/docs/reference/rpc/google.longrunning#google.longrunning.Operations) APIs.
+The following permissions apply to Spanner instance operations. For more information, see the instance operation references for [REST](https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.operations) and [RPC](https://docs.cloud.google.com/spanner/docs/reference/rpc/google.longrunning#google.longrunning.Operations) APIs.
 
 | Instance operation permission name  | Description                        |
 |-------------------------------------|------------------------------------|
@@ -101,41 +101,41 @@ The following permissions apply to Spanner instance partition operations. For mo
 
 The following permissions apply to Spanner databases. For more information, see the database references for [REST](https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.databases) and [RPC](https://docs.cloud.google.com/spanner/docs/reference/rpc/google.spanner.admin.database.v1#google.spanner.admin.database.v1.Database) APIs.
 
-| Database permission name                                | Description                                                                                                                                                                                                                                                                                                                      |
-|---------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `spanner.databases.adapt`                               | Lets the [Spanner Adapter API](https://docs.cloud.google.com/spanner/docs/reference/rpc/google.spanner.adapter.v1) interact directly with Spanner. Also requires `spanner.sessions.create` to create an adapter session, and `spanner.databases.select` or `spanner.databases.write` to read or modify data through the adapter. |
-| `spanner.databases.addSplitPoints`                      | Add [split points](https://docs.cloud.google.com/spanner/docs/create-manage-split-points) to the tables and indexes of a database.                                                                                                                                                                                               |
-| `spanner.databases.beginOrRollbackReadWriteTransaction` | Begin or roll back a [read-write transaction](https://docs.cloud.google.com/spanner/docs/transactions#read-write_transactions) on a Spanner database.                                                                                                                                                                            |
-| `spanner.databases.beginPartitionedDmlTransaction`      | Begin a [Partitioned DML](https://docs.cloud.google.com/spanner/docs/dml-partitioned) transaction on a Spanner database. Running the `UPDATE` or `DELETE` statement in the transaction also requires `spanner.databases.write` .                                                                                                 |
-| `spanner.databases.beginReadOnlyTransaction`            | Begin a [read-only transaction](https://docs.cloud.google.com/spanner/docs/transactions#read-only_transactions) on a Spanner database.                                                                                                                                                                                           |
-| `spanner.databases.changequorum`                        | Change the [quorum](https://docs.cloud.google.com/spanner/docs/change-dual-region-quorum) of a database in a dual-region instance configuration.                                                                                                                                                                                 |
-| `spanner.databases.create`                              | Create a database.                                                                                                                                                                                                                                                                                                               |
-| `spanner.databases.createBackup`                        | Create a backup from the database. Also requires `spanner.backups.create` to create the backup resource.                                                                                                                                                                                                                         |
-| `spanner.databases.drop`                                | Drop a database.                                                                                                                                                                                                                                                                                                                 |
-| `spanner.databases.get`                                 | Get a database's metadata.                                                                                                                                                                                                                                                                                                       |
-| `spanner.databases.getDdl`                              | Get a database's schema.                                                                                                                                                                                                                                                                                                         |
-| `spanner.databases.getIamPolicy`                        | Get a database's IAM policy.                                                                                                                                                                                                                                                                                                     |
-| `spanner.databases.list`                                | List databases.                                                                                                                                                                                                                                                                                                                  |
-| `spanner.databases.partitionQuery`                      | Partition a SQL query so that you can [read data in parallel](https://docs.cloud.google.com/spanner/docs/reads#read_data_in_parallel) .                                                                                                                                                                                          |
-| `spanner.databases.partitionRead`                       | Partition a read request so that you can read data in parallel.                                                                                                                                                                                                                                                                  |
-| `spanner.databases.read`                                | Read from a database using the read API.                                                                                                                                                                                                                                                                                         |
-| `spanner.databases.runGraphAlgorithms`                  | Run [graph algorithms](https://docs.cloud.google.com/spanner/docs/graph/graph-algorithms-overview) on a Spanner Graph database.                                                                                                                                                                                                  |
-| `spanner.databases.select`                              | Execute a SQL select statement on a database.                                                                                                                                                                                                                                                                                    |
-| `spanner.databases.setIamPolicy`                        | Set a database's IAM policy.                                                                                                                                                                                                                                                                                                     |
-| `spanner.databases.update`                              | Update a database's metadata.                                                                                                                                                                                                                                                                                                    |
-| `spanner.databases.updateDdl`                           | Update a database's schema.                                                                                                                                                                                                                                                                                                      |
-| `spanner.databases.useDataBoost`                        | Use the compute resources of [Spanner Data Boost](https://docs.cloud.google.com/spanner/docs/databoost/databoost-overview) to run partitioned queries and reads.                                                                                                                                                                 |
-| `spanner.databases.useRoleBasedAccess`                  | Use [fine-grained access control](https://docs.cloud.google.com/spanner/docs/fgac-about) .                                                                                                                                                                                                                                       |
-| `spanner.databases.write`                               | Write into a database.                                                                                                                                                                                                                                                                                                           |
+| Database permission name                                | Description                                                                                                                                                                                                                                                                                  |
+|---------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `spanner.databases.adapt`                               | Use the [Spanner Adapter API](https://docs.cloud.google.com/spanner/docs/reference/rpc/google.spanner.adapter.v1) with a database. Also requires `spanner.sessions.create` to create an adapter session, and `spanner.databases.select` or `spanner.databases.write` to read or modify data. |
+| `spanner.databases.addSplitPoints`                      | Add [split points](https://docs.cloud.google.com/spanner/docs/create-manage-split-points) to the tables and indexes of a database.                                                                                                                                                           |
+| `spanner.databases.beginOrRollbackReadWriteTransaction` | Begin or roll back a [read-write transaction](https://docs.cloud.google.com/spanner/docs/transactions#read-write_transactions) on a database.                                                                                                                                                |
+| `spanner.databases.beginPartitionedDmlTransaction`      | Begin a [Partitioned DML](https://docs.cloud.google.com/spanner/docs/dml-partitioned) transaction on a database. Running the `UPDATE` or `DELETE` statement in the transaction also requires `spanner.databases.write` .                                                                     |
+| `spanner.databases.beginReadOnlyTransaction`            | Begin a [read-only transaction](https://docs.cloud.google.com/spanner/docs/transactions#read-only_transactions) on a database.                                                                                                                                                               |
+| `spanner.databases.changequorum`                        | Change the [quorum](https://docs.cloud.google.com/spanner/docs/change-dual-region-quorum) of a database in a dual-region instance configuration.                                                                                                                                             |
+| `spanner.databases.create`                              | Create a database.                                                                                                                                                                                                                                                                           |
+| `spanner.databases.createBackup`                        | Create a backup of a database. Also requires `spanner.backups.create` to create the backup resource.                                                                                                                                                                                         |
+| `spanner.databases.drop`                                | Drop a database.                                                                                                                                                                                                                                                                             |
+| `spanner.databases.get`                                 | Get a database's metadata.                                                                                                                                                                                                                                                                   |
+| `spanner.databases.getDdl`                              | Get a database's schema.                                                                                                                                                                                                                                                                     |
+| `spanner.databases.getIamPolicy`                        | Get a database's IAM policy.                                                                                                                                                                                                                                                                 |
+| `spanner.databases.list`                                | List databases.                                                                                                                                                                                                                                                                              |
+| `spanner.databases.partitionQuery`                      | Partition a SQL query so that you can [read data in parallel](https://docs.cloud.google.com/spanner/docs/reads#read_data_in_parallel) .                                                                                                                                                      |
+| `spanner.databases.partitionRead`                       | Partition a read request so that you can read data in parallel.                                                                                                                                                                                                                              |
+| `spanner.databases.read`                                | Read from a database using the read API.                                                                                                                                                                                                                                                     |
+| `spanner.databases.runGraphAlgorithms`                  | Run [graph algorithms](https://docs.cloud.google.com/spanner/docs/graph/graph-algorithms-overview) on a graph in a database.                                                                                                                                                                 |
+| `spanner.databases.select`                              | Execute a SQL select statement on a database.                                                                                                                                                                                                                                                |
+| `spanner.databases.setIamPolicy`                        | Set a database's IAM policy.                                                                                                                                                                                                                                                                 |
+| `spanner.databases.update`                              | Update a database's metadata.                                                                                                                                                                                                                                                                |
+| `spanner.databases.updateDdl`                           | Update a database's schema.                                                                                                                                                                                                                                                                  |
+| `spanner.databases.useDataBoost`                        | Use the compute resources of [Spanner Data Boost](https://docs.cloud.google.com/spanner/docs/databoost/databoost-overview) to run partitioned queries and reads.                                                                                                                             |
+| `spanner.databases.useRoleBasedAccess`                  | Use [fine-grained access control](https://docs.cloud.google.com/spanner/docs/fgac-about) .                                                                                                                                                                                                   |
+| `spanner.databases.write`                               | Write to a database.                                                                                                                                                                                                                                                                         |
 
 ### Database roles
 
-The following permissions apply to Spanner database roles. For more information, see the database references for [REST](https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.databases.databaseRoles) and [RPC](https://docs.cloud.google.com/spanner/docs/reference/rpc/google.spanner.admin.database.v1#google.spanner.admin.database.v1.DatabaseRole) APIs.
+The following permissions apply to Spanner database roles. For more information, see the database role references for [REST](https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.databases.databaseRoles) and [RPC](https://docs.cloud.google.com/spanner/docs/reference/rpc/google.spanner.admin.database.v1#google.spanner.admin.database.v1.DatabaseRole) APIs.
 
-| Database role permission name | Description                    |
-|-------------------------------|--------------------------------|
-| `spanner.databaseRoles.list`  | List database roles.           |
-| `spanner.databaseRoles.use`   | Use a specified database role. |
+| Database role permission name | Description                                                                                                                                                                                        |
+|-------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `spanner.databaseRoles.list`  | List database roles.                                                                                                                                                                               |
+| `spanner.databaseRoles.use`   | Use a specified database role. This permission isn't available for custom roles. Instead, grant the Cloud Spanner Database Role User ( `roles/spanner.databaseRoleUser` ) role, which includes it. |
 
 ### Database operations
 
@@ -152,23 +152,23 @@ The following permissions apply to Spanner database operations. For more informa
 
 ### Backups
 
-The following permissions apply to Spanner backups. For more information, see the backups references for [REST](https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.backups) and [RPC](https://docs.cloud.google.com/spanner/docs/reference/rpc/google.spanner.admin.database.v1#google.spanner.admin.database.v1.Backup) APIs.
+The following permissions apply to Spanner backups. For more information, see the backup references for [REST](https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.backups) and [RPC](https://docs.cloud.google.com/spanner/docs/reference/rpc/google.spanner.admin.database.v1#google.spanner.admin.database.v1.Backup) APIs.
 
-| Backup permission name            | Description                                                                                                                      |
-|-----------------------------------|----------------------------------------------------------------------------------------------------------------------------------|
-| `spanner.backups.copy`            | Copy a backup. Also requires `spanner.backups.create` on the destination instance.                                               |
-| `spanner.backups.create`          | Create a backup. Also requires `spanner.databases.createBackup` on the source database.                                          |
-| `spanner.backups.delete`          | Delete a backup.                                                                                                                 |
-| `spanner.backups.get`             | Get a backup.                                                                                                                    |
-| `spanner.backups.getIamPolicy`    | Get a backup's IAM policy.                                                                                                       |
-| `spanner.backups.list`            | List backups.                                                                                                                    |
-| `spanner.backups.restoreDatabase` | Restore database from a backup. Also requires `spanner.databases.create` to create the restored database on the target instance. |
-| `spanner.backups.setIamPolicy`    | Set a backup's IAM policy.                                                                                                       |
-| `spanner.backups.update`          | Update a backup.                                                                                                                 |
+| Backup permission name            | Description                                                                                                                        |
+|-----------------------------------|------------------------------------------------------------------------------------------------------------------------------------|
+| `spanner.backups.copy`            | Copy a backup. Also requires `spanner.backups.create` on the destination instance.                                                 |
+| `spanner.backups.create`          | Create a backup. Also requires `spanner.databases.createBackup` on the source database.                                            |
+| `spanner.backups.delete`          | Delete a backup.                                                                                                                   |
+| `spanner.backups.get`             | Get a backup.                                                                                                                      |
+| `spanner.backups.getIamPolicy`    | Get a backup's IAM policy.                                                                                                         |
+| `spanner.backups.list`            | List backups.                                                                                                                      |
+| `spanner.backups.restoreDatabase` | Restore a database from a backup. Also requires `spanner.databases.create` to create the restored database on the target instance. |
+| `spanner.backups.setIamPolicy`    | Set a backup's IAM policy.                                                                                                         |
+| `spanner.backups.update`          | Update a backup.                                                                                                                   |
 
 ### Backup operations
 
-The following permissions apply to Spanner backup operations. For more information, see the database references for [REST](https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.backups.operations) and [RPC](https://docs.cloud.google.com/spanner/docs/reference/rpc/google.spanner.admin.database.v1) APIs.
+The following permissions apply to Spanner backup operations. For more information, see the backup operation references for [REST](https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.backups.operations) and [RPC](https://docs.cloud.google.com/spanner/docs/reference/rpc/google.spanner.admin.database.v1) APIs.
 
 | Backup operation permission name  | Description                      |
 |-----------------------------------|----------------------------------|
@@ -178,7 +178,7 @@ The following permissions apply to Spanner backup operations. For more informati
 
 ### Backup schedules
 
-The following permissions apply to Spanner backup schedules. For more information, see the backup schedule references for the [REST](https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.databases.backupSchedules) and [RPC](https://docs.cloud.google.com/spanner/docs/reference/rpc/google.spanner.admin.database.v1#google.spanner.admin.database.v1.BackupSchedule) APIs.
+The following permissions apply to Spanner backup schedules. For more information, see the backup schedule references for [REST](https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.databases.backupSchedules) and [RPC](https://docs.cloud.google.com/spanner/docs/reference/rpc/google.spanner.admin.database.v1#google.spanner.admin.database.v1.BackupSchedule) APIs.
 
 | Backup schedule permission name        | Description                                                                                      |
 |----------------------------------------|--------------------------------------------------------------------------------------------------|
@@ -192,9 +192,9 @@ The following permissions apply to Spanner backup schedules. For more informatio
 
 ### Sessions
 
-The following permissions apply to Spanner sessions. For more information, see the database references for [REST](https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.databases.sessions) and [RPC](https://docs.cloud.google.com/spanner/docs/reference/rpc/google.spanner.v1#google.spanner.v1.Session) APIs.
+The following permissions apply to Spanner sessions. For more information, see the session references for [REST](https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.databases.sessions) and [RPC](https://docs.cloud.google.com/spanner/docs/reference/rpc/google.spanner.v1#google.spanner.v1.Session) APIs.
 
-> **Note:** The Spanner client libraries and the Google Cloud console create sessions for you, so reading or writing data requires `spanner.sessions.create` even if you don't manage sessions directly. Running `CALL cancel_query` to cancel a query also requires `spanner.sessions.delete` . You can't list or delete multiplexed sessions. For more information, see [Sessions](https://docs.cloud.google.com/spanner/docs/sessions) .
+The Spanner client libraries and the Google Cloud console create sessions for you, so reading or writing data requires `spanner.sessions.create` even if you don't manage sessions directly. To cancel a query with `CALL cancel_query` , you also need `spanner.sessions.delete` . You can't list or delete multiplexed sessions. For more information, see [Sessions](https://docs.cloud.google.com/spanner/docs/sessions) .
 
 | Session permission name   | Description       |
 |---------------------------|-------------------|
@@ -207,7 +207,7 @@ The following permissions apply to Spanner sessions. For more information, see t
 
 A predefined role is a bundle of one or more [permissions](https://docs.cloud.google.com/spanner/docs/iam#permissions) . For example, the predefined role `roles/spanner.databaseUser` includes permissions such as `spanner.databases.read` and `spanner.databases.write` .
 
-The following table lists the access control with IAM predefined roles, including a list of the permissions associated with each role:
+The following table lists the predefined IAM roles for Spanner and the permissions that each role includes:
 
 <table>
 <colgroup>
@@ -904,33 +904,33 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 </tbody>
 </table>
 
-> **Note:** Some client libraries reserve a portion of their session pool for read-write transactions. If you use one of these client libraries and the principal has only the `roles/spanner.databaseReader` role, requests for a read-only transaction might occasionally fail with a permissions error. To resolve this problem, see [Manage the write-sessions fraction](https://docs.cloud.google.com/spanner/docs/sessions#write-sessions-fraction) .
+Some client libraries reserve a portion of their session pool for read-write transactions. If you use one of these client libraries and the principal has only the `roles/spanner.databaseReader` role, requests for a read-only transaction might occasionally fail with a permissions error. To resolve this problem, see [Manage the write-sessions fraction](https://docs.cloud.google.com/spanner/docs/sessions#write-sessions-fraction) .
 
 ### Basic roles
 
-Basic roles are project-level roles that predate IAM. See [Basic roles](https://docs.cloud.google.com/iam/docs/roles-overview#basic) for additional details.
+Basic roles are project-level roles that predate IAM. For more information, see [Basic roles](https://docs.cloud.google.com/iam/docs/roles-overview#basic) .
 
-Although Spanner supports the following basic roles, you should use one of the predefined roles shown earlier whenever possible. Basic roles include broad permissions that apply to all of your Google Cloud resources; in contrast, Spanner's predefined roles include fine-grained permissions that apply only to Spanner.
+Although Spanner supports the following basic roles, you should use one of the predefined roles shown earlier whenever possible. Basic roles include broad permissions that apply to all of your Google Cloud resources. Spanner's predefined roles include fine-grained permissions that apply only to Spanner.
 
-| Basic role     | Description                                                                                                                                                                                                                                         |
-|----------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `roles/editor` | Can do all that a `roles/viewer` can do. Can also create, update, and delete Spanner resources, including custom instance configurations, instances, instance partitions, databases, backups, and backup schedules, and write data into a database. |
-| `roles/owner`  | Can do all that a `roles/editor` can do. Can also modify access to instances, databases, backups, and backup schedules, and attach or detach tags on instances.                                                                                     |
-| `roles/viewer` | Can list and get the metadata of schemas and instances. Can also read and query using SQL on a database.                                                                                                                                            |
+| Basic role     | Description                                                                                                                                                                                                                                            |
+|----------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `roles/viewer` | Can list and get metadata for instances and databases, including database schemas. Can also read data and run SQL queries on a database.                                                                                                               |
+| `roles/editor` | Can do everything that `roles/viewer` can do. Can also create, update, and delete Spanner resources, including custom instance configurations, instances, instance partitions, databases, backups, and backup schedules, and write data to a database. |
+| `roles/owner`  | Can do everything that `roles/editor` can do. Can also modify access to instances, databases, backups, and backup schedules, and attach or detach tags on instances.                                                                                   |
 
 ## Custom roles
 
 If the [predefined roles](https://docs.cloud.google.com/spanner/docs/iam#roles) for Spanner don't address your business requirements, you can define your own custom roles with permissions that you specify.
 
-Before you create a custom role, you must identify the tasks that you need to perform. You can then identify the permissions that are required for each task and add these permissions to the custom role.
+To create a custom role, first identify the tasks that the principal needs to perform, and then add the permissions that each task requires to the custom role.
 
-### Custom roles for service account tasks
+### Custom roles for multi-permission tasks
 
-For most tasks, it's obvious which permissions you need to add to your custom role. For example, if you want your service account to be able to create a database, add the permission `spanner.databases.create` to your custom role.
+Most tasks require a single permission. For example, to let a principal create a database, add the `spanner.databases.create` permission to the custom role.
 
-However, when you're reading or writing data in a Spanner table, you need to add several different permissions to your custom role. The following table shows which permissions are required for reading and writing data.
+However, some tasks, such as reading or writing data in a Spanner table, require several permissions. The following table lists these tasks and their required permissions.
 
-| Service account task                        | Required permissions                                                                                                                                                                                                                          |
+| Task                                        | Required permissions                                                                                                                                                                                                                          |
 |---------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Create a backup                             | `spanner.backups.create` `spanner.databases.createBackup`                                                                                                                                                                                     |
 | Read data using SQL queries                 | `spanner.databases.select` `spanner.sessions.create` `spanner.sessions.delete`                                                                                                                                                                |
@@ -943,7 +943,7 @@ However, when you're reading or writing data in a Spanner table, you need to add
 
 ### Custom roles for Google Cloud console tasks
 
-To identify the list of permissions you need for a given task in the Google Cloud console, you determine the workflow for that task and compile the permissions for that workflow. For example, to view the data in a table, you would follow these steps in the Google Cloud console:
+To identify the permissions that a task in the Google Cloud console requires, determine the workflow for the task and compile the permissions for each step. For example, to view the data in a table, you follow these steps in the Google Cloud console:
 
 | Step                              | Permissions                                                                                                                        |
 |-----------------------------------|------------------------------------------------------------------------------------------------------------------------------------|
@@ -967,48 +967,48 @@ In this example, you need these permissions:
 - `spanner.sessions.create`
 - `spanner.sessions.delete`
 
-The following table lists the permissions required for actions in the Google Cloud console.
+The following table lists actions in the Google Cloud console and the permissions that each action requires.
 
-| Permissions                                                                                                                                                        | Action                                                                                       |
-|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------|
-| `spanner.databases.setIamPolicy`                                                                                                                                   | Add principals on the Permissions tab of the Database details page                           |
-| `spanner.instances.setIamPolicy`                                                                                                                                   | Add principals on the Permissions tab of the Instance page                                   |
-| `spanner.backups.setIamPolicy`                                                                                                                                     | Add principals to a backup from the permissions panel on the Backup/Restore page             |
-| `spanner.backups.create` `spanner.databases.createBackup` `spanner.databases.list` <sup>1</sup> `spanner.backupOperations.list` <sup>1</sup>                       | Create a backup                                                                              |
-| `spanner.backupSchedules.create` `spanner.databases.createBackup`                                                                                                  | Create a backup schedule                                                                     |
-| `spanner.databases.create` `spanner.databases.get` `spanner.databaseOperations.get` `spanner.databaseOperations.list`                                              | Create a database                                                                            |
-| `spanner.instancePartitions.list` `spanner.instanceConfigs.list` `spanner.instancePartitionOperations.get` `spanner.instancePartitions.create`                     | Create an instance partition                                                                 |
-| `spanner.databaseOperations.get` `spanner.databaseOperations.list` `spanner.databases.updateDdl`                                                                   | Create a table Update a table schema                                                         |
-| `spanner.instanceConfigs.list` `spanner.instanceOperations.get` `spanner.instances.create`                                                                         | Create an instance                                                                           |
-| `spanner.backups.delete`                                                                                                                                           | Delete a backup                                                                              |
-| `spanner.backupSchedules.delete`                                                                                                                                   | Delete a backup schedule                                                                     |
-| `spanner.databases.drop`                                                                                                                                           | Delete a database                                                                            |
-| `spanner.instancePartitions.list` `spanner.instancePartitionOperations.get` `spanner.instancePartitions.delete`                                                    | Delete an instance partition                                                                 |
-| `spanner.instances.delete`                                                                                                                                         | Delete an instance                                                                           |
-| `spanner.instancePartitions.list` `spanner.instanceConfigs.list` `spanner.instancePartitionOperations.get` `spanner.instancePartitions.update`                     | Modify an instance partition                                                                 |
-| `spanner.instanceOperations.get` `spanner.instances.update`                                                                                                        | Modify an instance                                                                           |
-| `spanner.databases.beginOrRollbackReadWriteTransaction` `spanner.databases.select` `spanner.databases.write` `spanner.sessions.create` `spanner.sessions.delete`   | Modify data in a table                                                                       |
-| `spanner.instanceConfigs.list` `spanner.instances.get` `spanner.backups.get` `spanner.backups.restoreDatabase` `spanner.instances.list` `spanner.databases.create` | Restore a database from a backup                                                             |
-| `spanner.databases.get` `spanner.databases.getDdl` `spanner.databases.select` `spanner.databases.beginReadOnlyTransaction` `spanner.sessions.create`               | Select a database from the database list and view the schema on the Database details page    |
-| `spanner.instances.get` `spanner.instanceConfigs.list` `spanner.databases.list`                                                                                    | Select an instance from the instance list to view the Instance Details page                  |
-| `spanner.backups.get` `spanner.backups.update`                                                                                                                     | Update a backup                                                                              |
-| `spanner.backupSchedules.update`                                                                                                                                   | Update a backup schedule                                                                     |
-| `spanner.databases.select` `spanner.databases.beginReadOnlyTransaction` `spanner.sessions.create` `spanner.sessions.delete`                                        | View data in the Data tab of the Database details page Create and run a query                |
-| `spanner.backups.list` `spanner.backups.get`                                                                                                                       | View the Backup/Restore page                                                                 |
-| `monitoring.metricDescriptors.get` `monitoring.metricDescriptors.list` `monitoring.timeSeries.list` `spanner.instances.get`                                        | View the graphs in the Monitor tab on the Instance details page or the Database details page |
-| `spanner.backupOperations.list`                                                                                                                                    | View the list of backup operations                                                           |
-| `spanner.databases.list`                                                                                                                                           | View the list of databases on the Instance details page                                      |
-| `resourcemanager.projects.get` `spanner.instances.list` `spanner.instanceConfigs.list`                                                                             | View the list of instances on the Instances page                                             |
-| `spanner.backups.getIamPolicy`                                                                                                                                     | View the list of principals for a backup in the permissions panel on the Backup/Restore page |
-| `spanner.databaseOperations.list`                                                                                                                                  | View the list of restore operations                                                          |
-| `spanner.databases.getIamPolicy`                                                                                                                                   | View the list on the Permissions tab of the Database details page                            |
-| `spanner.instances.getIamPolicy`                                                                                                                                   | View the list on the Permissions tab of the Instance page                                    |
+| Action                                                                                       | Permissions                                                                                                                                                        |
+|----------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Add principals on the Permissions tab of the Database details page                           | `spanner.databases.setIamPolicy`                                                                                                                                   |
+| Add principals on the Permissions tab of the Instance page                                   | `spanner.instances.setIamPolicy`                                                                                                                                   |
+| Add principals to a backup from the permissions panel on the Backup/Restore page             | `spanner.backups.setIamPolicy`                                                                                                                                     |
+| Create a backup                                                                              | `spanner.backups.create` `spanner.databases.createBackup` `spanner.databases.list` <sup>1</sup> `spanner.backupOperations.list` <sup>1</sup>                       |
+| Create a backup schedule                                                                     | `spanner.backupSchedules.create` `spanner.databases.createBackup`                                                                                                  |
+| Create a database                                                                            | `spanner.databases.create` `spanner.databases.get` `spanner.databaseOperations.get` `spanner.databaseOperations.list`                                              |
+| Create an instance partition                                                                 | `spanner.instancePartitions.list` `spanner.instanceConfigs.list` `spanner.instancePartitionOperations.get` `spanner.instancePartitions.create`                     |
+| Create a table Update a table schema                                                         | `spanner.databaseOperations.get` `spanner.databaseOperations.list` `spanner.databases.updateDdl`                                                                   |
+| Create an instance                                                                           | `spanner.instanceConfigs.list` `spanner.instanceOperations.get` `spanner.instances.create`                                                                         |
+| Delete a backup                                                                              | `spanner.backups.delete`                                                                                                                                           |
+| Delete a backup schedule                                                                     | `spanner.backupSchedules.delete`                                                                                                                                   |
+| Delete a database                                                                            | `spanner.databases.drop`                                                                                                                                           |
+| Delete an instance partition                                                                 | `spanner.instancePartitions.list` `spanner.instancePartitionOperations.get` `spanner.instancePartitions.delete`                                                    |
+| Delete an instance                                                                           | `spanner.instances.delete`                                                                                                                                         |
+| Modify an instance partition                                                                 | `spanner.instancePartitions.list` `spanner.instanceConfigs.list` `spanner.instancePartitionOperations.get` `spanner.instancePartitions.update`                     |
+| Modify an instance                                                                           | `spanner.instanceOperations.get` `spanner.instances.update`                                                                                                        |
+| Modify data in a table                                                                       | `spanner.databases.beginOrRollbackReadWriteTransaction` `spanner.databases.select` `spanner.databases.write` `spanner.sessions.create` `spanner.sessions.delete`   |
+| Restore a database from a backup                                                             | `spanner.instanceConfigs.list` `spanner.instances.get` `spanner.backups.get` `spanner.backups.restoreDatabase` `spanner.instances.list` `spanner.databases.create` |
+| Select a database from the database list and view the schema on the Database details page    | `spanner.databases.get` `spanner.databases.getDdl` `spanner.databases.select` `spanner.databases.beginReadOnlyTransaction` `spanner.sessions.create`               |
+| Select an instance from the instance list to view the Instance details page                  | `spanner.instances.get` `spanner.instanceConfigs.list` `spanner.databases.list`                                                                                    |
+| Update a backup                                                                              | `spanner.backups.get` `spanner.backups.update`                                                                                                                     |
+| Update a backup schedule                                                                     | `spanner.backupSchedules.update`                                                                                                                                   |
+| View data on the Data tab of the Database details page Create and run a query                | `spanner.databases.select` `spanner.databases.beginReadOnlyTransaction` `spanner.sessions.create` `spanner.sessions.delete`                                        |
+| View the Backup/Restore page                                                                 | `spanner.backups.list` `spanner.backups.get`                                                                                                                       |
+| View the graphs on the Monitor tab of the Instance details page or the Database details page | `monitoring.metricDescriptors.get` `monitoring.metricDescriptors.list` `monitoring.timeSeries.list` `spanner.instances.get`                                        |
+| View the list of backup operations                                                           | `spanner.backupOperations.list`                                                                                                                                    |
+| View the list of databases on the Instance details page                                      | `spanner.databases.list`                                                                                                                                           |
+| View the list of instances on the Instances page                                             | `resourcemanager.projects.get` `spanner.instances.list` `spanner.instanceConfigs.list`                                                                             |
+| View the list of principals for a backup in the permissions panel on the Backup/Restore page | `spanner.backups.getIamPolicy`                                                                                                                                     |
+| View the list of restore operations                                                          | `spanner.databaseOperations.list`                                                                                                                                  |
+| View the list of principals on the Permissions tab of the Database details page              | `spanner.databases.getIamPolicy`                                                                                                                                   |
+| View the list of principals on the Permissions tab of the Instance page                      | `spanner.instances.getIamPolicy`                                                                                                                                   |
 
-<sup>1</sup> Required if you are creating a backup from the **Backup/Restore** page at the instance level instead of the database level.
+<sup>1</sup> Required if you're creating a backup from the Backup/Restore page at the instance level instead of the database level.
 
 ## Spanner IAM policy management
 
-You can get, set, and test IAM policies using the REST or RPC APIs on Spanner instance, database, backup, and backup schedule resources. You can also test permissions on database roles.
+You can use the REST or RPC APIs to get and set IAM policies on Spanner instance, database, backup, and backup schedule resources, and to test the caller's permissions on these resources. You can also test the caller's permissions on database roles.
 
 ### Instances
 
@@ -1053,5 +1053,5 @@ Database roles support testing permissions only. You can't get or set an IAM pol
 ## What's next
 
 - Learn more about [IAM](https://docs.cloud.google.com/iam/docs/overview) .
-- Learn how to [apply IAM roles for a Spanner database, instance, or Google Cloud project](https://docs.cloud.google.com/spanner/docs/grant-permissions) .
+- Learn how to [grant IAM roles on a Spanner database, instance, or Google Cloud project](https://docs.cloud.google.com/spanner/docs/grant-permissions) .
 - Learn how to [control access to Google Cloud resources, including Spanner, from the internet](https://docs.cloud.google.com/vpc-service-controls/docs/overview#internet) .

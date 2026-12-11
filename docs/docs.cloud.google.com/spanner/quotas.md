@@ -6,11 +6,18 @@ description: A managed, mission-critical, globally consistent and scalable relat
 data_source: docs.cloud.google.com
 ---
 
-This page describes production quotas and limits for Spanner. Quota and limit might be used interchangeably in the Google Cloud console.
+This document describes the production quotas and system limits for Spanner:
 
-The quota and limit values are subject to change.
+- **Quotas** : resource allocations that you can request to adjust, typically through the Google Cloud console or the Cloud Quotas API.
+- **System limits** : constraints that you can't adjust with a quota request. Some system limits scale with your instance's compute capacity.
 
-## Permissions to check and edit quotas
+The quota and system limit values are subject to change.
+
+## Quotas
+
+Spanner enforces quotas on compute capacity, Data Boost for Spanner requests, concurrent queue receive table-valued functions (TVFs), and remote function calls.
+
+### Permissions to check and edit quotas
 
 To view your quotas, you must have the [`serviceusage.quotas.get`](https://docs.cloud.google.com/iam/docs/roles-permissions/serviceusage#serviceusage.quotas.get) Identity and Access Management (IAM) permission.
 
@@ -18,33 +25,69 @@ To change your quotas, you must have the [`serviceusage.quotas.update`](https://
 
 These permissions are included by default in the [basic IAM roles](https://docs.cloud.google.com/iam/docs/roles-overview#basic) Owner and Editor, and in the predefined [Quota Administrator role](https://docs.cloud.google.com/iam/docs/roles-permissions/servicemanagement) .
 
-## Check your quotas
+### Check your quotas
 
-To check the current quotas for resources in your project, use the Google Cloud console:
+To check the current quotas for resources in your project, open the **IAM & Admin \> Quotas & System Limits** page in the Google Cloud console:
 
-To check the node limit for a [custom instance configuration](https://docs.cloud.google.com/spanner/docs/instance-configurations#configuration) , check the node limit of the base instance configuration. To get the base configuration of your custom instance configuration, see [Show instance configurations detail](https://docs.cloud.google.com/spanner/docs/create-manage-configurations#show-details) .
+The **Quotas & System Limits** page lists quotas for all Google Cloud products in your project, not only Spanner. To view only Spanner quotas, in the **Filter** field, select **Service** , and then select **Cloud Spanner API** .
 
-## Increase your quotas
+To check the node quota for a [custom instance configuration](https://docs.cloud.google.com/spanner/docs/instance-configurations#configuration) , check the node quota of the base instance configuration. To get the base configuration of your custom instance configuration, see [Show instance configurations detail](https://docs.cloud.google.com/spanner/docs/create-manage-configurations#show-details) .
+
+### Increase your quotas
 
 As your use of Spanner expands over time, your quotas can increase accordingly. If you expect a notable upcoming increase in usage, you should make your request a few days in advance to verify that your quotas are adequately sized.
 
-To request a quota increase (including your node limit), see [Manage your quotas using the Google Cloud console](https://docs.cloud.google.com/docs/quotas/view-manage#managing_your_quota_console) .
+To request a quota adjustment (including your node quota), see [Manage your quotas using the Google Cloud console](https://docs.cloud.google.com/docs/quotas/view-manage#managing_your_quota_console) .
 
-If you have a custom instance configuration, and you require a node limit higher than 85, then fill out the [Request a Quota Increase for your Spanner Nodes](https://docs.google.com/forms/d/e/1FAIpQLSczQOE6S_1MUTf4KBpF_i-cJVMQloUEZQ71KcNQzbAkWDDuVw/viewform) form. Specify the ID of your *custom instance configuration* in the form.
+If you have a custom instance configuration, and you require a node quota higher than 85, then fill out the [Request a Quota Increase for your Spanner Nodes](https://docs.google.com/forms/d/e/1FAIpQLSczQOE6S_1MUTf4KBpF_i-cJVMQloUEZQ71KcNQzbAkWDDuVw/viewform) form. Specify the ID of your *custom instance configuration* in the form.
 
-## Node limits
+### Node quotas
 
-| Value                            | Limit                                                                                                                                                                                                             |
-|----------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Nodes per instance configuration | Default limits vary by project and instance configuration. To change project quota limits or request a limit increase, see [Increase your quotas](https://docs.cloud.google.com/spanner/quotas#increase-quotas) . |
+| Value                            | Quota                                                                                                                                                                                                         |
+|----------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Nodes per instance configuration | Default quotas vary by project and instance configuration. To change project quotas or request a quota adjustment, see [Increase your quotas](https://docs.cloud.google.com/spanner/quotas#increase-quotas) . |
 
-## Instance limits
+### Data Boost quotas
+
+The following table lists the default Data Boost quotas:
+
+| Value                                                                     | Quota                                                                        |
+|---------------------------------------------------------------------------|------------------------------------------------------------------------------|
+| Concurrent Data Boost requests per project in `us-central1`               | 1,000 <sup>[9](https://docs.cloud.google.com/spanner/quotas#note9)</sup>     |
+| Concurrent Data Boost requests per project per region in other regions    | 400 <sup>[9](https://docs.cloud.google.com/spanner/quotas#note9)</sup>       |
+| Concurrent Data Boost requests in milli-operations per project per region | 1,000,000 <sup>[9](https://docs.cloud.google.com/spanner/quotas#note9)</sup> |
+
+### Queue quotas
+
+The following table lists the default queue quota:
+
+| Value                                                                                                                     | Quota                                                                      |
+|---------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------|
+| Concurrent [queue](https://docs.cloud.google.com/spanner/docs/queues/queues-overview) receive TVFs per project per region | 2,000 <sup>[12](https://docs.cloud.google.com/spanner/quotas#note12)</sup> |
+
+### Remote function quotas
+
+> **Preview — [Remote functions](https://docs.cloud.google.com/spanner/docs/cloud-run-remote-function)**
+>
+> This feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the [Service Specific Terms](https://docs.cloud.google.com/terms/service-terms#1) . Pre-GA features are available "as is" and might have limited support. For more information, see the [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages) .
+
+The following table lists the default remote function quota:
+
+| Value                                                                                                                           | Quota                                                                   |
+|---------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------|
+| [Remote function](https://docs.cloud.google.com/spanner/docs/cloud-run-remote-function) calls per second per project per region | 20 <sup>[12](https://docs.cloud.google.com/spanner/quotas#note12)</sup> |
+
+## System limits
+
+This section describes the system limits that apply to Spanner.
+
+### Instance limits
 
 | Value              | Limit              |
 |--------------------|--------------------|
 | Instance ID length | 2 to 64 characters |
 
-### Free trial instance limits
+#### Free trial instance limits
 
 A [Spanner free trial instance](https://docs.cloud.google.com/spanner/docs/free-trial-instance) has the following additional limits. To raise or remove these limits, upgrade your free trial instance to a paid instance.
 
@@ -79,14 +122,14 @@ A [Spanner free trial instance](https://docs.cloud.google.com/spanner/docs/free-
 | Maximum number of saved queries per project (including saved queries for other Google Cloud products) | 10,000 |
 | Maximum size for each query                                                                           | 1 MiB  |
 
-## Instance configuration limits
+### Instance configuration limits
 
 | Value                                              | Limit                                                                           |
 |----------------------------------------------------|---------------------------------------------------------------------------------|
 | Maximum custom instance configurations per project | 100                                                                             |
 | Custom instance configuration ID length            | 8 to 64 characters A custom instance configuration ID must start with `custom-` |
 
-## Database limits
+### Database limits
 
 <table>
 <colgroup>
@@ -128,7 +171,7 @@ A [Spanner free trial instance](https://docs.cloud.google.com/spanner/docs/free-
 </tbody>
 </table>
 
-## Backup and restore limits
+### Backup and restore limits
 
 | Value                                                                                                 | Limit                                                                                                                                                                                                |
 |-------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -136,29 +179,29 @@ A [Spanner free trial instance](https://docs.cloud.google.com/spanner/docs/free-
 | Number of ongoing restore database operations per instance for the restored database, not the backup. | 10                                                                                                                                                                                                   |
 | Maximum retention time of backup                                                                      | 1 year, including the extra day in a leap year.                                                                                                                                                      |
 
-## Schema limits
+### Schema limits
 
-### Schema objects
+#### Schema objects
 
 | Value                                                                        | Limit                                                                                                                |
 |------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------|
 | The total number of schema objects within all databases in the same instance | Default limits vary by the instance configuration <sup>[2](https://docs.cloud.google.com/spanner/quotas#note2)</sup> |
 
-### DDL statements
+#### DDL statements
 
 | Value                                                                                                                                                                                                                                         | Limit  |
 |-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------|
 | [DDL](https://docs.cloud.google.com/spanner/docs/data-definition-language) statement size for a single schema change                                                                                                                          | 10 MiB |
 | DDL statement size for a database's entire schema, as returned by [`GetDatabaseDdl`](https://docs.cloud.google.com/spanner/docs/reference/rpc/google.spanner.admin.database.v1#google.spanner.admin.database.v1.DatabaseAdmin.GetDatabaseDdl) | 10 MiB |
 
-### Graphs
+#### Graphs
 
 | Value                        | Limit               |
 |------------------------------|---------------------|
 | Property graphs per database | 250                 |
 | Property graph name length   | 1 to 128 characters |
 
-### Tables
+#### Tables
 
 | Value                                                                                                               | Limit                                                                                                                                                                   |
 |---------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -173,7 +216,7 @@ A [Spanner free trial instance](https://docs.cloud.google.com/spanner/docs/free-
 | Maximum size of a primary key or index key per row                                                                  | 8 KiB Includes the size of all columns that make up the key                                                                                                             |
 | Total size of non-key columns per row                                                                               | 1600 MiB Includes the size of all non-key columns per row for a table                                                                                                   |
 
-### Indexes
+#### Indexes
 
 | Value                             | Limit                                                                                                                  |
 |-----------------------------------|------------------------------------------------------------------------------------------------------------------------|
@@ -182,7 +225,7 @@ A [Spanner free trial instance](https://docs.cloud.google.com/spanner/docs/free-
 | Index name length                 | 1 to 128 characters                                                                                                    |
 | Number of columns in an index key | 16 The number of indexed columns (except for STORING columns) plus the number of primary key columns in the base table |
 
-### Views
+#### Views
 
 | Value              | Limit                                                                                                                                                         |
 |--------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -190,7 +233,7 @@ A [Spanner free trial instance](https://docs.cloud.google.com/spanner/docs/free-
 | View name length   | 1 to 128 characters                                                                                                                                           |
 | Nesting depth      | 10 A view that refers to another view has nesting depth 1. A view that refers to another view that refers to yet another view has nesting depth 2, and so on. |
 
-### Locality groups
+#### Locality groups
 
 | Value                                                                                                                      | Limit                                                                    |
 |----------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------|
@@ -198,7 +241,7 @@ A [Spanner free trial instance](https://docs.cloud.google.com/spanner/docs/free-
 | Minimum amount of time required in the `ssd_to_hdd_spill_timespan` option                                                  | 1 hour                                                                   |
 | Maximum amount of time allowed in the `ssd_to_hdd_spill_timespan` option                                                   | 365 days                                                                 |
 
-## Query limits
+### Query limits
 
 | Value                                                                                                                                  | Limit                |
 |----------------------------------------------------------------------------------------------------------------------------------------|----------------------|
@@ -218,7 +261,7 @@ A [Spanner free trial instance](https://docs.cloud.google.com/spanner/docs/free-
 | Unions in a query                                                                                                                      | 200                  |
 | Depth of graph [quantified path](https://docs.cloud.google.com/spanner/docs/graph/queries-overview#quantified-path-patterns) traversal | 100                  |
 
-## Limits for creating, reading, updating, and deleting data
+### Limits for creating, reading, updating, and deleting data
 
 | Value                                                                                                                                                                                                 | Limit   |
 |-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------|
@@ -229,20 +272,20 @@ A [Spanner free trial instance](https://docs.cloud.google.com/spanner/docs/free-
 | Mutations per mutation group in a [batch write](https://docs.cloud.google.com/spanner/docs/batch-write) request                                                                                       | 80,000  |
 | Concurrent [partitioned DML](https://docs.cloud.google.com/spanner/docs/dml-partitioned) statements per database                                                                                      | 20,000  |
 
-## Administrative limits
+### Administrative limits
 
 | Value                                                                                                    | Limit                                                         |
 |----------------------------------------------------------------------------------------------------------|---------------------------------------------------------------|
 | Administrative actions request size <sup>[4](https://docs.cloud.google.com/spanner/quotas#note4)</sup>   | 1 MiB                                                         |
 | Rate limit for administrative actions <sup>[5](https://docs.cloud.google.com/spanner/quotas#note5)</sup> | 5 per second per project per user (averaged over 100 seconds) |
 
-## Request limits
+### Request limits
 
 | Value                                                                                                  | Limit  |
 |--------------------------------------------------------------------------------------------------------|--------|
 | Request size other than for commits <sup>[6](https://docs.cloud.google.com/spanner/quotas#note6)</sup> | 10 MiB |
 
-## Change stream limits
+### Change stream limits
 
 | Value                                                                                                                  | Limit |
 |------------------------------------------------------------------------------------------------------------------------|-------|
@@ -250,22 +293,15 @@ A [Spanner free trial instance](https://docs.cloud.google.com/spanner/docs/free-
 | Change streams watching any given non-key column <sup>[7](https://docs.cloud.google.com/spanner/quotas#note7)</sup>    | 3     |
 | Concurrent readers per change stream data partition <sup>[8](https://docs.cloud.google.com/spanner/quotas#note8)</sup> | 20    |
 
-## Data Boost limits
+### Queue limits
 
-| Value                                                                     | Limit                                                                      |
-|---------------------------------------------------------------------------|----------------------------------------------------------------------------|
-| Concurrent Data Boost requests per project in us-central1                 | 1000 <sup>[9](https://docs.cloud.google.com/spanner/quotas#note9)</sup>    |
-| Concurrent Data Boost requests per project per region in other regions    | 400 <sup>[9](https://docs.cloud.google.com/spanner/quotas#note9)</sup>     |
-| Concurrent Data Boost requests in milli-operations per project per region | 1000000 <sup>[9](https://docs.cloud.google.com/spanner/quotas#note9)</sup> |
+| Value                                                                                    | Limit                                                |
+|------------------------------------------------------------------------------------------|------------------------------------------------------|
+| [Queues](https://docs.cloud.google.com/spanner/docs/queues/queues-overview) per instance | 10 queues per 100 processing units, up to 100 queues |
 
-## Queue limits
+For the concurrent queue receive TVF quota, see [Queue quotas](https://docs.cloud.google.com/spanner/quotas#queue-quotas) .
 
-| Value                                                                                                                      | Limit                                                |
-|----------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------|
-| Queues per instance                                                                                                        | 10 queues per 100 processing units, up to 100 queues |
-| Concurrent [queue](https://docs.cloud.google.com/spanner/docs/queues/queues-overview) receiver TVFs per project per region | 2,000                                                |
-
-## Pre-splitting API limits
+### Pre-splitting API limits
 
 | Value                                                             | Limit |
 |-------------------------------------------------------------------|-------|
@@ -315,7 +351,7 @@ Change streams don't add any mutations that count towards this limit.
 
 8\. This limit applies to concurrent readers of the same change streams partition, whether the readers are Dataflow pipelines or direct API queries.
 
-9\. Default limits vary by project and regions. For more information, see [Monitor and manage Data Boost quota usage](https://docs.cloud.google.com/spanner/docs/databoost/databoost-quotas) .
+9\. Default quotas vary by project and region. For more information, see [Monitor and manage Data Boost quota usage](https://docs.cloud.google.com/spanner/docs/databoost/databoost-quotas) .
 
 10\. When you write to a table that has [generated columns](https://docs.cloud.google.com/spanner/docs/generated-column/how-to) or [columns with default values](https://docs.cloud.google.com/spanner/docs/primary-key-default-value#methods) , the number of mutations for the write is calculated as follows for each row:
 
@@ -326,3 +362,5 @@ For example, if you have a table with 2 primary key columns and 1 generated colu
 - 2 (for the explicitly written columns) + 1 (for the generated column) + 2 (for the primary keys).
 
 11\. This limit applies to values that you list explicitly in an `IN` operator, such as `IN (1, 2, 3)` , or in a PostgreSQL array constructor, such as `= ANY(ARRAY[1, 2, 3])` . This limit doesn't apply to a bound array parameter, such as `IN UNNEST(@array_param)` (GoogleSQL) or `= ANY($1)` (PostgreSQL). The array counts as one parameter toward the [Parameters limit](https://docs.cloud.google.com/spanner/quotas#query-limits) , and Spanner expands its elements at runtime. The [request size limit](https://docs.cloud.google.com/spanner/quotas#request-limits) bounds the number of array elements. For more information, see [Optimize range key lookups](https://docs.cloud.google.com/spanner/docs/sql-best-practices#optimize-range-lookups) .
+
+12\. Your project's quota might differ from the default. To view the quota for your project, see [Check your quotas](https://docs.cloud.google.com/spanner/quotas#check-quotas) . To request a quota adjustment, see [Increase your quotas](https://docs.cloud.google.com/spanner/quotas#increase-quotas) .

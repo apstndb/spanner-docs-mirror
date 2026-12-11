@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/spanner/docs/reference/standard-sql/pipe-syntax
 uri: https://docs.cloud.google.com/spanner/docs/reference/standard-sql/pipe-syntax
 title: Pipe query syntax in GoogleSQL
-description: A managed, mission-critical, globally consistent and scalable relational database service.
+description: Learn the operators and semantics of GoogleSQL pipe query syntax in Spanner.
 data_source: docs.cloud.google.com
 ---
 

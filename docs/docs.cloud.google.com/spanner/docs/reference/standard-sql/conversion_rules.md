@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/spanner/docs/reference/standard-sql/conversion_rules
 uri: https://docs.cloud.google.com/spanner/docs/reference/standard-sql/conversion_rules
 title: Conversion rules in GoogleSQL
-description: A managed, mission-critical, globally consistent and scalable relational database service.
+description: See the Conversion rules reference for GoogleSQL in Spanner.
 data_source: docs.cloud.google.com
 ---
 

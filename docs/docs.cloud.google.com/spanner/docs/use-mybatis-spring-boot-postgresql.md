@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/spanner/docs/use-mybatis-spring-boot-postgresql
 uri: https://docs.cloud.google.com/spanner/docs/use-mybatis-spring-boot-postgresql
 title: Integrate Spanner with MyBatis and Spring Boot (PostgreSQL)
-description: Integrate Spanner PostgreSQL-dialect databases with your spring boot application using MyBatis and the PGAdapter.
+description: Integrate Spanner PostgreSQL-dialect databases with your Spring Boot application using MyBatis and the Spanner JDBC driver.
 data_source: docs.cloud.google.com
 ---
 

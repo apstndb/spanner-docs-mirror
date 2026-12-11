@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/spanner/docs/reference/standard-sql/sketches
 uri: https://docs.cloud.google.com/spanner/docs/reference/standard-sql/sketches
 title: Sketches in GoogleSQL
-description: A managed, mission-critical, globally consistent and scalable relational database service.
+description: Learn how HyperLogLog&#43;&#43; (HLL&#43;&#43;) sketches work with GoogleSQL in Spanner to estimate cardinality and re-aggregate results.
 data_source: docs.cloud.google.com
 ---
 

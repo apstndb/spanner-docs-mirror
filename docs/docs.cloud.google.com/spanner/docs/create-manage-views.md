@@ -219,6 +219,24 @@ DROP VIEW SingerNames;
 
 ## Get information about a view
 
+To see which views a database contains, use the Google Cloud console. To get view definitions and security types, query the database's `INFORMATION_SCHEMA` tables.
+
+### List views in the Google Cloud console
+
+To list the views in a database:
+
+1.  In the Google Cloud console, go to the Spanner **Instances** page.
+
+2.  Click the name of the instance that contains your database.
+
+3.  On the instance **Overview** page, click the name of your database.
+
+4.  On the database **Overview** page, click the **Views** tab.
+
+    The **Views** tab lists the views in your database by name and schema. From this tab, you can filter the list of views. If you have permission to update the database schema, you can also click **Create view** to open a `CREATE VIEW` statement template in [Spanner Studio](https://docs.cloud.google.com/spanner/docs/manage-data-using-console#access-spanner-studio) .
+
+### Query `INFORMATION_SCHEMA` tables
+
 You can get information about views in a database by querying tables in its `INFORMATION_SCHEMA` schema.
 
 - The [`INFORMATION_SCHEMA.TABLES`](https://docs.cloud.google.com/spanner/docs/information-schema#information_schematables) table provides the names of all defined views.

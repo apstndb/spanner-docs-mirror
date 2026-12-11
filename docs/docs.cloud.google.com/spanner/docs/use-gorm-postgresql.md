@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/spanner/docs/use-gorm-postgresql
 uri: https://docs.cloud.google.com/spanner/docs/use-gorm-postgresql
 title: Integrate Spanner with GORM (PostgreSQL dialect)
-description: Use the GORM with the Spanner PostgreSQL dialect to interact with your database in Go applications.
+description: Use GORM with the Spanner PostgreSQL dialect to interact with your database in Go applications.
 data_source: docs.cloud.google.com
 ---
 

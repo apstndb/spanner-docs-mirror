@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/spanner/docs/reference/standard-sql/ml-functions
 uri: https://docs.cloud.google.com/spanner/docs/reference/standard-sql/ml-functions
 title: Machine learning and AI functions in GoogleSQL
-description: A managed, mission-critical, globally consistent and scalable relational database service.
+description: See the Machine learning and AI functions reference for GoogleSQL in Spanner.
 data_source: docs.cloud.google.com
 ---
 

@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-schema-statements
 uri: https://docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-schema-statements
 title: GQL schema statements
-description: A managed, mission-critical, globally consistent and scalable relational database service.
+description: See the GQL schema statements reference for GoogleSQL in Spanner.
 data_source: docs.cloud.google.com
 ---
 

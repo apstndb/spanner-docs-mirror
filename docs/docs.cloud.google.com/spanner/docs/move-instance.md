@@ -84,7 +84,7 @@ By following this approach, you maintain business continuity and minimize potent
 
 ## How to move an instance
 
-You can move an instance using the Google Cloud console or the gcloud CLI. Follow these four phases in order to prepare, run, monitor, and finalize your instance move:
+You can move an instance using the Google Cloud console or the Google Cloud CLI. Follow these four phases in order to prepare, run, monitor, and finalize your instance move:
 
 - [Phase 1: Prepare your instance for the move](https://docs.cloud.google.com/spanner/docs/move-instance#move-prerequisites)
 - [Phase 2: Start the instance move](https://docs.cloud.google.com/spanner/docs/move-instance#move-instance)
@@ -97,7 +97,7 @@ Before moving your instance, read the [Limitations](https://docs.cloud.google.co
 
 1.  **Verify permissions, edition, and destination quota** :
 
-    - Confirm that the operator running the move has the `spanner.instances.update` [IAM permission](https://docs.cloud.google.com/spanner/docs/grant-permissions) on the moving instance.
+    - Confirm that the operator running the move has the `spanner.instances.update` [Identity and Access Management (IAM) permission](https://docs.cloud.google.com/spanner/docs/grant-permissions) on the moving instance.
     - Verify that your project has sufficient [node quota](https://docs.cloud.google.com/spanner/quotas#node_limits) in the destination instance configuration to support peak capacity. For more information, see [Spanner Quotas & Limits](https://docs.cloud.google.com/spanner/quotas) .
     - If you are moving a Standard edition instance from a regional configuration to a dual-region or multi-region configuration, [upgrade the edition](https://docs.cloud.google.com/spanner/docs/create-manage-instances#update-edition) to Enterprise Plus edition first.
 
@@ -166,7 +166,7 @@ Before moving your instance, read the [Limitations](https://docs.cloud.google.co
       gcloud spanner instance-configs describe TARGET_CONFIG
       ```
 
-    - Ensure that you have provisioned Cloud KMS keys in every constituent region of the destination configuration and granted the `roles/cloudkms.cryptoKeyEncrypterDecrypter` Identity and Access Management (IAM) role on each target key to the Spanner service agent.
+    - Ensure that you have provisioned Cloud KMS keys in every constituent region of the destination configuration and granted the `roles/cloudkms.cryptoKeyEncrypterDecrypter` IAM role on each target key to the Spanner service agent.
 
 If your instance meets these pre-move guidelines, the move typically completes within 24 hours. Depending on database size and application workload, completion time might be longer or shorter.
 
@@ -295,7 +295,7 @@ To track the progress of an instance move or instance move cancellation operatio
 
 #### Monitor an instance move operation
 
-You can create a custom Cloud Monitoring dashboard to display and monitor metrics during the instance move, a long-running operation with potential service implications.
+You can create a custom Monitoring dashboard to display and monitor metrics during the instance move, a long-running operation with potential service implications.
 
 The **Total storage** and **Total database storage by databases** graphs in the dashboard are helpful to monitor the progress of the move. You can see the storage in the source configuration gradually drop while the storage in the destination configuration increases.
 

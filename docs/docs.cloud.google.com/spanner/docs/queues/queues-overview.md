@@ -96,7 +96,7 @@ Additionally, keep in mind these core behaviors of Spanner queues:
 Spanner queues have the following limitations:
 
 - **Recommended maximum receivers:** use fewer than 1,000 active receive queries with the same arguments per queue. Spanner doesn't enforce this limit, but throughput might not scale if you exceed it.
-- **Concurrent receive TVF quota:** there is a [quota](https://docs.cloud.google.com/spanner/quotas#queue-limits) of 2,000 concurrent receive TVFs per project per region. To request a quota increase, see [Increase your quotas](https://docs.cloud.google.com/spanner/quotas#increase-quotas) .
+- **Concurrent receive TVF quota:** there is a [quota](https://docs.cloud.google.com/spanner/quotas#queue-quotas) of 2,000 concurrent receive TVFs per project per region. To request a quota increase, see [Increase your quotas](https://docs.cloud.google.com/spanner/quotas#increase-quotas) .
 - **Manual splitting:** the [`AddSplitPoints` method](https://docs.cloud.google.com/spanner/docs/create-manage-split-points) doesn't support queues. Workload distribution relies entirely on load-based splitting. To add split points, interleave the queue in a parent table and add split points to the parent table.
 - **Geo-partitioning compliance:** geo-partitioned queues are not data residency compliant after executing a `DROP PARTITION` operation.
 - **Queue count limits:** an instance can have 10 queues per 100 processing units, up to 100 queues. For more information, see [Queue limits](https://docs.cloud.google.com/spanner/quotas#queue-limits) .

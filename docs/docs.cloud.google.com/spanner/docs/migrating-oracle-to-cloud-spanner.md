@@ -151,7 +151,7 @@ While Spanner does not support structured data as column definitions, structured
 
 For example, a query could be written to return all Albums for an artist using an `ARRAY` of `STRUCTs` in a single query (taking advantage of the pre-joined data). For more information see the [Notes about subqueries](https://docs.cloud.google.com/spanner/docs/query-syntax#notes-about-subqueries) section of the documentation.
 
-SQL queries can be profiled using the Spanner Studio page in the Google Cloud Console to execute the query. In general, queries that perform full table scans on large tables are very expensive, and should be used sparingly.
+SQL queries can be profiled using the Spanner Studio page in the Google Cloud console to execute the query. In general, queries that perform full table scans on large tables are very expensive, and should be used sparingly.
 
 See the [SQL best practices](https://docs.cloud.google.com/spanner/docs/sql-best-practices) documentation for more information on optimising SQL queries.
 

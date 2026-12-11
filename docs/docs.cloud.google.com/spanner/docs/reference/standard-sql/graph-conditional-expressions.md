@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-conditional-expressions
 uri: https://docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-conditional-expressions
 title: GQL conditional expressions
-description: A managed, mission-critical, globally consistent and scalable relational database service.
+description: Use GoogleSQL conditional expressions in Graph Query Language (GQL) queries in Spanner.
 data_source: docs.cloud.google.com
 ---
 

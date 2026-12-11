@@ -26,6 +26,7 @@ This page provides an overview of all GoogleSQL for Spanner data types, includin
 | [String type](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types#string_type)                   | Variable-length character data. SQL type name: `STRING`                                                                                                                                                                                                                                                      |
 | [Struct type](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types#struct_type)                   | Container of ordered fields. SQL type name: `STRUCT`                                                                                                                                                                                                                                                         |
 | [Timestamp type](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types#timestamp_type)             | A timestamp value represents an absolute point in time, independent of any time zone or convention such as daylight saving time (DST). SQL type name: `TIMESTAMP`                                                                                                                                            |
+| [Tokenlist type](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types#tokenlist_type)             | A list of zero or more tokens. SQL type name: `TOKENLIST`                                                                                                                                                                                                                                                    |
 | [UUID type](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types#uuid_type)                       | A universally unique identifier (UUID) represented as a 128-bit number. SQL type name: `UUID`                                                                                                                                                                                                                |
 
 ## Data type properties
@@ -43,6 +44,7 @@ Expressions of orderable data types can be used in an `ORDER BY` clause. Applies
 - `ARRAY`
 - `PROTO`
 - `STRUCT`
+- `TOKENLIST`
 - `GRAPH_ELEMENT`
 - `GRAPH_PATH`
 
@@ -69,6 +71,7 @@ Floating point values are sorted in this order, from least to greatest:
 Groupable data types can generally appear in an expression following `GROUP BY` and `DISTINCT` . All data types are supported except for:
 
 - `PROTO`
+- `TOKENLIST`
 - `ARRAY`
 - `STRUCT`
 - `GRAPH_PATH`
@@ -90,6 +93,7 @@ Special floating point values are grouped in the following way, including both g
 Values of the same comparable data type can be compared to each other. All data types are supported except for:
 
 - `PROTO`
+- `TOKENLIST`
 
 Notes:
 
@@ -124,6 +128,7 @@ All data types are valid key column types for primary keys, foreign keys, and se
 - `INTERVAL`
 - `GRAPH_ELEMENT`
 - `GRAPH_PATH`
+- `TOKENLIST`
 
 `NaN` values aren't allowed in `FLOAT64` key columns.
 
@@ -1203,6 +1208,22 @@ A timestamp is unaffected by daylight saving time (DST) because it represents a 
    | Sun Nov 3 08:30:00 2024 UTC  | Sun Nov 3 10:30:00 2024 UTC  |
    +------------------------------+------------------------------*/
   ```
+
+## Tokenlist type
+
+| Name        | Description       |
+|-------------|-------------------|
+| `TOKENLIST` | A list of tokens. |
+
+`TOKENLIST` is an opaque data type that represents a list of zero or more tokens used by search indexes.
+
+In Spanner, `TOKENLIST` table columns must be generated columns and must include the `HIDDEN` attribute. You can't use `TOKENLIST` columns as key columns for primary keys, foreign keys, or secondary indexes. To index a `TOKENLIST` column, create a [search index](https://docs.cloud.google.com/spanner/docs/full-text-search/search-indexes) on it.
+
+To inspect a human-readable representation of the tokens in a `TOKENLIST` value for debugging purposes, use the [`DEBUG_TOKENLIST`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/search_functions#debug_tokenlist) function.
+
+### Construct a tokenlist
+
+You can construct a `TOKENLIST` value by using tokenization functions. To learn more, see [Tokenization](https://docs.cloud.google.com/spanner/docs/full-text-search/tokenization) and [Search functions](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/search_functions) .
 
 ## UUID type
 

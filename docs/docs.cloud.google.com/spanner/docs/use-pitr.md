@@ -496,7 +496,7 @@ puts "\tEarliest version time: #{database.earliest_version_time}"
 Usage notes:
 
 - The retention period must be between 1 hour and 7 days, and can be specified in days, hours, minutes, or seconds. For example, the values `1d` , `24h` , `1440m` , and `86400s` are equivalent.
-- If you have [enabled logging](https://docs.cloud.google.com/logging/docs/audit/configure-data-access#config-console-enable) for the Spanner API in your project, the event is logged as [UpdateDatabaseDdl](https://docs.cloud.google.com/spanner/docs/audit-logging) and is visible in the [Logs Explorer](https://docs.cloud.google.com/logging/docs/view/logs-explorer-summary) .
+- If you have [enabled logging](https://docs.cloud.google.com/logging/docs/audit/configure-data-access#config-console-enable) for the Cloud Spanner API in your project, the event is logged as [UpdateDatabaseDdl](https://docs.cloud.google.com/spanner/docs/audit-logging) and is visible in the [Logs Explorer](https://docs.cloud.google.com/logging/docs/view/logs-explorer-summary) .
 - To revert to the default retention period of 1 hour, you can set the `version_retention_period` database option to `NULL` for GoogleSQL databases or `DEFAULT` for PostgreSQL databases.
 - When you extend the retention period, the system doesn't backfill previous versions of data. For example, if you extend the retention period from one hour to 24 hours, then you must wait 23 hours for the system to accumulate old data before you can recover data from 24 hours in the past.
 
@@ -576,7 +576,7 @@ versionRetentionPeriod: 3d
         --data=SingerId=1,FirstName='Marc'
     ```
 
-    For more information, see [updating data using gcloud](https://docs.cloud.google.com/spanner/docs/modify-gcloud) .
+    For more information, see [updating data using the Google Cloud CLI](https://docs.cloud.google.com/spanner/docs/modify-gcloud) .
 
     ### Client libraries
 
@@ -603,7 +603,7 @@ You can recover the entire database using either [Backup and Restore](https://do
 
     ### Console
 
-    1.  Go to the **Database details** page in the Cloud console.
+    1.  Go to the **Database details** page in the Google Cloud console.
 
     2.  In the **Backup/Restore** tab, click **Create** .
 
@@ -621,7 +621,7 @@ You can recover the entire database using either [Backup and Restore](https://do
         --version-time=2021-01-22T01:10:35Z --async
     ```
 
-    For more information, see [Create a backup using gcloud](https://docs.cloud.google.com/spanner/docs/backup/gcloud#create) .
+    For more information, see [Create a backup using the gcloud CLI](https://docs.cloud.google.com/spanner/docs/backup/gcloud#create) .
 
     ### Client libraries
 
@@ -1072,7 +1072,7 @@ You can recover the entire database using either [Backup and Restore](https://do
 
     ### Console
 
-    1.  Go to the **Instance details** page in the Cloud console.
+    1.  Go to the **Instance details** page in the Google Cloud console.
 
     2.  In the **Backup/Restore** tab, select a backup and click **Restore** .
 
@@ -1449,7 +1449,7 @@ You can recover the entire database using either [Backup and Restore](https://do
 
     ### Console
 
-    1.  Go to the **Instance details** page in the Cloud console.
+    1.  Go to the **Instance details** page in the Google Cloud console.
 
     2.  In the **Import/Export** tab, click **Export** .
 
@@ -1472,7 +1472,7 @@ You can recover the entire database using either [Backup and Restore](https://do
 
     Usage notes:
 
-- You can track the progress of your import and export jobs in the [Dataflow Console](https://console.cloud.google.com/dataflow/jobs) .
+- You can track the progress of your import and export jobs in the [Dataflow console](https://console.cloud.google.com/dataflow/jobs) .
 - Spanner guarantees that the exported data is externally and transactionally consistent at the specified timestamp.
 - Specify the timestamp in [RFC 3339 format](https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#google.protobuf.Timestamp) . For example, 2020-09-01T23:59:30.234233Z.
 - Make sure that the timestamp you specify is more recent than the database's `earliest_version_time` . If data no longer exists at the specified timestamp, you get an error.
@@ -1481,7 +1481,7 @@ You can recover the entire database using either [Backup and Restore](https://do
 
     ### Console
 
-    1.  Go to the **Instance details** page in the Cloud console.
+    1.  Go to the **Instance details** page in the Google Cloud console.
 
     2.  In the **Import/Export** tab, click **Import** .
 
@@ -1543,5 +1543,5 @@ sub1) sub2;
 
 Note that the query provides a rough estimate and can be inaccurate for a few reasons:
 
-- The query doesn't account for the [timestamp](https://docs.cloud.google.com/spanner/docs/true-time-external-consistency#timestamps_and_multi-version_concurrency_control_mvcc) that must be stored for each version of old data. If your database consists of many small [data types](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types#allowable_types) , the query may underestimate the storage increase.
+- The query doesn't account for the [timestamp](https://docs.cloud.google.com/spanner/docs/true-time-external-consistency#timestamps-and-mvcc) that must be stored for each version of old data. If your database consists of many small [data types](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types#allowable_types) , the query may underestimate the storage increase.
 - The query includes all write operations, but only update operations create previous versions of data. If your workload includes a lot of insert operations, the query may overestimate the storage increase.

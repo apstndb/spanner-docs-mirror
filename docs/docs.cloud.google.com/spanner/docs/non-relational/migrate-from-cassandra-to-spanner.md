@@ -131,7 +131,7 @@ Verify the proxy setup
 
     Replace ` VM-IP ` with the IP address for your VM.
 
-#### Production setup using Terraform:
+#### Production setup using Terraform
 
 For a production environment, we recommend using the provided Terraform templates to orchestrate the deployment of the Cassandra- Spanner proxy.
 
@@ -385,7 +385,7 @@ To enable row-level TTL on an existing table, do the following:
     ALTER TABLE Singers SET OPTIONS (cassandra_default_ttl = 10000);
     ```
 
-## Disable TTL on Cassandra data
+### Disable TTL on Cassandra data
 
 For examples in this section, assume you have a table with the following schema:
 

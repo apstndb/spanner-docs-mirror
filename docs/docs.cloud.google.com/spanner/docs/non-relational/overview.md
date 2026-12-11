@@ -34,7 +34,7 @@ Spanner supports flexible data types like JSON and BYTES that are used to store 
 
 ### Access control
 
-Like other NoSQL databases, Spanner supports [IAM based access control](https://docs.cloud.google.com/spanner/docs/iam) . Administrators can configure and administer access control policies without storing usernames and passwords in the database.
+Like other NoSQL databases, Spanner supports [Identity and Access Management (IAM)](https://docs.cloud.google.com/spanner/docs/iam) access control. Administrators can configure and administer access control policies without storing usernames and passwords in the database.
 
 ## How Spanner differs from conventional NoSQL databases
 
@@ -50,7 +50,7 @@ Schema design in NoSQL databases can be unnatural due to the need to fit all dat
 
 ### Ad hoc queries
 
-Even if you mainly use the NoSQL API, it is often still useful to run ad hoc queries for debugging or analytics purposes. Spanner adheres to the SQL standard query language. You can use [request prioritization](https://docs.cloud.google.com/spanner/docs/reference/rest/v1/RequestOptions) to isolate ad hoc low-priority traffic from online traffic or use Spanner [Data Boost](https://docs.cloud.google.com/spanner/docs/databoost/databoost-overview) to run analytical queries on compute resources completely isolated from online database traffic.
+Even if you mainly use the NoSQL API, it is often still useful to run ad hoc queries for debugging or analytics purposes. Spanner adheres to the SQL standard query language. You can use [request prioritization](https://docs.cloud.google.com/spanner/docs/reference/rest/v1/RequestOptions) to isolate ad hoc low-priority traffic from online traffic or use [Spanner Data Boost](https://docs.cloud.google.com/spanner/docs/databoost/databoost-overview) to run analytical queries on compute resources completely isolated from online database traffic.
 
 ### Strongly consistent secondary indexes
 

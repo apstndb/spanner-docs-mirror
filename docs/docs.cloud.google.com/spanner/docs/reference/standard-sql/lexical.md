@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/spanner/docs/reference/standard-sql/lexical
 uri: https://docs.cloud.google.com/spanner/docs/reference/standard-sql/lexical
 title: Lexical structure and syntax in GoogleSQL
-description: A managed, mission-critical, globally consistent and scalable relational database service.
+description: Learn GoogleSQL lexical rules in Spanner, including identifiers, literals, case sensitivity, reserved keywords, query parameters, and comments.
 data_source: docs.cloud.google.com
 ---
 

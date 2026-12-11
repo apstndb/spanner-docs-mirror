@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-sql-queries
 uri: https://docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-sql-queries
 title: Graphs within SQL
-description: A managed, mission-critical, globally consistent and scalable relational database service.
+description: Use graph syntax, such as the GRAPH_TABLE operator, within GoogleSQL queries in Spanner.
 data_source: docs.cloud.google.com
 ---
 

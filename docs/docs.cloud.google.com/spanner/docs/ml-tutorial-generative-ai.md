@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/spanner/docs/ml-tutorial-generative-ai
 uri: https://docs.cloud.google.com/spanner/docs/ml-tutorial-generative-ai
 title: Use Generative AI to get personalized recommendations in an ecommerce application
-description: Build generative AI applications with Spanner and Gemini Enterprise Agent Platform to perform tasks like text generation, summarization, and translation.
+description: Build generative AI applications with Spanner and Agent Platform to perform tasks like text generation, summarization, and translation.
 data_source: docs.cloud.google.com
 ---
 
@@ -20,7 +20,7 @@ In this tutorial, you learn how to:
 This tutorial uses billable components of Google Cloud, including:
 
 - Spanner
-- Gemini Enterprise Agent Platform
+- Agent Platform
 
 For more information about Spanner costs, see the [Spanner pricing](https://docs.cloud.google.com/spanner/pricing) page.
 

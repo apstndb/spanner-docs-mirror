@@ -25,7 +25,7 @@ To prepare for the deployment, complete these requirements:
 
 - Install and configure the [`kubectl` command-line tool](https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/) and [Helm](https://helm.sh/docs/intro/install/) .
 
-- Download and extract the Spanner Omni CLI from the `spanner-omni` Cloud Storage bucket. Run the certificate commands on this page from the directory where you extracted the CLI. For more information, see [Spanner Omni CLI binaries](https://docs.cloud.google.com/spanner-omni/download#cli_binaries) .
+- Download and extract the Spanner Omni CLI from the `spanner-omni` Cloud Storage bucket. The `spanner` CLI commands in this document use the relative path `./google/spanner/bin/spanner` , so run them from the directory where you extracted the archive. For more information, see [Spanner Omni CLI binaries](https://docs.cloud.google.com/spanner-omni/download#cli_binaries) .
 
 - If you set up the Kubernetes environment on vSphere virtualization platform machines, disable Time Stamp Counter (TSC) virtualization by adding `monitor_control.virtual_rdtsc = FALSE` to the virtual machine's `.vmx` configuration file. This helps TrueTime work correctly.
 
@@ -109,7 +109,7 @@ Then generate the server and API certificates. Both certificates must include th
 
 The Spanner Omni servers use server certificates to encrypt inter-server communication.
 
-To create the server certificate, run the following. Replace ` SERVER_LIST ` with a comma-separated list of Spanner Omni server pod FQDNs or use wildcards.
+To create the server certificate, run the following commands. In the first command, set the `SERVER_NAMES` variable to a comma-separated list of Spanner Omni server pod fully qualified domain names, or use wildcards as shown in the example.
 
 ```
 SERVER_NAMES=*.pod.spanner-ns-usw1,*.pod.spanner-ns-usw2,*.pod.spanner-ns-usw3
@@ -344,12 +344,20 @@ Each cluster in a multi-cluster setup has one load balancer service. You can use
 
     The `EXTERNAL-IP:PORT` is the ` DEPLOYMENT_ENDPOINT ` for your deployment.
 
-2.  If you haven't already, download the Spanner Omni CLI from the `spanner-omni` Cloud Storage bucket.
+2.  Adjust the certificate flags in the following commands for your deployment. The commands include the `--ca-certificate-file=certs/ca-api.crt` flag, which the Spanner Omni CLI needs to connect to a deployment that uses TLS encryption.
 
-3.  If you created a deployment with TLS encryption, you must include the CA certificate with each command to establish an encrypted connection. If you enabled mTLS for clients, also include the client certificate directory.
+    - If your deployment doesn't use TLS encryption, omit the `--ca-certificate-file` flag.
+    - If you enabled mutual TLS (mTLS) for clients, add the `--client-certificate-directory=clientcerts` flag to each command. For more information, see [Generate client certificates](https://docs.cloud.google.com/spanner-omni/deploy-encryption-kubernetes#generate-client-certs) .
 
-    - `--ca-certificate-file=certs/ca-api.crt`
-    - `--client-certificate-directory=clientcerts`
+3.  If your deployment uses TLS encryption and you don't use client certificates, log in as the `admin` user. Without a login or a client certificate, the deployment rejects the commands in the next step as unauthenticated.
+
+    ```
+    ./google/spanner/bin/spanner auth login admin \
+        --deployment-endpoint=dns:///DEPLOYMENT_ENDPOINT \
+        --ca-certificate-file=certs/ca-api.crt
+    ```
+
+    When prompted, enter the password from the `admin_password.txt` file that you used to [create the administrator password secret](https://docs.cloud.google.com/spanner-omni/deploy-multi-cluster-on-kubernetes#admin-password-secret) .
 
 4.  Use the Spanner Omni CLI to create a GoogleSQL or PostgreSQL database and interact with it.
 
@@ -358,27 +366,31 @@ Each cluster in a multi-cluster setup has one load balancer service. You can use
     To create and interact with a GoogleSQL database, run the following:
 
     ```
-    Spanner Omni CLI databases create DATABASE_NAME \
-      --deployment-endpoint=dns:///DEPLOYMENT_ENDPOINT \
-      --ca-certificate-file=certs/ca-api.crt
-    Spanner Omni CLI sql --database=DATABASE_NAME \
-      --deployment-endpoint=dns:///DEPLOYMENT_ENDPOINT \
-      --ca-certificate-file=certs/ca-api.crt
+    ./google/spanner/bin/spanner databases create DATABASE_NAME \
+        --deployment-endpoint=dns:///DEPLOYMENT_ENDPOINT \
+        --ca-certificate-file=certs/ca-api.crt
+    ./google/spanner/bin/spanner sql --database=DATABASE_NAME \
+        --deployment-endpoint=dns:///DEPLOYMENT_ENDPOINT \
+        --ca-certificate-file=certs/ca-api.crt
     ```
+
+    Replace ` DATABASE_NAME ` with the name of the database to create.
 
     ### PostgreSQL
 
     To create and interact with a PostgreSQL database, run the following:
 
     ```
-    Spanner Omni CLI databases create POSTGRESQL_DATABASE_NAME \
-      --database_dialect POSTGRESQL \
-      --deployment-endpoint=dns:///DEPLOYMENT_ENDPOINT \
-      --ca-certificate-file=certs/ca-api.crt
-    Spanner Omni CLI sql --database=POSTGRESQL_DATABASE_NAME \
-      --deployment-endpoint=dns:///DEPLOYMENT_ENDPOINT \
-      --ca-certificate-file=certs/ca-api.crt
+    ./google/spanner/bin/spanner databases create POSTGRESQL_DATABASE_NAME \
+        --database-dialect=POSTGRESQL \
+        --deployment-endpoint=dns:///DEPLOYMENT_ENDPOINT \
+        --ca-certificate-file=certs/ca-api.crt
+    ./google/spanner/bin/spanner sql --database=POSTGRESQL_DATABASE_NAME \
+        --deployment-endpoint=dns:///DEPLOYMENT_ENDPOINT \
+        --ca-certificate-file=certs/ca-api.crt
     ```
+
+    Replace ` POSTGRESQL_DATABASE_NAME ` with the name of the PostgreSQL database to create.
 
     You can also interact with a PostgreSQL database by following the instructions in [Connect using PGAdapter](https://docs.cloud.google.com/spanner-omni/pgadapter) to configure PGAdapter and use PostgreSQL tools, such as `psql` , with your PostgreSQL-dialect databases.
 

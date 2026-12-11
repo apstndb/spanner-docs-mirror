@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-gql-functions
 uri: https://docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-gql-functions
 title: GQL functions
-description: A managed, mission-critical, globally consistent and scalable relational database service.
+description: Use GoogleSQL functions and GQL-specific functions, such as NODES and PATH_LENGTH, in Graph Query Language (GQL) queries in Spanner.
 data_source: docs.cloud.google.com
 ---
 

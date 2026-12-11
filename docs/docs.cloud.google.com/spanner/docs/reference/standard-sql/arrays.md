@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/spanner/docs/reference/standard-sql/arrays
 uri: https://docs.cloud.google.com/spanner/docs/reference/standard-sql/arrays
 title: Work with arrays in GoogleSQL
-description: A managed, mission-critical, globally consistent and scalable relational database service.
+description: Learn how to construct, access, filter, flatten, and aggregate GoogleSQL arrays in Spanner.
 data_source: docs.cloud.google.com
 ---
 

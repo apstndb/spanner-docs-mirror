@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/spanner/docs/use-spring-data-jdbc-postgresql
 uri: https://docs.cloud.google.com/spanner/docs/use-spring-data-jdbc-postgresql
 title: Integrate Spanner with Spring Data JDBC (PostgreSQL)
-description: Integrate Spanner PostgreSQL-dialect databases with Spring Data JDBC using PGAdapter and the standard PostgreSQL JDBC driver.
+description: Integrate Spanner PostgreSQL-dialect databases with Spring Data JDBC using the Spanner JDBC driver and the standard PostgreSQL dialect.
 data_source: docs.cloud.google.com
 ---
 

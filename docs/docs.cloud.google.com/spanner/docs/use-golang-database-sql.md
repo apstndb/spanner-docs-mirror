@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 [Go database/sql](https://pkg.go.dev/database/sql) is a generic interface around SQL (or SQL-like) databases for the Go programming language. To use database/sql with your application, use the [Spanner database/sql driver](https://github.com/googleapis/go-sql-spanner) .
 
-The Spannerdatabase/sql driver supports both GoogleSQL-dialect databases and PostgreSQL-dialect databases.
+The Spanner database/sql driver supports both GoogleSQL-dialect databases and PostgreSQL-dialect databases.
 
 ## Install the Spanner database/sql driver
 

@@ -24,7 +24,7 @@ Before starting the Cassandra Adapter, ensure that you have authenticated with e
 For more information, see:
 
 - [Authenticate to Spanner](https://docs.cloud.google.com/spanner/docs/authentication)
-- [Authenticate for the gcloud CLI](https://docs.cloud.google.com/sdk/docs/authenticate)
+- [Authenticate for the Google Cloud CLI](https://docs.cloud.google.com/sdk/docs/authenticate)
 
 ## Connect the Cassandra Adapter to your application
 
@@ -48,7 +48,7 @@ For Maven, add the following new dependency under the `<dependencies>` section:
 <dependency>
     <groupId>com.google.cloud</groupId>
     <artifactId>google-cloud-spanner-cassandra</artifactId>
-    <version>2.0.0</version>
+    <version>2.0.1</version>
 </dependency>
 ```
 
@@ -56,7 +56,7 @@ For Gradle, add the following:
 
 ```
 dependencies {
-    implementation 'com.google.cloud:google-cloud-spanner-cassandra:2.0.0'
+    implementation 'com.google.cloud:google-cloud-spanner-cassandra:2.0.1'
 }
 ```
 
@@ -291,9 +291,9 @@ datastax-java-driver {
 
 ### Tune connection pooling
 
-The default configurations for maximum connection count and maximum concurrent requests per connection or host are appropriate for development, testing, and low-volume production or staging environments. However, we recommend that you increase these values, as the Cassandra Adapter masquerades as a single node, unlike a pool of nodes within Cassandra cluster.
+The default configurations for maximum connection count and maximum concurrent requests per connection or host are appropriate for development, testing, and low-volume production or staging environments. However, we recommend that you increase these values, as the Cassandra Adapter masquerades as a single node, unlike a pool of nodes within a Cassandra cluster.
 
-Increasing these values enables more concurrent connections between the client and Cassandra Interface. This can prevent connection pool exhaustion under heavy load.
+Increasing these values enables more concurrent connections between the client and the Cassandra interface. This can prevent connection pool exhaustion under heavy load.
 
 ```
 # Sample application.conf: increases maximum number of requests that can be

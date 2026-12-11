@@ -313,7 +313,7 @@ After you update your DDL statements to conform to Spanner schema requirements, 
 
 ### gcloud
 
-1.  Install the [gcloud CLI](https://docs.cloud.google.com/sdk/downloads) .
+1.  Install the [Google Cloud CLI](https://docs.cloud.google.com/sdk/downloads) .
 
 2.  Use the `gcloud spanner databases create` command to [create the database](https://docs.cloud.google.com/spanner/docs/gcloud-spanner#create_databases) :
 
@@ -326,7 +326,7 @@ After you update your DDL statements to conform to Spanner schema requirements, 
 - ` INSTANCE_NAME ` is the Spanner instance that you created.
 - ` DDL `*`n`*` ` are your modified DDL statements.
 
-After you create the database, follow the instructions in [Apply IAM roles](https://docs.cloud.google.com/spanner/docs/grant-permissions) to create user accounts and grant permissions to the Spanner instance and database.
+After you create the database, follow the instructions in [Apply Identity and Access Management roles](https://docs.cloud.google.com/spanner/docs/grant-permissions) to create user accounts and grant permissions to the Spanner instance and database.
 
 ## Set the transaction isolation level and concurrency control
 

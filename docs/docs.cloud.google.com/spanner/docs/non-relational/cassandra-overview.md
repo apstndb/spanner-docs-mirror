@@ -59,7 +59,7 @@ The Cassandra interface lets you take advantage of Spanner's fully managed, scal
 
 - **Supported Cassandra functionality** : the Cassandra interface supports many of the most commonly used features of Cassandra. This includes core parts of the schema and type system, many common query shapes, a variety of functions and operators, and the key aspects of Cassandra's system catalog. Applications can use many Cassandra clients or drivers by connecting over Spanner's implementation of the Cassandra wire protocol.
 
-- **Client and wire protocol support** : Spanner supports the core query capabilities of the [Cassandra wire protocol v4](https://github.com/apache/cassandra/blob/trunk/doc/native_protocol_v4.spec) using Cassandra Adapter, a lightweight client that runs alongside your application. This lets many Cassandra clients work as-is with a Spanner Cassandra interface database, while leveraging Spanner's global endpoint and connection management and IAM authentication.
+- **Client and wire protocol support** : Spanner supports the core query capabilities of the [Cassandra wire protocol v4](https://github.com/apache/cassandra/blob/trunk/doc/native_protocol_v4.spec) using Cassandra Adapter, a lightweight client that runs alongside your application. This lets many Cassandra clients work as-is with a Spanner Cassandra interface database, while using Spanner's global endpoint and connection management and Identity and Access Management (IAM) authentication.
 
 ### Supported Cassandra data types
 
@@ -239,7 +239,7 @@ The following list provides more information on unsupported Cassandra features:
 
 ### DDL support
 
-CQL DDL statements are not directly supported using Cassandra interface. For DDL changes, you must use the Spanner Google Cloud console, gcloud command, or client libraries.
+CQL DDL statements are not directly supported using Cassandra interface. For DDL changes, you must use the Google Cloud console, the Google Cloud CLI, or client libraries.
 
 ### Connectivity
 
@@ -254,7 +254,7 @@ CQL DDL statements are not directly supported using Cassandra interface. For DDL
 
   </div>
 
-### Access control with Identity and Access Management
+### Access control with IAM
 
 To use the Cassandra interface, you need the following IAM permissions on the database:
 

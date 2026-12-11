@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/spanner/docs/reference/standard-sql/functions-all
 uri: https://docs.cloud.google.com/spanner/docs/reference/standard-sql/functions-all
 title: Functions (alphabetical) in GoogleSQL
-description: A managed, mission-critical, globally consistent and scalable relational database service.
+description: Browse an alphabetical list of GoogleSQL functions in Spanner, with a link to the reference for each function.
 data_source: docs.cloud.google.com
 ---
 

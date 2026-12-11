@@ -316,4 +316,4 @@ Spanner supports several types of hints in PostgreSQL databases:
 
 - [**Function hints**](https://docs.cloud.google.com/spanner/docs/reference/postgresql/query-syntax#function-hints) : Apply to certain function calls.
 
-For more information about supported hints and their usage, see the [Query syntax in PostgreSQL](https://docs.cloud.google.com/spanner/docs/reference/postgresql/query-syntax) .
+For more information about supported query hints and their usage, see [Spanner query hint extensions to open source PostgreSQL](https://docs.cloud.google.com/spanner/docs/reference/postgresql/query-syntax#pg_extensions) . To learn where to place statement and table hints in `DELETE` and `UPDATE` statements, see [`DELETE` statement](https://docs.cloud.google.com/spanner/docs/reference/postgresql/dml-syntax#delete-statement) and [`UPDATE` statement](https://docs.cloud.google.com/spanner/docs/reference/postgresql/dml-syntax#update-statement) .
