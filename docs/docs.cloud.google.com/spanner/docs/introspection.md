@@ -124,4 +124,4 @@ You can visualize these metrics on a time series by using the [Transaction insig
 
 ## Vector index statistics
 
-You can use [vector index statistics](https://docs.cloud.google.com/spanner/docs/introspection/vector-index-statistics) to review the performance of your vector index, identify areas for improvement, and tune your index based on the metrics provided.
+You can use [vector index statistics](https://docs.cloud.google.com/spanner/docs/introspection/vector-index-statistics) in the `SPANNER_SYS.VECTOR_INDEX_METRICS_HISTORY` table to review the performance of your vector index, identify areas for improvement, and tune your index based on the metrics provided.

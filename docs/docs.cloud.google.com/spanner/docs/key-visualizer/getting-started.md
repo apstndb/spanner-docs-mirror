@@ -44,14 +44,14 @@ ALTER DATABASE `database_id` SET OPTIONS (enable_key_visualizer=false)
 
 If your database ID contains characters other than letters, numbers, or underscores, be sure to enclose the ID with backticks (\`\`).
 
-The statement can be sent using a gcloud command, or in an `UpdateDatabaseDdl` gRPC/REST request. For example:
+The statement can be sent using a Google Cloud CLI command, or in an `UpdateDatabaseDdl` gRPC/REST request. For example:
 
 ```
 gcloud spanner databases ddl update database_id --instance=instance_id \
     --ddl='ALTER DATABASE `database_id` SET OPTIONS ( enable_key_visualizer=false )'
 ```
 
-Once you've explicitly set the value for `enable_key_visualizer` , you can check its value by clicking **SHOW EQUIVALENT DDL** in the overview page, or using the `ddl describe` gcloud command:
+Once you've explicitly set the value for `enable_key_visualizer` , you can check its value by clicking **SHOW EQUIVALENT DDL** in the overview page, or using the `ddl describe` gcloud CLI command:
 
 ```
 gcloud spanner databases ddl describe `database_id` --instance=instance_id

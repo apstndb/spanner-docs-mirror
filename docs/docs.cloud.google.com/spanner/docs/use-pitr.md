@@ -26,7 +26,7 @@ To set your database's retention period:
 
 3.  Click the database to open its **Overview** page.
 
-4.  Select the **Backup/Restore** tab.
+4.  In the navigation menu, click **Backup/Restore** .
 
     ![Backup/Restore form in the console, showing the Version retention period field set to 1 hour and a pencil icon for editing this value.](https://docs.cloud.google.com/static/spanner/docs/images/pitr-retention-period-update.png)
 
@@ -36,22 +36,18 @@ To set your database's retention period:
 
 ### gcloud
 
-Update the database's schema with the [`ALTER DATABASE`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#alter-database) statement. For example:
+To update the database schema, run the `ALTER DATABASE` statement ( [GoogleSQL](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#alter-database) or [PostgreSQL](https://docs.cloud.google.com/spanner/docs/reference/postgresql/data-definition-language#alter-database) ). The syntax depends on the database dialect.
+
+### GoogleSQL
 
 ```
 gcloud spanner databases ddl update example-db \
     --instance=test-instance \
-    --ddl="ALTER DATABASE \"example-db\" \
-    SET spanner.version_retention_period = '7d';"
+    --ddl="ALTER DATABASE \`example-db\` \
+    SET OPTIONS (version_retention_period = '7d');"
 ```
 
-The following shows the output:
-
-```
-ALTER DATABASE "example-db" SET "spanner.version_retention_period" = '7d';
-```
-
-> **Note:** Double quotes (") are required if the database name includes special characters like a hyphen (-).
+If the database name contains a hyphen ( `-` ) or is a reserved keyword, enclose the name in backticks ( `` ` `` ).
 
 To view the retention period, get your database's DDL:
 
@@ -60,16 +56,43 @@ gcloud spanner databases ddl describe example-db \
     --instance=test-instance
 ```
 
-The following shows the output:
+The output is similar to the following:
 
 ```
-ALTER DATABASE example-db SET OPTIONS (
+ALTER DATABASE `example-db` SET OPTIONS (
   version_retention_period = '7d'
 );
 ...
 ```
 
+### PostgreSQL
+
+```
+gcloud spanner databases ddl update example-db \
+    --instance=test-instance \
+    --ddl="ALTER DATABASE \"example-db\" \
+    SET spanner.version_retention_period = '7d';"
+```
+
+If the database name contains a hyphen ( `-` ) or is a reserved keyword, enclose the name in double quotes ( `"` ).
+
+To view the retention period, get your database's DDL:
+
+```
+gcloud spanner databases ddl describe example-db \
+    --instance=test-instance
+```
+
+The output is similar to the following:
+
+```
+ALTER DATABASE "example-db" SET "spanner.version_retention_period" = '7d';
+...
+```
+
 ### Client libraries
+
+The following samples create a new database with a version retention period. To change the retention period of an existing database, run the `ALTER DATABASE` statement shown on the gcloud tab.
 
 ### C#
 
@@ -496,8 +519,10 @@ puts "\tEarliest version time: #{database.earliest_version_time}"
 Usage notes:
 
 - The retention period must be between 1 hour and 7 days, and can be specified in days, hours, minutes, or seconds. For example, the values `1d` , `24h` , `1440m` , and `86400s` are equivalent.
-- If you have [enabled logging](https://docs.cloud.google.com/logging/docs/audit/configure-data-access#config-console-enable) for the Cloud Spanner API in your project, the event is logged as [UpdateDatabaseDdl](https://docs.cloud.google.com/spanner/docs/audit-logging) and is visible in the [Logs Explorer](https://docs.cloud.google.com/logging/docs/view/logs-explorer-summary) .
-- To revert to the default retention period of 1 hour, you can set the `version_retention_period` database option to `NULL` for GoogleSQL databases or `DEFAULT` for PostgreSQL databases.
+- Spanner logs the change as an [`UpdateDatabaseDdl`](https://docs.cloud.google.com/spanner/docs/audit-logging) operation in [Admin Activity audit logs](https://docs.cloud.google.com/logging/docs/audit#admin-activity) . Admin Activity audit logs are always written, and you can't disable them. You can view the log entry in the [Logs Explorer](https://docs.cloud.google.com/logging/docs/view/logs-explorer-summary) .
+- To revert to the default retention period of 1 hour, run the statement for your database dialect:
+  - For GoogleSQL databases, set the `version_retention_period` database option to `NULL` .
+  - For PostgreSQL databases, set the `spanner.version_retention_period` configuration parameter to `DEFAULT` , or run `ALTER DATABASE` with `RESET spanner.version_retention_period` .
 - When you extend the retention period, the system doesn't backfill previous versions of data. For example, if you extend the retention period from one hour to 24 hours, then you must wait 23 hours for the system to accumulate old data before you can recover data from 24 hours in the past.
 
 ## Get the retention period and earliest version time
@@ -516,13 +541,17 @@ The [Database](https://docs.cloud.google.com/spanner/docs/reference/rest/v1/proj
 
 3.  Click the database to open its **Overview** page.
 
-4.  Select the **Backup/Restore** tab to open the **Backup/Restore** page and display the retention period.
+4.  In the navigation menu, click **Backup/Restore** to open the **Backup/Restore** page and display the retention period.
 
     ![Backup/Restore form in the console, showing the Version retention period field set to 1 hour and a pencil icon for editing this value.](https://docs.cloud.google.com/static/spanner/docs/images/pitr-retention-period-update.png)
 
-5.  Click **Create** to open the **Create a backup** page and display the earliest version time.
+5.  Click **Create backup** to open the **Create a backup** page.
+
+6.  Select the **Create backup from an earlier point in time** checkbox to display the earliest version time.
 
     ![Create backup form in the console with the Create backup from an earlier point in time option checked and showing the earliest version time.](https://docs.cloud.google.com/static/spanner/docs/images/pitr-backup.png)
+
+7.  After you note the earliest version time, click **Cancel** to leave the page without creating a backup.
 
 ### gcloud
 
@@ -545,7 +574,7 @@ versionRetentionPeriod: 3d
 
 ## Recover a portion of your database
 
-1.  Perform a [stale read](https://docs.cloud.google.com/spanner/docs/timestamp-bounds#exact_staleness) and specify the needed recovery timestamp. Make sure that the timestamp you specify is more recent than the database's `earliest_version_time.`
+1.  Perform a [stale read](https://docs.cloud.google.com/spanner/docs/timestamp-bounds#exact_staleness) and specify the needed recovery timestamp. Make sure that the timestamp you specify is more recent than the database's `earliest_version_time` .
 
     ### gcloud
 
@@ -555,7 +584,7 @@ versionRetentionPeriod: 3d
     gcloud spanner databases execute-sql example-db \
         --instance=test-instance \
         --read-timestamp=2020-09-11T10:19:36.010459-07:00 \
-        --sql='SELECT * FROM SINGERS'
+        --sql='SELECT * FROM Singers'
     ```
 
     ### Client libraries
@@ -564,11 +593,15 @@ versionRetentionPeriod: 3d
 
 2.  Store the results of the query. This is required because you can't write the results of the query back into the database in the same transaction. For small amounts of data, you can print to console or store in-memory. For larger amounts of data, you may need to write to a local file.
 
-3.  Write the recovered data back to the table that needs to be recovered. For example:
+3.  Write the recovered data back to the table that needs to be recovered.
+
+    Optional: To analyze the recovered data before you write it back, create a staging table in the same database and write the recovered data to it. After you analyze the data, copy the rows that you want to recover from the staging table to the table that needs to be recovered, and then drop the staging table.
+
+    The following examples show how to write the data back:
 
     ### gcloud
 
-    > **Note:** The `gcloud spanner rows update` command doesn't isn't supported for the PostgreSQL interface for Spanner.
+    > **Note:** The `gcloud spanner rows update` command isn't supported for the PostgreSQL interface for Spanner.
 
     ```
     gcloud spanner rows update --instance=test-instance \
@@ -582,16 +615,14 @@ versionRetentionPeriod: 3d
 
     For more information, see [updating data using DML](https://docs.cloud.google.com/spanner/docs/dml-tasks) or [updating data using mutations](https://docs.cloud.google.com/spanner/docs/modify-mutation-api) .
 
-    Optionally, if you want to do some analysis on the recovered data before writing back, you can manually create a temporay table in the same database, write the recovered data to this temporary table first, do the analysis, and then read the data you want to recover from this temporary table and write it to the table that needs to be recovered.
-
 ## Recover a specific table
 
 If you need to recover a specific table and the chosen recovery point is more recent than the database's `earliest_version_time` , you can export the table from an earlier timestamp within the same database and then import it back.
 
-The import process doesn't automatically delete rows that were added after the backup was created. Therefore, if you want the recovered table to exactly match its state at the chosen restore timestamp, you must manually delete the rows that were created after the restore timestamp.
+The import process doesn't automatically delete rows that were added after the recovery timestamp. Therefore, if you want the recovered table to exactly match its state at the recovery timestamp, you must manually delete the rows that were created after that timestamp.
 
 1.  Export the specific table from the database specifying the `snapshotTime` parameter to the needed recovery timestamp. You can use the [Spanner to Avro](https://docs.cloud.google.com/dataflow/docs/guides/templates/provided-batch#cloud_spanner_to_gcs_avro) Dataflow template. For more information, see [Exporting data](https://docs.cloud.google.com/spanner/docs/export) .
-2.  Import the exported table back into the database using the [Cloud Storage Avro to Spanner](https://docs.cloud.google.com/dataflow/docs/guides/templates/provided-batch#gcs_avro_to_cloud_spanner) Dataflow template. For more information, see [Importing data](https://docs.cloud.google.com/spanner/docs/import) .
+2.  Import the exported table back into the database using the [Cloud Storage Avro to Spanner](https://docs.cloud.google.com/dataflow/docs/guides/templates/provided-batch#gcs_avro_to_cloud_spanner) Dataflow template. If the database has foreign key constraints when the import starts, the import might fail with referential integrity errors. To avoid these errors, drop the foreign keys before you start the import, and then re-create them after the import completes. For more information, see [Importing data](https://docs.cloud.google.com/spanner/docs/import) .
 
 ## Recover an entire database
 
@@ -605,9 +636,11 @@ You can recover the entire database using either [Backup and Restore](https://do
 
     1.  Go to the **Database details** page in the Google Cloud console.
 
-    2.  In the **Backup/Restore** tab, click **Create** .
+    2.  In the navigation menu, click **Backup/Restore** .
 
-    3.  Check the **Create backup from an earlier point in time** box.
+    3.  Click **Create backup** .
+
+    4.  Select the **Create backup from an earlier point in time** checkbox.
 
         ![Create backup form in the console with the Create backup from an earlier point in time option checked and showing the earliest version time.](https://docs.cloud.google.com/static/spanner/docs/images/pitr-backup.png)
 
@@ -628,21 +661,6 @@ You can recover the entire database using either [Backup and Restore](https://do
     ### C#
 
     ```csharp
-    // Copyright 2020 Google Inc.
-    //
-    // Licensed under the Apache License, Version 2.0 (the "License");
-    // you may not use this file except in compliance with the License.
-    // You may obtain a copy of the License at
-    //
-    //     http://www.apache.org/licenses/LICENSE-2.0
-    //
-    // Unless required by applicable law or agreed to in writing, software
-    // distributed under the License is distributed on an "AS IS" BASIS,
-    // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-    // See the License for the specific language governing permissions and
-    // limitations under the License.
-
-
     using Google.Cloud.Spanner.Admin.Database.V1;
     using Google.Cloud.Spanner.Common.V1;
     using Google.LongRunning;
@@ -1074,7 +1092,9 @@ You can recover the entire database using either [Backup and Restore](https://do
 
     1.  Go to the **Instance details** page in the Google Cloud console.
 
-    2.  In the **Backup/Restore** tab, select a backup and click **Restore** .
+    2.  In the navigation menu, click **Backup/Restore** .
+
+    3.  Select a backup and click **Restore** .
 
     ### gcloud
 
@@ -1451,9 +1471,11 @@ You can recover the entire database using either [Backup and Restore](https://do
 
     1.  Go to the **Instance details** page in the Google Cloud console.
 
-    2.  In the **Import/Export** tab, click **Export** .
+    2.  In the navigation menu, click **Import/Export** .
 
-    3.  Check the **Export database from an earlier point in time** box.
+    3.  Click **Export** .
+
+    4.  Select the **Export your database from an earlier point in time** checkbox.
 
         ![Export data form in the console, showing options for selecting a storage bucket and database.](https://docs.cloud.google.com/static/spanner/docs/images/pitr-export.png)
 
@@ -1465,7 +1487,7 @@ You can recover the entire database using either [Backup and Restore](https://do
 
     ```
     gcloud dataflow jobs run JOB_NAME \
-       --gcs-location='gs://cloud-spanner-point-in-time-recovery/Import Export Template/export/templates/Cloud_Spanner_to_GCS_Avro'
+       --gcs-location='gs://dataflow-templates/latest/Cloud_Spanner_to_GCS_Avro' \
        --region=DATAFLOW_REGION \
        --parameters='instanceId=test-instance,databaseId=example-db,outputDir=YOUR_GCS_DIRECTORY,snapshotTime=2020-09-01T23:59:40.125245Z'
     ```
@@ -1474,7 +1496,7 @@ You can recover the entire database using either [Backup and Restore](https://do
 
 - You can track the progress of your import and export jobs in the [Dataflow console](https://console.cloud.google.com/dataflow/jobs) .
 - Spanner guarantees that the exported data is externally and transactionally consistent at the specified timestamp.
-- Specify the timestamp in [RFC 3339 format](https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#google.protobuf.Timestamp) . For example, 2020-09-01T23:59:30.234233Z.
+- Specify the timestamp in [RFC 3339](https://datatracker.ietf.org/doc/html/rfc3339) format in UTC, with the `Z` suffix. For example, `2020-09-01T23:59:30.234233Z` . The Dataflow template doesn't accept time zone offsets such as `-07:00` .
 - Make sure that the timestamp you specify is more recent than the database's `earliest_version_time` . If data no longer exists at the specified timestamp, you get an error.
 
 1.  Import to a new database.
@@ -1483,7 +1505,9 @@ You can recover the entire database using either [Backup and Restore](https://do
 
     1.  Go to the **Instance details** page in the Google Cloud console.
 
-    2.  In the **Import/Export** tab, click **Import** .
+    2.  In the navigation menu, click **Import/Export** .
+
+    3.  Click **Import** .
 
     For detailed instructions, see [Importing Spanner Avro Files](https://docs.cloud.google.com/spanner/docs/import) .
 
@@ -1493,7 +1517,7 @@ You can recover the entire database using either [Backup and Restore](https://do
 
     ```
     gcloud dataflow jobs run JOB_NAME \
-       --gcs-location='gs://cloud-spanner-point-in-time-recovery/Import Export Template/import/templates/GCS_Avro_to_Cloud_Spanner' \
+       --gcs-location='gs://dataflow-templates/latest/GCS_Avro_to_Cloud_Spanner' \
        --region=DATAFLOW_REGION \
        --staging-location=YOUR_GCS_STAGING_LOCATION \
        --parameters='instanceId=test-instance,databaseId=example-db,inputDir=YOUR_GCS_DIRECTORY'
@@ -1510,7 +1534,7 @@ SELECT
   SUM(bytes_per_hour) / (1024 * 1024 * 1024 ) as GiB
 FROM (
   SELECT
-    ((commit_attempt_count - commit_failed_precondition_count - commit_abort_count) * avg_bytes)
+    ((commit_attempt_count - commit_failed_precondition_count) * avg_bytes)
     AS bytes_per_hour, interval_end
   FROM
     spanner_sys.txn_stats_total_hour
@@ -1530,7 +1554,7 @@ FROM (
     SUM(bytes_per_hour) as bph
   FROM (
     SELECT
-      ((commit_attempt_count - commit_failed_precondition_count - commit_abort_count) * avg_bytes)
+      ((commit_attempt_count - commit_failed_precondition_count) * avg_bytes)
       AS bytes_per_hour, interval_end
     FROM
       spanner_sys.txn_stats_total_hour
@@ -1544,4 +1568,5 @@ sub1) sub2;
 Note that the query provides a rough estimate and can be inaccurate for a few reasons:
 
 - The query doesn't account for the [timestamp](https://docs.cloud.google.com/spanner/docs/true-time-external-consistency#timestamps-and-mvcc) that must be stored for each version of old data. If your database consists of many small [data types](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types#allowable_types) , the query may underestimate the storage increase.
-- The query includes all write operations, but only update operations create previous versions of data. If your workload includes a lot of insert operations, the query may overestimate the storage increase.
+- The query includes all write operations, but only operations that modify or delete existing rows, such as updates and deletes, create previous versions of data. Inserts don't. If your workload includes a lot of insert operations, the query might overestimate the storage increase.
+- The query counts commit attempts that abort during the commit phase as successful writes, so it might overestimate the storage increase. The query doesn't subtract `commit_abort_count` because that column also counts transactions that abort before they call the `commit` method. Subtracting it can undercount writes or return a negative value.

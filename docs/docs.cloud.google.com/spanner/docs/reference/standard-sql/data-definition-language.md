@@ -2300,7 +2300,7 @@ DROP ROLE database_role_name
 
 `DROP ROLE` drops a database role. You can drop only one role with this statement.
 
-You can't drop a database role if it has any privileges granted to it. All privileges granted to a database role must be revoked before the role can be dropped. You can drop a database role whether or not access to it is granted to IAM principals.
+You can't drop a database role if it has any privileges granted to it. All privileges granted to a database role must be revoked before the role can be dropped. You can drop a database role whether or not access to it is granted to Identity and Access Management (IAM) principals.
 
 Dropping a role automatically revokes its membership in other roles and revokes the membership of its members.
 
@@ -2423,7 +2423,7 @@ For [fine-grained access control](https://docs.cloud.google.com/spanner/docs/fga
 
 #### Notes and restrictions
 
-- Identifiers for database objects named in the `GRANT` statement must use the case that was specified when the object was created. For example, if you created a table with a name that is in all lower case with a capitalized first letter, you must use that same case in the `GRANT` statement. Table-valued functions (TVFs) get automatically created with a prefix added to the change stream name, so ensure that you use the proper case for both the prefix and the change stream name. For more information about TVFs, see [Change stream query syntax](https://docs.cloud.google.com/spanner/docs/change-streams/details#change_stream_query_syntax) . created a table with a name that is in all lower case with a capitalized first letter, you must use that same case in the `GRANT` statement. For each change stream, GoogleSQL automatically creates a change stream read function with a name that consists of a prefix added to the change stream name, so ensure that you use the proper case for both the prefix and the change stream name. For more information about change stream read functions, see [Change stream query syntax](https://docs.cloud.google.com/spanner/docs/change-streams/details#change_stream_query_syntax) .
+- Identifiers for database objects named in the `GRANT` statement must use the case that was specified when the object was created. For example, if you created a table with a name that is in all lower case with a capitalized first letter, you must use that same case in the `GRANT` statement. For each change stream, Spanner automatically creates a change stream read function with a name that consists of a prefix added to the change stream name, so ensure that you use the proper case for both the prefix and the change stream name. For more information about change stream read functions, see [Change stream query syntax](https://docs.cloud.google.com/spanner/docs/change-streams/details#change_stream_query_syntax) .
 
 - When granting column-level privileges on multiple tables, each table must contain the named columns.
 
@@ -2578,7 +2578,7 @@ For [fine-grained access control](https://docs.cloud.google.com/spanner/docs/fga
 
 #### Notes and restrictions
 
-- Identifiers for database objects named in the `REVOKE` statement must use the case that was specified when the object was created. For example, if you created a table with a name that is in all lower case with a capitalized first letter, you must use that same case in the `REVOKE` statement. For each change stream, GoogleSQL automatically creates a change stream read function with a name that consists of a prefix added to the change stream name, so ensure that you use the proper case for both the prefix and the change stream name. For more information about change stream read functions, see [Change stream query syntax](https://docs.cloud.google.com/spanner/docs/change-streams/details#change_stream_query_syntax) .
+- Identifiers for database objects named in the `REVOKE` statement must use the case that was specified when the object was created. For example, if you created a table with a name that is in all lower case with a capitalized first letter, you must use that same case in the `REVOKE` statement. For each change stream, Spanner automatically creates a change stream read function with a name that consists of a prefix added to the change stream name, so ensure that you use the proper case for both the prefix and the change stream name. For more information about change stream read functions, see [Change stream query syntax](https://docs.cloud.google.com/spanner/docs/change-streams/details#change_stream_query_syntax) .
 
 - When revoking column-level privileges on multiple tables, each table must contain the named columns.
 
@@ -2882,7 +2882,7 @@ If the Spanner service agent account doesn't exist for your Spanner project, [cr
 gcloud beta services identity create --service=spanner.googleapis.com --project={PROJECT}`
 ```
 
-Follow the steps described in the [following tutorial](https://docs.cloud.google.com/iam/docs/manage-access-service-accounts#grant-single-role) to grant the [`Spanner API Service Agent`](https://docs.cloud.google.com/iam/docs/roles-permissions/spanner#spanner.serviceAgent) role to the Spanner [service agent](https://docs.cloud.google.com/iam/docs/service-agents) account `service-{PROJECT}@gcp-sa-spanner.iam.gserviceaccount.com` on your Agent Platform project.
+Follow the steps described in the [following tutorial](https://docs.cloud.google.com/iam/docs/manage-access-service-accounts#grant-single-role) to grant the [Cloud Spanner API Service Agent role](https://docs.cloud.google.com/iam/docs/roles-permissions/spanner#spanner.serviceAgent) ( `roles/spanner.serviceAgent` ) to the Spanner [service agent](https://docs.cloud.google.com/iam/docs/service-agents) account `service-{PROJECT}@gcp-sa-spanner.iam.gserviceaccount.com` on your Agent Platform project.
 
 #### Parameters
 

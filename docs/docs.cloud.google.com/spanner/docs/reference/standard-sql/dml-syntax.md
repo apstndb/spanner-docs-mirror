@@ -2,11 +2,11 @@
 name: documents/docs.cloud.google.com/spanner/docs/reference/standard-sql/dml-syntax
 uri: https://docs.cloud.google.com/spanner/docs/reference/standard-sql/dml-syntax
 title: GoogleSQL data manipulation language
-description: A managed, mission-critical, globally consistent and scalable relational database service.
+description: Reference page for GoogleSQL DML statements for Spanner.
 data_source: docs.cloud.google.com
 ---
 
-The GoogleSQL data manipulation language (DML) lets you update, insert, and delete data in GoogleSQL tables.
+The GoogleSQL data manipulation language (DML) lets you update, insert, and delete data in tables in GoogleSQL-dialect databases.
 
 For information about how to use DML statements, see [Inserting, updating, and deleting data using Data Manipulation Language](https://docs.cloud.google.com/spanner/docs/dml-tasks) . You can also modify data [using mutations](https://docs.cloud.google.com/spanner/docs/modify-mutation-api) .
 
