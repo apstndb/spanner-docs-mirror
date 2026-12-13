@@ -26,6 +26,15 @@ Key Visualizer selects at most 1,000 row ranges. When there are more than 1,000 
 
 If there are fewer than 1,000 tables and indexes, the heatmap has at least one row range representing every table.
 
+### The "End of table" label
+
+In a Key Visualizer heatmap, the **End of table** label marks a boundary between row ranges rather than an actual table or row key in your database. Depending on where it appears, **End of table** has the following meanings:
+
+- **In the table name labels** : The label marks the end of the database's keys, after the last table or index. This label doesn't represent a table in your database.
+- **As the end key in a tooltip** : The label marks the end key of the final row range in a table or index. This range includes every key after the end key of the previous range in the same table or index, through the last key. If the table or index has only one row range, that range covers the entire table or index.
+
+In a tooltip, **Start of table** similarly marks the start key of the first row range in a table or index.
+
 ## Adjusting brightness
 
 Key Visualizer heatmaps use dark colors to indicate normal or low values, and bright colors to indicate high values. If the colors in a heatmap are too bright or too dark, it might be difficult to see important patterns for a metric.
