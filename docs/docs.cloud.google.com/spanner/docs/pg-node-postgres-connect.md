@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 This page explains how to connect the PostgreSQL node-postgres driver to a PostgreSQL-dialect database in Spanner. node-postgres is a Node.js driver for PostgreSQL.
 
-1.  Verify that PGAdapter is running on the same machine as the application that is connecting using the PostgreSQL node-postgres driver.
+1.  Verify that PGAdapter is running on the same machine as the application that connects by using the PostgreSQL node-postgres driver.
 
     For more information, see [Start PGAdapter](https://docs.cloud.google.com/spanner/docs/pgadapter-start) .
 
@@ -29,14 +29,16 @@ This page explains how to connect the PostgreSQL node-postgres driver to a Postg
 
     Replace the following:
 
-    - ` APPLICATION_HOST ` : the hostname or IP address of the machine where PGAdapter is running. If running locally, you can use `localhost` .
-    - ` PORT ` : the port number where PGAdapter is running. Change this in the connection string if PGAdapter is running on a custom port. Otherwise, use the default port, `5432` .
+    - ` APPLICATION_HOST ` : the hostname or IP address of the machine where PGAdapter is running. If PGAdapter runs on the same machine as your application, you can use `localhost` . By default, PGAdapter accepts connections only from `localhost` (use `-x` only in trusted container environments such as Docker; see [Start PGAdapter](https://docs.cloud.google.com/spanner/docs/pgadapter-start) ).
+    - ` PORT ` : the port number where PGAdapter is running. The default port is `5432` .
 
 ## Unix domain sockets
 
-This section explains how to use Unix domain sockets to connect a PostgreSQL node-postgres driver to a PostgreSQL-dialect database. Use Unix domain socket connections when you need to have the lowest possible latency.
+This section explains how to use Unix domain sockets to connect the PostgreSQL node-postgres driver to a PostgreSQL-dialect database. Use Unix domain socket connections when you need to have the lowest possible latency.
 
 To use Unix domain sockets, PGAdapter must be running on the same host as the client application.
+
+The following example connects to PGAdapter by using a Unix domain socket and runs a query:
 
 ```
 const client = new Client({
@@ -52,8 +54,8 @@ await client.end();
 
 Replace the following:
 
-- ` /tmp ` : the default domain socket directory for PGAdapter. This can be changed using the `-dir` command line argument.
-- ` PORT ` : the port number where PGAdapter is running. Change this in the connection string if PGAdapter is running on a custom port. Otherwise, use the default port, `5432` .
+- ` /tmp ` : the Unix domain socket directory for PGAdapter. The default is `/tmp` . If you start PGAdapter with the `-dir` command-line option, use that directory.
+- ` PORT ` : the port number where PGAdapter is running. The default port is `5432` .
 
 ## What's next
 

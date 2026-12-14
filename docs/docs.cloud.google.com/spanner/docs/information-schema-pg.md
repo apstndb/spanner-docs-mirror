@@ -2026,7 +2026,7 @@ This row-filtered view lists all views in the current database. Principals that 
 
 ## Examples
 
-Return information about each table in the user's schema:
+Returns information about each table in the user's schema:
 
 ```
 SELECT
@@ -2045,15 +2045,15 @@ ORDER BY
   t.table_name
 ```
 
-Return the name of all tables and views in the `information_schema` for PostgreSQL-dialect databases:
+Returns the name of all tables and views in the `information_schema` for PostgreSQL-dialect databases:
 
 ```
 SELECT table_name
 FROM information_schema.tables
-WHERE table_schema = "information_schema"
+WHERE table_schema = 'information_schema'
 ```
 
-Return information about columns in the user table `my_table` in the default schema:
+Returns information about columns in the user table `my_table` in the default schema:
 
 ```
 SELECT
@@ -2072,7 +2072,7 @@ ORDER BY
   t.ordinal_position
 ```
 
-Return information about each index in the default schema in the current database: \`\`\`postgresql SELECT t.table_name, t.index_name, t.parent_table_name FROM information_schema.indexes AS t WHERE t.table_schema = 'public' AND t.index_type != 'PRIMARY_KEY' ORDER BY t.table_schema, t.table_name, t.index_name
+Returns information about each index in the default schema in the current database: \`\`\`postgresql SELECT t.table_name, t.index_name, t.parent_table_name FROM information_schema.indexes AS t WHERE t.table_schema = 'public' AND t.index_type != 'PRIMARY_KEY' ORDER BY t.table_schema, t.table_name, t.index_name
 
 Return all explicitly set table options in the database:
 
@@ -2091,7 +2091,7 @@ ORDER BY
   t.option_name
 ```
 
-Return columns that use non-default options in the default schema:
+Returns columns that use non-default options in the default schema:
 
 ```
 SELECT
@@ -2111,7 +2111,7 @@ ORDER BY
   t.option_name
 ```
 
-Return the current optimizer-related database options:
+Returns the current optimizer-related database options:
 
 ```
 SELECT
@@ -2125,7 +2125,21 @@ WHERE
     'optimizer_statistics_package')
 ```
 
-Return all available statistics packages:
+Returns the default transaction isolation level and read lock mode for the database:
+
+```
+SELECT
+  s.option_name,
+  s.option_value
+FROM
+  information_schema.database_options s
+WHERE
+  s.schema_name='public'
+  AND s.option_name IN ('default_transaction_isolation',
+    'default_read_lock_mode')
+```
+
+Returns all available statistics packages:
 
 ```postgresql
 SELECT *

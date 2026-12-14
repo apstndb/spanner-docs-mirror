@@ -12,7 +12,77 @@ Repeatable read is an [isolation level](https://docs.cloud.google.com/spanner/do
 
 ## Set the isolation level
 
-You can set the isolation level on read-write transactions at the database client-level or the transaction-level using the following methods:
+Spanner enables setting the isolation level at the transaction, client, or database level. Settings have the following precedence from highest to lowest:
+
+- **Transaction-level** : Settings on an individual transaction override client and database defaults.
+- **Client-level** : Defaults set on the `DatabaseClient` instance override database defaults.
+- **Database-level** : Configure database-wide defaults using the `ALTER DATABASE` statement (see [Configure database-wide defaults](https://docs.cloud.google.com/spanner/docs/use-repeatable-read-isolation#configure-database-wide-defaults) ).
+- **System default** : If no level is set, Spanner defaults to `SERIALIZABLE` isolation with `PESSIMISTIC` locking.
+
+### Interaction between client-specified read lock mode and database-wide isolation level
+
+A database-wide `default_transaction_isolation` setting defines the isolation level for transactions when the client does not specify one. The transaction automatically inherits the system default lock mode for that isolation level ( `OPTIMISTIC` for repeatable read, `PESSIMISTIC` for serializable) unless the client explicitly specifies a read lock mode or a database-wide [`default_read_lock_mode`](https://docs.cloud.google.com/spanner/docs/concurrency-control#configure-database-wide-defaults) is set.
+
+For example, if a database sets `default_transaction_isolation = 'repeatable read'` , a client beginning a transaction with `PESSIMISTIC` locking without specifying an isolation level executes with `REPEATABLE_READ` isolation and `PESSIMISTIC` locking. The following table illustrates key examples of this behavior when the client does not specify an isolation level and `default_read_lock_mode` is not set:
+
+| Database `default_transaction_isolation` | Client read lock mode | Effective isolation level | Effective read lock mode |
+|------------------------------------------|-----------------------|---------------------------|--------------------------|
+| `null` (Not set)                         | `null` (Not set)      | `SERIALIZABLE`            | `PESSIMISTIC`            |
+| `null` (Not set)                         | `OPTIMISTIC`          | `SERIALIZABLE`            | `OPTIMISTIC`             |
+| `repeatable read`                        | `PESSIMISTIC`         | `REPEATABLE_READ`         | `PESSIMISTIC`            |
+| `serializable`                           | `OPTIMISTIC`          | `SERIALIZABLE`            | `OPTIMISTIC`             |
+
+### Configure database-wide defaults
+
+Use the `ALTER DATABASE` statement ( [GoogleSQL DDL](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#alter-database) or [PostgreSQL DDL](https://docs.cloud.google.com/spanner/docs/reference/postgresql/data-definition-language#alter-database) ) to configure the `default_transaction_isolation` database option.
+
+#### GoogleSQL
+
+```
+ALTER DATABASE my-database SET OPTIONS (
+  default_transaction_isolation = 'repeatable read'
+);
+```
+
+#### PostgreSQL
+
+```
+ALTER DATABASE my-database SET default_transaction_isolation = 'repeatable read';
+```
+
+#### View database-wide defaults
+
+Query `INFORMATION_SCHEMA.DATABASE_OPTIONS` to see the current database defaults for `default_transaction_isolation` .
+
+##### GoogleSQL
+
+```
+SELECT
+  s.option_name,
+  s.option_value
+FROM
+  information_schema.database_options s
+WHERE
+  s.schema_name = ''
+  AND s.option_name = 'default_transaction_isolation';
+```
+
+##### PostgreSQL
+
+```
+SELECT
+  s.option_name,
+  s.option_value
+FROM
+  information_schema.database_options s
+WHERE
+  s.schema_name = 'public'
+  AND s.option_name = 'default_transaction_isolation';
+```
+
+### Configure client-level and transaction-level isolation
+
+The isolation level can be set on read-write transactions at the database client-level or the transaction-level using the following methods:
 
 ### Client libraries
 

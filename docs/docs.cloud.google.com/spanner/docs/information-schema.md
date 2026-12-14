@@ -1377,6 +1377,20 @@ WHERE
     'optimizer_statistics_package')
 ```
 
+Returns the default transaction isolation level and read lock mode for the database:
+
+```
+SELECT
+  s.option_name,
+  s.option_value
+FROM
+  information_schema.database_options s
+WHERE
+  s.schema_name=''
+  AND s.option_name IN ('default_transaction_isolation',
+    'default_read_lock_mode')
+```
+
 Returns all available statistics packages:
 
 ```

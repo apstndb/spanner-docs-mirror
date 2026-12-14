@@ -59,7 +59,7 @@ You can copy a backup to a different instance in the same project, or to a diffe
 
 If you choose to copy the backup to a different instance in the same project, you must create a new instance (or have one ready) for the copied backup. You can't create a new instance as part of the backup copy operation. Also, the expiration time of the backup must be at least six hours from the time the current copy request is processed and at most 366 days after the `create_time` of the source backup.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` PROJECT_ID ` : the project ID.
 - ` SOURCE_INSTANCE_ID ` : the source Spanner instance ID.
@@ -134,7 +134,7 @@ versionTime: '2022-03-16T20:46:33.479336Z'
 
 If you choose to copy the backup to a different project, you must have another project with its own instance ready for the copied backup. You can't create a new project as part of the backup copy operation. Also, the expiration time of the backup must be at least six hours from the time the current copy request is processed and at most 366 days after the source backup `create_time` .
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` SOURCE_PROJECT_ID ` : the source project ID.
 - ` SOURCE_INSTANCE_ID ` : the source Spanner instance ID.
@@ -672,7 +672,7 @@ Use [`gcloud spanner operations describe`](https://docs.cloud.google.com/sdk/gcl
 
 1.  Get the operation ID:
 
-    Before using any of the command data below, make the following replacements:
+    Before using any of the command data, make the following replacements:
 
     - ` INSTANCE_NAME ` : the Spanner instance name.
     - ` DATABASE_NAME ` : the Spanner database name.
@@ -727,7 +727,7 @@ Use [`gcloud spanner operations describe`](https://docs.cloud.google.com/sdk/gcl
 
 2.  Run `gcloud spanner operations describe` :
 
-    Before using any of the command data below, make the following replacements:
+    Before using any of the command data, make the following replacements:
 
     - ` OPERATION_ID ` : the operation ID.
     - ` INSTANCE_NAME ` : the Spanner instance name.
@@ -1324,7 +1324,7 @@ The Google Cloud console doesn't support canceling a backup operation. However, 
 
 1.  Get the operation ID:
 
-    Before using any of the command data below, make the following replacements:
+    Before using any of the command data, make the following replacements:
 
     - ` INSTANCE_NAME ` : the Spanner instance name.
     - ` DATABASE_NAME ` : the Spanner database name.
@@ -1379,7 +1379,7 @@ The Google Cloud console doesn't support canceling a backup operation. However, 
 
 2.  Use [`gcloud spanner operations cancel`](https://docs.cloud.google.com/sdk/gcloud/reference/spanner/operations/cancel) to cancel a backup operation.
 
-    Before using any of the command data below, make the following replacements:
+    Before using any of the command data, make the following replacements:
 
     - ` OPERATION_ID ` : the operation ID.
     - ` INSTANCE_NAME ` : the Spanner instance name.
@@ -1873,7 +1873,7 @@ puts "#{backup_id} creation job cancelled"
 
 To get information about a backup, use [`gcloud spanner backups describe`](https://docs.cloud.google.com/sdk/gcloud/reference/spanner/backups/describe) .
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` PROJECT_ID ` : the project ID.
 - ` INSTANCE_ID ` : the Spanner instance ID.
@@ -1935,7 +1935,7 @@ Client libraries don't support getting backup information for a single backup. H
 
 To list all the backups in an instance, use [`gcloud spanner backups list`](https://docs.cloud.google.com/sdk/gcloud/reference/spanner/backups/list) .
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` INSTANCE_ID ` : the Spanner instance ID.
 
@@ -2742,7 +2742,7 @@ end
 
 To update a backup's expiration period date, use [`gcloud spanner backups update-metadata`](https://docs.cloud.google.com/sdk/gcloud/reference/spanner/backups/update-metadata) :
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` PROJECT_ID ` : the project ID.
 - ` BACKUP_ID ` : the Spanner backup ID.
@@ -3179,7 +3179,7 @@ Deleting an incremental backup might not free up storage if a younger incrementa
 
 To delete a backup, use [`gcloud spanner backups delete`](https://docs.cloud.google.com/sdk/gcloud/reference/spanner/backups/delete) .
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` INSTANCE_ID ` : the Spanner instance ID.
 - ` BACKUP_NAME ` : the Spanner backup name.

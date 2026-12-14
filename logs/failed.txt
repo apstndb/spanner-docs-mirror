@@ -43,6 +43,7 @@
 200 https://cloud.google.com/spanner/docs/true-time-external-consistency
 200 https://cloud.google.com/spanner/docs/use-select-for-update-repeatable-read
 200 https://cloud.google.com/spanner/docs/use-select-for-update-serializable
+200 https://docs.cloud.google.com/spanner/docs/full-text-search/create-query-index
 200 https://docs.cloud.google.com/spanner/docs/images/api_layer.png
 200 https://docs.cloud.google.com/spanner/docs/images/query_execution.png
 200 https://docs.cloud.google.com/spanner/docs/images/shards_for_parallelism.png

@@ -77,7 +77,7 @@ The following is a sample file that shows how split points are specified:
   INDEX IndexABC (0, '2020-06-18T17:24:53Z', '2020-06-18T17:24:53Z') TableKey (123,'ab\,c')
 ```
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` SPLITS_FILE ` : the path to the splits file.
 - ` INSTANCE_ID ` : the instance ID.
@@ -757,7 +757,7 @@ The following is a sample file that shows how split points are specified:
   INDEX IndexABC (0, '2020-06-18T17:24:53Z', '2020-06-18T17:24:53Z') TableKey (123,'ab\,c')
 ```
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` SPLITS_FILE ` : the path to the splits file.
 - ` INSTANCE_ID ` : the instance ID.

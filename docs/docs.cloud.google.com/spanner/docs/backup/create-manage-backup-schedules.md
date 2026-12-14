@@ -37,7 +37,7 @@ This page describes Spanner backup schedule operations and explains how to set u
 
 ### gcloud
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` SCHEDULE_ID ` : the backup schedule ID.
 - ` PROJECT_ID ` : the project ID.
@@ -853,7 +853,7 @@ def create_incremental_backup_schedule(
 
 ### gcloud
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` PROJECT_ID ` : the project ID.
 - ` INSTANCE_ID ` : the instance ID.
@@ -1219,7 +1219,7 @@ def get_backup_schedule(
 
 ### gcloud
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` PROJECT_ID ` : the project ID.
 - ` INSTANCE_ID ` : the instance ID.
@@ -1629,7 +1629,7 @@ def list_backup_schedules(instance_id: str, database_id: str) -> None:
 
 ### gcloud
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` SCHEDULE_ID ` : the backup schedule ID.
 - ` PROJECT_ID ` : the project ID.
@@ -2194,7 +2194,7 @@ def update_backup_schedule(
 
 ### gcloud
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` SCHEDULE_ID ` : the backup schedule ID.
 - ` PROJECT_ID ` : the project ID.
@@ -2505,7 +2505,7 @@ You can set an Identity and Access Management (IAM) access policy to specify who
 
 ### gcloud
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` SCHEDULE_ID ` : the backup schedule ID.
 - ` PROJECT_ID ` : the project ID.
@@ -2670,7 +2670,7 @@ You should receive a JSON response similar to the following:
 
 ### gcloud
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` SCHEDULE_ID ` : the backup schedule ID.
 - ` PROJECT_ID ` : the project ID.

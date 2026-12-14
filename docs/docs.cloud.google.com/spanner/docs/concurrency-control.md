@@ -108,7 +108,77 @@ Avoid using optimistic concurrency for latency-sensitive transactional workloads
 
 ## Configure concurrency control
 
-You can use the Spanner client libraries, REST, and RPC API to specify the concurrency mode for read-write transactions.
+Spanner enables setting the concurrency mode at the transaction, client, or database level. Settings have the following precedence from highest to lowest:
+
+- **Transaction-level** : Settings on an individual transaction override client and database defaults.
+- **Client-level** : Defaults set on the `DatabaseClient` instance override database defaults.
+- **Database-level** : Configure database-wide defaults using the `ALTER DATABASE` statement (see [Configure database-wide defaults](https://docs.cloud.google.com/spanner/docs/concurrency-control#configure-database-wide-defaults) ).
+- **System default** : If no concurrency mode is set, Spanner defaults to `PESSIMISTIC` locking for `SERIALIZABLE` isolation and `OPTIMISTIC` locking for `REPEATABLE READ` isolation.
+
+### Interaction between client-specified isolation level and database-wide read lock mode
+
+A database-wide `default_read_lock_mode` setting overrides the system default lock mode ( `PESSIMISTIC` for serializable, `OPTIMISTIC` for repeatable read) for all transactions unless the client explicitly specifies a read lock mode.
+
+For example, if a database sets `default_read_lock_mode = 'pessimistic'` , a client requesting `REPEATABLE_READ` without a lock mode executes with `PESSIMISTIC` locking rather than the standard default ( `OPTIMISTIC` ). The following table illustrates key examples of this override behavior when the client does not specify a read lock mode and `default_transaction_isolation` is not set:
+
+| Client isolation level | Database `default_read_lock_mode` | Effective isolation level | Effective read lock mode |
+|------------------------|-----------------------------------|---------------------------|--------------------------|
+| `REPEATABLE_READ`      | `pessimistic`                     | `REPEATABLE_READ`         | `PESSIMISTIC`            |
+| `REPEATABLE_READ`      | `null` (Not set)                  | `REPEATABLE_READ`         | `OPTIMISTIC`             |
+| `SERIALIZABLE`         | `optimistic`                      | `SERIALIZABLE`            | `OPTIMISTIC`             |
+| `SERIALIZABLE`         | `null` (Not set)                  | `SERIALIZABLE`            | `PESSIMISTIC`            |
+
+### Configure database-wide defaults
+
+Use the `ALTER DATABASE` statement ( [GoogleSQL DDL](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#alter-database) or [PostgreSQL DDL](https://docs.cloud.google.com/spanner/docs/reference/postgresql/data-definition-language#alter-database) ) to configure the `default_read_lock_mode` database option.
+
+#### GoogleSQL
+
+```
+ALTER DATABASE my-database SET OPTIONS (
+  default_read_lock_mode = 'optimistic'
+);
+```
+
+#### PostgreSQL
+
+```
+ALTER DATABASE my-database SET spanner.default_read_lock_mode = 'optimistic';
+```
+
+#### View database-wide defaults
+
+Query `INFORMATION_SCHEMA.DATABASE_OPTIONS` to see the current database defaults for `default_read_lock_mode` .
+
+##### GoogleSQL
+
+```
+SELECT
+  s.option_name,
+  s.option_value
+FROM
+  information_schema.database_options s
+WHERE
+  s.schema_name = ''
+  AND s.option_name = 'default_read_lock_mode';
+```
+
+##### PostgreSQL
+
+```
+SELECT
+  s.option_name,
+  s.option_value
+FROM
+  information_schema.database_options s
+WHERE
+  s.schema_name = 'public'
+  AND s.option_name = 'default_read_lock_mode';
+```
+
+### Configure client-level and transaction-level concurrency
+
+Use the Spanner client libraries, REST, and RPC API to specify the concurrency mode for read-write transactions.
 
 ### Client libraries
 

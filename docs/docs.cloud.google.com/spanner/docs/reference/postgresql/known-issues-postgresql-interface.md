@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/spanner/docs/reference/postgresql/known-issues-postgresql-interface
 uri: https://docs.cloud.google.com/spanner/docs/reference/postgresql/known-issues-postgresql-interface
 title: Known issues in the PostgreSQL interface for Spanner
-description: Review the known issues and behavioral differences between the PostgreSQL interface for Spanner in Spanner and standard PostgreSQL.
+description: Review the known issues and behavioral differences between the PostgreSQL interface in Spanner and standard PostgreSQL.
 data_source: docs.cloud.google.com
 ---
 
@@ -14,9 +14,9 @@ This page points out differences in behavior between the PostgreSQL capabilities
 
 In some cases, open source PostgreSQL returns an error such as `ERROR: value out of range: underflow` if the result of floating point math would be truncated to 0. Numbers too close to zero that are not representable as distinct from zero cause an underflow error.
 
-The PostgreSQL interface doesn't return an error in these cases; it returns the truncated 0 value instead.
+The PostgreSQL interface for Spanner doesn't return an error in these cases; it returns the truncated 0 value instead.
 
-## concat function
+## `concat` function
 
 In the PostgreSQL interface, the `concat()` function returns NULL if any argument is NULL. However, in open source PostgreSQL, this function ignores NULLs and returns a concatenation of all non-NULL arguments, or an empty string if all arguments are NULL. For example:
 
@@ -28,7 +28,7 @@ select concat('abc', NULL, 'def');
 
 The PostgreSQL interface and open source PostgreSQL have identical behavior for the `||` operator with scalar (non-array) operands.
 
-## array_cat() function
+## `array_cat` function
 
 In the PostgreSQL interface, the `array_cat()` function returns NULL if any argument is NULL. However, in open source PostgreSQL, this function ignores NULLs and returns a concatenation of all non-NULL array arguments, or a NULL array if all arguments are NULL. The same is true for the `||` operator with array operands. For example:
 
@@ -38,7 +38,7 @@ In the PostgreSQL interface, the `array_cat()` function returns NULL if any argu
 select '{abc}'::text[] || NULL::text[] || '{def}'::text[];
 ```
 
-## array_to_string function
+## `array_to_string` function
 
 In the PostgreSQL interface, the `array_to_string(array text_array, delimiter text [, null_string text ])` function returns NULL if the `null_string` argument is NULL. However, in open source PostgreSQL, this function ignores the NULL array elements and returns a concatenation of all non-NULL elements as a string representation if the `null_string` argument is NULL. For example:
 
@@ -47,6 +47,10 @@ In the PostgreSQL interface, the `array_to_string(array text_array, delimiter te
 -- Returns NULL in the PostgreSQL interface.
 select array_to_string('{a,b,NULL,c}'::text[], ',', NULL);
 ```
+
+## `default_transaction_isolation` ALTER DDL
+
+PostgreSQL applies a new default isolation level (set using `ALTER DATABASE` ) only to new connections. The PostgreSQL interface applies it to all new transactions as soon as the schema update completes. However, Spanner drivers, ORMs, and PGAdapter cache the default isolation level at startup, so `SHOW` queries and metadata methods return the cached value.
 
 ## Object names
 

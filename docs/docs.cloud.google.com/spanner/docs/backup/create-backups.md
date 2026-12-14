@@ -66,7 +66,7 @@ To check the progress of a backup operation, see [Check the operation progress](
 
 ### gcloud
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` INSTANCE_ID ` : the Spanner instance ID.
 - ` DATABASE_ID ` : the Spanner database ID.

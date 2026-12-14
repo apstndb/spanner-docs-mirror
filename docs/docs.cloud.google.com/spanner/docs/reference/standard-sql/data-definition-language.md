@@ -386,7 +386,9 @@ and action is:
     SET OPTIONS ( options_def [, ... ] )
 
 and options_def is:
-    { default_leader = { 'region' | null } |
+    { default_transaction_isolation = { 'repeatable read' | 'serializable' | null } |
+      default_read_lock_mode = { 'pessimistic' | 'optimistic' | null } |
+      default_leader = { 'region' | null } |
       optimizer_version = { 1 ... 9 | null } |
       optimizer_statistics_package = { 'package_name' | null } |
       version_retention_period = { 'duration' | null } |
@@ -411,6 +413,10 @@ and options_def is:
 - The name of the database whose attributes are to be altered. If the name is a reserved word or contains a hyphen, enclose it in backticks ( `` ` `` ). For information on database naming rules, see [Names](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#database-id-names) .
 
 ***`options_def`***
+
+- The `default_transaction_isolation = { 'repeatable read' | 'serializable' | null }` option sets the default transaction isolation level for the database. This default is used if no isolation level is specified for a transaction. Setting to `null` uses `serializable` . For more information, see [Isolation levels](https://docs.cloud.google.com/spanner/docs/isolation-levels) .
+
+- The `default_read_lock_mode = { 'pessimistic' | 'optimistic' | null }` option sets the default read lock mode for read-write transactions. This default is used if no read lock mode is specified for a transaction. If set to `null` , `pessimistic` is used for `serializable` isolation and `optimistic` is used for `repeatable read` isolation. For more information, see [Concurrency control](https://docs.cloud.google.com/spanner/docs/concurrency-control) .
 
 - The `optimizer_version = { 1 ... 9 | null }` option lets you specify the query optimizer version to use. Setting this option to `null` is equivalent to setting it to the default version. For more information, see [Query Optimizer](https://docs.cloud.google.com/spanner/docs/query-optimizer/overview) .
 

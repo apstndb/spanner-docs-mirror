@@ -133,7 +133,9 @@ ALTER DATABASE name RESET configuration_parameter
 where the configuration_parameter_def is:
 
     {
-        spanner.default_leader { TO | = } { 'region' | DEFAULT }
+        default_transaction_isolation { TO | = } { 'repeatable read' | 'serializable' | DEFAULT }
+        | spanner.default_read_lock_mode { TO | = } { 'pessimistic' | 'optimistic' | DEFAULT }
+        | spanner.default_leader { TO | = } { 'region' | DEFAULT }
         | spanner.optimizer_version { TO | = } { 1 ... 9 | DEFAULT }
         | spanner.optimizer_statistics_package { TO | = } { 'package_name' | DEFAULT }
         | spanner.version_retention_period { TO | = } { 'duration' | DEFAULT }
@@ -146,7 +148,9 @@ where the configuration_parameter_def is:
 and the configuration_parameter is:
 
     {
-        spanner.default_leader
+        default_transaction_isolation
+        | spanner.default_read_lock_mode
+        | spanner.default_leader
         | spanner.optimizer_version
         | spanner.optimizer_statistics_package
         | spanner.version_retention_period
@@ -158,6 +162,14 @@ and the configuration_parameter is:
 ```
 
 #### Spanner differences from open source PostgreSQL
+
+`default_transaction_isolation { TO | = } { ' `***`repeatable read`***` ' | ' `***`serializable`***` ' | DEFAULT }`
+
+- This configuration parameter lets you specify the default transaction isolation level for the database. This default is used if no isolation level is specified for a transaction. Setting to `DEFAULT` uses `serializable` . For more information, see [Isolation levels](https://docs.cloud.google.com/spanner/docs/isolation-levels) .
+
+`spanner.default_read_lock_mode { TO | = } { ' `***`pessimistic`***` ' | ' `***`optimistic`***` ' | DEFAULT }`
+
+- This configuration parameter lets you specify the default read lock mode for read-write transactions. This default is used if no read lock mode is specified for a transaction. If set to `DEFAULT` , `pessimistic` is used for `serializable` isolation and `optimistic` is used for `repeatable read` isolation. For more information, see [Concurrency control](https://docs.cloud.google.com/spanner/docs/concurrency-control) .
 
 `spanner.default_leader { TO | = } { ' `***`region`***` ' | DEFAULT }`
 
@@ -1642,7 +1654,7 @@ DROP ROLE database_role_name
 
 `DROP ROLE` drops a database role. You can drop only one role with this statement.
 
-You can't drop a database role if it has any privileges granted to it. All privileges granted to a database role must be revoked before the role can be dropped. You can drop a database role whether or not access to it is granted to IAM principals.
+You can't drop a database role if it has any privileges granted to it. All privileges granted to a database role must be revoked before the role can be dropped. You can drop a database role whether or not access to it is granted to Identity and Access Management (IAM) principals.
 
 Dropping a role automatically revokes its membership in other roles and revokes the membership of its members.
 
