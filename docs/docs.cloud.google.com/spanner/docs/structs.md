@@ -20,7 +20,7 @@ You can define a type of `STRUCT` object as a sequence of field names and their 
 
 ### C++
 
-```
+```c++
 // Cloud Spanner STRUCT<> types are represented by std::tuple<...>. The
 // following represents a STRUCT<> with two unnamed STRING fields.
 using NameType = std::tuple<std::string, std::string>;
@@ -28,7 +28,7 @@ using NameType = std::tuple<std::string, std::string>;
 
 ### C#
 
-```
+```c#
 var nameType = new SpannerStruct
 {
     { "FirstName", SpannerDbType.String, null},
@@ -38,7 +38,7 @@ var nameType = new SpannerStruct
 
 ### Go
 
-```
+```go
 type nameType struct {
     FirstName string
     LastName  string
@@ -47,7 +47,7 @@ type nameType struct {
 
 ### Java
 
-```
+```java
 Type nameType =
     Type.struct(
         Arrays.asList(
@@ -57,7 +57,7 @@ Type nameType =
 
 ### Node.js
 
-```
+```javascript
 const nameType = {
   type: 'struct',
   fields: [
@@ -75,7 +75,7 @@ const nameType = {
 
 ### PHP
 
-```
+```php
 $nameType = new ArrayType(
     (new StructType)
         ->add('FirstName', Database::TYPE_STRING)
@@ -85,7 +85,7 @@ $nameType = new ArrayType(
 
 ### Python
 
-```
+```python
 name_type = param_types.Struct(
     [
         param_types.StructField("FirstName", param_types.STRING),
@@ -96,7 +96,7 @@ name_type = param_types.Struct(
 
 ### Ruby
 
-```
+```ruby
 name_type = client.fields FirstName: :STRING, LastName: :STRING
 ```
 
@@ -106,7 +106,7 @@ The following sample shows how to create `STRUCT` objects using the Spanner clie
 
 ### C++
 
-```
+```c++
 // Cloud Spanner STRUCT<> types are represented by std::tuple<...>. The
 // following represents a STRUCT<> with two unnamed STRING fields.
 using NameType = std::tuple<std::string, std::string>;
@@ -115,7 +115,7 @@ auto singer_info = NameType{"Elena", "Campbell"};
 
 ### C#
 
-```
+```c#
 var nameStruct = new SpannerStruct
 {
     { "FirstName", SpannerDbType.String, "Elena" },
@@ -125,7 +125,7 @@ var nameStruct = new SpannerStruct
 
 ### Go
 
-```
+```go
 type name struct {
     FirstName string
     LastName  string
@@ -135,14 +135,14 @@ var singerInfo = name{"Elena", "Campbell"}
 
 ### Java
 
-```
+```java
 Struct name =
     Struct.newBuilder().set("FirstName").to("Elena").set("LastName").to("Campbell").build();
 ```
 
 ### Node.js
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -154,7 +154,7 @@ const nameStruct = Spanner.struct({
 
 ### PHP
 
-```
+```php
 $nameValue = (new StructValue)
     ->add('FirstName', 'Elena')
     ->add('LastName', 'Campbell');
@@ -165,7 +165,7 @@ $nameType = (new StructType)
 
 ### Python
 
-```
+```python
 record_type = param_types.Struct(
     [
         param_types.StructField("FirstName", param_types.STRING),
@@ -177,7 +177,7 @@ record_value = ("Elena", "Campbell")
 
 ### Ruby
 
-```
+```ruby
 name_struct = { FirstName: "Elena", LastName: "Campbell" }
 ```
 
@@ -185,7 +185,7 @@ You can also use the client libraries to create an array of `STRUCT` objects, as
 
 ### C++
 
-```
+```c++
 // Cloud Spanner STRUCT<> types with named fields are represented by
 // std::tuple<std::pair<std::string, T>...>, create an alias to make it easier
 // to follow this code.
@@ -204,7 +204,7 @@ std::vector<SingerName> singer_info{
 
 ### C#
 
-```
+```c#
 var bandMembers = new List<SpannerStruct>
 {
     new SpannerStruct { { "FirstName", SpannerDbType.String, "Elena" }, { "LastName", SpannerDbType.String, "Campbell" } },
@@ -215,7 +215,7 @@ var bandMembers = new List<SpannerStruct>
 
 ### Go
 
-```
+```go
 var bandMembers = []nameType{
     {"Elena", "Campbell"},
     {"Gabriel", "Wright"},
@@ -225,7 +225,7 @@ var bandMembers = []nameType{
 
 ### Java
 
-```
+```java
 List<Struct> bandMembers = new ArrayList<>();
 bandMembers.add(
     Struct.newBuilder().set("FirstName").to("Elena").set("LastName").to("Campbell").build());
@@ -237,7 +237,7 @@ bandMembers.add(
 
 ### Node.js
 
-```
+```javascript
 const bandMembersType = {
   type: 'array',
   child: nameType,
@@ -261,7 +261,7 @@ const bandMembers = [
 
 ### PHP
 
-```
+```php
 $bandMembers = [
     (new StructValue)
         ->add('FirstName', 'Elena')
@@ -277,7 +277,7 @@ $bandMembers = [
 
 ### Python
 
-```
+```python
 band_members = [
     ("Elena", "Campbell"),
     ("Gabriel", "Wright"),
@@ -287,7 +287,7 @@ band_members = [
 
 ### Ruby
 
-```
+```ruby
 band_members = [name_type.struct(["Elena", "Campbell"]),
                 name_type.struct(["Gabriel", "Wright"]),
                 name_type.struct(["Benjamin", "Martinez"])]
@@ -307,7 +307,7 @@ The following sample shows how to bind values in a `STRUCT` object to parameters
 
 ### C++
 
-```
+```c++
 void QueryDataWithStruct(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
   // Cloud Spanner STRUCT<> types are represented by std::tuple<...>. The
@@ -328,7 +328,7 @@ void QueryDataWithStruct(google::cloud::spanner::Client client) {
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -365,7 +365,7 @@ public class QueryDataWithStructAsyncSample
 
 ### Go
 
-```
+```go
 stmt := spanner.Statement{
     SQL: `SELECT SingerId FROM SINGERS
             WHERE (FirstName, LastName) = @singerinfo`,
@@ -391,7 +391,7 @@ for {
 
 ### Java
 
-```
+```java
 Statement s =
     Statement.newBuilder(
             "SELECT SingerId FROM Singers "
@@ -409,7 +409,7 @@ try (ResultSet resultSet = dbClient.singleUse().executeQuery(s)) {
 
 ### Node.js
 
-```
+```javascript
 /**
  * TODO(developer): Uncomment the following lines before running the sample.
  */
@@ -453,7 +453,7 @@ try {
 
 ### PHP
 
-```
+```php
 $results = $database->execute(
     'SELECT SingerId FROM Singers ' .
     'WHERE STRUCT<FirstName STRING, LastName STRING>' .
@@ -475,7 +475,7 @@ foreach ($results as $row) {
 
 ### Python
 
-```
+```python
 spanner_client = spanner.Client()
 instance = spanner_client.instance(instance_id)
 
@@ -494,7 +494,7 @@ for row in results:
 
 ### Ruby
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"
@@ -518,7 +518,7 @@ The following sample shows how to execute a query that uses an array of `STRUCT`
 
 ### C++
 
-```
+```c++
 void QueryDataWithArrayOfStruct(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
   // Cloud Spanner STRUCT<> types with named fields are represented by
@@ -553,7 +553,7 @@ void QueryDataWithArrayOfStruct(google::cloud::spanner::Client client) {
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -594,7 +594,7 @@ public class QueryDataWithArrayOfStructAsyncSample
 
 ### Go
 
-```
+```go
 stmt := spanner.Statement{
     SQL: `SELECT SingerId FROM SINGERS
         WHERE STRUCT<FirstName STRING, LastName STRING>(FirstName, LastName)
@@ -621,7 +621,7 @@ for {
 
 ### Java
 
-```
+```java
 Statement s =
     Statement.newBuilder(
             "SELECT SingerId FROM Singers WHERE "
@@ -640,7 +640,7 @@ try (ResultSet resultSet = dbClient.singleUse().executeQuery(s)) {
 
 ### Node.js
 
-```
+```javascript
 const query = {
   sql:
     'SELECT SingerId FROM Singers ' +
@@ -673,7 +673,7 @@ try {
 
 ### PHP
 
-```
+```php
 $results = $database->execute(
     'SELECT SingerId FROM Singers ' .
     'WHERE STRUCT<FirstName STRING, LastName STRING>(FirstName, LastName) ' .
@@ -695,7 +695,7 @@ foreach ($results as $row) {
 
 ### Python
 
-```
+```python
 spanner_client = spanner.Client()
 instance = spanner_client.instance(instance_id)
 database = instance.database(database_id)
@@ -715,7 +715,7 @@ for row in results:
 
 ### Ruby
 
-```
+```ruby
 client.execute(
   "SELECT SingerId FROM Singers WHERE " +
   "STRUCT<FirstName STRING, LastName STRING>(FirstName, LastName) IN UNNEST(@names)",
@@ -731,7 +731,7 @@ The following code example uses a `STRUCT` with bound parameters and Data Manipu
 
 ### C++
 
-```
+```c++
 void DmlStructs(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
   std::int64_t rows_modified = 0;
@@ -757,7 +757,7 @@ void DmlStructs(google::cloud::spanner::Client client) {
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Threading.Tasks;
@@ -788,7 +788,7 @@ public class UpdateUsingDmlWithStructCoreAsyncSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -830,7 +830,7 @@ func updateUsingDMLStruct(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 static void updateUsingDmlWithStruct(DatabaseClient dbClient) {
   Struct name =
       Struct.newBuilder().set("FirstName").to("Timothy").set("LastName").to("Campbell").build();
@@ -854,7 +854,7 @@ static void updateUsingDmlWithStruct(DatabaseClient dbClient) {
 
 ### Node.js
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -906,7 +906,7 @@ database.runTransaction(async (err, transaction) => {
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 use Google\Cloud\Spanner\Database;
 use Google\Cloud\Spanner\Transaction;
@@ -960,7 +960,7 @@ function update_data_with_dml_structs(string $instanceId, string $databaseId): v
 
 ### Python
 
-```
+```python
 # instance_id = "your-spanner-instance"
 # database_id = "your-spanner-db-id"
 
@@ -991,7 +991,7 @@ database.run_in_transaction(write_with_struct)
 
 ### Ruby
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"
@@ -1020,7 +1020,7 @@ You can access fields inside a `STRUCT` object by name.
 
 ### C++
 
-```
+```c++
 void FieldAccessOnStructParameters(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
 
@@ -1045,7 +1045,7 @@ void FieldAccessOnStructParameters(google::cloud::spanner::Client client) {
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -1079,7 +1079,7 @@ public class QueryDataWithStructFieldAsyncSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -1129,7 +1129,7 @@ func queryWithStructField(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 static void queryStructField(DatabaseClient dbClient) {
   Statement s =
       Statement.newBuilder("SELECT SingerId FROM Singers WHERE FirstName = @name.FirstName")
@@ -1152,7 +1152,7 @@ static void queryStructField(DatabaseClient dbClient) {
 
 ### Node.js
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -1201,7 +1201,7 @@ try {
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 use Google\Cloud\Spanner\Database;
 use Google\Cloud\Spanner\StructType;
@@ -1248,7 +1248,7 @@ function query_data_with_struct_field(string $instanceId, string $databaseId): v
 
 ### Python
 
-```
+```python
 def query_struct_field(instance_id, database_id):
     """Query a table using field access on a STRUCT parameter."""
     spanner_client = spanner.Client()
@@ -1275,7 +1275,7 @@ def query_struct_field(instance_id, database_id):
 
 ### Ruby
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"
@@ -1298,7 +1298,7 @@ You can even have fields of `STRUCT` or `ARRAY<STRUCT>` type inside `STRUCT` val
 
 ### C++
 
-```
+```c++
 void FieldAccessOnNestedStruct(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
 
@@ -1336,7 +1336,7 @@ void FieldAccessOnNestedStruct(google::cloud::spanner::Client client) {
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Collections.Generic;
@@ -1388,7 +1388,7 @@ public class QueryDataWithNestedStructFieldAsyncSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -1450,7 +1450,7 @@ func queryWithNestedStructField(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 static void queryNestedStructField(DatabaseClient dbClient) {
   Type nameType =
       Type.struct(
@@ -1498,7 +1498,7 @@ static void queryNestedStructField(DatabaseClient dbClient) {
 
 ### Node.js
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -1587,7 +1587,7 @@ try {
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 use Google\Cloud\Spanner\Database;
 use Google\Cloud\Spanner\StructType;
@@ -1649,7 +1649,7 @@ function query_data_with_nested_struct_field(string $instanceId, string $databas
 
 ### Python
 
-```
+```python
 def query_nested_struct_field(instance_id, database_id):
     """Query a table using nested field access on a STRUCT parameter."""
     spanner_client = spanner.Client()
@@ -1692,7 +1692,7 @@ def query_nested_struct_field(instance_id, database_id):
 
 ### Ruby
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"

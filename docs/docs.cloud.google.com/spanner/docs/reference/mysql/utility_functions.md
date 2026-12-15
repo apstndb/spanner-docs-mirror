@@ -27,7 +27,7 @@ Spanner supports the following MySQL utility user-defined functions. You need to
 
 ## `mysql.BIN_TO_UUID`
 
-```
+```googlesql
 mysql.BIN_TO_UUID(bytes_expression)
 ```
 
@@ -55,7 +55,7 @@ This function doesn't support the two-argument version found in MySQL for swappi
 
 The following example converts a binary UUID (represented by a hex string) to its string format:
 
-```
+```googlesql
 SELECT mysql.BIN_TO_UUID(FROM_HEX('00112233445566778899AABBCCDDEEFF')) as uuid_string;
 
 /*
@@ -69,7 +69,7 @@ SELECT mysql.BIN_TO_UUID(FROM_HEX('00112233445566778899AABBCCDDEEFF')) as uuid_s
 
 ## `mysql.INET_ATON`
 
-```
+```googlesql
 mysql.INET_ATON(string_expression)
 ```
 
@@ -93,7 +93,7 @@ This function parses IPv4 addresses more strictly than the MySQL version might. 
 
 The following example converts the IP address 10.0.0.1 to its numeric value:
 
-```
+```googlesql
 SELECT mysql.INET_ATON('10.0.0.1') as ip_numeric_value;
 
 /*
@@ -107,7 +107,7 @@ SELECT mysql.INET_ATON('10.0.0.1') as ip_numeric_value;
 
 ## `mysql.INET_NTOA`
 
-```
+```googlesql
 mysql.INET_NTOA(numeric_expression)
 ```
 
@@ -131,7 +131,7 @@ If the input number is outside the valid range for an IPv4 address (0 to 4294967
 
 The following example converts the numeric value 167772161 to an IP address string:
 
-```
+```googlesql
 SELECT mysql.INET_NTOA(167772161) as ip_address_string;
 
 /*
@@ -145,7 +145,7 @@ SELECT mysql.INET_NTOA(167772161) as ip_address_string;
 
 ## `mysql.INET6_ATON`
 
-```
+```googlesql
 mysql.INET6_ATON(string_expression)
 ```
 
@@ -165,7 +165,7 @@ This function supports the following argument:
 
 The following example converts the IPv6 address 2001:db8::1 to its binary representation and displays it as a hex string:
 
-```
+```googlesql
 SELECT TO_HEX(mysql.INET6_ATON('2001:db8::1')) as ipv6_bytes_hex;
 
 /*
@@ -179,7 +179,7 @@ SELECT TO_HEX(mysql.INET6_ATON('2001:db8::1')) as ipv6_bytes_hex;
 
 ## `mysql.INET6_NTOA`
 
-```
+```googlesql
 mysql.INET6_NTOA(bytes_expression)
 ```
 
@@ -199,7 +199,7 @@ This function supports the following argument:
 
 The following example converts a binary IPv6 address (represented by a hex string) back to its string format:
 
-```
+```googlesql
 SELECT mysql.INET6_NTOA(FROM_HEX('20010DB8000000000000000000000001')) as ipv6_string;
 
 /*
@@ -213,7 +213,7 @@ SELECT mysql.INET6_NTOA(FROM_HEX('20010DB8000000000000000000000001')) as ipv6_st
 
 ## `mysql.IS_IPV4`
 
-```
+```googlesql
 mysql.IS_IPV4(string_expression)
 ```
 
@@ -233,7 +233,7 @@ This function supports the following argument:
 
 The following example checks if strings are valid IPv4 addresses:
 
-```
+```googlesql
 SELECT
   mysql.IS_IPV4('192.168.1.1') as example1_is_ipv4,
   mysql.IS_IPV4('2001:db8::1') as example2_is_ipv4,
@@ -250,7 +250,7 @@ SELECT
 
 ## `mysql.IS_IPV4_COMPAT`
 
-```
+```googlesql
 mysql.IS_IPV4_COMPAT(string_expression)
 ```
 
@@ -274,7 +274,7 @@ If you provide a `NULL` input, this function returns `FALSE` . In MySQL 5.7, `IS
 
 The following example checks for an IPv4-compatible IPv6 address:
 
-```
+```googlesql
 SELECT mysql.IS_IPV4_COMPAT('::192.0.2.128') as is_ipv4_compatible;
 
 /*
@@ -288,7 +288,7 @@ SELECT mysql.IS_IPV4_COMPAT('::192.0.2.128') as is_ipv4_compatible;
 
 ## `mysql.IS_IPV4_MAPPED`
 
-```
+```googlesql
 mysql.IS_IPV4_MAPPED(string_expression)
 ```
 
@@ -308,7 +308,7 @@ This function supports the following argument:
 
 The following example checks for an IPv4-mapped IPv6 address:
 
-```
+```googlesql
 SELECT mysql.IS_IPV4_MAPPED('::ffff:192.0.2.128') as is_ipv4_mapped;
 
 /*
@@ -322,7 +322,7 @@ SELECT mysql.IS_IPV4_MAPPED('::ffff:192.0.2.128') as is_ipv4_mapped;
 
 ## `mysql.IS_IPV6`
 
-```
+```googlesql
 mysql.IS_IPV6(string_expression)
 ```
 
@@ -342,7 +342,7 @@ This function supports the following argument:
 
 The following example checks if strings are valid IPv6 addresses:
 
-```
+```googlesql
 SELECT
   mysql.IS_IPV6('2001:db8::1') as example1_is_ipv6,
   mysql.IS_IPV6('192.168.1.1') as example2_is_ipv6, /* This is IPv4 */
@@ -359,7 +359,7 @@ SELECT
 
 ## `mysql.IS_UUID`
 
-```
+```googlesql
 mysql.IS_UUID(string_expression)
 ```
 
@@ -379,7 +379,7 @@ This function supports the following argument:
 
 The following example checks if strings are valid UUIDs:
 
-```
+```googlesql
 SELECT
   mysql.IS_UUID('550e8400-e29b-41d4-a716-446655440000') as is_valid_uuid,
   mysql.IS_UUID('not-a-uuid') as is_invalid_uuid;
@@ -395,7 +395,7 @@ SELECT
 
 ## `mysql.UUID`
 
-```
+```googlesql
 mysql.UUID()
 ```
 
@@ -417,7 +417,7 @@ Both this function and MySQL's `UUID` function comply with [RFC 4122](https://ww
 
 The following example generates a UUID:
 
-```
+```googlesql
 SELECT mysql.UUID() as generated_uuid;
 
 /*
@@ -431,7 +431,7 @@ SELECT mysql.UUID() as generated_uuid;
 
 ## `mysql.UUID_TO_BIN`
 
-```
+```googlesql
 mysql.UUID_TO_BIN(string_expression)
 ```
 
@@ -459,7 +459,7 @@ This function doesn't use the optional second argument for swapping time-low and
 
 The following example converts a UUID string to its binary representation and displays it as a hex string:
 
-```
+```googlesql
 SELECT TO_HEX(mysql.UUID_TO_BIN('00112233-4455-6677-8899-aabbccddeeff')) as uuid_bytes_hex;
 
 /*

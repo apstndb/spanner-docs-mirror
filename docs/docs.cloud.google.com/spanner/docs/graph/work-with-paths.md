@@ -20,7 +20,7 @@ You can construct a graph path by creating a path variable in a graph pattern or
 
 We recommend constructing a graph path by using the path variable. The format to create a path variable is:
 
-```
+```sql
 MATCH p = PATH_PATTERN
 ```
 
@@ -30,7 +30,7 @@ For more information, see [Graph pattern](https://docs.cloud.google.com/spanner/
 
 In the following example, the query finds patterns of money transfers between accounts within `FinGraph` .
 
-```
+```sql
 GRAPH FinGraph
 MATCH p = (src:Account {id: 16})-[t:Transfers]->{2}(dst:Account {id: 7})
 RETURN TO_JSON(p) AS full_path;
@@ -56,7 +56,7 @@ The `EDGES` function returns all the edges in a graph path. For detailed semanti
 
 This query finds a path between two accounts that pass through a middle account. It returns the amount of the second `Transfers` edge in the path which might be between `src` and `mid` or between `mid` and `dst` .
 
-```
+```sql
 GRAPH FinGraph
 MATCH p = (src:Account {id: 7})-[t1:Transfers]->{1,3}(mid:Account)-[t2:Transfers]->
   {1,3}(dst:Account {id: 16})
@@ -78,7 +78,7 @@ The `NODES` function returns all the nodes in a graph path. For detailed semanti
 
 This query finds the graph path of two transfers, and then returns a JSON list representing the path.
 
-```
+```sql
 GRAPH FinGraph
 MATCH p = (src:Account)-[t:Transfers]->{2}(dst:Account)
 RETURN TO_JSON(NODES(p)) AS nodes;
@@ -99,7 +99,7 @@ The `PATH_FIRST` function finds the first node in a graph path. For detailed sem
 
 This query finds the first node in a graph path of two transfers. It returns the label of the `Account` node and the account's nickname.
 
-```
+```sql
 GRAPH FinGraph
 MATCH p = -[:Transfers]->{1,3}(dst:Account{id: 7})
 RETURN DISTINCT PATH_FIRST(p).id AS can_reach_target;
@@ -121,7 +121,7 @@ The `PATH_LAST` function finds the last node in a graph path. For detailed seman
 
 This query finds the last node in a graph path of two transfers. It returns the label of the `Account` node and the account's nickname.
 
-```
+```sql
 GRAPH FinGraph
 MATCH p =(start:Account{id: 7})-[:Transfers]->{1,3}
 RETURN DISTINCT PATH_LAST(p).id as can_reach_target;
@@ -143,7 +143,7 @@ The `PATH_LENGTH` function finds the number of edges in a graph path. For detail
 
 This query finds the number of edges in a graph path that contains one to three transfers.
 
-```
+```sql
 GRAPH FinGraph
 MATCH p = (src:Account)-[e:Transfers]->{1,3}(dst:Account)
 RETURN PATH_LENGTH(p) AS num_transfers, COUNT(*) AS num_paths;
@@ -165,7 +165,7 @@ The `IS_ACYCLIC` function checks if a graph path has repeating nodes. It returns
 
 This query checks if this graph path has repeating nodes.
 
-```
+```sql
 GRAPH FinGraph
 MATCH p = (src:Account)-[t:Transfers]->{2}(dst:Account)
 RETURN IS_ACYCLIC(p) AS is_acyclic_path,
@@ -192,7 +192,7 @@ The `IS_TRAIL` function checks if a graph path has repeating edges. It returns `
 
 This query checks if this graph path has repeating edges.
 
-```
+```sql
 GRAPH FinGraph
 MATCH p = (src:Account)-[t:Transfers]->{3}(dst:Account)
 WHERE src.id < dst.id
@@ -220,7 +220,7 @@ The `WALK` path mode returns all paths, including paths with repeating nodes and
 
 The following query demonstrates the use of the `WALK` path mode on a [quantified path pattern](https://docs.cloud.google.com/spanner/docs/graph/queries-overview#quantified-path-patterns) . The first path in the results have repeated edges.
 
-```
+```sql
 GRAPH FinGraph
 MATCH p = WALK (src:Account)-[t:Transfers]->{3}(dst:Account)
 WHERE src.id < dst.id
@@ -243,7 +243,7 @@ The `ACYCLIC` path mode filters out paths that have repeating nodes.
 
 The following query demonstrates the use of the `ACYCLIC` path mode on a [quantified path pattern](https://docs.cloud.google.com/spanner/docs/graph/queries-overview#quantified-path-patterns) . The path with equal `src` and `dst` nodes is filtered out.
 
-```
+```sql
 GRAPH FinGraph
 MATCH p = ACYCLIC (src:Account)-[t:Transfers]->{2}(dst:Account)
 RETURN ARRAY_TRANSFORM(NODES(p), n->n.id) AS account_ids
@@ -267,7 +267,7 @@ The `TRAIL` path mode filters out paths that have repeating edges.
 
 The following query demonstrates the use of the `TRAIL` path mode on a [quantified path pattern](https://docs.cloud.google.com/spanner/docs/graph/queries-overview#quantified-path-patterns) . Paths with repeated edges are filtered out.
 
-```
+```sql
 GRAPH FinGraph
 MATCH p = TRAIL (src:Account)-[t:Transfers]->{3}(dst:Account)
 WHERE src.id < dst.id
@@ -293,7 +293,7 @@ The `ANY SHORTEST` path search prefix returns the shortest path (the path with t
 
 The following query matches any shortest path between each pair of `[a, b]` .
 
-```
+```sql
 GRAPH FinGraph
 MATCH p = ANY SHORTEST (a:Account {is_blocked:true})-[t:Transfers]->{1,4}(b:Account)
 LET total_amount = SUM(t.amount)
@@ -312,7 +312,7 @@ RETURN a.id AS account1_id, total_amount, b.id AS account2_id;
 
 The following GQL query combines a path variable with the `ANY SHORTEST` path search prefix and converts the path to JSON. This method is useful for retrieving a single structured object that contains the complete sequence of nodes and edges that make up the shortest path, instead of only the endpoints or path length. The query returns only the shortest path between the two accounts.
 
-```
+```sql
 GRAPH FinGraph
 MATCH p = ANY SHORTEST (a:Account {id: 7})-[:Transfers]->{1,3}(d:Account {id: 20})
 RETURN TO_JSON(p) AS results;
@@ -332,7 +332,7 @@ The `ANY CHEAPEST` path search prefix ensures that for each pair of source and d
 
 The following query matches one of the cheapest paths between each pair of accounts, represented by `a` and `b` , based on transfer amount.
 
-```
+```sql
 GRAPH FinGraph
 MATCH ANY CHEAPEST (a:Account)-[t:Transfers COST t.amount]->{1,3}(b:Account)
 LET total_cost = sum(t.amount)
@@ -361,7 +361,7 @@ For more information, see [GRAPH_PATH conversion rules](https://docs.cloud.googl
 
 In the following use case example, you find all accounts have been routed through one to three accounts, from account ID `20` .
 
-```
+```sql
 GRAPH FinGraph
 MATCH p = (start:Account {id: 20})-[:Transfers]->{1,3}(dst:Account)
 RETURN DISTINCT dst.id AS dst;
@@ -382,7 +382,7 @@ However, a query that returns to account ID `20` might be an overly broad query 
 
 The following query uses `MATCH p = ACYCLIC `` PATH_PATTERN` :
 
-```
+```sql
 GRAPH FinGraph
 MATCH p = ACYCLIC (start:Account {id: 20})-[:Transfers]->{1,3}(dst:Account)
 RETURN DISTINCT dst.id AS dst;
@@ -397,7 +397,7 @@ RETURN DISTINCT dst.id AS dst;
 
 If you want to know the first account that money is transferred through, then you can run the following query:
 
-```
+```sql
 GRAPH FinGraph
 MATCH p = ACYCLIC (start:Account {id: 20})(-[:Transfers]->
   (nexts:Account)){1,3}(dst:Account)
@@ -406,7 +406,7 @@ RETURN dst.id AS dst, ARRAY_AGG(DISTINCT nexts[0].id) AS unique_starts;
 
 This query is unconventional because it introduces a new variable inside the quantified path using `nexts` to get the result. With path variables, you can simplify the query:
 
-```
+```sql
 GRAPH FinGraph
 MATCH p = ACYCLIC (start:Account {id: 20})-[:Transfers]->{1,3}(dst:Account)
 RETURN dst.id AS dst, ARRAY_AGG(DISTINCT NODES(p)[OFFSET(1)].id) AS unique_starts;
@@ -422,7 +422,7 @@ Using `NODES(p)` returns all nodes along the path. Because the first node accoun
 
 Paths are more useful when there are multiple quantified paths. You can add a constraint that the paths found from `start` must pass through account ID `7` :
 
-```
+```sql
 GRAPH FinGraph
 MATCH p = ACYCLIC (start:Account {id: 20})-[:Transfers]->
   {1,3}(mid:Account {id: 7})-[:Transfers]->{1,3}(dst:Account)
@@ -434,7 +434,7 @@ Although the `MATCH` statement changed, the rest of the query doesn't need to ch
 
 Using a path variable, you can get the sum of all transfers:
 
-```
+```sql
 GRAPH FinGraph
 MATCH p = ACYCLIC (start:Account {id: 20})-[:Transfers]->
   {1,3}(mid:Account {id: 7})-[:Transfers]->{1,3}(dst:Account)

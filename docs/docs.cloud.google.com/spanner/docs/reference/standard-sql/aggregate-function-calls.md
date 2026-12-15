@@ -10,7 +10,7 @@ An aggregate function summarizes the rows of a group into a single value.
 
 ## Aggregate function call syntax
 
-```
+```googlesql
 function_name(
   [ DISTINCT ]
   function_arguments
@@ -73,7 +73,7 @@ Some aggregate functions support two optional clauses that are called `HAVING MA
 
 ### HAVING MAX clause
 
-```
+```googlesql
 HAVING MAX having_expression
 ```
 
@@ -85,7 +85,7 @@ This clause supports all [orderable data types](https://docs.cloud.google.com/sp
 
 In the following query, rows with the most inches of precipitation, `4` , are added to a group, and then the `year` for one of these rows is produced. Which row is produced is nondeterministic, not random.
 
-```
+```googlesql
 WITH
   Precipitation AS (
     SELECT 2009 AS year, 'spring' AS season, 3 AS inches
@@ -109,7 +109,7 @@ SELECT ANY_VALUE(year HAVING MAX inches) AS any_year_with_max_inches FROM Precip
 
 In the following example, the average rainfall is returned for 2001, the most recent year specified in the query. First, the query gets the rows with the maximum value in the `year` column. Finally, the query averages the values in the `inches` column ( `9` and `1` ):
 
-```
+```googlesql
 WITH
   Precipitation AS (
     SELECT 2001 AS year, 'spring' AS season, 9 AS inches
@@ -135,7 +135,7 @@ SELECT AVG(inches HAVING MAX year) AS average FROM Precipitation;
 
 ### HAVING MIN clause
 
-```
+```googlesql
 HAVING MIN having_expression
 ```
 
@@ -147,7 +147,7 @@ This clause supports all [orderable data types](https://docs.cloud.google.com/sp
 
 In the following query, rows with the fewest inches of precipitation, `1` , are added to a group, and then the `year` for one of these rows is produced. Which row is produced is nondeterministic, not random.
 
-```
+```googlesql
 WITH
   Precipitation AS (
     SELECT 2009 AS year, 'spring' AS season, 3 AS inches
@@ -171,7 +171,7 @@ SELECT ANY_VALUE(year HAVING MIN inches) AS any_year_with_min_inches FROM Precip
 
 In the following example, the average rainfall is returned for 2000, the earliest year specified in the query. First, the query gets the rows with the minimum value in the `year` column, and finally, the query averages the values in the `inches` column:
 
-```
+```googlesql
 WITH
   Precipitation AS (
     SELECT 2001 AS year, 'spring' AS season, 9 AS inches
@@ -201,7 +201,7 @@ Most aggregate functions, such as `AVG` , `SUM` , `MIN` , `MAX` , and `COUNT(exp
 
 For example, the following query aggregates a set of values that includes `NULL` :
 
-```
+```googlesql
 SELECT
   COUNT(*) AS row_count,
   COUNT(x) AS non_null_rows,
@@ -224,7 +224,7 @@ You can also exclude or replace `NULL` values in one of the following ways:
 
 A simple aggregate function call for `COUNT` , `MIN` , and `MAX` looks like this:
 
-```
+```googlesql
 SELECT
   COUNT(*) AS total_count,
   COUNT(fruit) AS non_null_count,

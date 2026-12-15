@@ -100,7 +100,7 @@ Views have limitations compared to actual tables that make them inappropriate fo
 
   For example, assume there is the following view QualifiedStudentScores which returns scores of students who qualify for a course. The criteria for qualifying is based on the level and exam score of the student. If the student's level is equal or lower than six, the score matters, and the student has to get at least 50 points on the exam to qualify. Otherwise, for levels equal or greater than six, the student qualifies by default.
 
-  ```
+  ```sql
     CREATE VIEW QualifiedStudentScores
     SQL SECURITY DEFINER AS
     SELECT

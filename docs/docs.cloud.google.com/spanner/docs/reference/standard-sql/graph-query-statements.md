@@ -95,7 +95,7 @@ Specifies a property graph to query. This clause must be added before the first 
 
 The following example queries the [`FinGraph`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-schema-statements#fin_graph) property graph to find accounts with incoming transfers and looks up their owners:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (:Account)-[:Transfers]->(account:Account)
 RETURN account, COUNT(*) AS num_incoming_transfers
@@ -180,7 +180,7 @@ Queries that use the `CALL` statement must maintain the following column-naming 
 
 The following example calls a named TVF and uses the `YIELD` clause to rename a column. This example assumes a TVF `graph.neighbors(node)` exists.
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (p:Person {Id: 1})
 CALL graph.neighbors(p) YIELD neighbor AS friend
@@ -197,7 +197,7 @@ RETURN p.name AS person_name, friend.name AS friend_name;
 
 The following example calls an inline subquery to find accounts owned by each matched person `p` :
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (p:Person)
 CALL (p) {
@@ -218,7 +218,7 @@ ORDER BY person_name, account_Id;
 
 Notice that the example declares the outer-scoped node variable `p` ( `CALL (p)` ) from the `MATCH (p:Person)` clause. This declaration enables the node variable to be redeclared or *multiply-declared* in a path pattern of the subquery. If the `CALL` statement doesn't declare the node variable `p` , then the redeclared variable `p` in the subquery is treated as a new variable, independent of the outer-scoped variable (not multiply-declared), and returns different results.
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (p:Person)  -- Outer-scoped variable `p`
 CALL () {  -- `p` not declared
@@ -246,7 +246,7 @@ ORDER BY person_name, account_Id;
 
 Additionally, the following version of the query fails because the declared variable `Id` isn't a node or an edge variable. You can redeclare only node or edge variables in subqueries.
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (p:Person {Id:2})
 LET Id = p.Id
@@ -266,7 +266,7 @@ ERROR: generic::invalid_argument: Variable name: Id already exists [at 6:3]
 
 The following query calls an inline subquery that aggregates the number of accounts `a` for each matched person `p` :
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (p:Person)
 CALL (p) {
@@ -289,7 +289,7 @@ ORDER BY num_accounts DESC, p.name;
 
 The following query finds account transfers `t` for each person `p` . The `OPTIONAL` clause includes rows for which the TVF or subquery produces no output. Rows with no output return `NULL` values. Without the `OPTIONAL` clause, rows with no output are excluded from the results.
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (p:Person)
 OPTIONAL CALL (p) {
@@ -314,7 +314,7 @@ ORDER BY p.name, transfer_date DESC;
 
 The following example uses the `YIELD` clause to rename the `Id` TVF column to `tvf_Id` to avoid conflicting with the person `Id` column.
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (p:Person {Id: 1})
 CALL my_tvf(p) YIELD Id AS tvf_Id
@@ -327,7 +327,7 @@ RETURN p.Id AS person_Id, tvf_Id;
 
 The following query uses the `RETURN` alias in the subquery to avoid conflicting with the `p.Id` column.
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (p:Person {Id: 1})
 CALL (p) {
@@ -347,7 +347,7 @@ RETURN p.Id AS person_Id, account_Id;
 
 The following query finds transfers over 50 dollar amounts for each person:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (p:Person)
 CALL (p) {
@@ -373,7 +373,7 @@ ORDER BY p.name, amount DESC;
 
 The following subquery counts all `Person` nodes. The `total_persons` value is the same for all output rows because the subquery in the `CALL ()` statement is empty and doesn't depend on any variables from the outer scope.
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (p:Person)
 CALL () {
@@ -396,7 +396,7 @@ ORDER BY p.name;
 
 The following query uses nested subqueries with scoped variables. The query finds the number of transfers for each account, but only for transfers to accounts owned by the original person `p` .
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (p:Person {Id:2})
 CALL (p) {
@@ -421,7 +421,7 @@ ORDER BY account_Id;
 
 The following query uses the `CALL PER()` statement to call a `PageRank` TVF on the entire working table. The query takes the entire graph, including all nodes and edges from the input table, and returns a table with each element and its calculated `PageRank` score.
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (n)
 RETURN n
@@ -474,7 +474,7 @@ The syntax for the `FILTER` statement is similar to the syntax for the [graph pa
 
 In the following query, people with `Id = 1` are excluded from the results table:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (p:Person)-[o:Owns]->(a:Account)
 FILTER p.Id <> 1
@@ -490,7 +490,7 @@ RETURN p.name, a.Id AS account_id
 
 `WHERE` is an optional keyword that you can include in a `FILTER` statement. The following query is semantically identical to the previous query:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (p:Person)-[o:Owns]->(a:Account)
 FILTER WHERE p.Id <> 1
@@ -506,7 +506,7 @@ RETURN p.name, a.Id AS account_id
 
 In the following example, `FILTER` follows an aggregation step with grouping. Semantically, it's similar to the `HAVING` clause in SQL:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (source:Account)-[e:Transfers]->(dest:Account)
 RETURN source, COUNT(e) AS num_transfers
@@ -527,7 +527,7 @@ RETURN source.id AS source_id, num_transfers
 
 In the following example, an error is produced because `FILTER` references `m` , which isn't in the working table:
 
-```
+```googlesql
 -- Error: m doesn't exist
 GRAPH FinGraph
 MATCH (p:Person)-[o:Owns]->(a:Account)
@@ -537,7 +537,7 @@ RETURN p.name
 
 In the following example, an error is produced because even though `p` is in the working table, `p` doesn't have a property called `date_of_birth` :
 
-```
+```googlesql
 -- ERROR: date_of_birth isn't a property of p
 GRAPH FinGraph
 MATCH (p:Person)-[o:Owns]->(a:Account)
@@ -582,7 +582,7 @@ The keyword `WITH` following the `FOR` statement is always interpreted as the be
 
 In the following query, there are three rows in the working table prior to the `FOR` statement. After the `FOR` statement, each row is expanded into two rows, one per `element` value from the array.
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (p:Person)-[o:Owns]->(a:Account)
 FOR element in ["all","some"] WITH OFFSET
@@ -603,7 +603,7 @@ ORDER BY p.Id, element, offset
 
 In the following query, there are two rows in the working table prior to the `FOR` statement. After the `FOR` statement, each row is expanded into a different number of rows, based on the value of `array_expression` for that row.
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (p:Person)-[o:Owns]->(a:Account)
 FILTER WHERE p.Id <> 1
@@ -624,7 +624,7 @@ ORDER BY p.Id, element
 
 In the following query, there are three rows in the working table prior to the `FOR` statement. After the `FOR` statement, no row is produced because `array_expression` is an empty array.
 
-```
+```googlesql
 -- No rows produced
 GRAPH FinGraph
 MATCH (p:Person)
@@ -634,7 +634,7 @@ RETURN p.name, element, off
 
 In the following query, there are three rows in the working table prior to the `FOR` statement. After the `FOR` statement, no row is produced because `array_expression` is a `NULL` array.
 
-```
+```googlesql
 -- No rows produced
 GRAPH FinGraph
 MATCH (p:Person)
@@ -644,7 +644,7 @@ RETURN p.name, element, offset
 
 In the following example, an error is produced because `WITH` is used directly After the `FOR` statement. The query can be fixed by adding `WITH OFFSET` after the `FOR` statement, or by using `RETURN` directly instead of `WITH` .
 
-```
+```googlesql
 -- Error: Expected keyword OFFSET but got identifier "element"
 GRAPH FinGraph
 FOR element in [1,2,3]
@@ -653,7 +653,7 @@ RETURN col
 ORDER BY col
 ```
 
-```
+```googlesql
 GRAPH FinGraph
 FOR element in [1,2,3] WITH OFFSET
 WITH element as col
@@ -703,7 +703,7 @@ Defines variables and assigns values to them for later use in the current linear
 
 In the following graph query, the variable `a` is defined and then referenced later:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (source:Account)-[e:Transfers]->(destination:Account)
 LET a = source
@@ -722,7 +722,7 @@ RETURN a.id AS a_id
 
 The following `LET` statement in the second linear query statement is valid because `a` is defined and returned from the first linear query statement:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (source:Account)-[e:Transfers]->(destination:Account)
 LET a = source
@@ -746,7 +746,7 @@ RETURN b.id AS b_id
 
 The following `LET` statement in the second linear query statement is invalid because `a` isn't returned from the first linear query statement.
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (source:Account)-[e:Transfers]->(destination:Account)
 LET a = source
@@ -760,7 +760,7 @@ RETURN b.id AS b_id
 
 The following `LET` statement is invalid because `a` is defined and then referenced in the same `LET` statement:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (source:Account)-[e:Transfers]->(destination:Account)
 LET a = source, b = a -- ERROR: Can't define and reference 'a' in the same operation.
@@ -769,7 +769,7 @@ RETURN a
 
 The following `LET` statement is valid because `a` is defined first and then referenced afterwards:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (source:Account)-[e:Transfers]->(destination:Account)
 LET a = source
@@ -789,14 +789,14 @@ RETURN b.id AS b_id
 
 In the following examples, the `LET` statements are invalid because `a` is redefined:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (source:Account)-[e:Transfers]->(destination:Account)
 LET a = source, a = destination -- ERROR: 'a' has already been defined.
 RETURN a.id AS a_id
 ```
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (source:Account)-[e:Transfers]->(destination:Account)
 LET a = source
@@ -806,7 +806,7 @@ RETURN a.id AS a_id
 
 In the following examples, the `LET` statements are invalid because `b` is redefined:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (source:Account)-[e:Transfers]->(destination:Account)
 LET a = source
@@ -822,7 +822,7 @@ RETURN b.id
 
 The following `LET` statement is valid because although `b` is defined in the first linear query statement, it's not passed to the second linear query statement:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (source:Account)-[e:Transfers]->(destination:Account)
 LET a = source
@@ -870,7 +870,7 @@ The `LIMIT` statement can appear before the `RETURN` statement. You can also use
 
 The following example uses the `LIMIT` statement to limit the query results to three rows:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (source:Account)-[e:Transfers]->(destination:Account)
 ORDER BY source.Id
@@ -888,7 +888,7 @@ RETURN source.Id, source.nick_name
 
 The following query finds the account and its owner with the most outgoing transfers to a blocked account:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (src_account:Account)-[transfer:Transfers]->(dst_account:Account {is_blocked:true})
 RETURN src_account, COUNT(transfer) as total_transfers
@@ -927,14 +927,14 @@ The `MATCH` statement joins the incoming working table with the matched result w
 
 The `INNER JOIN` semantics is used when the working table and matched result have variables in common. In the following example, the `INNER JOIN` semantics is used because `account` is produced by both `MATCH` statements:
 
-```
+```googlesql
 MATCH (person:Person)-[:Owns]->(account:Account)
 MATCH (account)-[:Transfers]->(otherAcct:Account)
 ```
 
 The `CROSS JOIN` semantics is used when the incoming working table and matched result have no variables in common. In the following example, the `CROSS JOIN` semantics is used because `person1` and `account` exist in the result of the first `MATCH` statement, but not the second one:
 
-```
+```googlesql
 MATCH (person1:Person)-[:Owns]->(account:Account)
 MATCH (person2:Person)-[:Owns]->(otherAcct:Account)
 ```
@@ -945,7 +945,7 @@ MATCH (person2:Person)-[:Owns]->(otherAcct:Account)
 
 The following query matches all `Person` nodes and returns the name and ID of each person:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (p:Person)
 RETURN p.name, p.id
@@ -961,7 +961,7 @@ RETURN p.name, p.id
 
 The following query matches all `Person` and `Account` nodes and returns their labels and ID:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (n:Person|Account)
 RETURN LABELS(n) AS label, n.id
@@ -980,7 +980,7 @@ RETURN LABELS(n) AS label, n.id
 
 The following query matches all `Account` nodes that aren't blocked:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (a:Account {is_blocked: false})
 RETURN a.id
@@ -995,7 +995,7 @@ RETURN a.id
 
 The following query matches all `Person` nodes that have a `birthday` less than `1990-01-10` :
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (p:Person WHERE p.birthday < '1990-01-10')
 RETURN p.name
@@ -1010,7 +1010,7 @@ RETURN p.name
 
 The following query matches all `Owns` edges:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH -[e:Owns]->
 RETURN e.id
@@ -1026,7 +1026,7 @@ RETURN e.id
 
 The following query matches all `Owns` edges created within a specific period of time:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH -[e:Owns WHERE e.create_time > '2020-01-14' AND e.create_time < '2020-05-14']->
 RETURN e.id
@@ -1041,7 +1041,7 @@ RETURN e.id
 
 The following query matches all `Transfers` edges where a blocked account is involved in any direction:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (account:Account)-[transfer:Transfers]-(:Account {is_blocked:true})
 RETURN transfer.order_number, transfer.amount
@@ -1058,7 +1058,7 @@ RETURN transfer.order_number, transfer.amount
 
 The following query matches all `Transfers` initiated from an `Account` owned by `Person` with `id` equal to `2` :
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH
   (p:Person {id: 2})-[:Owns]->(account:Account)-[t:Transfers]->
@@ -1075,7 +1075,7 @@ RETURN p.id AS sender_id, to_account.id AS to_id
 
 The following query matches all the destination `Accounts` one to three transfers away from a source `Account` with `id` equal to `7` , other than the source itself:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (src:Account {id: 7})-[e:Transfers]->{1, 3}(dst:Account)
 WHERE src != dst
@@ -1095,7 +1095,7 @@ RETURN ARRAY_LENGTH(e) AS hops, dst.id AS destination_account_id
 
 The following query matches paths between `Account` nodes with one to two `Transfers` edges through intermediate accounts that are blocked:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH
   (src:Account)
@@ -1114,7 +1114,7 @@ RETURN src.id AS source_account_id, dst.id AS destination_account_id
 
 The following query finds unique reachable accounts which are one or two transfers away from a given `Account` node:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH ANY (src:Account {id: 7})-[e:Transfers]->{1,2}(dst:Account)
 LET ids_in_path = ARRAY_CONCAT(ARRAY_AGG(e.Id), [dst.Id])
@@ -1130,7 +1130,7 @@ RETURN src.id AS source_account_id, dst.id AS destination_account_id, ids_in_pat
 
 The following query matches all `Person` nodes and optionally matches the blocked `Account` owned by the `Person` . The missing blocked `Account` is represented as `NULL` :
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (n:Person)
 OPTIONAL MATCH (n:Person)-[:Owns]->(a:Account {is_blocked: TRUE})
@@ -1161,7 +1161,7 @@ Chains multiple linear query statements together.
 
 The following linear query statements are chained by the `NEXT` statement:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (:Account)-[:Transfers]->(account:Account)
 RETURN account, COUNT(*) AS num_incoming_transfers
@@ -1211,7 +1211,7 @@ The `OFFSET` statement can appear anywhere in a linear query statement before th
 
 In the following example, the first two rows aren't included in the results:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (p:Person)
 OFFSET 2
@@ -1267,7 +1267,7 @@ If you would like to apply `ORDER BY` to what is in `RETURN` statement, use the 
 
 The following query sorts the results by the `transfer.amount` values in descending order:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (src_account:Account)-[transfer:Transfers]->(dst_account:Account)
 ORDER BY transfer.amount DESC
@@ -1283,7 +1283,7 @@ RETURN src_account.id AS account_id, transfer.amount AS transfer_amount
  +------------------------------*/
 ```
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (src_account:Account)-[transfer:Transfers]->(dst_account:Account)
 ORDER BY transfer.amount DESC
@@ -1302,7 +1302,7 @@ RETURN src_account.id AS account_id, transfer.amount AS transfer_amount
 
 If you don't include the `LIMIT` or `OFFSET` statement right after the `ORDER BY` statement, the effect of `ORDER BY` is discarded and the result is unordered.
 
-```
+```googlesql
 -- Warning: The transfer.amount values aren't sorted because the
 -- LIMIT statement is missing.
 GRAPH FinGraph
@@ -1321,7 +1321,7 @@ RETURN src_account.id AS account_id, transfer.amount AS transfer_amount
  +------------------------------*/
 ```
 
-```
+```googlesql
 -- Warning: Using the LIMIT clause in the RETURN statement, but not immediately
 -- after the ORDER BY statement, also returns the unordered transfer.amount
 -- values.
@@ -1398,7 +1398,7 @@ Ordinals aren't supported in the `ORDER BY` and `GROUP BY` clauses.
 
 The following query returns `p.name` and `p.id` :
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (p:Person)
 RETURN p.name, p.id
@@ -1414,7 +1414,7 @@ RETURN p.name, p.id
 
 The following query fails because you can't return a graph element from a query:
 
-```
+```googlesql
 -- Error: You can't return a graph element
 GRAPH FinGraph
 MATCH (p:Person)
@@ -1423,7 +1423,7 @@ RETURN p
 
 In the following example, the first linear query statement returns all columns including `p` , `a` , `b` , and `c` . The second linear query statement returns the specified `p.name` and `d` columns:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (p:Person)
 LET a = 1, b = 2, c = 3
@@ -1444,7 +1444,7 @@ RETURN p.name, (a + b + c) AS d
 
 The following query returns distinct rows:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (src:Account {id: 7})-[e:Transfers]->{1, 3}(dst:Account)
 RETURN DISTINCT ARRAY_LENGTH(e) AS hops, dst.id AS destination_account_id
@@ -1461,7 +1461,7 @@ RETURN DISTINCT ARRAY_LENGTH(e) AS hops, dst.id AS destination_account_id
 
 In the following example, the first linear query statement returns `account` and aggregated `num_incoming_transfers` per account. The second statement returns sorted result.
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (:Account)-[:Transfers]->(account:Account)
 RETURN account, COUNT(*) AS num_incoming_transfers
@@ -1484,7 +1484,7 @@ ORDER BY num_incoming_transfers DESC
 
 In the following example, the `LIMIT` clause in the `RETURN` statement reduces the results to one row:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (p:Person)
 RETURN p.name, p.id
@@ -1499,7 +1499,7 @@ LIMIT 1
 
 In the following example, the `OFFSET` clause in the `RETURN` statement skips the first row:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (p:Person)
 RETURN p.name, p.id
@@ -1515,7 +1515,7 @@ OFFSET 1
 
 In the following example, the `OFFSET` clause in the `RETURN` statement skips the first row, then the `LIMIT` clause reduces the results to one row:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (p:Person)
 RETURN p.name, p.id
@@ -1531,7 +1531,7 @@ LIMIT 1
 
 In the following example, an error is produced because the `OFFSET` clause must come before the `LIMIT` clause when they are both used in the `RETURN` statement:
 
-```
+```googlesql
 -- Error: The LIMIT clause must come after the OFFSET clause in a
 -- RETURN operation.
 GRAPH FinGraph
@@ -1543,7 +1543,7 @@ OFFSET 1
 
 In the following example, the `ORDER BY` clause in the `RETURN` statement sorts the results by `hops` and then `destination_account_id` :
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (src:Account {id: 7})-[e:Transfers]->{1, 3}(dst:Account)
 RETURN DISTINCT ARRAY_LENGTH(e) AS hops, dst.id AS destination_account_id
@@ -1575,7 +1575,7 @@ Synonym for the [`OFFSET` statement](https://docs.cloud.google.com/spanner/docs/
 
 `SKIP` is a synonym for `OFFSET` . Therefore, these queries are equivalent:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (p:Person)
 SKIP 2
@@ -1588,7 +1588,7 @@ RETURN p.name, p.id
  +-----------*/
 ```
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (p:Person)
 OFFSET 2
@@ -1641,7 +1641,7 @@ Ordinals aren't supported in the `GROUP BY` clause.
 
 The following query returns all distinct destination account IDs:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (src:Account)-[transfer:Transfers]->(dst:Account)
 WITH DISTINCT dst
@@ -1658,7 +1658,7 @@ RETURN dst.id AS destination_id
 
 The following query uses `*` to carry over the existing columns of the working table in addition to defining a new one for the destination account id.
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (src:Account)-[transfer:Transfers]->(dst:Account)
 WITH *, dst.id
@@ -1677,7 +1677,7 @@ RETURN dst.id AS destination_id
 
 In the following example, aggregation is performed implicitly because the `WITH` statement has an aggregate expression but doesn't specify a `GROUP BY` clause. All groupable items from the return item list are used as grouping keys . In this case, the grouping keys inferred are `src.id` and `dst.id` . Therefore, this query returns the number of transfers for each distinct combination of `src.id` and `dst.id` .
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (src:Account)-[transfer:Transfers]->(dst:Account)
 WITH COUNT(*) AS transfer_total, src.id AS source_id, dst.id AS destination_id
@@ -1695,7 +1695,7 @@ RETURN transfer_total, destination_id, source_id
 
 In the following example, an error is produced because the `WITH` statement only contains `dst` . `src` isn't visible after the `WITH` statement in the `RETURN` statement.
 
-```
+```googlesql
 -- Error: src doesn't exist
 GRAPH FinGraph
 MATCH (src:Account)-[transfer:Transfers]->(dst:Account)
@@ -1765,7 +1765,7 @@ Most of the rules for GQL set operators are the same as those for SQL [set opera
 
 A set operation between two linear query statements with the same set of output column names and types but with different column orders is supported. For example:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (p:Person)
 RETURN p.name, 1 AS group_id
@@ -1787,7 +1787,7 @@ RETURN 2 AS group_id, p.name
 
 In a set operation, chaining the same kind of set operation is supported, but chaining different kinds of set operations isn't. For example:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (p:Person)
 RETURN p.name, 1 AS group_id
@@ -1815,7 +1815,7 @@ RETURN 3 AS group_id, p.name
 
 A set operation with a column propagation mode combines outputs with different column names. For example:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (a:Person)
 RETURN a.name, a.age
@@ -1824,7 +1824,7 @@ MATCH (a:Person)-[b]->(c)
 RETURN a.name, b.relationship
 ```
 
-```
+```googlesql
 -- ERROR: GQL doesn't allow chaining EXCEPT DISTINCT with UNION ALL
 GRAPH FinGraph
 MATCH (p:Person)
@@ -1896,7 +1896,7 @@ You can add the following types of hints to a GQL query:
 
 Example of a traversal hint from one [`MATCH`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-query-statements#gql_match) statement to the next `MATCH` statement:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (p:Person {id: 1})-[:Owns]->(a:Account)
 MATCH @{JOIN_METHOD=APPLY_JOIN}(a:Account)-[e:Transfers]->(oa:Account)
@@ -1905,7 +1905,7 @@ RETURN oa.id
 
 Example of a traversal hint between two [path patterns](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-patterns#graph_pattern_definition) :
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH
   (p:Person {id: 1})-[:Owns]->(a:Account),                   -- path pattern 1
@@ -1916,7 +1916,7 @@ RETURN c.id
 
 Example of a traversal hint from an edge to a node in a [path pattern](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-patterns#graph_pattern_definition) :
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (p:Person {id:1})-[e:Owns]->@{JOIN_METHOD=APPLY_JOIN}(a:Account)
 RETURN a.id
@@ -1924,7 +1924,7 @@ RETURN a.id
 
 Example of a traversal hint from a node to an edge in a [path pattern](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-patterns#graph_pattern_definition) :
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (p:Person {id: 1})@{JOIN_METHOD=APPLY_JOIN}-[e:Owns]->(a:Account)
 RETURN a.id
@@ -1932,7 +1932,7 @@ RETURN a.id
 
 Example of a traversal hint between a graph subpath pattern and an edge pattern:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH
   (p:Person {id: 1})-[e:Owns]->
@@ -1943,7 +1943,7 @@ RETURN oa.id
 
 Example of an element hint at the beginning of a [pattern filler](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-patterns#element_pattern_definition) :
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (a:Account {id:7})-[@{INDEX_STRATEGY=FORCE_INDEX_UNION} :Transfers]-(oa:Account)
 RETURN oa.id
@@ -1951,7 +1951,7 @@ RETURN oa.id
 
 Example of a group hint in the GQL `GROUP BY` clause:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (p:Person)-[:Owns]->(:Account)
 RETURN p.name, COUNT(*) AS num_account

@@ -30,7 +30,7 @@ To create a change stream, you need to provide its name and the schema objects i
 
 The DDL syntax for creating a change stream using GoogleSQL looks like this:
 
-```
+```googlesql
 CREATE CHANGE STREAM CHANGE_STREAM_NAME
   [FOR column_or_table_watching_definition[, ... ] ]
   [
@@ -74,7 +74,7 @@ The following examples illustrate the creation of change streams with various co
 
 To create a change stream that watches every data change performed throughout a database's tables, use the `ALL` keyword:
 
-```
+```sql
 CREATE CHANGE STREAM EverythingStream
 FOR ALL;
 ```
@@ -85,7 +85,7 @@ The `ALL` configuration [implicitly includes](https://docs.cloud.google.com/span
 
 To limit a change stream's scope to specific tables, rather than an entire database, specify a list of one or more tables:
 
-```
+```sql
 CREATE CHANGE STREAM SingerAlbumStream
 FOR Singers, Albums;
 ```
@@ -96,7 +96,7 @@ Spanner [automatically updates](https://docs.cloud.google.com/spanner/docs/chang
 
 Use the `table ( column_1 [, column_2 , ...])` syntax to watch changes to one or more specific, non-key columns within tables that you name:
 
-```
+```sql
 CREATE CHANGE STREAM NamesAndTitles
 FOR Singers(FirstName, LastName), Albums(Title);
 ```
@@ -107,7 +107,7 @@ You can't specify primary key columns here because every change stream *always* 
 
 You can combine table-watching and column-watching syntax from the previous two examples in a single change stream:
 
-```
+```sql
 CREATE CHANGE STREAM NamesAndAlbums
 FOR Singers(FirstName, LastName), Albums;
 ```
@@ -120,13 +120,13 @@ Two examples:
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE CHANGE STREAM LongerDataRetention
 FOR ALL
 OPTIONS ( retention_period = '36h' );
 ```
 
-```
+```googlesql
 CREATE CHANGE STREAM MaximumDataRetention
 FOR ALL
 OPTIONS ( retention_period = '7d' );
@@ -152,19 +152,19 @@ To specify a [change stream value capture type](https://docs.cloud.google.com/sp
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE CHANGE STREAM NewRowChangeStream
 FOR ALL
 OPTIONS ( value_capture_type = 'NEW_ROW' );
 ```
 
-```
+```googlesql
 CREATE CHANGE STREAM NewValuesChangeStream
 FOR ALL
 OPTIONS ( value_capture_type = 'NEW_VALUES' );
 ```
 
-```
+```googlesql
 CREATE CHANGE STREAM NewRowAndOldValuesChangeStream
 FOR ALL
 OPTIONS ( value_capture_type = 'NEW_ROW_AND_OLD_VALUES' );
@@ -200,7 +200,7 @@ For more information on how this filter work, see [Time to live based deletes fi
 
 To create a change stream with the TTL-based deletes filter, run the following example:
 
-```
+```googlesql
 CREATE CHANGE STREAM CHANGE_STREAM_NAME FOR ALL
 OPTIONS (exclude_ttl_deletes = true)
 ```
@@ -211,7 +211,7 @@ Replace the following:
 
 The following example creates a change stream called `NewFilterChangeStream` that excludes all TTL-based deletes:
 
-```
+```googlesql
 CREATE CHANGE STREAM NewFilterChangeStream FOR ALL
 OPTIONS (exclude_ttl_deletes = true)
 ```
@@ -252,7 +252,7 @@ For more information on how these filters work, see [Table modification type fil
 
 To create a change stream with one or more table modification type filters, run the following:
 
-```
+```googlesql
 CREATE CHANGE STREAM CHANGE_STREAM_NAME FOR ALL
 OPTIONS (MOD_TYPE_FILTER_NAME = true)
 ```
@@ -264,7 +264,7 @@ Replace the following:
 
 The following example creates a change stream called `NewFilterChangeStream` that excludes the `INSERT` and `UPDATE` table modification types:
 
-```
+```googlesql
 CREATE CHANGE STREAM NewFilterChangeStream FOR ALL
 OPTIONS (exclude_insert = true, exclude_update = true)
 ```
@@ -302,7 +302,7 @@ For more information on how this option works, see [Transaction-level records ex
 
 To create a change stream that can exclude records from specified write transactions, run the following:
 
-```
+```googlesql
 CREATE CHANGE STREAM CHANGE_STREAM_NAME FOR ALL
 OPTIONS (allow_txn_exclusion = true)
 ```
@@ -313,7 +313,7 @@ Replace the following:
 
 The following example creates a change stream named `NewChangeStream` that can exclude records from specified write transactions:
 
-```
+```googlesql
 CREATE CHANGE STREAM NewChangeStream FOR ALL
 OPTIONS (allow_txn_exclusion = true)
 ```
@@ -427,7 +427,7 @@ To modify a change stream's configuration, use an `ALTER CHANGE STREAM` DDL stat
 
 This example adds the entire `Songs` table to the `NamesAndAlbums` change stream configured earlier:
 
-```
+```sql
 ALTER CHANGE STREAM NamesAndAlbums
 SET FOR Singers(FirstName, LastName), Albums, Songs;
 ```
@@ -442,7 +442,7 @@ This example adjusts the data retention period to the `NamesAndAlbums` change st
 
 ### GoogleSQL
 
-```
+```googlesql
 ALTER CHANGE STREAM NamesAndAlbums
 SET OPTIONS ( retention_period = '36h' );
 ```
@@ -462,7 +462,7 @@ This example adjusts the value capture type to `NEW_VALUES` .
 
 ### GoogleSQL
 
-```
+```googlesql
 ALTER CHANGE STREAM NamesAndAlbums
 SET OPTIONS ( value_capture_type = 'NEW_VALUES' );
 ```
@@ -488,7 +488,7 @@ For more information on how these filters work, see [Time to live based deletes 
 
 To add the TTL-based deletes filter to an existing change stream, run the following to set the filter to `true` :
 
-```
+```googlesql
 ALTER CHANGE STREAM CHANGE_STREAM_NAME
 SET OPTIONS (exclude_ttl_deletes = true)
 ```
@@ -499,7 +499,7 @@ Replace the following:
 
 In the following example, the `exclude_ttl_deletes` filter is added to an existing change stream called `NewFilterChangeStream` that excludes all TTL-based deletes:
 
-```
+```googlesql
 ALTER CHANGE STREAM NewFilterChangeStream
 SET OPTIONS (exclude_ttl_deletes = true)
 ```
@@ -534,7 +534,7 @@ This excludes all future TTL-based deletes from the change stream.
 
 To remove the TTL-based deletes filter to an existing change stream, run the following to set the filter to `false` :
 
-```
+```googlesql
 ALTER CHANGE STREAM CHANGE_STREAM_NAME
 SET OPTIONS (exclude_ttl_deletes = false)
 ```
@@ -545,7 +545,7 @@ Replace the following:
 
 In the following example, the `exclude_ttl_deletes` filter is removed from an existing change stream called `NewFilterChangeStream` :
 
-```
+```googlesql
 ALTER CHANGE STREAM NewFilterChangeStream
 SET OPTIONS (exclude_ttl_deletes = false)
 ```
@@ -588,7 +588,7 @@ To modify the table modification type filters for a change stream, set the filte
 
 To add one or more new table modification type filters to an existing change stream, run the following to set the filter to `true` :
 
-```
+```googlesql
 ALTER CHANGE STREAM CHANGE_STREAM_NAME
 SET OPTIONS (MOD_TYPE_FILTER_NAME = true)
 ```
@@ -600,7 +600,7 @@ Replace the following:
 
 In the following example, the `exclude_delete` filter is added to an existing change stream called `NewFilterChangeStream` :
 
-```
+```googlesql
 ALTER CHANGE STREAM NewFilterChangeStream
 SET OPTIONS (exclude_delete = true)
 ```
@@ -632,7 +632,7 @@ SET (exclude_delete = true)
 
 To remove one or more existing table modification type filters in change stream, run the following to set the filter to `false` :
 
-```
+```googlesql
 ALTER CHANGE STREAM CHANGE_STREAM_NAME
 SET OPTIONS (MOD_TYPE_FILTER_NAME = false)
 ```
@@ -644,7 +644,7 @@ Replace the following:
 
 In the following example, the `exclude_delete` filter is removed from an existing change stream called `NewFilterChangeStream` :
 
-```
+```googlesql
 ALTER CHANGE STREAM NewFilterChangeStream
 SET OPTIONS (exclude_delete = false)
 ```
@@ -686,7 +686,7 @@ For more information about how this option works, see [Transaction-level records
 
 To enable transaction-level records exclusion for an existing change stream, run the following:
 
-```
+```googlesql
 ALTER CHANGE STREAM CHANGE_STREAM_NAME
 SET OPTIONS (allow_txn_exclusion = true)
 ```
@@ -697,7 +697,7 @@ Replace the following:
 
 In the following example, the `allow_txn_exclusion` option is enabled on an existing change stream, `NewAllowedChangeStream` :
 
-```
+```googlesql
 ALTER CHANGE STREAM NewAllowedChangeStream
 SET OPTIONS (allow_txn_exclusion = true)
 ```
@@ -732,7 +732,7 @@ This allows the change stream to exclude records from specified write transactio
 
 To disable the transaction-level records exclusion on an existing change stream, run the following:
 
-```
+```googlesql
 ALTER CHANGE STREAM CHANGE_STREAM_NAME
 SET OPTIONS (allow_txn_exclusion = false)
 ```
@@ -743,7 +743,7 @@ Replace the following:
 
 In the following example, the `allow_txn_exclusion` option is disabled on an existing change stream called `NewAllowedChangeStream` :
 
-```
+```googlesql
 ALTER CHANGE STREAM NewAllowedChangeStream
 SET OPTIONS (allow_txn_exclusion = false)
 ```
@@ -778,7 +778,7 @@ If you want to have a change stream halt its activity but retain its internal re
 
 To do this, issue an `ALTER CHANGE STREAM` DDL statement that replaces the change stream's definition with the special phrase `DROP FOR ALL` . For example:
 
-```
+```sql
 ALTER CHANGE STREAM MyStream DROP FOR ALL;
 ```
 
@@ -792,7 +792,7 @@ To resume a suspended stream, issue another `ALTER CHANGE STREAM` statement with
 
 To permanently delete a change stream, issue a `DROP CHANGE STREAM` statement that includes the stream's name:
 
-```
+```sql
 DROP CHANGE STREAM NamesAndAlbums;
 ```
 

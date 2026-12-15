@@ -18,7 +18,7 @@ To see an example, refer to the full [working sample application](https://github
 
 In your project, add Apache Maven dependencies for [Spring Data JPA](https://spring.io/projects/spring-data-jpa) , the [PostgreSQL JDBC driver](https://github.com/pgjdbc/pgjdbc) , and [PGAdapter](https://docs.cloud.google.com/spanner/docs/pgadapter) .
 
-```
+```xml
   <dependencies>
     <!-- Spring Data JPA -->
     <dependency>
@@ -42,7 +42,7 @@ In your project, add Apache Maven dependencies for [Spring Data JPA](https://spr
 
 Add the following method to your application to start PGAdapter directly from your Java application. PGAdapter runs in the same JVM as your application, and the application connects to PGAdapter on `localhost:port` .
 
-```
+```java
   /** Starts PGAdapter in-process and returns a reference to the server. */
   static ProxyServer startPGAdapter() {
     // Start PGAdapter using the default credentials of the runtime environment on port 9432.

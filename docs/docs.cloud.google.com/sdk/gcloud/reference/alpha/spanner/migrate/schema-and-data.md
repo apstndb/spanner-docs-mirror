@@ -22,7 +22,7 @@ EXAMPLES
 
 To generate schema and copy data to Cloud Spanner from a source database:
 
-```
+```bash
 gcloud alpha spanner migrate schema-and-data --source=postgresql < ~/cart.pg_dump --target-profile='instance=spanner-instance'
 ```
 

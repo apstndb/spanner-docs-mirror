@@ -69,7 +69,7 @@ Before pausing application write traffic or initiating downtime, verify that you
 
     Alternatively, to verify programmatically by using Metrics Explorer, query the event count by using Monitoring Query Language (MQL):
 
-    ```
+    ```mql
     fetch datastream.googleapis.com/Stream
     | metric 'datastream.googleapis.com/stream/event_count'
     | filter (resource.stream_id == 'STREAM_ID')
@@ -98,7 +98,7 @@ Before pausing application write traffic or initiating downtime, verify that you
 
     Alternatively, in Metrics Explorer, query the user counter by using MQL:
 
-    ```
+    ```mql
     fetch dataflow_job
     | metric 'dataflow.googleapis.com/job/user_counter'
     | filter (metric.job_id == 'JOB_ID' && metric.metric_name == 'Replication lag total latency_MAX')

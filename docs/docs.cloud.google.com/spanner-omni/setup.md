@@ -26,13 +26,15 @@ We recommend storing Spanner data in a [Docker volume](https://docs.docker.com/s
 
 1.  Create a Docker volume:
 
-    ```
+    ```bash
     docker volume create spanner
     ```
 
-2.  Start the Spanner Omni server container. Replace ` VERSION_TAG ` with the Spanner Omni version you want to use. The current version is `2026.r5.2` .
+2.  Optional: To verify the container image before you run it, see [Verify container images](https://docs.cloud.google.com/spanner-omni/download#verify-container-images) .
 
-    ```
+3.  Start the Spanner Omni server container. Replace ` VERSION_TAG ` with the Spanner Omni version you want to use. The current version is `2026.r5.2` .
+
+    ```bash
     docker run -d --network host \
         --name spanneromni \
         -v "spanner:/spanner" \
@@ -42,9 +44,9 @@ We recommend storing Spanner data in a [Docker volume](https://docs.docker.com/s
 
     The `--network host` flag maps the Spanner Omni ports to the host machine.
 
-3.  Verify that the container is running:
+4.  Verify that the container is running:
 
-    ```
+    ```bash
     docker ps
     ```
 
@@ -56,18 +58,18 @@ You can use `docker exec` to run Spanner Omni CLI commands inside the container:
 
 1.  Create a database:
 
-    ```
+    ```bash
     docker exec -it spanneromni /google/spanner/bin/spanner databases create DATABASE_NAME
     ```
 
 2.  Open the SQL shell:
 
-    ```
+    ```bash
     docker exec -it spanneromni /google/spanner/bin/spanner sql --database=DATABASE_NAME
     ```
 
 3.  List databases:
 
-    ```
+    ```bash
     docker exec -it spanneromni /google/spanner/bin/spanner databases list
     ```

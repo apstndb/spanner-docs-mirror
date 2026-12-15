@@ -22,7 +22,7 @@ These sample apps are open source and available at <https://github.com/GoogleClo
 
 To see a list of available sample apps, run:
 
-```
+```bash
 gcloud alpha spanner samples list
 ```
 
@@ -30,7 +30,7 @@ EXAMPLES
 
 To run the 'finance' sample app using instance 'my-instance', run:
 
-```
+```bash
 gcloud alpha spanner samples run finance --instance-id=my-instance
 ```
 
@@ -68,10 +68,10 @@ NOTES
 
 This command is currently in alpha and might change without notice. If this command fails with API permission errors despite specifying the correct project, you might be trying to access an API with an invitation-only early access allowlist. These variants are also available:
 
-```
+```bash
 gcloud spanner samples run
 ```
 
-```
+```bash
 gcloud beta spanner samples run
 ```

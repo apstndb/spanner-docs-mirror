@@ -34,7 +34,7 @@ To use the client as an in-process dependency, do the following:
 
 - Import the Spanner package in your Go application:
 
-  ```
+  ```go
   import spanner "github.com/googleapis/go-spanner-cassandra/cassandra/gocql"
   ```
 
@@ -44,7 +44,7 @@ To use the client as an in-process dependency, do the following:
 
   The following example shows how to establish a plain-text connection to Spanner Omni:
 
-  ```
+  ```go
   func main() {
     opts := &spanner.Options{
         // Required: Specify the Spanner database URI
@@ -64,7 +64,7 @@ To use the client as an in-process dependency, do the following:
 
   The following example shows how to establish a TLS connection to Spanner Omni:
 
-  ```
+  ```go
   func main() {
     opts := &spanner.Options{
         // Required: Specify the Spanner database URI
@@ -84,7 +84,7 @@ To use the client as an in-process dependency, do the following:
 
   The following example shows how to establish an mTLS connection to Spanner Omni:
 
-  ```
+  ```go
   func main() {
     opts := &spanner.Options{
         // Required: Specify the Spanner database URI
@@ -144,7 +144,7 @@ Running the sidecar proxy as a local process from source code is useful for deve
 
     To run with plain-text communication, run the following command:
 
-    ```
+    ```bash
     go run cassandra_launcher.go -db DATABASE_ID -endpoint ENDPOINT -instanceType OMNI -usePlainText
     ```
 
@@ -152,7 +152,7 @@ Running the sidecar proxy as a local process from source code is useful for deve
 
     To run with a TLS connection, run the following command:
 
-    ```
+    ```bash
     go run cassandra_launcher.go -db DATABASE_ID -endpoint ENDPOINT -instanceType OMNI -caCertificate PATH_TO_CA_CRT
     ```
 
@@ -160,7 +160,7 @@ Running the sidecar proxy as a local process from source code is useful for deve
 
     To run with an mTLS connection, run the following command:
 
-    ```
+    ```bash
     go run cassandra_launcher.go -db DATABASE_ID -endpoint ENDPOINT -instanceType OMNI -caCertificate PATH_TO_CA_CRT -clientCertificate PATH_TO_CLIENT_CERT -clientKey PATH_TO_CLIENT_KEY
     ```
 
@@ -178,7 +178,7 @@ We recommend running the sidecar proxy as a containerized application using a pr
 
     To run with plain-text communication, run the following command:
 
-    ```
+    ```bash
     docker run -d -p 9042:9042 gcr.io/cloud-spanner-adapter/cassandra-adapter -db DATABASE_ID -endpoint ENDPOINT -instanceType OMNI -usePlainText
     ```
 
@@ -186,7 +186,7 @@ We recommend running the sidecar proxy as a containerized application using a pr
 
     To run with a TLS connection, run the following command:
 
-    ```
+    ```bash
     docker run -d -p 9042:9042 gcr.io/cloud-spanner-adapter/cassandra-adapter -db DATABASE_ID -endpoint ENDPOINT -instanceType OMNI -caCertificate PATH_TO_CA_CRT
     ```
 
@@ -194,6 +194,6 @@ We recommend running the sidecar proxy as a containerized application using a pr
 
     To run with an mTLS connection, run the following command:
 
-    ```
+    ```bash
     docker run -d -p 9042:9042 gcr.io/cloud-spanner-adapter/cassandra-adapter -db DATABASE_ID -endpoint ENDPOINT -instanceType OMNI -caCertificate PATH_TO_CA_CRT -clientCertificate PATH_TO_CLIENT_CERT -clientKey PATH_TO_CLIENT_KEY
     ```

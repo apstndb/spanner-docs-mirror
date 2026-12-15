@@ -58,7 +58,7 @@ Select one of the following options:
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
     ALTER DATABASE `DATABASE_NAME`
       SET OPTIONS (per_placement_routing_metadata = METADATA_BOOLEAN);
     ```
@@ -88,7 +88,7 @@ To set the `per_placement_routing_metadata` option with the Google Cloud CLI, us
 
 ### GoogleSQL
 
-```
+```bash
 gcloud spanner databases ddl update DATABASE_NAME \
     --instance=INSTANCE_ID \
     --ddl='ALTER DATABASE `DATABASE_NAME`
@@ -103,7 +103,7 @@ Replace the following:
 
 ### PostgreSQL
 
-```
+```bash
 gcloud spanner databases ddl update DATABASE_NAME \
     --instance=INSTANCE_ID \
     --ddl='ALTER DATABASE "DATABASE_NAME"
@@ -138,7 +138,7 @@ After you [create your Spanner instance partitions](https://docs.cloud.google.co
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
     CREATE PLACEMENT europeplacement OPTIONS (instance_partition="europe-partition");
     ```
 
@@ -160,7 +160,7 @@ For example, create a placement in the instance partition `europe-partition` :
 
 ### GoogleSQL
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
   --instance=test-instance \
   --ddl="CREATE PLACEMENT europeplacement OPTIONS (instance_partition='europe-partition')"
@@ -168,7 +168,7 @@ gcloud spanner databases ddl update example-db \
 
 ### PostgreSQL
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
   --instance=test-instance \
   --ddl="CREATE PLACEMENT europeplacement WITH (instance_partition='europe-partition')"
@@ -198,7 +198,7 @@ If you don't set a leader region, your placement uses the default leader region 
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
     CREATE PLACEMENT `nam8placement`
       OPTIONS (instance_partition="nam8-partition", default_leader="us-west1");
     ```
@@ -221,7 +221,7 @@ For example, create a placement table `nam8placement` in the instance partition 
 
 ### GoogleSQL
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
   --instance=test-instance \
   --ddl="CREATE PLACEMENT nam8placement \
@@ -230,7 +230,7 @@ gcloud spanner databases ddl update example-db \
 
 ### PostgreSQL
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
   --instance=test-instance \
   --ddl="CREATE PLACEMENT nam8placement WITH (instance_partition='nam8-partition', default_leader='us-west1')"
@@ -252,7 +252,7 @@ Before you drop a placement, you must remove all row data from the placement. Af
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
     DROP PLACEMENT europeplacement;
     ```
 
@@ -268,7 +268,7 @@ To drop a placement with the gcloud CLI command, use `gcloud spanner databases d
 
 For example, drop placement `europeplacement` :
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
   --instance=test-instance \
   --ddl="DROP PLACEMENT europeplacement"
@@ -284,14 +284,14 @@ If the placement is in use, then the `DROP PLACEMENT` operation fails with an er
 
     - Move existing placement rows that use the placement you want to delete to a different placement with a [partitioned DML](https://docs.cloud.google.com/spanner/docs/dml-partitioned) statement like the following:
 
-      ```
+      ```sql
       UPDATE PLACEMENT_TABLE_NAME SET LOCATION = NEW_PLACEMENT_NAME
       WHERE LOCATION = ORIGINAL_PLACEMENT_NAME;
       ```
 
     - Delete the placement rows with a partitioned DML statement like the following:
 
-      ```
+      ```sql
       DELETE FROM PLACEMENT_TABLE_NAME
       WHERE LOCATION = ORIGINAL_PLACEMENT_NAME;
       ```
@@ -316,7 +316,7 @@ You can cancel a `DROP PLACEMENT` operation anytime before the long-running oper
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
     CREATE TABLE Singers (
       SingerId INT64 NOT NULL,
       SingerName STRING(MAX) NOT NULL,
@@ -344,7 +344,7 @@ For example, you can create a `Singers` table that uses a placement key to parti
 
 ### GoogleSQL
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
   --instance=test-instance \
   --ddl="CREATE TABLE Singers ( SingerId INT64 NOT NULL, SingerName STRING(MAX) NOT NULL, Location STRING(MAX) NOT NULL PLACEMENT KEY ) PRIMARY KEY (SingerId);"
@@ -352,7 +352,7 @@ gcloud spanner databases ddl update example-db \
 
 ### PostgreSQL
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
   --instance=test-instance \
   --ddl="CREATE TABLE Singers ( SingerId bigint PRIMARY KEY, SingerName varchar(1024), Location varchar(1024) NOT NULL PLACEMENT KEY );"
@@ -379,7 +379,7 @@ Before you delete a table with a placement key, you must first:
 
     For example, drop the `Singers` table:
 
-    ```
+    ```sql
     DROP TABLE Singers;
     ```
 
@@ -389,7 +389,7 @@ To drop a table, use [`gcloud spanner databases ddl update`](https://docs.cloud.
 
 For example, drop the `Singers` table:
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
   --instance=test-instance \
   --ddl="DROP TABLE Singers"
@@ -407,7 +407,7 @@ gcloud spanner databases ddl update example-db \
 
     For example, add a singer, Marc Richards, to the `Singers` table and partition it in `europeplacement` :
 
-    ```
+    ```sql
     INSERT INTO Singers(SingerId, SingerName, Location)
     VALUES (1, 'Marc Richards', 'europeplacement')
     ```
@@ -418,7 +418,7 @@ To write data to a table, use [`gcloud spanner rows insert`](https://docs.cloud.
 
 For example, add a singer, Marc Richards, to the `Singers` table and partition it in `europeplacement` :
 
-```
+```bash
 gcloud spanner rows insert --table=Singers --database=example-db \
   --instance=test-instance --data=SingerId=1,SingerName='Marc Richards',Location='europeplacement'
 ```
@@ -435,7 +435,7 @@ gcloud spanner rows insert --table=Singers --database=example-db \
 
     For example, update the name of `singerid=1` in the `Singers` table to `Catalina Smith` :
 
-    ```
+    ```sql
     UPDATE Singers s
     SET s.name='Catalina Smith'
     WHERE s.id=1;
@@ -447,7 +447,7 @@ To update data in a placement table, use [`gcloud spanner rows update`](https://
 
 For example, update the name of `singerid=1` in the `Singers` table to `Catalina Smith` :
 
-```
+```bash
 gcloud spanner rows update --table=Singers --database=example-db \
   --instance=test-instance --data=SingerId=1,SingerName='Catalina Smith'
 ```
@@ -466,7 +466,7 @@ gcloud spanner rows update --table=Singers --database=example-db \
 
     For example, move `singerid=1` in the `Singers` table to `asiaplacement` :
 
-    ```
+    ```sql
     UPDATE Singers s
     SET s.location='asiaplacement'
     WHERE s.id=1;
@@ -478,7 +478,7 @@ After creating the instance partition and placement where you want to move your 
 
 For example, move `singerid=1` in the `Singers` table to `asiaplacement` :
 
-```
+```bash
 gcloud spanner rows update --table=Singers --database=example-db \
   --instance=test-instance --data=SingerId=1,Location='asiaplacement'
 ```
@@ -495,7 +495,7 @@ gcloud spanner rows update --table=Singers --database=example-db \
 
     For example, delete `singerid=1` in the `Singers` table:
 
-    ```
+    ```sql
     DELETE FROM Singers s
     WHERE s.id=1;
     ```
@@ -506,7 +506,7 @@ To delete data, use [`gcloud spanner rows delete`](https://docs.cloud.google.com
 
 For example, delete `singerid=1` in the `Singers` table:
 
-```
+```bash
 gcloud spanner rows delete --table=Singers --database=example-db \
   --instance=test-instance --keys=1
 ```
@@ -523,7 +523,7 @@ gcloud spanner rows delete --table=Singers --database=example-db \
 
     For example, query the `Singers` table:
 
-    ```
+    ```sql
     SELECT * FROM Singers s WHERE s.SingerId=1;
     ```
 
@@ -533,7 +533,7 @@ To query data, use [`gcloud spanner databases execute-sql`](https://docs.cloud.g
 
 For example, query the `Singers` table:
 
-```
+```bash
 gcloud spanner databases execute-sql example-db \
   --instance=test-instance \
   --sql='SELECT * FROM Singers s WHERE s.SingerId=1'

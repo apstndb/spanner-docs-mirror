@@ -30,7 +30,7 @@ For more information about Agent Platform costs, see the [Agent Platform pricing
 
 For this tutorial, we use the following schema and data:
 
-```
+```sql
 CREATE TABLE Products (
   id INT64,
   name STRING(MAX),
@@ -67,7 +67,7 @@ INSERT INTO Users (id, age, likes) VALUES
 
 In this tutorial, you use the Agent Platform `gemini-3.8-flash` model to provide personalized product recommendations to customers. To register this model in a Spanner database, [execute](https://docs.cloud.google.com/spanner/docs/schema-updates) the following DDL [statement](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#create_model) :
 
-```
+```sql
 CREATE MODEL GeminiFlash
 INPUT (prompt STRING(MAX))
 OUTPUT (content STRING(MAX))
@@ -88,7 +88,7 @@ Spanner grants the necessary permissions automatically when the database and the
 
 To verify that the model was registered correctly, query it with the [ML.PREDICT](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/ml-functions#mlpredict) function. The model expects a single `STRING` column named `prompt` . You can use a [Spanner subquery](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/subqueries) to generate the `prompt` column. The `gemini-3.8-flash` model uses some output tokens for internal reasoning ( *thinking tokens* ). Set `maxOutputTokens` high enough, such as `1024` , so that thinking tokens don't exhaust the token limit before generating text output. The model doesn't support batching, so set `default_batch_size = 1` in the model options to send prompts one at a time.
 
-```
+```sql
 SELECT content
 FROM ML.PREDICT(
   MODEL GeminiFlash,
@@ -109,7 +109,7 @@ Generative AI text models can solve a wide array of problems. For example, a use
 
 NOTE: Some model answers were edited for brevity.
 
-```
+```sql
 SELECT product_id, product_name, content
 FROM ML.PREDICT(
   MODEL GeminiFlash,
@@ -148,7 +148,7 @@ You can replace the question literal with a query parameter, such as `@UserQuest
 
 In addition to product details, you can also add information about the customer to the `prompt` . This lets the model take user preferences into consideration so that it can provide fully personalized product recommendations.
 
-```
+```sql
 SELECT product_id, product_name, content
 FROM ML.PREDICT(
   MODEL GeminiFlash,
@@ -184,7 +184,7 @@ FROM ML.PREDICT(
 
 To look for a gift for their child, the user can create a profile for their teenager and see a different list of recommendations:
 
-```
+```sql
 SELECT product_id, product_name, content
 FROM ML.PREDICT(
   MODEL GeminiFlash,

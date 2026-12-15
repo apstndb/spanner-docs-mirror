@@ -25,7 +25,7 @@ N-grams-based fuzzy search relies on the same substring tokenization that a [sub
 
 ### GoogleSQL
 
-```
+```sql
 CREATE TABLE Albums (
   AlbumId STRING(MAX) NOT NULL,
   AlbumTitle STRING(MAX),
@@ -43,7 +43,7 @@ STORING (AlbumTitle);
 
 This example uses [`spanner.tokenize_substring`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/functions-and-operators#search_functions) .
 
-```
+```sql
 CREATE TABLE albums (
   albumid character varying NOT NULL,
   albumtitle character varying,
@@ -63,7 +63,7 @@ The following query finds the albums with titles that are the closest to "Hatel 
 
 ### GoogleSQL
 
-```
+```sql
 SELECT AlbumId
 FROM Albums
 WHERE SEARCH_NGRAMS(AlbumTitle_Tokens, "Hatel Kaliphorn")
@@ -75,7 +75,7 @@ LIMIT 10
 
 This examples uses [`spanner.score_ngrams`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/functions-and-operators#search_functions) and [`spanner.search_ngrams`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/functions-and-operators#search_functions) .
 
-```
+```sql
 SELECT albumid
 FROM albums
 WHERE spanner.search_ngrams(albumtitle_tokens, 'Hatel Kaliphorn')
@@ -105,7 +105,7 @@ We also recommend including an inner `LIMIT` to avoid creating very expensive qu
 
 ### GoogleSQL
 
-```
+```sql
 SELECT AlbumId
 FROM (
   SELECT AlbumId,
@@ -122,7 +122,7 @@ LIMIT 10  # outer limit
 
 This examples uses [`spanner.score_ngrams`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/functions-and-operators#search_functions) and [`spanner.search_ngrams`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/functions-and-operators#search_functions) . The query parameter `$1` is bound to 'Hatel Kaliphorn'.
 
-```
+```sql
 SELECT albumid
 FROM
   (
@@ -156,7 +156,7 @@ Phonetic search with `SOUNDEX` can be implemented with a generated column and a 
 
 ### GoogleSQL
 
-```
+```sql
 CREATE TABLE Singers (
   SingerId INT64,
   AlbumTitle STRING(MAX),
@@ -173,7 +173,7 @@ CREATE SEARCH INDEX SingersPhoneticIndex ON Singers(AlbumTitle_Tokens, NameSound
 
 This example uses [`spanner.soundex`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/functions-and-operators#string_functions) .
 
-```
+```sql
 CREATE TABLE singers (
   singerid bigint,
   albumtitle character varying,
@@ -190,7 +190,7 @@ The following query matches "stefan" to "Steven" on `SOUNDEX` , along with `Albu
 
 ### GoogleSQL
 
-```
+```sql
 SELECT SingerId
 FROM Singers
 WHERE NameSoundex = LOWER(SOUNDEX("stefan")) AND SEARCH(AlbumTitle_Tokens, "cat")
@@ -198,7 +198,7 @@ WHERE NameSoundex = LOWER(SOUNDEX("stefan")) AND SEARCH(AlbumTitle_Tokens, "cat"
 
 ### PostgreSQL
 
-```
+```sql
 SELECT singerid
 FROM singers
 WHERE namesoundex = lower(spanner.soundex('stefan')) AND spanner.search(albumtitle_tokens, 'cat')

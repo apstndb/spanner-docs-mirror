@@ -22,7 +22,7 @@ EXAMPLES
 
 To add a column to a table in the given Cloud Spanner database, run:
 
-```
+```bash
 gcloud spanner databases ddl update my-database-id --instance=my-instance-id --ddl='ALTER TABLE test_table ADD COLUMN a INT64'
 ```
 
@@ -80,10 +80,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner databases ddl update
 ```
 
-```
+```bash
 gcloud beta spanner databases ddl update
 ```

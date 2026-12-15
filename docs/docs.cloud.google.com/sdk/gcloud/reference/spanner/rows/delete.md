@@ -18,7 +18,7 @@ EXAMPLES
 
 To delete a row with primary keys of SingerId=1,SingName=abc in table Singers under my-database and my-instance, run:
 
-```
+```bash
 gcloud spanner rows delete --table=Singers --database=my-database --instance=my-instance --keys=1,abc
 ```
 
@@ -70,10 +70,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner rows delete
 ```
 
-```
+```bash
 gcloud beta spanner rows delete
 ```

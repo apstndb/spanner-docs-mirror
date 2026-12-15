@@ -43,7 +43,7 @@ To find the nearest neighbors, use an `ORDER BY` clause with `LIMIT` . Top-k que
 
 For example, the following is not recommended:
 
-```
+```sql
 SELECT d.DocId
 FROM Documents AS d
 WHERE COSINE_DISTANCE(d.DocEmbedding, @vector) < 1;
@@ -51,7 +51,7 @@ WHERE COSINE_DISTANCE(d.DocEmbedding, @vector) < 1;
 
 Instead, use:
 
-```
+```sql
 SELECT d.DocId
 FROM Documents AS d
 ORDER BY COSINE_DISTANCE(d.DocEmbedding, @vector)
@@ -76,7 +76,7 @@ If KNN is sufficient for your latency budget, don't create a vector index. KNN i
 
 To improve the performance of a filtered KNN query, create a [secondary index](https://docs.cloud.google.com/spanner/docs/secondary-indexes) on the filtering column. For example, consider the following query:
 
-```
+```sql
 SELECT d.DocId
 FROM Documents AS d
 WHERE Category = 'toy'
@@ -86,7 +86,7 @@ LIMIT 10;
 
 If the number of documents per category is fewer than a few tens of thousands and your application can accept a query latency of 100 ms, create a secondary index on the `Category` column. Store the `DocEmbedding` column in the index:
 
-```
+```sql
 CREATE INDEX ON Documents(Category) STORING (DocEmbedding);
 ```
 
@@ -98,13 +98,13 @@ If the number of rows is large after evaluating for filters, create a vector ind
 
 - **Store filtering columns** : To enable filtering while traversing the vector search, store filtering columns in the vector index. This allows unqualified rows to be removed early in the execution.
 
-  ```
+  ```sql
   CREATE VECTOR INDEX ON Documents(DocEmbedding) STORING(Category);
   ```
 
 - **Key filtering columns** : To speed up filtering for highly selective columns that remove many results, organize these columns as additional key columns in the vector index. Queries that specify exact equality (using the `=` operator) for these additional keys accelerate the most. Using the `IN` clause for any of these additional keys doesn't achieve the same level of acceleration.
 
-  ```
+  ```sql
   CREATE VECTOR INDEX ON Documents(DocEmbedding, Category);
   ```
 

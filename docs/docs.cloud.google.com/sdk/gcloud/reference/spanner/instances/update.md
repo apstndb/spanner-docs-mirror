@@ -22,13 +22,13 @@ EXAMPLES
 
 To update the display name of a Cloud Spanner instance, run:
 
-```
+```bash
 gcloud spanner instances update my-instance-id --description=my-new-display-name
 ```
 
 To update the node count of a Cloud Spanner instance, run:
 
-```
+```bash
 gcloud spanner instances update my-instance-id --nodes=1
 ```
 
@@ -97,13 +97,13 @@ Remove all labels. If `--update-labels` is also specified then `--clear-labels` 
 
 For example, to remove all labels:
 
-```
+```bash
 gcloud spanner instances update --clear-labels
 ```
 
 To remove all existing labels and create two new labels, `foo` and `baz` :
 
-```
+```bash
 gcloud spanner instances update --clear-labels --update-labels foo=bar,baz=qux
 ```
 
@@ -178,10 +178,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner instances update
 ```
 
-```
+```bash
 gcloud beta spanner instances update
 ```

@@ -52,7 +52,7 @@ GoogleSQL for Spanner supports conversion functions. These data type conversions
 
 ## `CAST`
 
-```
+```googlesql
 CAST(expression AS typename)
 ```
 
@@ -68,13 +68,13 @@ Casts between supported types that don't successfully map from the original valu
 
 The following query results in `"true"` if `x` is `1` , `"false"` for any other non- `NULL` value, and `NULL` if `x` is `NULL` .
 
-```
+```googlesql
 CAST(x=1 AS STRING)
 ```
 
 ### CAST AS ARRAY
 
-```
+```googlesql
 CAST(expression AS ARRAY<element_type>)
 ```
 
@@ -93,7 +93,7 @@ GoogleSQL supports [casting](https://docs.cloud.google.com/spanner/docs/referenc
 
 ### CAST AS BOOL
 
-```
+```googlesql
 CAST(expression AS BOOL)
 ```
 
@@ -114,7 +114,7 @@ GoogleSQL supports [casting](https://docs.cloud.google.com/spanner/docs/referenc
 
 ### CAST AS BYTES
 
-```
+```googlesql
 CAST(expression AS BYTES)
 ```
 
@@ -135,7 +135,7 @@ GoogleSQL supports [casting](https://docs.cloud.google.com/spanner/docs/referenc
 
 ### CAST AS DATE
 
-```
+```googlesql
 CAST(expression AS DATE)
 ```
 
@@ -155,7 +155,7 @@ GoogleSQL supports [casting](https://docs.cloud.google.com/spanner/docs/referenc
 
 ### CAST AS ENUM
 
-```
+```googlesql
 CAST(expression AS ENUM)
 ```
 
@@ -175,11 +175,11 @@ GoogleSQL supports [casting](https://docs.cloud.google.com/spanner/docs/referenc
 
 ### CAST AS Floating Point
 
-```
+```googlesql
 CAST(expression AS FLOAT64)
 ```
 
-```
+```googlesql
 CAST(expression AS FLOAT32)
 ```
 
@@ -203,7 +203,7 @@ GoogleSQL supports [casting](https://docs.cloud.google.com/spanner/docs/referenc
 
 ### CAST AS INT64
 
-```
+```googlesql
 CAST(expression AS INT64)
 ```
 
@@ -231,7 +231,7 @@ GoogleSQL supports [casting](https://docs.cloud.google.com/spanner/docs/referenc
 
 If you are working with hex strings ( `0x123` ), you can cast those strings as integers:
 
-```
+```googlesql
 SELECT '0x123' as hex_value, CAST('0x123' as INT64) as hex_to_int;
 
 /*-----------+------------+
@@ -241,7 +241,7 @@ SELECT '0x123' as hex_value, CAST('0x123' as INT64) as hex_to_int;
  +-----------+------------*/
 ```
 
-```
+```googlesql
 SELECT '-0x123' as hex_value, CAST('-0x123' as INT64) as hex_to_int;
 
 /*-----------+------------+
@@ -253,7 +253,7 @@ SELECT '-0x123' as hex_value, CAST('-0x123' as INT64) as hex_to_int;
 
 ### CAST AS JSON
 
-```
+```googlesql
 CAST(expression AS JSON)
 ```
 
@@ -312,7 +312,7 @@ GoogleSQL supports [casting](https://docs.cloud.google.com/spanner/docs/referenc
 
 The following example casts various SQL types to `JSON` , representing the different JSON types (number, string, boolean, array, and object):
 
-```
+```googlesql
 SELECT
   CAST(1 AS JSON) AS json_number,
   CAST('foo' AS JSON) AS json_string,
@@ -332,7 +332,7 @@ The following example demonstrates how `NULL` values are handled:
 - Casting a SQL `NULL` to `JSON` returns a SQL `NULL` instead of a JSON `null` .
 - Casting a struct with a `NULL` field or an array with a `NULL` element to `JSON` converts the `NULL` to a JSON `null` .
 
-```
+```googlesql
 SELECT
   CAST(NULL AS JSON) AS json_null,
   CAST(STRUCT(1 AS a, NULL AS b) AS JSON) AS json_object_with_null,
@@ -347,7 +347,7 @@ SELECT
 
 ### CAST AS INTERVAL
 
-```
+```googlesql
 CAST(expression AS INTERVAL)
 ```
 
@@ -365,7 +365,7 @@ GoogleSQL supports [casting](https://docs.cloud.google.com/spanner/docs/referenc
 
 **Examples**
 
-```
+```googlesql
 SELECT input, CAST(input AS INTERVAL) AS output
 FROM UNNEST([
   '1-2 3 10:20:30.456',
@@ -388,7 +388,7 @@ FROM UNNEST([
 
 ### CAST AS NUMERIC
 
-```
+```googlesql
 CAST(expression AS NUMERIC)
 ```
 
@@ -411,7 +411,7 @@ GoogleSQL supports [casting](https://docs.cloud.google.com/spanner/docs/referenc
 
 ### CAST AS PROTO
 
-```
+```googlesql
 CAST(expression AS PROTO)
 ```
 
@@ -448,7 +448,7 @@ message Award {
 }
 ```
 
-```
+```googlesql
 SELECT
   CAST(
     '''
@@ -474,7 +474,7 @@ SELECT
 
 ### CAST AS STRING
 
-```
+```googlesql
 CAST(expression AS STRING)
 ```
 
@@ -510,7 +510,7 @@ GoogleSQL supports [casting](https://docs.cloud.google.com/spanner/docs/referenc
 
 **Examples**
 
-```
+```googlesql
 SELECT CAST(CURRENT_DATE() AS STRING) AS current_date
 
 /*---------------+
@@ -520,7 +520,7 @@ SELECT CAST(CURRENT_DATE() AS STRING) AS current_date
  +---------------*/
 ```
 
-```
+```googlesql
 SELECT CAST(INTERVAL 3 DAY AS STRING) AS interval_to_string
 
 /*--------------------+
@@ -530,7 +530,7 @@ SELECT CAST(INTERVAL 3 DAY AS STRING) AS interval_to_string
  +--------------------*/
 ```
 
-```
+```googlesql
 SELECT CAST(
   INTERVAL "1-2 3 4:5:6.789" YEAR TO SECOND
   AS STRING) AS interval_to_string
@@ -544,7 +544,7 @@ SELECT CAST(
 
 ### CAST AS STRUCT
 
-```
+```googlesql
 CAST(expression AS STRUCT)
 ```
 
@@ -584,7 +584,7 @@ GoogleSQL supports [casting](https://docs.cloud.google.com/spanner/docs/referenc
 
 ### CAST AS TIMESTAMP
 
-```
+```googlesql
 CAST(expression AS TIMESTAMP)
 ```
 
@@ -607,7 +607,7 @@ GoogleSQL supports [casting](https://docs.cloud.google.com/spanner/docs/referenc
 
 The following example casts a string-formatted timestamp as a timestamp:
 
-```
+```googlesql
 SELECT CAST("2020-06-02 17:00:53.110+00:00" AS TIMESTAMP) AS as_timestamp
 
 -- Results depend upon where this query was executed.
@@ -620,7 +620,7 @@ SELECT CAST("2020-06-02 17:00:53.110+00:00" AS TIMESTAMP) AS as_timestamp
 
 ## `SAFE_CAST`
 
-```
+```sql
 SAFE_CAST(expression AS typename)
 ```
 
@@ -628,13 +628,13 @@ SAFE_CAST(expression AS typename)
 
 When using `CAST` , a query can fail if GoogleSQL is unable to perform the cast. For example, the following query generates an error:
 
-```
+```googlesql
 SELECT CAST("apple" AS INT64) AS not_a_number;
 ```
 
 If you want to protect your queries from these types of errors, you can use `SAFE_CAST` . `SAFE_CAST` replaces runtime errors with `NULL` s. However, during static analysis, impossible casts between two non-castable types still produce an error because the query is invalid.
 
-```
+```googlesql
 SELECT SAFE_CAST("apple" AS INT64) AS not_a_number;
 
 /*--------------+

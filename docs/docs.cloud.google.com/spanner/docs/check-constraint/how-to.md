@@ -14,7 +14,7 @@ In the following `CREATE TABLE` snippet, we create a table to store information 
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE Concerts (
   ConcertId INT64,
   StartTime Timestamp,
@@ -55,7 +55,7 @@ The value of the check constraint expression is evaluated when a new row is inse
 
 Using the following `ALTER TABLE` statement, we add a constraint to make sure that all concert ids are greater than zero.
 
-```
+```sql
 ALTER TABLE Concerts
 ADD CONSTRAINT concert_id_gt_0 CHECK (ConcertId > 0);
 ```
@@ -66,7 +66,7 @@ Once again, we've given the constraint a name, **concert_id_gt_0** . Adding a `C
 
 The following DDL statement drops a `CHECK` constraint from the `Concerts` table.
 
-```
+```sql
 ALTER TABLE Concerts
 DROP CONSTRAINT concert_id_gt_0;
 ```
@@ -81,7 +81,7 @@ Spanner's [INFORMATION_SCHEMA](https://docs.cloud.google.com/spanner/docs/inform
 
 *What check constraints are defined in my database?*
 
-```
+```sql
 SELECT tc.CONSTRAINT_NAME, tc.TABLE_NAME, tc.CONSTRAINT_TYPE
 FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS as tc
 WHERE tc.CONSTRAINT_TYPE = 'CHECK';
@@ -91,7 +91,7 @@ WHERE tc.CONSTRAINT_TYPE = 'CHECK';
 
 If you have added a check constraint to an existing table, you might want to view its current state to determine, for example, whether all existing data has been validated against the constraint. If `SPANNER_STATE` returns `VALIDATING_DATA` in the following query, it means Spanner is still in the process of validating existing data against that constraint.
 
-```
+```sql
 SELECT cc.CONSTRAINT_NAME, cc.SPANNER_STATE
 FROM INFORMATION_SCHEMA.CHECK_CONSTRAINTS as cc;
 ```

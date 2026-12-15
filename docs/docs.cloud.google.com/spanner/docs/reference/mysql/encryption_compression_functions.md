@@ -16,7 +16,7 @@ Spanner supports the following MySQL encryption and compression functions. You n
 
 ## `mysql.SHA2`
 
-```
+```googlesql
 mysql.SHA2(bytes_expression, hash_length)
 ```
 
@@ -45,7 +45,7 @@ This function only supports hash lengths of 256 and 512 bits. The output is alwa
 
 The following example calculates the SHA-256 checksum for a `BYTES` value:
 
-```
+```googlesql
 SELECT mysql.SHA2(B'GoogleCloud', 256) as sha256_checksum;
 
 /*

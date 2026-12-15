@@ -12,14 +12,14 @@ This page describes how to insert, update, and delete data using the [`gcloud`](
 
 To execute Data Manipulation Language (DML) statements, use the `gcloud spanner databases execute-sql` command . The following example adds a new row to the `Singers` table.
 
-```
+```bash
 gcloud spanner databases execute-sql example-db --instance=test-instance \
     --sql="INSERT Singers (SingerId, FirstName, LastName) VALUES (1, 'Marc', 'Richards')"
 ```
 
 To execute a Partitioned DML statement, use the `gcloud spanner databases execute-sql` command with the `--enable-partitioned-dml` option. The following example updates rows in the `Albums` table.
 
-```
+```bash
 gcloud spanner databases execute-sql example-db \
     --instance=test-instance --enable-partitioned-dml \
     --sql='UPDATE Albums SET MarketingBudget = 0 WHERE MarketingBudget IS NULL'
@@ -43,7 +43,7 @@ The `rows` command group recognizes literals for all [valid column types](https:
 
 To insert a new row in a table, you must include values for the key columns and any other required columns:
 
-```
+```bash
 gcloud spanner rows insert --instance=INSTANCE_ID --database=DATABASE_ID \
     --table=TABLE_NAME \
     --data=COL_NAME_1=COL_VALUE_1,COL_NAME_2=COL_VALUE_2,COL_NAME_3=COL_VALUE_3,...,COL_NAME_N=COL_VALUE_N
@@ -51,7 +51,7 @@ gcloud spanner rows insert --instance=INSTANCE_ID --database=DATABASE_ID \
 
 The following example inserts a new row in the `Singers` table:
 
-```
+```bash
 gcloud spanner rows insert --instance=test-instance --database=example-db \
     --table=Singers \
     --data=SingerId=1,FirstName='Marc',LastName='Richards'
@@ -61,7 +61,7 @@ gcloud spanner rows insert --instance=test-instance --database=example-db \
 
 To update a row in a table, you must include values for the key columns and the columns you want to update:
 
-```
+```bash
 gcloud spanner rows update --instance=INSTANCE_ID --database=DATABASE_ID \
     --table=TABLE_NAME \
     --data=COL_NAME_1=COL_VALUE_1,COL_NAME_2=COL_VALUE_2,COL_NAME_3=COL_VALUE_3,...,COL_NAME_N=COL_VALUE_N
@@ -69,7 +69,7 @@ gcloud spanner rows update --instance=INSTANCE_ID --database=DATABASE_ID \
 
 The following example updates a row in the `Singers` table:
 
-```
+```bash
 gcloud spanner rows update --instance=test-instance --database=example-db \
     --table=Singers \
     --data=SingerId=1,FirstName='Marc',LastName='Richards'
@@ -81,7 +81,7 @@ You cannot change the key values using the `update` command. To update a key val
 
 To delete a row, you must specify the values for the primary key columns:
 
-```
+```bash
 gcloud spanner rows delete --instance=INSTANCE_ID --database=DATABASE_ID  \
     --table=TABLE_NAME \
     --keys=KEY_VALUE_1,KEY_VALUE_2,KEY_VALUE_3
@@ -89,7 +89,7 @@ gcloud spanner rows delete --instance=INSTANCE_ID --database=DATABASE_ID  \
 
 The following example deletes a row from the \`Singers\` table:
 
-```
+```bash
 gcloud spanner rows delete --instance=test-instance --database=example-db \
     --table=Singers \
     --keys=1
@@ -101,7 +101,7 @@ To insert or update values in an [`ARRAY` column](https://docs.cloud.google.com/
 
 For example, this YAML file specifies the array `[1,2,3]` for the `Numbers` column:
 
-```
+```yaml
 # stats.yaml
 --data:
     Id: 1
@@ -114,7 +114,7 @@ For example, this YAML file specifies the array `[1,2,3]` for the `Numbers` colu
 
 To insert a row with the YAML data, use the `--flags-file` option:
 
-```
+```bash
 gcloud spanner rows insert --instance=test-instance --database=example-db \
      --table=Stats \
      --flags-file stats.yaml
@@ -122,7 +122,7 @@ gcloud spanner rows insert --instance=test-instance --database=example-db \
 
 For a `NULL` array, don't include a value for `Numbers` in the file:
 
-```
+```yaml
 # stats.yaml
 --data:
     Id: 1
@@ -131,7 +131,7 @@ For a `NULL` array, don't include a value for `Numbers` in the file:
 
 For an empty array, define the array as `[]` :
 
-```
+```yaml
 # stats.yaml
 --data:
     Id: 1
@@ -143,7 +143,7 @@ For an empty array, define the array as `[]` :
 
 To insert or update a value automatically in a [commit timestamp](https://docs.cloud.google.com/spanner/docs/commit-timestamp) column, pass `spanner.commit_timestamp()` as the value of the column. The following example writes the commit timestamp in the `LastUpdated` column when the row is inserted.
 
-```
+```bash
 gcloud spanner rows insert --instance=test-instance --database=example-db \
     --table=Singers \
     --data=SingerId=1,LastUpdated='spanner.commit_timestamp()'
@@ -151,7 +151,7 @@ gcloud spanner rows insert --instance=test-instance --database=example-db \
 
 The following example writes a specific timestamp value in the `LastUpdated` column:
 
-```
+```bash
 gcloud spanner rows update --instance=test-instance --database=example-db \
     --table=Singers \
     --data=SingerId=1,LastUpdated=2017-01-02T12:34:00.45Z

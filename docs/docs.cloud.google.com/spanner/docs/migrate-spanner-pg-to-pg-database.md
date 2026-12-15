@@ -111,7 +111,7 @@ Spanner offers a range of extensions related to data management, as described in
 
 You can export a PostgreSQL-dialect database schema in PostgreSQL syntax. For databases configured to use the PostgreSQL interface, you can achieve this with `psql` using [PGAdapter](https://docs.cloud.google.com/spanner/docs/pgadapter) , the sidecar proxy that lets you use standard PostgreSQL drivers or client libraries to connect to Spanner:
 
-```
+```sql
 psql -v ON_ERROR_STOP=1 \
   --host "$PGADAPTER_HOST" \
   --port "$PGADAPTER_PORT" \
@@ -122,7 +122,7 @@ psql -v ON_ERROR_STOP=1 \
 
 You can also use the following `gcloud` command to output the schema as a PostgreSQL-compatible SQL script:
 
-```
+```sql
 gcloud spanner databases ddl describe databasename
 ```
 
@@ -134,7 +134,7 @@ Spanner's PostgreSQL interface supports PostgreSQL's `COPY TO STDIN` and `STDOUT
 
 This script exports smaller quantities of data (recommended for less than 100GB of data) from Spanner's PostgreSQL interface into the new PostgreSQL database:
 
-```
+```sql
 psql -h pgadapter-host -c "COPY $TABLE TO STDOUT BINARY" | \
 psql -h postgresql-host -c "COPY $TABLE FROM STDIN BINARY"
 ```
@@ -149,7 +149,7 @@ The PostgreSQL interface for Spanner implements much of the most common PostgreS
 
 If you are using hints in your queries, you don't need to re-write your queries because query hints on Spanner are defined in PostgreSQL-compatible comments:
 
-```
+```sql
 SELECT s.FirstName, s.LastName,
  s.SingerInfo, a.AlbumTitle, a.Charts
 FROM Singers AS s

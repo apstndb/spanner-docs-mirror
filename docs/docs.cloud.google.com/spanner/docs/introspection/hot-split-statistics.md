@@ -12,13 +12,11 @@ Spanner stores your data as a contiguous key space, ordered by the primary keys 
 
 In Spanner, *hotspots* are situations where too many requests are sent to the same server, which saturates the resources of the server and potentially causes high latencies. The splits affected by hotspots are known as *hot* or *warm* splits.
 
-A split's hotspot statistic (identified in the system as `CPU_USAGE_SCORE` ) is a measurement of the load on a split that's constrained by the resources available on the server. This measurement is given as a percentage. If more than 50% of the load on a split is constrained by the available resources, then the split is considered warm. If 100% of the load on a split is constrained, then the split is considered hot. Such hot splits might also affect the latency of the requests served by them.
+A split's hotspot statistic (identified as the `CPU_USAGE_SCORE` column) is a measurement of the load on a split that's constrained by the resources available on the server. This measurement is given as a percentage. If more than 50% of the load on a split is constrained by the available resources, then the split is considered warm. If 100% of the load on a split is constrained, then the split is considered hot. To help identify when such hot splits affect the latency of the requests served by them, Spanner provides the `LATENCY_IMPACT_CORRELATION_SCORE` column. This signal indicates whether a split is likely saturating the resources on the server. The likely values are `CRITICAL` , `HIGH` , `MEDIUM` , or `LOW` .
 
-The `CPU_USAGE_SCORE` of a split can remain constant or vary over time based on the workload accessing the split and changes in the split boundaries.
+The `CPU_USAGE_SCORE` and `LATENCY_IMPACT_CORRELATION_SCORE` columns of a split can remain constant or vary over time based on the workload accessing the split and changes in the split boundaries.
 
-Based on the warm and hot split resource constraints, Spanner might use [load-based splitting](https://docs.cloud.google.com/spanner/docs/schema-and-data-model#load-based_splitting) to evenly distribute the load across the key space. The warm and hot splits can be moved across the instance's servers for load balancing. Spanner performs load-based splitting in the background, minimizing the impact on latency. However, Spanner might not be able to balance the load, even after multiple attempts at splitting, due to [anti-patterns](https://docs.cloud.google.com/spanner/docs/whitepapers/optimizing-schema-design#anti-patterns) in the application. The `UNSPLITTABLE_REASONS` column in the statistics views provides specific reasons why a hot or warm split couldn't be divided further. Hence, persistent warm or hot splits that last at least 10 minutes might need further troubleshooting and potential application changes, especially when `UNSPLITTABLE_REASONS` are present.
-
-The Spanner hot split statistics help you identify the splits where hotspots occur and understand why they may persist. These statistics, combined with `UNSPLITTABLE_REASONS` codes, can help you diagnose what actions you need to take to resolve hotspots. You can then make changes to your application or schema, as needed.
+Based on the warm and hot split resource constraints, Spanner might use [load-based splitting](https://docs.cloud.google.com/spanner/docs/schema-and-data-model#load-based_splitting) to evenly distribute the load across the key space. The warm and hot splits can be moved across the instance's servers for load balancing. Spanner performs load-based splitting in the background, minimizing the impact on latency. However, Spanner might not be able to balance the load, even after multiple attempts at splitting, due to [anti-patterns](https://docs.cloud.google.com/spanner/docs/whitepapers/optimizing-schema-design#anti-patterns) in the user application. The `UNSPLITTABLE_REASONS` column provides specific reasons why a hot or warm split couldn't be divided further. The Spanner hot split statistics help you identify the splits where hotspots occur and understand why they persist. When diagnosing performance issues, use the `LATENCY_IMPACT_CORRELATION_SCORE` column in combination with the `UNSPLITTABLE_REASONS` column to prioritize hot splits affecting latency. Persistent hot splits with `CRITICAL` or `HIGH` latency impact correlation scores that last at least 10 minutes might need further troubleshooting and potential application or schema changes, especially when the `UNSPLITTABLE_REASONS` column is present. Defer debugging the splits that have latency impact correlation scores that are less than `HIGH` until after you've investigated other potential causes of high latency.
 
 ## How to access hot split statistics
 
@@ -76,16 +74,17 @@ These retention periods cannot be increased or decreased, and you can't prevent 
 
 The following table shows the schema for hot split statistics:
 
-| Column name            | Type           | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-|------------------------|----------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `INTERVAL_END`         | `TIMESTAMP`    | End of the time interval during which the split was warm or hot.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `SPLIT_START`          | `STRING`       | The starting key of the range of rows in the split. The split start might also be \<begin\>, indicating the beginning of the key space.                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| `SPLIT_LIMIT`          | `STRING`       | The limit key for the range of rows in the split. The limit key might also be \<end\>, indicating the end of the key space.                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `CPU_USAGE_SCORE`      | `INT64`        | The `CPU_USAGE_SCORE` percentage of the splits. A `CPU_USAGE_SCORE` percentage of 50% indicates the presence of warm or hot splits.                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `AFFECTED_TABLES`      | `STRING ARRAY` | The tables whose rows might be in the split.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| `UNSPLITTABLE_REASONS` | `STRING ARRAY` | Identifies the type of hotspots present that load-based splitting cannot mitigate, often due to anti-patterns. The presence of any reason indicates user intervention, such as schema or workload adjustments, is likely needed. An empty array means either no unsplittable conditions were detected during this interval or the high load was too short-lived for Spanner to determine if it was unsplittable. See [`UNSPLITTABLE_REASONS` types](https://docs.cloud.google.com/spanner/docs/introspection/hot-split-statistics#unsplit-reason-types) for more details. |
+| Column name                        | Type           | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+|------------------------------------|----------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `INTERVAL_END`                     | `TIMESTAMP`    | End of the time interval during which the split was warm or hot.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `SPLIT_START`                      | `STRING`       | The starting key of the range of rows in the split. The split start might also be \<begin\>, indicating the beginning of the key space.                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `SPLIT_LIMIT`                      | `STRING`       | The limit key for the range of rows in the split. The limit key might also be \<end\>, indicating the end of the key space.                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `CPU_USAGE_SCORE`                  | `INT64`        | The `CPU_USAGE_SCORE` percentage of the splits. A `CPU_USAGE_SCORE` percentage of 50% indicates the presence of warm or hot splits.                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `LATENCY_IMPACT_CORRELATION_SCORE` | `STRING`       | Indicates whether the split is likely saturating resources on the server and impacting latency.                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `AFFECTED_TABLES`                  | `STRING ARRAY` | The tables whose rows might be in the split.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `UNSPLITTABLE_REASONS`             | `STRING ARRAY` | Identifies the type of hotspots present that load-based splitting cannot mitigate, often due to anti-patterns. The presence of any reason indicates user intervention, such as schema or workload adjustments, is likely needed. An empty array means either no unsplittable conditions were detected during this interval or the high load was too short-lived for Spanner to determine if it was unsplittable. See [`UNSPLITTABLE_REASONS` types](https://docs.cloud.google.com/spanner/docs/introspection/hot-split-statistics#unsplit-reason-types) for more details. |
 
-> **Note:** Splits with `CPU_USAGE_SCORE` percentages that are less than 100% can be used to track trends over time. Spanner uses load-based splitting to balance the load across servers, and hence you might see the splits change or shrink over time. However, Spanner might not be able to balance the load due to problematic patterns in the application, and hot splits might persist and result in `UNSPLITTABLE_REASONS` . We recommend looking for schema or workload issues if you observe hot splits with unsplittable reasons persisting for longer than 10 minutes.
+> **Note:** Splits with `CPU_USAGE_SCORE` percentages that are less than 100% can be used to track trends over time. Spanner uses load-based splitting to balance the load across servers, and hence you might see the splits change or shrink over time. However, Spanner might not be able to balance the load due to problematic patterns in the application, and hot splits might persist and result in values in the `UNSPLITTABLE_REASONS` column. We recommend looking for schema or workload issues if you observe hot splits with unsplittable reasons persisting for longer than 10 minutes.
 
 ## Split start and split limit keys
 
@@ -99,7 +98,7 @@ The following schema is an example table for the topics in this page.
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE Users (
   UserId INT64 NOT NULL,
   FirstName STRING(MAX),
@@ -192,7 +191,7 @@ Imagine your key space looks like this:
 
 The following shows some example splits to help you understand what splits look like.
 
-The `SPLIT_START` and `SPLIT_LIMIT` might indicate the row of a table or index, or they can be `<begin>` and `<end>` , representing the boundaries of the key space of the database. The `SPLIT_START` and `SPLIT_LIMIT` might also contain truncated keys, which are keys preceding any full key in the table. For example, `Threads(10)` is a prefix for any `Threads` row interleaved in `Users(10)` .
+The `SPLIT_START` and `SPLIT_LIMIT` columns might indicate the row of a table or index, or they can be `<begin>` and `<end>` , representing the boundaries of the key space of the database. The `SPLIT_START` and `SPLIT_LIMIT` columns might also contain truncated keys, which are keys preceding any full key in the table. For example, `Threads(10)` is a prefix for any `Threads` row interleaved in `Users(10)` .
 
 | SPLIT_START         | SPLIT_LIMIT               | AFFECTED_TABLES                                                       | EXPLANATION                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 |---------------------|---------------------------|-----------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -204,7 +203,7 @@ The `SPLIT_START` and `SPLIT_LIMIT` might indicate the row of a table or index, 
 | `Users()`           | `<end>`                   | `UsersByFirstName` , `Users` , `Threads` , `Messages` , `MessagesIdx` | The split starts at the truncated split key of `Users()` which precedes any full key of the `Users` table. The split extends until the end of the possible key space in the database. The affected_tables hence cover the `Users` table, its interleaved tables and indexes and all the tables that might appear after users.                                                                                                                                                                                                                                                                                             |
 | `Threads(10)`       | `UsersByFirstName("abc")` | `UsersByFirstName` , `Users` , `Threads` , `Messages` , `MessagesIdx` | The split starts at the `Threads` row with `UserId = 10` and ends at the index, `UsersByFirstName` at the key preceding `"abc"` .                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 
-> **Note:** `SPLIT_LIMIT` is greater than the `SPLIT_START` . However, lexicographical comparisons of the split start and limit might not work across splits.
+> **Note:** The `SPLIT_LIMIT` column is greater than the `SPLIT_START` column. However, lexicographical comparisons of the split start and limit might not work across splits.
 
 ## `UNSPLITTABLE_REASONS` types
 
@@ -255,7 +254,7 @@ When Spanner cannot mitigate a hotspot through load-based splitting, the `UNSPLI
 
 ### `UNISOLATABLE_HOT_ROW`
 
-**Description:** Spanner identifies a narrow, high-load key but cannot isolate it by inserting new split points, due to the unavailability of a suitable split point. This case is similar to `HOT_ROW` , but the `SPLIT_START` and `SPLIT_LIMIT` don't completely isolate the hotspot.
+**Description:** Spanner identifies a narrow, high-load key but cannot isolate it by inserting new split points, due to the unavailability of a suitable split point. This case is similar to `HOT_ROW` , but the `SPLIT_START` and `SPLIT_LIMIT` columns don't completely isolate the hotspot.
 
 **Common Causes:**
 
@@ -263,7 +262,7 @@ When Spanner cannot mitigate a hotspot through load-based splitting, the `UNSPLI
 
 **Mitigation Strategies:**
 
-- Analyze application access patterns for the keys within the reported `SPLIT_START` and `SPLIT_LIMIT` .
+- Analyze application access patterns for the keys within the reported `SPLIT_START` and `SPLIT_LIMIT` columns.
 - Mitigation strategies often overlap with `HOT_ROW` , focusing on reducing direct operational load on the problematic narrow key range.
 
 ### `UNSPECIFIED`
@@ -272,7 +271,7 @@ When Spanner cannot mitigate a hotspot through load-based splitting, the `UNSPLI
 
 **Mitigation Strategies:**
 
-- Investigate application workloads, queries, or transactions accessing the tables within the hot split (listed in `AFFECTED_TABLES` ) that have shown increased load.
+- Investigate application workloads, queries, or transactions accessing the tables within the hot split (listed in the `AFFECTED_TABLES` column) that have shown increased load.
 - Use tools like Query Insights and Transaction Insights to identify expensive operations.
 - Evaluate the workload and ensure that you are using the [Schema design best practices](https://docs.cloud.google.com/spanner/docs/schema-design) and [SQL best practices](https://docs.cloud.google.com/spanner/docs/sql-best-practices) .
 - If the hotspot persists for more than 10 minutes despite the prior optimizations, [open a support case](https://docs.cloud.google.com/spanner/docs/getting-support) .
@@ -281,33 +280,36 @@ When Spanner cannot mitigate a hotspot through load-based splitting, the `UNSPLI
 
 Entries in the `SPANNER_SYS.SPLIT_STATS_TOP_10MINUTE` and `SPANNER_SYS.SPLIT_STATS_TOP_HOUR` views represent an aggregation of the 1-minute intervals within their respective windows:
 
-**`CPU_USAGE_SCORE`** : This shows the maximum `CPU_USAGE_SCORE` recorded for the split in any 1-minute interval within the 10-minute or 1-hour window.
+**`CPU_USAGE_SCORE`** : This column shows the maximum `CPU_USAGE_SCORE` value recorded for the split in any 1-minute interval within the 10-minute or 1-hour window.
 
-**`UNSPLITTABLE_REASONS`** : This array is a union of all unique `UNSPLITTABLE_REASONS` observed for the split across all 1-minute intervals within the window.
+**`LATENCY_IMPACT_CORRELATION_SCORE`** : This column shows the maximum `LATENCY_IMPACT_CORRELATION_SCORE` value recorded for the split in any 1-minute interval within the 10-minute or 1-hour window (ranked as `CRITICAL` \> `HIGH` \> `MEDIUM` \> `LOW` ).
 
-A split appears in these views if its `CPU_USAGE_SCORE` was 50% or higher in at least one of the constituent 1-minute intervals.
+**`UNSPLITTABLE_REASONS`** : This column is a union of all unique `UNSPLITTABLE_REASONS` values observed for the split across all 1-minute intervals within the window.
+
+A split appears in these views if its `CPU_USAGE_SCORE` column was 50% or higher in at least one of the constituent 1-minute intervals.
 
 ### Example of aggregation
 
 Examine the split from `Users(101)` to `Users(102)` . The following table shows its potential entries in the `MINUTE` view over a 10-minute period from 10:00:00 to 10:10:00:
 
-| `INTERVAL_END` | `SPLIT_START` | `SPLIT_LIMIT` | `CPU_USAGE_SCORE` | `AFFECTED_TABLES`          | `UNSPLITTABLE_REASONS`  |
-|----------------|---------------|---------------|-------------------|----------------------------|-------------------------|
-| 10:01:00       | Users(101)    | Users(102)    | 60                | \[Messages,Users,Threads\] | \[\]                    |
-| 10:02:00       | Users(101)    | Users(102)    | 95                | \[Messages,Users,Threads\] | \[HOT_ROW\]             |
-| 10:03:00       | Users(101)    | Users(102)    | 80                | \[Messages,Users,Threads\] | \[HOT_ROW\]             |
-| 10:04:00       | Users(101)    | Users(102)    | 55                | \[Users,Threads\]          | \[\]                    |
-| 10:06:00       | Users(101)    | Users(102)    | 70                | \[Users,Threads\]          | \[LARGE_SCAN_HOT_SPOT\] |
-| 10:07:00       | Users(101)    | Users(102)    | 65                | \[Users,Threads\]          | \[LARGE_SCAN_HOT_SPOT\] |
-| 10:09:00       | Users(101)    | Users(102)    | 52                | \[Users,Threads\]          | \[\]                    |
+| `INTERVAL_END` | `SPLIT_START` | `SPLIT_LIMIT` | `CPU_USAGE_SCORE` | `LATENCY_IMPACT_CORRELATION_SCORE` | `AFFECTED_TABLES`          | `UNSPLITTABLE_REASONS`  |
+|----------------|---------------|---------------|-------------------|------------------------------------|----------------------------|-------------------------|
+| 10:01:00       | Users(101)    | Users(102)    | 60                | LOW                                | \[Messages,Users,Threads\] | \[\]                    |
+| 10:02:00       | Users(101)    | Users(102)    | 95                | HIGH                               | \[Messages,Users,Threads\] | \[HOT_ROW\]             |
+| 10:03:00       | Users(101)    | Users(102)    | 80                | HIGH                               | \[Messages,Users,Threads\] | \[HOT_ROW\]             |
+| 10:04:00       | Users(101)    | Users(102)    | 55                | LOW                                | \[Users,Threads\]          | \[\]                    |
+| 10:06:00       | Users(101)    | Users(102)    | 70                | MEDIUM                             | \[Users,Threads\]          | \[LARGE_SCAN_HOT_SPOT\] |
+| 10:07:00       | Users(101)    | Users(102)    | 65                | MEDIUM                             | \[Users,Threads\]          | \[LARGE_SCAN_HOT_SPOT\] |
+| 10:09:00       | Users(101)    | Users(102)    | 52                | LOW                                | \[Users,Threads\]          | \[\]                    |
 
 The corresponding aggregated entry in `10MINUTE` for the interval ending at 10:10:00 for this split would be:
 
-| `INTERVAL_END` | `SPLIT_START` | `SPLIT_LIMIT` | `CPU_USAGE_SCORE` | `AFFECTED_TABLES`          | `UNSPLITTABLE_REASONS`           |
-|----------------|---------------|---------------|-------------------|----------------------------|----------------------------------|
-| 10:10:00       | Users(101)    | Users(102)    | 95                | \[Messages,Users,Threads\] | \[HOT_ROW, LARGE_SCAN_HOT_SPOT\] |
+| `INTERVAL_END` | `SPLIT_START` | `SPLIT_LIMIT` | `CPU_USAGE_SCORE` | `LATENCY_IMPACT_CORRELATION_SCORE` | `AFFECTED_TABLES`          | `UNSPLITTABLE_REASONS`           |
+|----------------|---------------|---------------|-------------------|------------------------------------|----------------------------|----------------------------------|
+| 10:10:00       | Users(101)    | Users(102)    | 95                | HIGH                               | \[Messages,Users,Threads\] | \[HOT_ROW, LARGE_SCAN_HOT_SPOT\] |
 
 - **`CPU_USAGE_SCORE`** : 95 is the maximum value from the `CPU_USAGE_SCORE` column in the 1-minute view for this split within the window.
+- **`LATENCY_IMPACT_CORRELATION_SCORE`** : HIGH is the maximum value from the `LATENCY_IMPACT_CORRELATION_SCORE` column in the 1-minute view for this split within the window.
 - **`UNSPLITTABLE_REASONS`** : `[HOT_ROW, LARGE_SCAN_HOT_SPOT]` is the union of all unique reasons present in the `UNSPLITTABLE_REASONS` column in the 1-minute view.
 
 This example shows how the `10MINUTE` view summarizes the most intense load and all types of unsplittable issues encountered during the period. The `HOUR` view follows the same aggregation logic over a 60-minute window.
@@ -316,12 +318,13 @@ This example shows how the `10MINUTE` view summarizes the most intense load and 
 
 You can use the following SQL statement to retrieve hot split statistics. You can run these SQL statements using the client libraries, Google Cloud CLI, or the Google Cloud console.
 
-```
+```googlesql
 SELECT
   t.interval_end,
   t.split_start,
   t.split_limit,
   t.cpu_usage_score,
+  t.latency_impact_correlation_score,
   t.affected_tables,
   t.unsplittable_reasons
 FROM
@@ -342,23 +345,23 @@ Replace the following:
 
 For a complete list of `UNSPLITTABLE_REASONS` codes and their possible diagnoses, see [`UNSPLITTABLE_REASONS` types](https://docs.cloud.google.com/spanner/docs/introspection/hot-split-statistics#unsplit-reason-types) . For example, your query output might look like the following:
 
-| `SPLIT_START`           | `SPLIT_LIMIT`           | `CPU_USAGE_SCORE` | `AFFECTED_TABLES`      | `UNSPLITTABLE_REASONS`   |
-|-------------------------|-------------------------|-------------------|------------------------|--------------------------|
-| Threads(10)             | Threads(10, "aa")       | 100               | Messages,Threads       | \[UNISOLATABLE_HOT_ROW\] |
-| Messages(631, "abc", 1) | Messages(631, "abc", 3) | 100               | Messages               | \[HOT_ROW\]              |
-| Users(620)              | \<end\>                 | 100               | Messages,Users,Threads | \[MOVING_HOT_SPOT\]      |
-| Users(101)              | Users(102)              | 90                | Messages,Users,Threads | \[HOT_ROW\]              |
-| Users(13)               | Users(76)               | 82                | Messages,Users,Threads | \[LARGE_SCAN_HOT_SPOT\]  |
-| Threads(12, "zebra")    | Users(14)               | 76                | Messages,Users,Threads | \[\]                     |
+| `SPLIT_START`           | `SPLIT_LIMIT`           | `CPU_USAGE_SCORE` | `LATENCY_IMPACT_CORRELATION_SCORE` | `AFFECTED_TABLES`      | `UNSPLITTABLE_REASONS`   |
+|-------------------------|-------------------------|-------------------|------------------------------------|------------------------|--------------------------|
+| Threads(10)             | Threads(10, "aa")       | 100               | CRITICAL                           | Messages,Threads       | \[UNISOLATABLE_HOT_ROW\] |
+| Messages(631, "abc", 1) | Messages(631, "abc", 3) | 100               | HIGH                               | Messages               | \[HOT_ROW\]              |
+| Users(620)              | \<end\>                 | 100               | HIGH                               | Messages,Users,Threads | \[MOVING_HOT_SPOT\]      |
+| Users(101)              | Users(102)              | 90                | MEDIUM                             | Messages,Users,Threads | \[HOT_ROW\]              |
+| Users(13)               | Users(76)               | 82                | LOW                                | Messages,Users,Threads | \[LARGE_SCAN_HOT_SPOT\]  |
+| Threads(12, "zebra")    | Users(14)               | 76                | LOW                                | Messages,Users,Threads | \[\]                     |
 
 From these results, you could infer the following issues:
 
-- **Threads(10) to Threads(10, "aa"):** Hot at 100% with `[UNISOLATABLE_HOT_ROW]` . A single key, a key range prefix in the `Threads` table, or an interleaved table is hot, and Spanner cannot split the range further.
-- **Messages(631, "abc", 1) to Messages(631, "abc", 3):** Hot at 100% with `[HOT_ROW]` . Load is concentrated on MessageId 1 and 2 for this User and Thread.
-- **Users(620) to `<end>` :** Hot at 100% with `[MOVING_HOT_SPOT]` . This often indicates a pattern of inserts with monotonically increasing or decreasing User IDs, causing the end of the key space to be persistently hot.
-- **Users(101) to Users(102):** Hot at 90% with `[HOT_ROW]` . The load is concentrated on the single Users row UserId = 101 and its interleaved children.
-- **Users(13) to Users(76):** Hot at 82% with `[LARGE_SCAN_HOT_SPOT]` . This suggests frequent or expensive scans across this range of User IDs.
-- **Threads(12, "zebra") to Users(14):** Warm at 76% usage. No unsplittable reasons were detected in this interval. Spanner might still be able to split this if the load persists or increases.
+- **Threads(10) to Threads(10, "aa"):** Hot at 100% with `[UNISOLATABLE_HOT_ROW]` and `CRITICAL` latency impact correlation score. A single key, a key range prefix in the `Threads` table, or an interleaved table is hot and likely saturating server resources. Because Spanner cannot split the range further, this split should be prioritized for troubleshooting.
+- **Messages(631, "abc", 1) to Messages(631, "abc", 3):** Hot at 100% with `[HOT_ROW]` and `HIGH` latency impact correlation score. Load is concentrated on MessageId 1 and 2 for this User and Thread, and is likely saturating resources on the server.
+- **Users(620) to `<end>` :** Hot at 100% with `[MOVING_HOT_SPOT]` and `HIGH` latency impact correlation score. This often indicates a pattern of inserts with monotonically increasing or decreasing User IDs, causing the end of the key space to be persistently hot and likely saturating server resources.
+- **Users(101) to Users(102):** Hot at 90% with `[HOT_ROW]` and `MEDIUM` latency impact correlation score. The load is concentrated on the single Users row UserId = 101 and its interleaved children.
+- **Users(13) to Users(76):** Hot at 82% with `[LARGE_SCAN_HOT_SPOT]` and `LOW` latency impact correlation score. This suggests frequent or expensive scans across this range of User IDs.
+- **Threads(12, "zebra") to Users(14):** Warm at 76% usage with `LOW` latency impact correlation score. No unsplittable reasons were detected in this interval. Spanner might still be able to split this if the load persists or increases.
 
 ## Troubleshoot hotspots using hot split statistics
 
@@ -370,11 +373,11 @@ Check the [latency metrics](https://docs.cloud.google.com/spanner/docs/latency-m
 
 ### Check for unsplittable reasons
 
-As Spanner balances load with [load-based splitting](https://docs.cloud.google.com/spanner/docs/schema-and-data-model#load-based_splitting) , we recommend that you investigate hotspots that continue for more than 10 minutes, especially if they have `UNSPLITTABLE_REASONS` . The presence of `UNSPLITTABLE_REASONS` indicates that Spanner cannot split the hot split, and schema or workload changes might be needed to mitigate the hotspot.
+As Spanner balances load with [load-based splitting](https://docs.cloud.google.com/spanner/docs/schema-and-data-model#load-based_splitting) , we recommend that you investigate hotspots that continue for more than 10 minutes, especially if they have values in the `UNSPLITTABLE_REASONS` column. The presence of values in the `UNSPLITTABLE_REASONS` column indicates that Spanner cannot split the hot split, and schema or workload changes might be needed to mitigate the hotspot.
 
-You can query for `UNSPLITTABLE_REASONS` as shown in the following example query:
+You can query the `UNSPLITTABLE_REASONS` column as shown in the following example query:
 
-```
+```googlesql
 SELECT
   reason,
   COUNT(*) AS occurrences
@@ -392,24 +395,23 @@ ORDER BY
   occurrences DESC;
 ```
 
-The presence of `UNSPLITTABLE_REASONS` indicates a need for further debugging.
+The presence of values in the `UNSPLITTABLE_REASONS` column indicates a need for further debugging to determine the potential latency impact.
 
-You can also monitor unsplittable reasons using Cloud Monitoring. The metric to use is `unsplittable_reason_count` . For more information, see [Spanner metrics](https://docs.cloud.google.com/spanner/docs/metrics) .
+### Find the splits with the highest `CPU_USAGE_SCORE` and prioritize by `LATENCY_IMPACT_CORRELATION_SCORE`
 
-### Find the splits with the highest `CPU_USAGE_SCORE` and their `UNSPLITTABLE_REASONS`
-
-For this example, we run the following SQL to find the row ranges with the highest `CPU_USAGE_SCORE` level and their corresponding `UNSPLITTABLE_REASONS` :
+For this example, we run the following SQL to find the row ranges with the highest `CPU_USAGE_SCORE` level, their `LATENCY_IMPACT_CORRELATION_SCORE` column, and their corresponding `UNSPLITTABLE_REASONS` column:
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT t.split_start,
      t.split_limit,
      t.cpu_usage_score,
+     t.latency_impact_correlation_score,
      t.affected_tables,
      t.unsplittable_reasons
 FROM   SPANNER_SYS.SPLIT_STATS_TOP_MINUTE t
-WHERE  t.cpu_usage_score >= 50
+WHERE  t.latency_impact_correlation_score IN ('CRITICAL', 'HIGH')
 AND  t.interval_end = "interval_end_date_time";
 ```
 
@@ -421,10 +423,11 @@ Replace ` interval_end_date_time ` with the date and time for the interval, usin
 SELECT t.split_start,
      t.split_limit,
      t.cpu_usage_score,
+     t.latency_impact_correlation_score,
      t.affected_tables,
      t.unsplittable_reasons
 FROM   spanner_sys.split_stats_top_minute t
-WHERE  t.cpu_usage_score >= 50
+WHERE  t.latency_impact_correlation_score IN ('CRITICAL', 'HIGH')
 AND  t.interval_end = 'interval_end_date_time'::timestamptz;
 ```
 
@@ -432,13 +435,13 @@ Replace ` interval_end_date_time ` with the date and time for the interval, usin
 
 The previous SQL outputs the following:
 
-| `SPLIT_START` | `SPLIT_LIMIT`             | `CPU_USAGE_SCORE` | `AFFECTED_TABLES`                                         | `UNSPLITTABLE_REASONS`           |
-|---------------|---------------------------|-------------------|-----------------------------------------------------------|----------------------------------|
-| `Users(180)`  | `<end>`                   | `85`              | `Messages,Users,Threads`                                  | `[MOVING_HOT_SPOT]`              |
-| `Users(24)`   | `Users(76)`               | `76`              | `Messages,Users,Threads`                                  | `[HOT_ROW, LARGE_SCAN_HOT_SPOT]` |
-| `Threads(10)` | `UsersByFirstName("abc")` | `100`             | `UsersByFirstName, Users, Threads, Messages, MessagesIdx` | `[]`                             |
+| `SPLIT_START` | `SPLIT_LIMIT`             | `CPU_USAGE_SCORE` | `LATENCY_IMPACT_CORRELATION_SCORE` | `AFFECTED_TABLES`                                         | `UNSPLITTABLE_REASONS`           |
+|---------------|---------------------------|-------------------|------------------------------------|-----------------------------------------------------------|----------------------------------|
+| `Users(180)`  | `<end>`                   | `85`              | `HIGH`                             | `Messages,Users,Threads`                                  | `[MOVING_HOT_SPOT]`              |
+| `Users(24)`   | `Users(76)`               | `76`              | `HIGH`                             | `Messages,Users,Threads`                                  | `[HOT_ROW, LARGE_SCAN_HOT_SPOT]` |
+| `Threads(10)` | `UsersByFirstName("abc")` | `100`             | `HIGH`                             | `UsersByFirstName, Users, Threads, Messages, MessagesIdx` | `[]`                             |
 
-From this table of results, we can see that there are three hot splits and two of them are unsplittable. Hotspots with `UNSPLITTABLE_REASONS` that persist over time warrant further investigation. To understand what each reason means and how to mitigate it, see [`UNSPLITTABLE_REASONS` types](https://docs.cloud.google.com/spanner/docs/introspection/hot-split-statistics#unsplit-reason-types) .
+From this table of results, we can see that there are three hot splits and two of them are unsplittable. Hotspots with values in the `UNSPLITTABLE_REASONS` column that persist over time warrant further investigation. By prioritizing splits in descending order of the `LATENCY_IMPACT_CORRELATION_SCORE` column, you can focus on the unsplittable splits that have `CRITICAL` or `HIGH` scores. To understand what each reason means and how to mitigate it, see [`UNSPLITTABLE_REASONS` types](https://docs.cloud.google.com/spanner/docs/introspection/hot-split-statistics#unsplit-reason-types) .
 
 ## Best practices to mitigate hotspots
 
@@ -464,6 +467,5 @@ Some special cases to watch for:
 ## What's next
 
 - Learn about [schema design best practices](https://docs.cloud.google.com/spanner/docs/schema-design) .
-- Learn about [Key Visualizer](https://docs.cloud.google.com/spanner/docs/key-visualizer) .
 - Look through [examples of schema designs](https://cloudplatform.googleblog.com/2018/06/What-DBAs-need-to-know-about-Cloud-Spanner-part-1-Keys-and-indexes.html) .
 - Learn how to use the [split insights dashboard](https://docs.cloud.google.com/spanner/docs/find-hotspots-in-database) to detect hotspots.

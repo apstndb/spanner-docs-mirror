@@ -36,7 +36,7 @@ The following examples insert `Account` nodes and `Transfer` edges into the data
 
 In the Google Cloud console, run the following DML statement. For more information, see [Run statements in the Google Cloud console](https://docs.cloud.google.com/spanner/docs/dml-tasks#console) .
 
-```
+```googlesql
 -- Insert 2 Account nodes.
 INSERT INTO Account (id, create_time, is_blocked)
 VALUES (1, CAST('2000-08-10 08:18:48.463959-07:52' AS TIMESTAMP), false);
@@ -54,7 +54,7 @@ VALUES (1, 1, CAST('2000-09-12 04:09:34.463959-05:12' AS TIMESTAMP), 200);
 
 In the gcloud CLI, run the following commands. For more information, see [Execute statements with the gcloud CLI](https://docs.cloud.google.com/spanner/docs/dml-tasks#gcloud-dml) .
 
-```
+```bash
 gcloud spanner databases execute-sql  DATABASE-NAME --instance=INSTANCE-NAME \
     --sql="INSERT INTO Account (id, create_time, is_blocked) VALUES (1, CAST('2000-08-10 08:18:48.463959-07:52' AS TIMESTAMP), false)"
 gcloud spanner databases execute-sql  DATABASE-NAME --instance=INSTANCE-NAME \
@@ -268,7 +268,7 @@ The following examples use DML to update the `Account` node and `Transfer` edge 
 
 In the Google Cloud console, run the following DML statement. For more information, see [Run statements in the Google Cloud console](https://docs.cloud.google.com/spanner/docs/dml-tasks#console) .
 
-```
+```googlesql
 -- Update Account node
 UPDATE Account SET is_blocked = false WHERE id = 2;
 
@@ -283,7 +283,7 @@ WHERE id = 1 AND to_id = 2;
 1.  [Execute statements with the gcloud CLI](https://docs.cloud.google.com/spanner/docs/dml-tasks#gcloud-dml) .
 2.  In the gcloud CLI, run the following commands:
 
-```
+```bash
 gcloud spanner databases execute-sql  DATABASE-NAME --instance=INSTANCE-NAME \
     --sql="UPDATE Account SET is_blocked = false WHERE id = 2"
 gcloud spanner databases execute-sql  DATABASE-NAME --instance=INSTANCE-NAME \
@@ -455,7 +455,7 @@ The following examples use Spanner Graph queries with DML to update the `Account
 
 In the Google Cloud console, run the following DML statement. For more information, see [Run statements in the Google Cloud console](https://docs.cloud.google.com/spanner/docs/dml-tasks#console) .
 
-```
+```googlesql
 -- Use Graph pattern matching to identify Account nodes to update:
 UPDATE Account SET is_blocked = false
 WHERE id IN {
@@ -469,7 +469,7 @@ WHERE id IN {
 
 In the gcloud CLI, run the following commands. For more information, see [Execute statements with the gcloud CLI](https://docs.cloud.google.com/spanner/docs/dml-tasks#gcloud-dml) .
 
-```
+```bash
 gcloud spanner databases execute-sql DATABASE-NAME --instance=INSTANCE_NAME \
     --sql="UPDATE Account SET is_blocked = false"
 gcloud spanner databases execute-sql  DATABASE-NAME --instance=INSTANCE-NAME \
@@ -615,7 +615,7 @@ The following examples delete a `Transfer` edge and an `Account` node from the g
 
 In the Google Cloud console, run the following DML statement. For more information, see [Run statements in the Google Cloud console](https://docs.cloud.google.com/spanner/docs/dml-tasks#console) .
 
-```
+```googlesql
 -- Delete Transfer edge
 DELETE FROM AccountTransferAccount
 WHERE id = 1 AND to_id = 2;
@@ -628,7 +628,7 @@ DELETE FROM Account WHERE id = 2;
 
 In the gcloud CLI, run the following commands. For more information, see [Execute statements with the gcloud CLI](https://docs.cloud.google.com/spanner/docs/dml-tasks#gcloud-dml) .
 
-```
+```bash
 gcloud spanner databases execute-sql  DATABASE-NAME --instance=INSTANCE-NAME \
     --sql="DELETE FROM AccountTransferAccount WHERE id = 1 AND to_id = 2"
 gcloud spanner databases execute-sql  DATABASE-NAME --instance=INSTANCE-NAME \
@@ -785,7 +785,7 @@ void DeleteDataWithDml(google::cloud::spanner::Client client) {
 
 You can combine Spanner Graph queries with your DML statement, as shown in the following example:
 
-```
+```googlesql
   -- Use Graph pattern matching to identify Account nodes to delete:
   DELETE FROM AccountTransferAccount
   WHERE id IN {

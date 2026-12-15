@@ -28,7 +28,7 @@ The following instructions are performed using the [BigQuery reverse ETL](https:
 
 1.  Set a default project on the gcloud CLI using the following command:
 
-    ```
+    ```bash
     gcloud config set project PROJECT_ID
     ```
 
@@ -40,13 +40,13 @@ The following instructions are performed using the [BigQuery reverse ETL](https:
 
     1.  Create a BigQuery dataset.
 
-        ```
+        ```bash
         bq mk BQ_DATASET
         ```
 
     2.  Batch load the data into a new BigQuery table.
 
-        ```
+        ```bash
         bq load \
         --source_format=CSV \
         --autodetect \
@@ -56,7 +56,7 @@ The following instructions are performed using the [BigQuery reverse ETL](https:
 
         Alternatively, you can batch load the data from a Cloud Storage file.
 
-        ```
+        ```bash
         bq load \
         --source_format=CSV \
         --autodetect \
@@ -66,7 +66,7 @@ The following instructions are performed using the [BigQuery reverse ETL](https:
 
 4.  Create a Spanner schema that matches the imported ` BQ_TABLE ` by using the following command:
 
-    ```
+    ```bash
     gcloud spanner databases ddl update SPANNER_DATABASE \
      --instance=SPANNER_INSTANCE \
      --ddl="CREATE TABLE SPANNER_TABLE ..."
@@ -76,7 +76,7 @@ The following instructions are performed using the [BigQuery reverse ETL](https:
 
 5.  Export data from BigQuery to Spanner by using the following command:
 
-    ```
+    ```bash
     bq --use_legacy_sql=false 'EXPORT DATA OPTIONS(
          uri="https://spanner.googleapis.com/projects/PROJECT_ID/instances/SPANNER_INSTANCE/databases/SPANNER_DATABASE"
          format='CLOUD_SPANNER'

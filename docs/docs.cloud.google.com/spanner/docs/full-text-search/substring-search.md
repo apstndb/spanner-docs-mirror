@@ -34,7 +34,7 @@ For a substring search, use the [`TOKENIZE_SUBSTRING`](https://docs.cloud.google
 
 ### GoogleSQL
 
-```
+```sql
 CREATE TABLE Albums (
 AlbumId STRING(MAX) NOT NULL,
 AlbumTitle STRING(MAX),
@@ -48,7 +48,7 @@ CREATE SEARCH INDEX AlbumsTitleIndex ON Albums(AlbumTitle_Tokens);
 
 This example uses [`spanner.tokenize_substring`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/functions#tokenize_substring) .
 
-```
+```sql
 CREATE TABLE albums (
 albumid character varying NOT NULL,
 albumtitle character varying,
@@ -63,7 +63,7 @@ In the SQL query, use the [`SEARCH_SUBSTRING`](https://docs.cloud.google.com/spa
 
 ### GoogleSQL
 
-```
+```sql
 SELECT AlbumId
 FROM Albums
 WHERE SEARCH_SUBSTRING(AlbumTitle_Tokens, 'happ');
@@ -73,7 +73,7 @@ WHERE SEARCH_SUBSTRING(AlbumTitle_Tokens, 'happ');
 
 This example uses [`spanner.search_substring`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/functions-and-operators#search_functions) .
 
-```
+```sql
 SELECT albumid
 FROM albums
 WHERE spanner.search_substring(albumtitle_tokens, 'happ');

@@ -36,7 +36,7 @@ To determine the `tree_depth` , `num_leaves` , and `num_branches` parameters tha
 
 Run this query to display the parameter values:
 
-```
+```googlesql
 SELECT
   opt.option_name,
   opt.option_type,
@@ -69,7 +69,7 @@ To refresh your vector index without downtime, choose one of the following optio
 
   ### GoogleSQL
 
-  ```
+  ```googlesql
   ALTER VECTOR INDEX IncidentVectorIndex REBUILD;
   ```
 
@@ -95,7 +95,7 @@ To refresh your vector index without downtime, choose one of the following optio
 
       b\. Change your schema: You can set the `disable_search` option on one of your vector indexes. When set to `true` , Spanner disables the vector index. You can do this by running the `ALTER VECTOR INDEX` schema change statement:
 
-      ```
+      ```googlesql
          ALTER VECTOR INDEX IncidentVectorIndex SET OPTIONS (disable_search=true);
       ```
 

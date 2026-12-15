@@ -16,7 +16,7 @@ The following example shows how to perform a ranked search using the [`SCORE`](h
 
 ### GoogleSQL
 
-```
+```sql
 SELECT AlbumId
 FROM Albums
 WHERE SEARCH(AlbumTitle_Tokens, "fifth symphony")
@@ -27,7 +27,7 @@ ORDER BY SCORE(AlbumTitle_Tokens, "fifth symphony") DESC
 
 This example uses [`spanner.search`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/functions-and-operators#search_functions) with [`spanner.score`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/functions-and-operators#search_functions) .
 
-```
+```sql
 SELECT albumid
 FROM albums
 WHERE spanner.search(albumtitle_tokens, 'fifth symphony')
@@ -54,7 +54,7 @@ For example, the following query combines the output of two `SCORE` functions:
 
 ### GoogleSQL
 
-```
+```sql
 SELECT AlbumId
 FROM Albums
 WHERE SEARCH(Title_Tokens, @p1) OR SEARCH(Studio_Tokens, @p2)
@@ -66,7 +66,7 @@ LIMIT 25
 
 This example uses query parameters `$1` and `$2` which are bound to 'fifth symphony' and 'blue note', respectively.
 
-```
+```sql
 SELECT albumid
 FROM albums
 WHERE spanner.search(title_tokens, $1) OR spanner.search(studio_tokens, $2)
@@ -84,7 +84,7 @@ For readability, the query uses the `WITH` operator.
 
 ### GoogleSQL
 
-```
+```sql
 SELECT AlbumId
 FROM Albums
 WHERE SEARCH(Title_Tokens, @p1) OR SEARCH(Studio_Tokens, @p2)
@@ -102,7 +102,7 @@ LIMIT 25
 
 This example uses query parameters `$1` , `$2` , `$3` , `$4` , `$5` , and `$6` which are bound to values specified for `titlequery` , `studioquery` , `titleweight` , `studioweight` , `grammyweight` , and `freshnessweight` , respectively.
 
-```
+```sql
 SELECT albumid
 FROM
   (
@@ -124,7 +124,7 @@ LIMIT 25
 
 ### GoogleSQL
 
-```
+```sql
 SELECT AlbumId
 FROM Albums
 WHERE SEARCH(TOKENLIST_CONCAT([Title_Tokens, Studio_Tokens]), @p)
@@ -136,7 +136,7 @@ LIMIT 25
 
 This example uses [`spanner.tokenlist_concat`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/functions-and-operators#search_functions) . The query parameter `$1` is bound to 'blue note'.
 
-```
+```sql
 SELECT albumid
 FROM albums
 WHERE spanner.search(spanner.tokenlist_concat(ARRAY[title_tokens, studio_tokens]), $1)
@@ -192,7 +192,7 @@ You can set the default version of the scorer algorithm for your database. This 
 
 Set the `score_version` database option:
 
-```
+```sql
 ALTER DATABASE database_name SET OPTIONS (score_version = 2)
 ```
 
@@ -200,7 +200,7 @@ ALTER DATABASE database_name SET OPTIONS (score_version = 2)
 
 Set the `spanner.score_version` database option:
 
-```
+```sql
 ALTER DATABASE database_name SET "spanner.score_version" = 2
 ```
 
@@ -214,7 +214,7 @@ The following example overrides the default scorer version by specifying `versio
 
 ### GoogleSQL
 
-```
+```sql
 SELECT AlbumId
 FROM Albums
 WHERE SEARCH(AlbumTitle_Tokens, @query)
@@ -229,7 +229,7 @@ ORDER BY SCORE(
 
 This example uses query parameter `$1` which is bound to the query string.
 
-```
+```sql
 SELECT albumid
 FROM albums
 WHERE spanner.search(albumtitle_tokens, $1)
@@ -251,7 +251,7 @@ Queries can limit retrieval depth with SQL subqueries:
 
 ### GoogleSQL
 
-```
+```sql
 SELECT AlbumId
 FROM
   (
@@ -269,7 +269,7 @@ LIMIT @page_size
 
 This example uses query parameters `$1` , `$2` , and `$3` which are bound to values specified for `title_query` , `retrieval_limit` , and `page_size` , respectively.
 
-```
+```sql
 SELECT albumid
 FROM
   (

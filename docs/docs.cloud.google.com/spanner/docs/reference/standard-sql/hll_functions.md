@@ -25,7 +25,7 @@ GoogleSQL for Spanner supports the following HLL++ functions.
 
 ## `HLL_COUNT.EXTRACT`
 
-```
+```googlesql
 HLL_COUNT.EXTRACT(sketch)
 ```
 
@@ -47,7 +47,7 @@ If `sketch` is `NULL` , this function returns a cardinality estimate of `0` .
 
 The following query returns the number of distinct users for each country who have at least one invoice.
 
-```
+```googlesql
 SELECT
   country,
   HLL_COUNT.EXTRACT(HLL_sketch) AS distinct_customers_with_open_invoice
@@ -79,7 +79,7 @@ FROM
 
 ## `HLL_COUNT.INIT`
 
-```
+```googlesql
 HLL_COUNT.INIT(input [, precision])
 ```
 
@@ -110,7 +110,7 @@ For more information, see [HyperLogLog in Practice: Algorithmic Engineering of a
 
 The following query creates HLL++ sketches that count the number of distinct users with at least one invoice per country.
 
-```
+```googlesql
 SELECT
   country,
   HLL_COUNT.INIT(customer_id, 10)
@@ -136,7 +136,7 @@ GROUP BY country;
 
 ## `HLL_COUNT.MERGE`
 
-```
+```googlesql
 HLL_COUNT.MERGE(sketch)
 ```
 
@@ -162,7 +162,7 @@ This function ignores `NULL` values when merging sketches. If the merge happens 
 
 The following query counts the number of distinct users across all countries who have at least one invoice. The inner query produces one sketch per country by grouping on `country` , and the outer query merges those sketches into a single distinct count.
 
-```
+```googlesql
 SELECT HLL_COUNT.MERGE(hll_sketch) AS distinct_customers_with_open_invoice
 FROM
   (
@@ -190,7 +190,7 @@ FROM
 
 ## `HLL_COUNT.MERGE_PARTIAL`
 
-```
+```googlesql
 HLL_COUNT.MERGE_PARTIAL(sketch)
 ```
 
@@ -216,7 +216,7 @@ This function returns `NULL` if there is no input or all inputs are `NULL` .
 
 The following query returns an HLL++ sketch that counts the number of distinct users who have at least one invoice across all countries. The inner query produces one sketch per country by grouping on `country` , and the outer query merges those sketches into a new sketch.
 
-```
+```googlesql
 SELECT HLL_COUNT.MERGE_PARTIAL(HLL_sketch) AS distinct_customers_with_open_invoice
 FROM
   (

@@ -22,13 +22,13 @@ EXAMPLES
 
 To list existing backups for the instance, run:
 
-```
+```bash
 gcloud spanner backups list --instance=INSTANCE_NAME
 ```
 
 To list existing backups for a database, run:
 
-```
+```bash
 gcloud spanner backups list --instance=INSTANCE_NAME --database=DATABASE
 ```
 
@@ -84,10 +84,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner backups list
 ```
 
-```
+```bash
 gcloud beta spanner backups list
 ```

@@ -22,7 +22,7 @@ EXAMPLES
 
 To delete a Cloud Spanner backup schedule, run:
 
-```
+```bash
 gcloud spanner backup-schedules delete backup-schedule-id --instance=instance-id --database=database-id
 ```
 
@@ -74,10 +74,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner backup-schedules delete
 ```
 
-```
+```bash
 gcloud beta spanner backup-schedules delete
 ```

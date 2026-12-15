@@ -22,7 +22,7 @@ EXAMPLES
 
 To get the location of every replica in a Cloud Spanner instance in this project, run:
 
-```
+```bash
 gcloud spanner instances get-locations my-instance-id
 ```
 
@@ -46,10 +46,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner instances get-locations
 ```
 
-```
+```bash
 gcloud beta spanner instances get-locations
 ```

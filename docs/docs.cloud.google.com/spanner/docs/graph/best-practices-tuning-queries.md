@@ -22,7 +22,7 @@ For example, the following queries have the same semantics:
 
 - Forward edge traversal:
 
-  ```
+  ```sql
   GRAPH FinGraph
   MATCH (p:Person {name:"Alex"})-[:Owns]->(a:Account {is_blocked: true})
   RETURN p.id AS person_id, a.id AS account_id;
@@ -30,7 +30,7 @@ For example, the following queries have the same semantics:
 
 - Reverse edge traversal:
 
-  ```
+  ```sql
   GRAPH FinGraph
   MATCH (a:Account {is_blocked:true})<-[:Owns]-(p:Person {name: "Alex"})
   RETURN p.id AS person_id, a.id AS account_id;
@@ -40,7 +40,7 @@ Assuming that there are fewer people with the name `Alex` than there are blocked
 
 Starting from lower cardinality nodes is especially important for variable-length path traversal. The following example shows the recommended way to find accounts that are within three transfers of a given account.
 
-```
+```sql
 GRAPH FinGraph
 MATCH (:Account {id: 7})-[:Transfers]->{1,3}(a:Account)
 RETURN a.id;
@@ -54,7 +54,7 @@ Spanner Graph infers the qualifying nodes and edge labels if labels are omitted.
 
 The following example finds accounts linked by at most 3 transfers from the given account:
 
-```
+```sql
 GRAPH FinGraph
 MATCH (src:Account {id: 7})-[:Transfers]->{1,3}(dst:Account)
 RETURN dst.id;
@@ -66,7 +66,7 @@ Specify labels on nodes and edges when they refer to the same element but are ac
 
 The following example shows this recommended approach:
 
-```
+```sql
 GRAPH FinGraph
 MATCH (acct:Account {id: 7})-[:Transfers]->{1,3}(other_acct:Account)
 RETURN acct, COUNT(DISTINCT other_acct) AS related_accts
@@ -94,7 +94,7 @@ To optimize a query of a graph with super nodes, use the `IS_FIRST` function wit
 
 The following query finds accounts ( `a2` ) that either directly or indirectly receive transfers from blocked accounts ( `a1` ). The query uses `IS_FIRST` to prevent slow performance when an account has many transfers by limiting the number of `Transfers` edges to consider for each `Account` .
 
-```
+```sql
 GRAPH FinGraph
 MATCH
 (a1:Account {is_blocked: true})
@@ -123,7 +123,7 @@ This example uses the following:
 
 You can also improve query efficiency by using `IS_FIRST` to sample intermediate nodes in multi-hop queries. This technique improves efficiency by limiting the number of paths the query considers for each intermediate node. To do this, break a multi-hop query into multiple `MATCH` statements separated by `NEXT` , and apply `IS_FIRST` at the midpoint where you need to sample:
 
-```
+```sql
 GRAPH FinGraph
 MATCH (a1:Account {is_blocked: true})-[e1:Transfers]->(a2:Account)
 FILTER IS_FIRST(1) OVER (PARTITION BY a2)
@@ -167,7 +167,7 @@ The `@{factorized_mode}` hint addresses this issue by optimizing query execution
 
 ### Factorized query
 
-```
+```sql
 GRAPH FinGraph
 MATCH (a1:Account {is_blocked: true})-[e1:Transfers]->{1,3}@{factorized_mode=factorize_left}(a2:Account)
 LET total_amount = SUM(e1.amount)
@@ -176,7 +176,7 @@ RETURN a2.id, a2.create_time, total_amount;
 
 ### Unoptimized query
 
-```
+```sql
 GRAPH FinGraph
 MATCH (a1:Account {is_blocked: true})-[e1:Transfers]->{1,3}(a2:Account)
 LET total_amount = SUM(e1.amount)
@@ -207,7 +207,7 @@ The `@{factorized_mode=factorize_both}` hint optimizes query execution by avoidi
 
 ### Factorized query
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (a:Account {id: 1})-[e1:Transfers]->(a1:Account),
   @{factorized_mode=factorize_both}(a:Account)-[e2:Transfers]->(a2:Account),
@@ -222,7 +222,7 @@ RETURN a1.id as a1_id, a2.id as a2_id, a3.id as a3_id, total_amount;
 
 ### Unoptimized query
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (a:Account {id: 1})-[e1:Transfers]->(a1:Account),
   (a:Account)-[e2:Transfers]->(a2:Account),

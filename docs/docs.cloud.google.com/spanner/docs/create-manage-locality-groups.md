@@ -34,7 +34,7 @@ If you create a locality group without a tiered storage policy, the locality gro
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
     CREATE LOCALITY GROUP separate_storage;
     ```
 
@@ -48,7 +48,7 @@ If you create a locality group without a tiered storage policy, the locality gro
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
     CREATE LOCALITY GROUP ssd_only OPTIONS (storage='ssd');
     ```
 
@@ -62,7 +62,7 @@ If you create a locality group without a tiered storage policy, the locality gro
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
     CREATE LOCALITY GROUP hdd_only OPTIONS (storage='hdd');
     ```
 
@@ -82,7 +82,7 @@ For example, you can run the following to create a locality group, `separate_sto
 
 ### GoogleSQL
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
   --instance=test-instance \
   --ddl="CREATE LOCALITY GROUP separate_storage"
@@ -90,7 +90,7 @@ gcloud spanner databases ddl update example-db \
 
 ### PostgreSQL
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
   --instance=test-instance \
   --ddl="CREATE LOCALITY GROUP separate_storage"
@@ -100,7 +100,7 @@ For example, you can run the following to create a locality group, `ssd_only` , 
 
 ### GoogleSQL
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
   --instance=test-instance \
   --ddl="CREATE LOCALITY GROUP ssd_only OPTIONS (storage='ssd')"
@@ -108,7 +108,7 @@ gcloud spanner databases ddl update example-db \
 
 ### PostgreSQL
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
   --instance=test-instance \
   --ddl="CREATE LOCALITY GROUP ssd_only STORAGE 'ssd'"
@@ -118,7 +118,7 @@ For example, you can run the following to create a locality group, `hdd_only` , 
 
 ### GoogleSQL
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
   --instance=test-instance \
   --ddl="CREATE LOCALITY GROUP hdd_only OPTIONS (storage='hdd')"
@@ -126,7 +126,7 @@ gcloud spanner databases ddl update example-db \
 
 ### PostgreSQL
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
   --instance=test-instance \
   --ddl="CREATE LOCALITY GROUP hdd_only STORAGE 'hdd'"
@@ -148,7 +148,7 @@ To create an age-based locality group, use the `CREATE LOCALITY GROUP` DDL state
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
     CREATE LOCALITY GROUP spill_to_hdd
     OPTIONS (storage = 'ssd', ssd_to_hdd_spill_timespan = '10d');
     ```
@@ -170,7 +170,7 @@ For example, the following DDL statement creates a locality group `spill_to_hdd`
 
 ### GoogleSQL
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
   --instance=test-instance \
   --ddl="CREATE LOCALITY GROUP spill_to_hdd OPTIONS (storage='ssd', ssd_to_hdd_spill_timespan='10d')"
@@ -178,7 +178,7 @@ gcloud spanner databases ddl update example-db \
 
 ### PostgreSQL
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
   --instance=test-instance \
   --ddl="CREATE LOCALITY GROUP spill_to_hdd STORAGE 'ssd' SSD_TO_HDD_SPILL_TIMESPAN '10d'"
@@ -204,7 +204,7 @@ The default tiered storage policy is that all data is stored on SSD storage. You
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
     ALTER LOCALITY GROUP `default` SET OPTIONS (storage = 'ssd', ssd_to_hdd_spill_timespan = '10d');
     ```
 
@@ -224,7 +224,7 @@ For example, the following DDL statements alter the `default` locality group to 
 
 ### GoogleSQL
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
   --instance=test-instance \
   --ddl="ALTER LOCALITY GROUP \`default\` SET OPTIONS (storage = 'ssd', ssd_to_hdd_spill_timespan = '10d');"
@@ -232,7 +232,7 @@ gcloud spanner databases ddl update example-db \
 
 ### PostgreSQL
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
   --instance=test-instance \
   --ddl="ALTER LOCALITY GROUP \"default\" STORAGE 'ssd' SSD_TO_HDD_SPILL_TIMESPAN '10d';"
@@ -252,7 +252,7 @@ You can set a table-level tiered storage policy for your data that overrides the
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
     CREATE TABLE Singers (
       SingerId   INT64 NOT NULL,
       FirstName  STRING(1024),
@@ -282,7 +282,7 @@ For example, the following DDL statements create a table, `Singers` , that uses 
 
 ### GoogleSQL
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
   --instance=test-instance \
   --ddl="CREATE TABLE Singers ( SingerId   INT64 NOT NULL, \
@@ -294,7 +294,7 @@ gcloud spanner databases ddl update example-db \
 
 ### PostgreSQL
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
   --instance=test-instance \
   --ddl="CREATE TABLE Singers ( \
@@ -319,7 +319,7 @@ You can set a column-level override tiered storage policy for your data. For eac
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
     CREATE TABLE Singers (
       SingerId   INT64 NOT NULL,
       FirstName  STRING(1024),
@@ -349,7 +349,7 @@ For example, the following DDL statements create a `Singers` table that uses the
 
 ### GoogleSQL
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
   --instance=test-instance \
   --ddl="CREATE TABLE Singers ( \
@@ -362,7 +362,7 @@ gcloud spanner databases ddl update example-db \
 
 ### PostgreSQL
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
   --instance=test-instance \
   --ddl="CREATE TABLE Singers ( \
@@ -387,7 +387,7 @@ You can set a secondary index-level override tiered storage policy for your data
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
     CREATE INDEX SingersByFirstLastName ON Singers(FirstName, LastName)
     OPTIONS (locality_group = 'spill_to_hdd');
     ```
@@ -409,7 +409,7 @@ For example, the following DDL statements create a `Singers` table that uses the
 
 ### GoogleSQL
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
   --instance=test-instance \
   --ddl="CREATE INDEX SingersByFirstLastName ON Singers(FirstName, LastName) \
@@ -418,7 +418,7 @@ gcloud spanner databases ddl update example-db \
 
 ### PostgreSQL
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
   --instance=test-instance \
   --ddl="CREATE INDEX SingersByFirstLastName ON Singers(FirstName, LastName) \
@@ -439,7 +439,7 @@ You can set a column-level locality group for your data even if the locality gro
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
     CREATE TABLE Songs (
       SingerId INT64 NOT NULL,
       SongId INT64 NOT NULL,
@@ -474,7 +474,7 @@ For example, the following DDL statements create a `Songs` table with a `LyricsC
 
 ### GoogleSQL
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
   --instance=test-instance \
   --ddl="CREATE TABLE Songs ( \
@@ -490,7 +490,7 @@ gcloud spanner databases ddl update example-db \
 
 ### PostgreSQL
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
   --instance=test-instance \
   --ddl="CREATE TABLE Songs ( \
@@ -561,7 +561,7 @@ You can alter the locality group used by a table by setting a new or different l
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
     ALTER TABLE Singers SET OPTIONS (locality_group = 'spill_to_hdd');
     ```
 
@@ -581,7 +581,7 @@ For example, the following DDL statements alter the locality group used by the t
 
 ### GoogleSQL
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
   --instance=test-instance \
   --ddl="ALTER TABLE Singers SET OPTIONS(locality_group = 'spill_to_hdd');"
@@ -589,7 +589,7 @@ gcloud spanner databases ddl update example-db \
 
 ### PostgreSQL
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
   --instance=test-instance \
   --ddl="ALTER TABLE Singers SET LOCALITY GROUP spill_to_hdd;"
@@ -609,7 +609,7 @@ You can alter the locality group used by a table's column by setting the localit
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
     ALTER TABLE Singers
     ALTER COLUMN LastName SET OPTIONS(locality_group = 'spill_to_hdd');
     ```
@@ -631,7 +631,7 @@ For example, the following DDL statements alter the locality group used by the t
 
 ### GoogleSQL
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
   --instance=test-instance \
   --ddl="ALTER TABLE Singers ALTER COLUMN LastName SET OPTIONS(locality_group = 'spill_to_hdd');"
@@ -639,7 +639,7 @@ gcloud spanner databases ddl update example-db \
 
 ### PostgreSQL
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
   --instance=test-instance \
   --ddl="ALTER TABLE Singers ALTER COLUMN LastName SET LOCALITY GROUP spill_to_hdd;"
@@ -663,7 +663,7 @@ You can change the storage option of a locality group from SSD to HDD or HDD to 
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
     ALTER LOCALITY GROUP separate_storage SET OPTIONS (storage='hdd');
     ```
 
@@ -683,7 +683,7 @@ For example, the following DDL statements change the storage option of the local
 
 ### GoogleSQL
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
   --instance=test-instance \
   --ddl="ALTER LOCALITY GROUP separate_storage SET OPTIONS (storage = 'hdd');"
@@ -691,7 +691,7 @@ gcloud spanner databases ddl update example-db \
 
 ### PostgreSQL
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
   --instance=test-instance \
   --ddl="ALTER LOCALITY GROUP separate_storage STORAGE 'hdd';"
@@ -711,7 +711,7 @@ You can change the age-based policy of a locality group by extending or shorteni
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
     ALTER LOCALITY GROUP spill_to_hdd SET OPTIONS (ssd_to_hdd_spill_timespan = '20d');
     ```
 
@@ -731,7 +731,7 @@ For example, the following DDL statements change the age-based policy of the loc
 
 ### GoogleSQL
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
   --instance=test-instance \
   --ddl="ALTER LOCALITY GROUP spill_to_hdd SET OPTIONS (ssd_to_hdd_spill_timespan = '20d');"
@@ -739,7 +739,7 @@ gcloud spanner databases ddl update example-db \
 
 ### PostgreSQL
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
   --instance=test-instance \
   --ddl="ALTER LOCALITY GROUP spill_to_hdd SSD_TO_HDD_SPILL_TIMESPAN '20d';"
@@ -759,7 +759,7 @@ You can't delete a locality group if it contains data. You must first move all d
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
     DROP LOCALITY GROUP ssd_only;
     ```
 
@@ -779,7 +779,7 @@ For example, to drop the locality group `ssd_only` , run:
 
 ### GoogleSQL
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
   --instance=test-instance \
   --ddl="DROP LOCALITY GROUP ssd_only"
@@ -787,7 +787,7 @@ gcloud spanner databases ddl update example-db \
 
 ### PostgreSQL
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
   --instance=test-instance \
   --ddl="DROP LOCALITY GROUP ssd_only"

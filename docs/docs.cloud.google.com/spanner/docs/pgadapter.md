@@ -6,7 +6,7 @@ description: Use PGAdapter as a sidecar proxy to connect PostgreSQL drivers and 
 data_source: docs.cloud.google.com
 ---
 
-PGAdapter translates the PostgreSQL wire protocol into the Spanner gRPC protocol. It lets you connect PostgreSQL applications and drivers to the Spanner PostgreSQL interface for Spanner databases with minimal latency overhead.
+PGAdapter translates the PostgreSQL wire protocol into the Spanner gRPC protocol. It lets you connect PostgreSQL applications and drivers to the Spanner PostgreSQL interface databases with minimal latency overhead.
 
 To learn how to start PGAdapter, see [Start PGAdapter](https://docs.cloud.google.com/spanner/docs/pgadapter-start) .
 
@@ -16,7 +16,7 @@ PGAdapter adds at most 0.2 ms of latency overhead. The PostgreSQL interface main
 
 The following diagram shows how `psql` connects to Spanner through PGAdapter. ![psql connecting to Spanner through PGAdapter.](https://docs.cloud.google.com/static/spanner/docs/images/pgadapter-diagram.png)
 
-PGAdapter supports basic and extended query modes, and any data type that the PostgreSQL interface for Spanner supports.
+PGAdapter supports basic and extended query modes, and any data type that the PostgreSQL interface supports.
 
 ## Supported drivers and ORMs
 

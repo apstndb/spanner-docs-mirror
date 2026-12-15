@@ -12,7 +12,7 @@ The example SQL statements shown in this page use the following sample schema:
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE Singers (
  SingerId   INT64 NOT NULL,
  FirstName  STRING(1024),
@@ -86,11 +86,11 @@ To get a query execution plan for a specific query using the Google Cloud consol
 
 3.  Click **Spanner Studio** in the left navigation panel.
 
-4.  Type the query in the text field, and then click **Run query** .
+4.  Type the query in the text field, and then click **Run** .
 
 5.  Click **Explanation** . The Google Cloud console displays a visual execution plan for your query.
 
-    ![Screenshot of visual execution plan in Cloud console](https://docs.cloud.google.com/static/spanner/docs/images/console/plan-visual-after-expanded.png)
+    ![Visual query execution plan in Spanner Studio showing color-coded machine groups, Query summary, Prominent operators, and Query execution timeline](https://docs.cloud.google.com/static/spanner/docs/images/query-plan-visualizer-color.png)
 
 For more information on how to understand visual plans and use them to debug your queries, see [Tune a query using the query plan visualizer](https://docs.cloud.google.com/spanner/docs/tune-query-with-visualizer) .
 
@@ -102,7 +102,7 @@ Like other relational databases, Spanner offers secondary indexes, which you can
 
 For example, suppose you wanted to fetch the IDs of all the singers with a specific last name. One way to write such a SQL query is:
 
-```
+```sql
 SELECT s.SingerId
 FROM Singers AS s
 WHERE s.LastName = 'Smith';
@@ -112,7 +112,7 @@ This query would return the results that you expect, but it might take a long ti
 
 You can improve the performance of this query by defining a secondary index on the last name column:
 
-```
+```sql
 CREATE INDEX SingersByLastName ON Singers (LastName);
 ```
 
@@ -124,7 +124,7 @@ For queries that are critical for your workload, you can explicitly tell Spanner
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT s.SingerId
 FROM Singers@{FORCE_INDEX=SingersByLastName} AS s
 WHERE s.LastName = 'Smith';
@@ -142,7 +142,7 @@ If you're using [named schemas](https://docs.cloud.google.com/spanner/docs/schem
 
 ### GoogleSQL
 
-```
+```googlesql
 FROM NAMED_SCHEMA_NAME.TABLE_NAME@{FORCE_INDEX="NAMED_SCHEMA_NAME.TABLE_INDEX_NAME"}
 ```
 
@@ -156,7 +156,7 @@ Now suppose you also wanted to fetch the singer's first name in addition to the 
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT s.SingerId, s.FirstName
 FROM Singers@{FORCE_INDEX=SingersByLastName} AS s
 WHERE s.LastName = 'Smith';
@@ -176,7 +176,7 @@ If you want Spanner to not have to fetch any rows from the base table at all, yo
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE INDEX SingersByLastName ON Singers (LastName) STORING (FirstName);
 ```
 
@@ -195,7 +195,7 @@ The preceding examples illustrate how secondary indexes can speed up queries whe
 
 Another scenario in which secondary indexes can offer performance benefits is for certain queries that return ordered results. For example, suppose you want to fetch all album titles and their release dates in ascending order of release date and descending order of album title. You could write a SQL query as follows:
 
-```
+```sql
 SELECT a.AlbumTitle, a.ReleaseDate
 FROM Albums AS a
 ORDER BY a.ReleaseDate, a.AlbumTitle DESC;
@@ -203,7 +203,7 @@ ORDER BY a.ReleaseDate, a.AlbumTitle DESC;
 
 Without a secondary index, this query requires a potentially expensive sorting step in the execution plan. You could speed up query execution by defining this secondary index:
 
-```
+```sql
 CREATE INDEX AlbumsByReleaseDateTitleDesc on Albums (ReleaseDate, AlbumTitle DESC);
 ```
 
@@ -211,7 +211,7 @@ Then, rewrite the query to use the secondary index:
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT a.AlbumTitle, a.ReleaseDate
 FROM Albums@{FORCE_INDEX=AlbumsByReleaseDateTitleDesc} AS a
 ORDER BY a.ReleaseDate, a.AlbumTitle DESC;
@@ -246,7 +246,7 @@ The following best practices help you write efficient queries when fetching data
 
   ### GoogleSQL
 
-  ```
+  ```googlesql
   SELECT *
   FROM Singers AS s
   WHERE s.SingerId IN UNNEST(@KeyList)
@@ -283,7 +283,7 @@ The following best practices help you write efficient queries when fetching data
 
   ### GoogleSQL
 
-  ```
+  ```googlesql
   SELECT *
   FROM Singers AS s
   WHERE s.SingerId BETWEEN @min AND @max
@@ -309,12 +309,12 @@ Join operations can be expensive because they can significantly increase the num
 
 - If possible, join data in interleaved tables by primary key. For example:
 
-```
+```sql
 SELECT s.FirstName, a.ReleaseDate
 FROM Singers AS s JOIN Albums AS a ON s.SingerId = a.SingerId;
 ```
 
-```
+```sql
 The rows in the interleaved table `Albums` are physically
 stored in the same splits as the parent row in `Singers`, as discussed in
 [Schema and Data Model](/spanner/docs/schema-and-data-model). Therefore, joins can be
@@ -325,7 +325,7 @@ completed locally without sending lots of data across the network.
 
   ### GoogleSQL
 
-  ```
+  ```googlesql
   SELECT *
   FROM Singers AS s JOIN@{FORCE_JOIN_ORDER=TRUE} Albums AS a
   ON s.SingerId = a.Singerid
@@ -347,7 +347,7 @@ completed locally without sending lots of data across the network.
 
   ### GoogleSQL
 
-  ```
+  ```googlesql
   SELECT *
   FROM Singers AS s JOIN@{JOIN_METHOD=HASH_JOIN} Albums AS a
   ON s.SingerId = a.SingerId
@@ -393,7 +393,7 @@ The following example queries read singer information that was updated in the la
 
 ### GoogleSQL
 
-```
+```googlesql
 @{allow_timestamp_predicate_pushdown=TRUE}
 SELECT s.SingerInfo
 FROM Singers AS s
@@ -436,14 +436,14 @@ One way to ensure that you're avoiding large reads in read-write transactions is
 
 If you're expecting a certain ordering for the results of a `SELECT` query, explicitly include the `ORDER BY` clause. For example, if you want to list all singers in primary key order, use this query:
 
-```
+```sql
 SELECT * FROM Singers
 ORDER BY SingerId;
 ```
 
 Spanner guarantees result ordering only if the `ORDER BY` clause is present in the query. In other words, consider this query without the `ORDER BY` :
 
-```
+```sql
 SELECT * FROM Singers;
 ```
 
@@ -457,11 +457,11 @@ When a parameterized `LIKE` pattern has the form `foo%` (that is, it starts with
 
 The `STARTS_WITH` function matches every character in the prefix literally. Unlike the `LIKE` operator, it doesn't treat the percent sign ( `%` ) or the underscore ( `_` ) as a wildcard, or the backslash (\`\`) as an escape character.
 
-Not recommended:
+👎 Not recommended:
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT a.AlbumTitle FROM Albums a
 WHERE a.AlbumTitle LIKE @like_clause;
 ```
@@ -477,11 +477,11 @@ WHERE a.AlbumTitle LIKE $1;
 
 > **Note:** This example assumes `$1` is bound to `'Love%'` .
 
-Recommended:
+👍 Recommended:
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT a.AlbumTitle FROM Albums a
 WHERE STARTS_WITH(a.AlbumTitle, @prefix);
 ```

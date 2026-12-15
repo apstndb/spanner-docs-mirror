@@ -60,7 +60,7 @@ You can use SQL queries to perform *approximate* aggregate calculations by casti
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT SUM(CAST(value AS FLOAT64)) FROM my_table
 ```
 
@@ -74,7 +74,7 @@ Similarly, you can sort by numeric value or limit values by range with casting:
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT value FROM my_table ORDER BY CAST(value AS FLOAT64);
 SELECT value FROM my_table WHERE CAST(value AS FLOAT64) > 100.0;
 ```

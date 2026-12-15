@@ -22,7 +22,7 @@ EXAMPLES
 
 To delete a Cloud Spanner session, run:
 
-```
+```bash
 gcloud spanner databases sessions delete my-session-id --instance=my-instance-id --database=my-database-id
 ```
 
@@ -74,10 +74,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner databases sessions delete
 ```
 
-```
+```bash
 gcloud beta spanner databases sessions delete
 ```

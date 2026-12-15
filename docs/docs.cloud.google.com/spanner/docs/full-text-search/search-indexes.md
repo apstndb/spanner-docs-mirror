@@ -43,7 +43,7 @@ To show the capabilities of search indexes, suppose that there's a table that st
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE Albums (
   AlbumId STRING(MAX) NOT NULL,
   AlbumTitle STRING(MAX)
@@ -63,7 +63,7 @@ Spanner has several tokenize functions that create tokens. To modify the previou
 
 ### GoogleSQL
 
-```
+```googlesql
 ALTER TABLE Albums
   ADD COLUMN AlbumTitle_Tokens TOKENLIST
   AS (TOKENIZE_FULLTEXT(AlbumTitle)) HIDDEN;
@@ -81,7 +81,7 @@ The following example uses the [`CREATE SEARCH INDEX`](https://docs.cloud.google
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE SEARCH INDEX AlbumsIndex
   ON Albums(AlbumTitle_Tokens);
 ```
@@ -98,7 +98,7 @@ After adding the search index, use SQL queries to find albums matching the searc
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT AlbumId
 FROM Albums
 WHERE SEARCH(AlbumTitle_Tokens, "fifth symphony")
@@ -118,7 +118,7 @@ You can create a search index on a [named schema](https://docs.cloud.google.com/
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE SCHEMA AlbumSchema;
 CREATE TABLE AlbumSchema.Albums (
   AlbumId STRING(MAX) NOT NULL,
@@ -148,7 +148,7 @@ The following examples show how to query the search index on the named schema:
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT AlbumId
 FROM AlbumSchema.Albums
 WHERE SEARCH(AlbumTitle_Tokens, "fifth symphony")
@@ -156,7 +156,7 @@ WHERE SEARCH(AlbumTitle_Tokens, "fifth symphony")
 
 The following example uses a query hint to tell the query optimizer to use the index named `AlbumsIndex` when executing the query.
 
-```
+```googlesql
 SELECT AlbumId
 FROM AlbumSchema.Albums@{FORCE_INDEX="AlbumSchema.AlbumsIndex"}
 WHERE SEARCH(AlbumTitle_Tokens, "fifth symphony")
@@ -195,7 +195,7 @@ For example, in the following statement, the base table is Albums. `TOKENLIST` c
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE Albums (
   AlbumId STRING(MAX) NOT NULL,
   SingerId INT64 NOT NULL,
@@ -225,7 +225,7 @@ Use the following [`CREATE SEARCH INDEX`](https://docs.cloud.google.com/spanner/
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE SEARCH INDEX AlbumsIndex
 ON Albums(AlbumTitle_Tokens, Rating_Tokens)
 PARTITION BY SingerId
@@ -314,7 +314,7 @@ These sharding modes come with a tradeoff between hotspot risks and the query co
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE SEARCH INDEX AlbumsIndex
 ON Albums(AlbumTitle_Tokens, Rating_Tokens)
 PARTITION BY SingerId
@@ -355,7 +355,7 @@ The following example demonstrates how to define an interleaved search index:
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE Singers (
   SingerId INT64 NOT NULL
 ) PRIMARY KEY(SingerId);
@@ -409,7 +409,7 @@ For example, consider the following table:
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE Albums (
   AlbumId STRING(MAX) NOT NULL,
   ReleaseTimestamp INT64 NOT NULL,
@@ -432,7 +432,7 @@ PRIMARY KEY(albumid));
 
 The application might define a secondary index to look up information using the `AlbumName` sorted by `ReleaseTimestamp` :
 
-```
+```googlesql
 CREATE INDEX AlbumsSecondaryIndex ON Albums(AlbumName, ReleaseTimestamp DESC);
 ```
 
@@ -467,7 +467,7 @@ Search indexes can use the `WHERE `` column_name `` IS NOT NULL` syntax to exclu
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE SEARCH INDEX AlbumsIndex
 ON Albums(AlbumTitle_Tokens)
 STORING (Genre)

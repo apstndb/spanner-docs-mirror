@@ -56,7 +56,7 @@ The following shows how to execute a SQL query statement against a database.
 
 Use `ExecuteQuery()` to execute a SQL query statement against a database.
 
-```
+```c++
 void QueryData(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
 
@@ -77,7 +77,7 @@ void QueryData(google::cloud::spanner::Client client) {
 
 Use `ExecuteReaderAsync()` to query the database.
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -118,7 +118,7 @@ public class QuerySampleDataAsyncSample
 
 Use `Client.Single().Query` to query the database.
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -161,7 +161,7 @@ func query(w io.Writer, db string) error {
 
 Use `ReadContext.executeQuery` to query the database.
 
-```
+```java
 static void query(DatabaseClient dbClient) {
   try (ResultSet resultSet =
       dbClient
@@ -179,7 +179,7 @@ static void query(DatabaseClient dbClient) {
 
 Use `Database.run` to query the database.
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -225,7 +225,7 @@ try {
 
 Use `Database::execute` to query the database.
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 
 /**
@@ -259,7 +259,7 @@ function query_data(string $instanceId, string $databaseId): void
 
 Use `Database.execute_sql` to query the database.
 
-```
+```python
 def query_data(instance_id, database_id):
     """Queries sample data from the database using SQL."""
     spanner_client = spanner.Client()
@@ -279,7 +279,7 @@ def query_data(instance_id, database_id):
 
 Use `Client#execute` to query the database.
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"
@@ -306,7 +306,7 @@ The following shows how to perform a strong read of zero or more rows from a dat
 
 The code to read data is the same as the previous sample for querying Spanner by [executing a SQL query](https://docs.cloud.google.com/spanner/docs/reads#execute_a_query) .
 
-```
+```c++
 void QueryData(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
 
@@ -327,7 +327,7 @@ void QueryData(google::cloud::spanner::Client client) {
 
 The code to read data is the same as the previous sample for querying Spanner by [executing a SQL query](https://docs.cloud.google.com/spanner/docs/reads#execute_a_query) .
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -368,7 +368,7 @@ public class QuerySampleDataAsyncSample
 
 Use `Client.Single().Read` to read rows from the database.
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -413,7 +413,7 @@ The example uses `AllKeys` to define a collection of keys or key ranges to read.
 
 Use `ReadContext.read` to read rows from the database.
 
-```
+```java
 static void read(DatabaseClient dbClient) {
   try (ResultSet resultSet =
       dbClient
@@ -436,7 +436,7 @@ The example uses `KeySet` to define a collection of keys or key ranges to read.
 
 Use `Table.read` to read rows from the database.
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -489,7 +489,7 @@ The example uses `keySet` to define a collection of keys or key ranges to read.
 
 Use `Database::read` to read rows from the database.
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 
 /**
@@ -528,7 +528,7 @@ The example uses `keySet` to define a collection of keys or key ranges to read.
 
 Use `Database.read` to read rows from the database.
 
-```
+```python
 def read_data(instance_id, database_id):
     """Reads sample data from the database."""
     spanner_client = spanner.Client()
@@ -551,7 +551,7 @@ The example uses `KeySet` to define a collection of keys or key ranges to read.
 
 Use `Client#read` to read rows from the database.
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"
@@ -576,7 +576,7 @@ The following sample code shows how to perform a stale read of zero or more rows
 
 Use `ExecuteQuery()` with `MakeReadOnlyTransaction()` and `Transaction::ReadOnlyOptions()` to perform a stale read.
 
-```
+```c++
 void ReadStaleData(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
   // The timestamp chosen using the `exact_staleness` parameter is bounded
@@ -604,7 +604,7 @@ void ReadStaleData(google::cloud::spanner::Client client) {
 
 Use the `BeginReadOnlyTransactionAsync` method on a `connection` with a specified `TimestampBound.OfExactStaleness()` value to query the database.
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Collections.Generic;
@@ -656,7 +656,7 @@ public class ReadStaleDataAsyncSample
 
 Use `Client.ReadOnlyTransaction().WithTimestampBound()` and specify an `ExactStaleness` value to perform a read of rows from the database using an exact-staleness timestamp bound.
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -707,7 +707,7 @@ The example uses `AllKeys` to define a collection of keys or key ranges to read.
 
 Use the `read` method of a `ReadContext` that has a specified `TimestampBound.ofExactStaleness()` to perform a read of rows from the database using an exact-staleness timestamp bound.
 
-```
+```java
 static void readStaleData(DatabaseClient dbClient) {
   try (ResultSet resultSet =
       dbClient
@@ -733,7 +733,7 @@ The example uses `KeySet` to define a collection of keys or key ranges to read.
 
 Use `Table.read` with the `exactStaleness` option to perform a read of rows from the database using an exact-staleness timestamp bound.
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -797,7 +797,7 @@ The example uses `keySet` to define a collection of keys or key ranges to read.
 
 Use `Database::read` with a `exactStaleness` value specified to perform a read of rows from the database using an exact-staleness timestamp bound.
 
-```
+```php
 use Google\Protobuf\Duration;
 use Google\Cloud\Spanner\SpannerClient;
 
@@ -841,7 +841,7 @@ The example uses `keySet` to define a collection of keys or key ranges to read.
 
 Use the `read` method of a `Database` `snapshot` that has a specified `exact_staleness` value to perform a read of rows from the database using an exact-staleness timestamp bound.
 
-```
+```python
 def read_stale_data(instance_id, database_id):
     """Reads sample data from the database. The data is exactly 15 seconds
     stale."""
@@ -872,7 +872,7 @@ The example uses `KeySet` to define a collection of keys or key ranges to read.
 
 Use the `read` method of a snapshot `Client` that has a specified `staleness` value (in seconds) to perform a read of rows from the database using an exact-staleness timestamp bound.
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"
@@ -901,7 +901,7 @@ The following shows how to read zero or more rows from a database using an [inde
 
 Use the `Read()` function to perform a read using an index.
 
-```
+```c++
 void ReadDataWithIndex(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
 
@@ -924,7 +924,7 @@ void ReadDataWithIndex(google::cloud::spanner::Client client) {
 
 Read data using the index by executing a query that explicitly specifies the index:
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -974,7 +974,7 @@ public class QueryDataWithIndexAsyncSample
 
 Use `Client.Single().ReadUsingIndex` to read rows from the database using an index.
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -1017,7 +1017,7 @@ func readUsingIndex(w io.Writer, db string) error {
 
 Use `ReadContext.readUsingIndex` to read rows from the database using an index.
 
-```
+```java
 static void readUsingIndex(DatabaseClient dbClient) {
   try (ResultSet resultSet =
       dbClient
@@ -1038,7 +1038,7 @@ static void readUsingIndex(DatabaseClient dbClient) {
 
 Use `Table.read` and specify the index in the query to read rows from the database using an index.
 
-```
+```javascript
 /**
  * TODO(developer): Uncomment these variables before running the sample.
  */
@@ -1091,7 +1091,7 @@ readDataWithIndex();
 
 Use `Database::read` and specify the index to read rows from the database using an index.
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 
 /**
@@ -1136,7 +1136,7 @@ function read_data_with_index(string $instanceId, string $databaseId): void
 
 Use `Database.read` and specify the index to read rows from the database using an index.
 
-```
+```python
 def read_data_with_index(instance_id, database_id):
     """Reads sample data from the database using an index.
 
@@ -1168,7 +1168,7 @@ def read_data_with_index(instance_id, database_id):
 
 Use `Client#read` and specify the index to read rows from the database using an index.
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"
@@ -1216,7 +1216,7 @@ This example fetches partitions of a SQL query of the `Singers` table and execut
 
 > **Note:** For the sake of simplicity, the example fetches all of the partitions from multiple parallel tasks within a single process. For real-world use cases, you should distribute partitions to workers on different machines to improve efficiency.
 
-```
+```c++
 void UsePartitionQuery(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
   auto txn = spanner::MakeReadOnlyTransaction();
@@ -1256,7 +1256,7 @@ This example fetches partitions of a SQL query of the `Singers` table and execut
 
 > **Note:** For the sake of simplicity, the example fetches all of the partitions from multiple parallel tasks within a single process. For real-world use cases, you should distribute partitions to workers on different machines to improve efficiency.
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Linq;
@@ -1324,7 +1324,7 @@ This example fetches partitions of a SQL query of the `Singers` table and execut
 
 > **Note:** For the sake of simplicity, the example fetches all of the partitions from a single machine and executes the partitions to fetch the results. If you have more than one processor available, the executions can also be run in parallel. For real-world use cases, you should distribute partitions to workers on different machines to improve efficiency.
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -1398,7 +1398,7 @@ This example fetches partitions of a SQL query of the `Singers` table and execut
 
 > **Note:** For the sake of simplicity, the example fetches all of the partitions from a single machine, running multiple jobs in parallel if you have more than one processor available. For real-world use cases, you should distribute partitions to workers on different machines to improve efficiency.
 
-```
+```java
 int numThreads = Runtime.getRuntime().availableProcessors();
 ExecutorService executor = Executors.newFixedThreadPool(numThreads);
 
@@ -1465,7 +1465,7 @@ This example fetches partitions of a SQL query of the `Singers` table and execut
 
 > **Note:** For the sake of simplicity, the example fetches all of the partitions from a single machine, running multiple jobs in parallel if you have more than one processor available. For real-world use cases, you should distribute partitions to workers on different machines to improve efficiency.
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -1529,7 +1529,7 @@ This example fetches partitions of a SQL query of the `Singers` table and execut
 
 > **Note:** For the sake of simplicity, the example fetches all of the partitions from a single machine and executes the partitions to fetch the results. If you have more than one processor available, the executions can also be run in parallel. For real-world use cases, you should distribute partitions to workers on different machines to improve efficiency.
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 
 /**
@@ -1584,7 +1584,7 @@ This example fetches partitions of a SQL query of the `Singers` table and execut
 
 > **Note:** For the sake of simplicity, the example fetches all of the partitions from a single machine, running multiple jobs in parallel if you have more than one processor available. For real-world use cases, you should distribute partitions to workers on different machines to improve efficiency.
 
-```
+```python
 def run_batch_query(instance_id, database_id):
     """Runs an example batch query."""
 
@@ -1646,7 +1646,7 @@ This example fetches partitions of a SQL query of the `Singers` table and execut
 
 > **Note:** For the sake of simplicity, the example fetches all of the partitions from a single machine, running multiple jobs in parallel if you have more than one processor available. For real-world use cases, you should distribute partitions to workers on different machines to improve efficiency.
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"

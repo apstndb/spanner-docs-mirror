@@ -100,7 +100,7 @@ This section shows you how to create a Spanner Graph database using a Spanner Gr
 
 6.  Enter the following schema into the **DDL Templates** editor tab. The schema contains two node table definitions, `Person` and `Account` , and two edge table definitions, `PersonOwnAccount` and `AccountTransferAccount` . Spanner Graph uses relational tables to define graphs, so you see both relational tables and graph statements in the schema. To learn more about the Spanner Graph schema, see the [Spanner Graph schema overview](https://docs.cloud.google.com/spanner/docs/graph/schema-overview) :
 
-    ```
+    ```sql
     CREATE TABLE Person (
       id               INT64 NOT NULL,
       name             STRING(MAX),
@@ -470,7 +470,7 @@ After you create your database, you can add data to it. This section shows you h
 
 2.  Copy and paste the following graph data insert statements into the nodes and edges.
 
-    ```
+    ```sql
     INSERT INTO Account
       (id, create_time, is_blocked, nick_name)
     VALUES
@@ -891,7 +891,7 @@ After inserting data into your graph, you can query it to find patterns and rela
 
 3.  Enter the following query in the query editor. The query finds everyone that Dana transferred money to, and the amount of those transfers.
 
-    ```
+    ```sql
     GRAPH FinGraph
     MATCH
       (from_person:Person {name: "Dana"})-[:Owns]->

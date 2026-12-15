@@ -270,7 +270,7 @@ This section includes several example SQL statements that retrieve transaction s
 
 The following query returns the raw data for the top transactions in the previous minute.
 
-```
+```sql
 SELECT fprint,
        read_columns,
        write_constructive_columns,
@@ -297,7 +297,7 @@ WHERE interval_end =
 
 The following query returns the transactions with high average commit latency in the previous hour, ordered from highest to lowest average commit latency.
 
-```
+```sql
 SELECT fprint,
        read_columns,
        write_constructive_columns,
@@ -324,7 +324,7 @@ ORDER BY avg_commit_latency_seconds DESC;
 
 The following query returns the average latency information for transactions that read the column **ADDRESS** from 1 hour stats:
 
-```
+```sql
 SELECT fprint,
        read_columns,
        write_constructive_columns,
@@ -346,7 +346,7 @@ ORDER BY avg_total_latency_seconds DESC;
 
 The following query returns the transactions sampled in the last hour, ordered by the average number of bytes modified by the transaction.
 
-```
+```sql
 SELECT fprint,
        read_columns,
        write_constructive_columns,
@@ -573,7 +573,7 @@ This section includes several example SQL statements that retrieve transaction s
 
 The following query returns the total number of commit attempts for all transactions in the most recent complete 1-minute interval:
 
-```
+```sql
 SELECT interval_end,
        commit_attempt_count
 FROM spanner_sys.txn_stats_total_minute
@@ -595,7 +595,7 @@ Note that there is only one row in the result because aggregated stats have only
 
 The following query returns the total commit latency across all transactions in the previous 10 minutes:
 
-```
+```sql
 SELECT (avg_commit_latency_seconds * commit_attempt_count / 60 / 60)
   AS total_commit_latency_hours
 FROM spanner_sys.txn_stats_total_10minute
@@ -618,7 +618,7 @@ The following queries return the 99th percentile of execution time across querie
 
 For GoogleSQL-dialect databases, you can use the `TOTAL_LATENCY_DISTRIBUTION` column:
 
-```
+```sql
 SELECT interval_end, avg_total_latency_seconds,
        SPANNER_SYS.DISTRIBUTION_PERCENTILE(total_latency_distribution[OFFSET(0)], 99.0)
   AS percentile_latency
@@ -631,7 +631,7 @@ ORDER BY interval_end;
 
 For PostgreSQL-dialect databases, use the `TOTAL_LATENCY_DISTRIBUTION_JSON_STRING` column instead:
 
-```
+```sql
 SELECT interval_end, avg_total_latency_seconds,
        SPANNER_SYS.DISTRIBUTION_PERCENTILE(total_latency_distribution_json_string, 99.0)
   AS percentile_latency
@@ -658,7 +658,7 @@ There's only one row in the result because aggregated stats have only one entry 
 
 ### GoogleSQL
 
-```
+```googlesql
 WITH aggregated_stats AS (
   SELECT
     T.FPRINT,
@@ -788,7 +788,7 @@ To start the investigation, query the `TXN_STATS_TOTAL_10MINUTE` table around th
 
 For example, the following query returns the aggregated transaction statistics from `4:30 pm` to `7:40 pm` (inclusive).
 
-```
+```sql
 SELECT
   interval_end,
   ROUND(avg_total_latency_seconds,4) as avg_total_latency_seconds,
@@ -833,7 +833,7 @@ Query the `TXN_STATS_TOP_10MINUTE` table for the interval which was picked in th
 
 Execute the following query to get top performance-impacting transactions in descending order of total latency for the example interval ending at `2020-05-17T18:40:00` .
 
-```
+```sql
 SELECT
   interval_end,
   fprint,
@@ -870,7 +870,7 @@ The first row ( **highlighted** ) in the preceding table shows a transaction exp
 
 In this step, check whether high latency transactions are operating on the same set of columns by fetching `read_columns` , `write_constructive_columns` and `write_delete_tables` data for transactions with high abort count. The `FPRINT` value will also be useful in the next step.
 
-```
+```sql
 SELECT
   fprint,
   read_columns,
@@ -894,7 +894,7 @@ As the output shows in the preceding table, the transactions with the highest av
 
 You can see how the statistics associated with this transaction shape have changed over a period of time. Use the following query, where \$FPRINT is the fingerprint of the high latency transaction from the previous step.
 
-```
+```sql
 SELECT
   interval_end,
   ROUND(avg_total_latency_seconds, 3) AS latency,
@@ -944,7 +944,7 @@ In this example, the high commit abort count was the cause of high latency. The 
 
 The following query returns the transactions sampled in the last ten minutes that have a high commit abort count, but no retries.
 
-```
+```sql
 SELECT
   *
 FROM (
@@ -973,7 +973,7 @@ The transaction with fprint **1557557373282541312** was aborted 44232 times, but
 
 The following query returns more details about the transaction with fprint **1557557373282541312** including the `read_columns` , `write_constructive_columns` , and `write_delete_tables` . This information helps to identify the transaction in client code, where the retry logic can be reviewed for this scenario.
 
-```
+```sql
 SELECT
   interval_end,
   fprint,

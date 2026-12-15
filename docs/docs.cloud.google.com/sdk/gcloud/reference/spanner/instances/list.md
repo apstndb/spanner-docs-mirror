@@ -22,7 +22,7 @@ EXAMPLES
 
 To list all Cloud Spanner instances in this project, run:
 
-```
+```bash
 gcloud spanner instances list
 ```
 
@@ -53,10 +53,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner instances list
 ```
 
-```
+```bash
 gcloud beta spanner instances list
 ```

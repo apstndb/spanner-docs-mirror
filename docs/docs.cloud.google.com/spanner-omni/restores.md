@@ -82,7 +82,7 @@ The following roles provide the permissions required for Spanner Omni restore op
 
 To restore a database, use the `spanner databases restore` command:
 
-```
+```bash
 spanner databases restore \
   --destination-database=RESTORE_DATABASE_NAME \
   --source-backup=BACKUP_NAME \

@@ -20,7 +20,7 @@ You write data using the `InsertMutationBuilder()` function. `Client::Commit()` 
 
 This code shows how to write the data:
 
-```
+```c++
 void InsertData(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
   auto insert_singers = spanner::InsertMutationBuilder(
@@ -56,7 +56,7 @@ You can insert data using the [`connection.CreateInsertCommand()`](https://docs.
 
 This code shows how to insert data:
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Collections.Generic;
@@ -146,7 +146,7 @@ Use [`Mutation.InsertOrUpdate()`](https://pkg.go.dev/cloud.google.com/go/spanner
 
 This code shows how to write the data:
 
-```
+```go
 import (
     "context"
     "io"
@@ -191,7 +191,7 @@ The [`write()`](https://docs.cloud.google.com/java/docs/reference/google-cloud-s
 
 This code shows how to write the data:
 
-```
+```java
 static final List<Singer> SINGERS =
     Arrays.asList(
         new Singer(1, "Marc", "Richards"),
@@ -241,7 +241,7 @@ You write data using a [`Table`](https://googleapis.dev/nodejs/spanner/latest/Ta
 
 This code shows how to write the data:
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -299,7 +299,7 @@ You write data using the [`Database::insertBatch`](https://docs.cloud.google.com
 
 This code shows how to write the data:
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 
 /**
@@ -350,7 +350,7 @@ The [`insert()`](https://docs.cloud.google.com/python/docs/reference/spanner/lat
 
 This code shows how to write the data:
 
-```
+```python
 def insert_data(instance_id, database_id):
     """Inserts sample data into the given database.
 
@@ -395,7 +395,7 @@ You write data using a [`Client`](https://docs.cloud.google.com/ruby/docs/refere
 
 This code shows how to write the data:
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"
@@ -437,7 +437,7 @@ Use the `Transaction()` function to run a transaction for a client.
 
 Here's the code to run the transaction:
 
-```
+```c++
 void ReadWriteTransaction(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
   using ::google::cloud::Status;
@@ -494,7 +494,7 @@ Here are the two ways to run the transaction:
 
 ### .NET Standard 2.0
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Threading.Tasks;
@@ -575,7 +575,7 @@ public class ReadWriteWithTransactionAsyncSample
 
 ### .NET Standard 1.5
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Threading.Tasks;
@@ -668,7 +668,7 @@ The sample also uses [`ReadWriteTransaction.BufferWrite()`](https://pkg.go.dev/c
 
 The sample also uses the [`Key`](https://pkg.go.dev/cloud.google.com/go/spanner/#Key) type, which represents a row key in a Spanner table or index.
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -732,7 +732,7 @@ The sample uses the [`Struct`](https://docs.cloud.google.com/java/docs/reference
 
 Here's the code to run the transaction:
 
-```
+```java
 static void writeWithTransaction(DatabaseClient dbClient) {
   dbClient
       .readWriteTransaction()
@@ -783,7 +783,7 @@ Use [`Database.runTransaction()`](https://googleapis.dev/nodejs/spanner/latest/D
 
 Here's the code to run the transaction:
 
-```
+```javascript
 // This sample transfers 200,000 from the MarketingBudget field
 // of the second Album to the first Album, as long as the second
 // Album has enough money in its budget. Make sure to run the
@@ -903,7 +903,7 @@ Use [`Database::runTransaction`](https://docs.cloud.google.com/php/docs/referenc
 
 Here's the code to run the transaction:
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 use Google\Cloud\Spanner\Transaction;
 use UnexpectedValueException;
@@ -993,7 +993,7 @@ Use the [`run_in_transaction()`](https://docs.cloud.google.com/python/docs/refer
 
 Here's the code to run the transaction:
 
-```
+```python
 def read_write_transaction(instance_id, database_id):
     """Performs a read-write transaction to update two sample records in the
     database.
@@ -1065,7 +1065,7 @@ Use the [`transaction`](https://docs.cloud.google.com/ruby/docs/reference/google
 
 Here's the code to run the transaction:
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"
@@ -1111,7 +1111,7 @@ Delete rows using the `DeleteMutationBuilder()` function for a client.
 
 This code shows how to delete the data:
 
-```
+```c++
 void DeleteData(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
 
@@ -1147,7 +1147,7 @@ Delete rows using the [`connection.CreateDeleteCommand()`](https://docs.cloud.go
 
 This example deletes the rows in the `Singers` table individually. The rows in the `Albums` table are deleted because the `Albums` table is interleaved in the `Singers` table and is defined with `ON DELETE CASCADE` .
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Collections.Generic;
@@ -1212,7 +1212,7 @@ Delete rows using a [`Mutation`](https://pkg.go.dev/cloud.google.com/go/spanner/
 
 This example deletes the rows in the `Albums` table individually, and then deletes all the rows in the `Singers` table using a [KeyRange](https://pkg.go.dev/cloud.google.com/go/spanner/#KeyRange) .
 
-```
+```go
 import (
     "context"
     "io"
@@ -1252,7 +1252,7 @@ Delete rows using the [`Mutation.delete()`](https://docs.cloud.google.com/java/d
 
 This examples uses the [`KeySet.all()`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.KeySet#com_google_cloud_spanner_KeySet_all__) method to delete all the rows in the `Albums` table. After deleting the rows in the `Albums` table, the example deletes the rows in the `Singers` table individually using keys created with the [`KeySet.singleKey()`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.KeySet#com_google_cloud_spanner_KeySet_singleKey_com_google_cloud_spanner_Key_) method.
 
-```
+```java
 static void deleteExampleData(DatabaseClient dbClient) {
   List<Mutation> mutations = new ArrayList<>();
 
@@ -1283,7 +1283,7 @@ Delete rows using the [`table.deleteRows()`](https://googleapis.dev/nodejs/spann
 
 This example uses the `table.deleteRows()` method to delete all the rows from the `Singers` table. The rows in the `Albums` table are deleted because the `Albums` table is interleaved in `Singers` table and is defined with `ON DELETE CASCADE` .
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -1363,7 +1363,7 @@ Delete rows using the [`Batch.delete()`](https://docs.cloud.google.com/python/do
 
 This example deletes all the rows in the `Albums` and `Singers` tables individually using a [`KeySet`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/keyset-api) object.
 
-```
+```python
 def delete_data(instance_id, database_id):
     """Deletes sample data from the given database.
 
@@ -1397,7 +1397,7 @@ def delete_data(instance_id, database_id):
 
 Delete rows using the [`Client#delete`](https://docs.cloud.google.com/ruby/docs/reference/google-cloud-spanner/latestGoogle/Cloud/Spanner/Client#delete-instance_method) method. The [`Client#delete`](https://docs.cloud.google.com/ruby/docs/reference/google-cloud-spanner/latestGoogle/Cloud/Spanner/Client#delete-instance_method) page includes an example.
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"

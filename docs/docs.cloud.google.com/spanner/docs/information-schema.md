@@ -10,7 +10,7 @@ The information schema is a built-in schema that's common to every Spanner datab
 
 For example, the following query fetches the names of all user-defined tables in a database:
 
-```
+```googlesql
   SELECT
     table_schema,
     table_name
@@ -1242,7 +1242,7 @@ The `PROPERTY_GRAPH_METADATA_JSON` column contains a `PropertyGraph` JSON object
 
 Return information about each table in the user's schema:
 
-```
+```googlesql
 SELECT
   t.table_schema,
   t.table_name,
@@ -1262,7 +1262,7 @@ ORDER BY
 
 Return the name of all tables in the INFORMATION_SCHEMA:
 
-```
+```googlesql
 SELECT
   t.table_name
 FROM
@@ -1273,7 +1273,7 @@ WHERE
 
 Return information about the columns in the user table `MyTable` in default schema:
 
-```
+```googlesql
 SELECT
   t.column_name,
   t.spanner_type,
@@ -1295,7 +1295,7 @@ ORDER BY
 
 Return information on what the default leader region for the database is. Returns empty if the default leader is not set:
 
-```
+```googlesql
 SELECT
   s.option_name,
   s.option_value
@@ -1307,7 +1307,7 @@ WHERE
 
 Return information about each index in the user's schema:
 
-```
+```googlesql
 SELECT
   t.table_schema,
   t.table_name,
@@ -1330,7 +1330,7 @@ ORDER BY
 
 Return all explicitly set table options in the database:
 
-```
+```googlesql
 SELECT
   t.table_schema,
   t.table_name,
@@ -1347,7 +1347,7 @@ ORDER BY
 
 Returns all the columns that use options other than the default:
 
-```
+```googlesql
 SELECT
   t.table_schema,
   t.table_name,
@@ -1365,7 +1365,7 @@ AND
 
 Returns the current optimizer related database options:
 
-```
+```googlesql
 SELECT
   s.option_name,
   s.option_value
@@ -1379,7 +1379,7 @@ WHERE
 
 Returns the default transaction isolation level and read lock mode for the database:
 
-```
+```googlesql
 SELECT
   s.option_name,
   s.option_value
@@ -1393,7 +1393,7 @@ WHERE
 
 Returns all available statistics packages:
 
-```
+```googlesql
 SELECT
   *
 FROM
@@ -1402,7 +1402,7 @@ FROM
 
 Return all sequences:
 
-```
+```googlesql
 SELECT
   *
 FROM
@@ -1411,7 +1411,7 @@ FROM
 
 Return all sequence options for the sequence named "MySequence"
 
-```
+```googlesql
 SELECT
   *
 FROM
@@ -1420,7 +1420,7 @@ FROM
 
 Return the names of all property graphs and their definitions:
 
-```
+```googlesql
 SELECT
   property_graph_name,
   property_graph_metadata_json
@@ -1430,7 +1430,7 @@ FROM
 
 Return the names of all property graphs together with their labels and properties:
 
-```
+```googlesql
 SELECT
   property_graph_name,
   property_graph_metadata_json.labels,

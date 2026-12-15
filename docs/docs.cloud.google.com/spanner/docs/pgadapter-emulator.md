@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/spanner/docs/pgadapter-emulator
 uri: https://docs.cloud.google.com/spanner/docs/pgadapter-emulator
 title: Connect PGAdapter to the emulator
-description: Use PGAdapter with the Spanner emulator for local development and testing of applications using the PostgreSQL interface for Spanner.
+description: Use PGAdapter with the Spanner emulator for local development and testing of applications using the PostgreSQL interface.
 data_source: docs.cloud.google.com
 ---
 
@@ -20,7 +20,7 @@ Run the prebuilt Docker image that contains both PGAdapter and the emulator. The
 
 Start the Docker container with the following command.
 
-```
+```bash
 docker pull gcr.io/cloud-spanner-pg-adapter/pgadapter-emulator
 docker run -d \
   -p 5432:5432 \
@@ -33,13 +33,13 @@ You don't need to specify a project, instance, or database name when starting th
 
 You can connect to PGAdapter and execute statements with `psql` with the following command.
 
-```
+```bash
 psql -h localhost -p 5432 -d test-database
 ```
 
 The database `test-database` is automatically created. Execute these statements to verify that you are connected to a PostgreSQL-dialect database database:
 
-```
+```sql
 create table my_table (
   id bigint not null primary key,
   value varchar
@@ -48,9 +48,9 @@ insert into my_table (id, value) values (1, 'One');
 select * from my_table;
 ```
 
-You can also connect directly to the emulator inside the Docker container, for example with the gcloud CLI.
+You can also connect directly to the emulator inside the Docker container, for example with the Google Cloud CLI.
 
-```
+```bash
 gcloud config configurations create emulator
 gcloud config set auth/disable_credentials true
 gcloud config set project emulator-project
@@ -67,13 +67,13 @@ You can run both the emulator and PGAdapter on your local machine, and connect P
 
 First start the emulator.
 
-```
+```bash
 gcloud emulators spanner start
 ```
 
 Then start PGAdapter and connect it to the emulator. Note that you must start PGAdapter as a Java application on your local machine for it to be able to access the emulator. If you start PGAdapter in a Docker container, it isn't able to access the emulator that is running on your local host.
 
-```
+```bash
 wget https://storage.googleapis.com/pgadapter-jar-releases/pgadapter.tar.gz \
   && tar -xzvf pgadapter.tar.gz
 java -jar pgadapter.jar -p emulator-project -i test-instance \
@@ -88,13 +88,13 @@ The additional command-line arguments for PGAdapter that are used to connect to 
 
 You can connect to PGAdapter and execute statements with `psql` with the following command.
 
-```
+```bash
 psql -h localhost -p 5432 -d test-database
 ```
 
 The database `test-database` is automatically created. Execute these statements to verify that you are connected to a PostgreSQL-dialect database database:
 
-```
+```sql
 create table my_table (
   id bigint not null primary key,
   value varchar
@@ -107,7 +107,7 @@ select * from my_table;
 
 You can run both the emulator and PGAdapter in a Docker network and connect PGAdapter to the emulator with the following commands.
 
-```
+```bash
 cat <<EOT > docker-compose.yml
 version: "3.9"
 services:
@@ -147,13 +147,13 @@ Both PGAdapter and the emulator are started in the same Docker network, and PGAd
 
 You can connect to PGAdapter and execute statements with `psql` with the following command.
 
-```
+```bash
 psql -h localhost -p 5432 -d test-database
 ```
 
 The database `test-database` is automatically created. Execute these statements to verify that you are connected to a PostgreSQL-dialect database database:
 
-```
+```sql
 create table my_table (
   id bigint not null primary key,
   value varchar
@@ -164,7 +164,7 @@ select * from my_table;
 
 You can also connect directly to the emulator in the Docker network, for example with the gcloud CLI.
 
-```
+```bash
 gcloud config configurations create emulator
 gcloud config set auth/disable_credentials true
 gcloud config set project emulator-project

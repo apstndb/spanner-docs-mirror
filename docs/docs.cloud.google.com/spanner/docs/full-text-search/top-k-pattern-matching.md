@@ -22,7 +22,7 @@ For example, consider a table that uses the following schema:
 
 ### GoogleSQL
 
-```
+```sql
 CREATE TABLE Albums (
   AlbumId STRING(MAX) NOT NULL,
   RecordTimestamp INT64 NOT NULL,
@@ -45,7 +45,7 @@ ORDER BY ReleaseTimestamp DESC
 
 ### PostgreSQL
 
-```
+```sql
 CREATE TABLE albums (
   albumid character varying NOT NULL,
   recordtimestamp bigint NOT NULL,
@@ -77,7 +77,7 @@ The following list analyzes the efficiency of some common queries.
 
   ### GoogleSQL
 
-  ```
+  ```sql
   SELECT AlbumId
   FROM Albums
   WHERE SEARCH(AlbumTitle_Tokens, 'happy')
@@ -87,7 +87,7 @@ The following list analyzes the efficiency of some common queries.
 
   ### PostgreSQL
 
-  ```
+  ```sql
   SELECT albumid
   FROM albums
   WHERE spanner.search(albumtitle_tokens, 'happy')
@@ -99,7 +99,7 @@ The following list analyzes the efficiency of some common queries.
 
   ### GoogleSQL
 
-  ```
+  ```sql
   SELECT AlbumId
   FROM Albums
   WHERE SEARCH(AlbumTitle_Tokens, 'happy')
@@ -109,7 +109,7 @@ The following list analyzes the efficiency of some common queries.
 
   ### PostgreSQL
 
-  ```
+  ```sql
   SELECT albumid
   FROM albums
   WHERE spanner.search(albumtitle_tokens, 'happy')
@@ -121,7 +121,7 @@ The following list analyzes the efficiency of some common queries.
 
   ### GoogleSQL
 
-  ```
+  ```sql
   SELECT AlbumId
   FROM Albums
   WHERE SEARCH(AlbumTitle_Tokens, 'happy')
@@ -131,7 +131,7 @@ The following list analyzes the efficiency of some common queries.
 
   ### PostgreSQL
 
-  ```
+  ```sql
   SELECT albumid
   FROM albums
   WHERE spanner.search(albumtitle_tokens, 'happy')
@@ -143,7 +143,7 @@ The following list analyzes the efficiency of some common queries.
 
   ### GoogleSQL
 
-  ```
+  ```sql
   SELECT AlbumId
   FROM Albums
   WHERE SEARCH(AlbumTitle_Tokens, 'happy')
@@ -153,7 +153,7 @@ The following list analyzes the efficiency of some common queries.
 
   ### PostgreSQL
 
-  ```
+  ```sql
   SELECT albumid
   FROM albums
   WHERE spanner.search(albumtitle_tokens, 'happy')

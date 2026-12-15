@@ -14,7 +14,7 @@ The SpannerADO.NET driver supports both GoogleSQL-dialect databases and PostgreS
 
 To use the Spanner ADO.NET driver in your application, add the following package to your .NET project:
 
-```
+```c#
   Google.Cloud.Spanner.DataProvider
 ```
 

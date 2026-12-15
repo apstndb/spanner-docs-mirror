@@ -59,7 +59,7 @@ Explicit `BEGIN` and `COMMIT` transaction controls are supported, but an explici
 
 The following example shows how to submit a batch of `INSERT` statements.
 
-```
+```sql
 psql -h localhost -p 5432 -c "INSERT INTO users (id, age, firstname) VALUES (1, 25, 'Alex'); \
  INSERT INTO users (id, age, firstname) VALUES (2, 31, 'Dana'); \
  INSERT INTO users (id, age, firstname) VALUES (3, 54, 'Izumi');"
@@ -67,7 +67,7 @@ psql -h localhost -p 5432 -c "INSERT INTO users (id, age, firstname) VALUES (1, 
 
 The next example shows how to execute the SQL statements in the file `insert_contacts.sql` .
 
-```
+```sql
 psql -h localhost -c "$(cat contacts_insert.sql)"
 ```
 
@@ -75,7 +75,7 @@ psql -h localhost -c "$(cat contacts_insert.sql)"
 
 This example submits a batch of `ALTER TABLE` statements.
 
-```
+```sql
 psql -h localhost -p 5432 test-db -c "ALTER TABLE users ADD col1 integer; \
  ALTER TABLE users ADD col2 text; ALTER TABLE users ADD col3 float8;"
 ```
@@ -155,26 +155,26 @@ The default for `FORMAT` is `text` .
 
 This example imports data from the text-formatted file named `mydata.txt` into table `mytable` . Start PGAdapter (see [Start PGAdapter](https://docs.cloud.google.com/spanner/docs/pgadapter-start) ), or run `psql` using [Spanner PG Connector ( `spgc` )](https://docs.cloud.google.com/spanner/docs/psql-connect#connect-spgc) :
 
-```
+```bash
 cat mydata.txt | psql -h localhost -c "COPY mytable FROM STDIN;"
 ```
 
 To run the same import using `spgc` , run the following command:
 
-```
+```bash
 cat mydata.txt | spgc psql -d DATABASE_ID -c "COPY mytable FROM STDIN;"
 ```
 
 In this next example, `mydata.csv` is in CSV format and its first row is a header with comma-separated column names.
 
-```
+```sql
 cat mydata.csv | psql -h localhost \
   -c "COPY mytable FROM STDIN WITH (FORMAT csv, ESCAPE '~', HEADER TRUE);"
 ```
 
 This next example shows how to start a non-atomic `COPY` operation.
 
-```
+```sql
 cat mydata.txt | psql -h localhost \ 
   -c "SET SPANNER.AUTOCOMMIT_DML_MODE='PARTITIONED_NON_ATOMIC'" -c "COPY mytable FROM STDIN;"
 ```

@@ -28,7 +28,7 @@ For GoogleSQL tables, if you want to verify the data that the row deletion polic
 
 ### GoogleSQL
 
-```
+```googlesql
   SELECT COUNT(*)
   FROM CalculatedRoutes
   WHERE TIMESTAMP_ADD(CreatedAt, INTERVAL 30 DAY) < CURRENT_TIMESTAMP();
@@ -46,7 +46,7 @@ To create a row deletion policy using GoogleSQL, you can define a `ROW DELETION 
 
 To add a policy at the time of table creation, do the following:
 
-```
+```googlesql
 CREATE TABLE MyTable(
 Key INT64,
 CreatedAt TIMESTAMP,
@@ -62,7 +62,7 @@ Replace the following:
 
 To add a policy to an existing table, use the `ALTER TABLE` statement. A table can have at most one row deletion policy. Adding a row deletion policy to a table with an existing policy fails with an error. See [TTL on generated columns](https://docs.cloud.google.com/spanner/docs/ttl/working-with-ttl#ttl_on_generated_columns) to specify more sophisticated row deletion logic.
 
-```
+```googlesql
 ALTER TABLE Albums
 ADD ROW DELETION POLICY (OLDER_THAN(timestamp_column, INTERVAL num_days DAY));
 ```
@@ -114,7 +114,7 @@ In the following example, you can't add a row deletion policy to the `Customers`
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE Districts (
   DistrictID INT64
 ) PRIMARY KEY (DistrictID);
@@ -162,7 +162,7 @@ You can create a row deletion policy on a table that's referenced by a foreign k
 
 ### GoogleSQL
 
-```
+```googlesql
  CREATE TABLE Districts (
   DistrictID INT64,
   CreatedAt TIMESTAMP
@@ -221,7 +221,7 @@ In the following example, the default value for the column `CreatedAt` in table 
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE Customers (
   CustomerID INT64,
   CreatedAt TIMESTAMP DEFAULT (CURRENT_TIMESTAMP())
@@ -254,7 +254,7 @@ The following table named `Orders` tracks sales orders. The table owner wants to
 
 Spanner TTL only allows one row deletion policy per table. To express the two criteria in a single column, you can use a generated column with an `IF` statement:
 
-```
+```googlesql
 CREATE TABLE Orders (
   OrderId INT64 NOT NULL,
   OrderStatus STRING(30) NOT NULL,
@@ -310,7 +310,7 @@ You can drop an existing row deletion policy from a table. This returns an error
 
 ### GoogleSQL
 
-```
+```googlesql
 ALTER TABLE MyTable
 DROP ROW DELETION POLICY;
 ```
@@ -334,7 +334,7 @@ You can view the row deletion policies of your Spanner tables.
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT TABLE_NAME, ROW_DELETION_POLICY_EXPRESSION
 FROM INFORMATION_SCHEMA.TABLES
 WHERE ROW_DELETION_POLICY_EXPRESSION IS NOT NULL;
@@ -358,7 +358,7 @@ You can alter the column or the interval expression of an existing row deletion 
 
 ### GoogleSQL
 
-```
+```googlesql
 ALTER TABLE MyTable
 REPLACE ROW DELETION POLICY (OLDER_THAN(ModifiedAt, INTERVAL 7 DAY));
 ```

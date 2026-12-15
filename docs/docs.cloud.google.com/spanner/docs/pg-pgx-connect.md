@@ -8,14 +8,16 @@ data_source: docs.cloud.google.com
 
 This page explains how to connect the PostgreSQL pgx driver to a PostgreSQL-dialect database in Spanner. `pgx` is a Go driver for PostgreSQL.
 
-Verify that PGAdapter is running on the same machine as the application that is connecting using the PostgreSQL pgx driver.
+Verify that PGAdapter is running on the same machine as the application that connects by using the PostgreSQL pgx driver.
 
 For more information, see [Start PGAdapter](https://docs.cloud.google.com/spanner/docs/pgadapter-start) .
 
-- `pgx` requires a username and password in the connection string. PGAdapter ignores these.
-- By default, PGAdapter disables SSL. `pgx` by default first tries to connect with SSL enabled. Disabling SSL in the connection request speeds up the connection process, as it requires one fewer round trip.
+- `pgx` doesn't require a username or password in the connection string (when omitted, it defaults to the current OS user and an empty password; a placeholder username is only needed in environments where the OS user can't be resolved). PGAdapter ignores the username and password.
+- By default, PGAdapter disables SSL. `pgx` by default first tries to connect with SSL enabled. Disabling SSL in the connection request speeds up the connection process because the connection then requires one fewer round trip.
 
-```
+The following example connects to the database with a placeholder username and password and with SSL disabled, and then runs a query:
+
+```go
 connString := "postgres://uid:pwd@APPLICATION_HOST:PORT/DATABASE_NAME?sslmode=disable"
 ctx := context.Background()
 conn, err := pgx.Connect(ctx, connString)
@@ -34,8 +36,8 @@ fmt.Printf("Greeting from Cloud Spanner PostgreSQL: %v\n", greeting)
 
 Replace the following:
 
-- ` APPLICATION_HOST ` : the hostname or IP address of the machine where PGAdapter is running. If running locally, you can use `localhost` .
-- ` PORT ` : the port number where PGAdapter is running. Change this in the connection string if PGAdapter is running on a custom port. Otherwise, use the default port, `5432` .
+- ` APPLICATION_HOST ` : the hostname or IP address of the machine where PGAdapter is running. If PGAdapter runs on the same machine as your application, you can use `localhost` . By default, PGAdapter accepts connections only from `localhost` (use `-x` only in trusted container environments, never over untrusted networks; see [Start PGAdapter](https://docs.cloud.google.com/spanner/docs/pgadapter-start) ).
+- ` PORT ` : the port number where PGAdapter is running. The default port is `5432` .
 
 ### Unix domain sockets
 
@@ -43,7 +45,9 @@ This section explains how to use Unix domain sockets to connect the PostgreSQL p
 
 To use Unix domain sockets, PGAdapter must be running on the same host as the client application.
 
-```
+The following example connects to PGAdapter by using a Unix domain socket and runs a query:
+
+```go
 connString := "host=/tmp port=PORT database=DATABASE_NAME"
 ctx := context.Background()
 conn, err := pgx.Connect(ctx, connString)
@@ -62,8 +66,8 @@ fmt.Printf("Greeting from Cloud Spanner PostgreSQL: %v\n", greeting)
 
 Replace the following:
 
-- ` /tmp ` : the default domain socket directory for PGAdapter. This can be changed using the `-dir` command line argument.
-- ` PORT ` : the port number where PGAdapter is running. Change this in the connection string if PGAdapter is running on a custom port. Otherwise, use the default port, `5432` .
+- ` /tmp ` : the directory where PGAdapter creates its Unix domain socket. The default is `/tmp` . If you start PGAdapter with the `-dir` command-line argument, use that directory instead.
+- ` PORT ` : the port number where PGAdapter is running. The default port is `5432` .
 
 ## What's next
 

@@ -592,7 +592,7 @@ This section includes several example SQL statements that retrieve query statist
 
 The following query returns the raw data for the top queries in the previous minute:
 
-```
+```sql
 SELECT text,
        request_tag,
        interval_end,
@@ -610,7 +610,7 @@ ORDER BY interval_end DESC;
 
 The following query returns the execution count and average rows written by the top partitioned DML queries in the previous hours:
 
-```
+```sql
 SELECT text,
        request_tag,
        interval_end,
@@ -626,7 +626,7 @@ ORDER BY interval_end DESC;
 
 The following query returns the queries and DML statements with the highest CPU usage in the previous hour:
 
-```
+```sql
 SELECT text,
        request_tag,
        execution_count AS count,
@@ -647,7 +647,7 @@ For DML statements, the `avg_rows_written` column shows the average number of ro
 
 The following query returns the total number of queries executed in the most recent complete 1-minute interval:
 
-```
+```sql
 SELECT interval_end,
        execution_count
 FROM spanner_sys.query_stats_total_minute
@@ -660,7 +660,7 @@ WHERE interval_end =
 
 The following query returns the average latency information for a specific query:
 
-```
+```sql
 SELECT avg_latency_seconds
 FROM spanner_sys.query_stats_top_hour
 WHERE text LIKE "SELECT x FROM table WHERE x=@foo;";
@@ -674,7 +674,7 @@ The following queries return the 99th percentile of execution time across querie
 
 For GoogleSQL-dialect databases, you can use the `LATENCY_DISTRIBUTION` column:
 
-```
+```sql
 SELECT interval_end, avg_latency_seconds, SPANNER_SYS.DISTRIBUTION_PERCENTILE(latency_distribution[OFFSET(0)], 99.0)
   AS percentile_latency
 FROM spanner_sys.query_stats_total_10minute
@@ -686,7 +686,7 @@ ORDER BY interval_end;
 
 For PostgreSQL-dialect databases, you use the `LATENCY_DISTRIBUTION_JSON_STRING` column instead:
 
-```
+```sql
 SELECT interval_end, avg_latency_seconds, SPANNER_SYS.DISTRIBUTION_PERCENTILE(latency_distribution_json_string, 99.0)
   AS percentile_latency
 FROM spanner_sys.query_stats_total_10minute
@@ -700,7 +700,7 @@ ORDER BY interval_end;
 
 You can use the number of rows scanned by a query as a measure of the amount of data that the query scanned. The following query returns the number of rows scanned by queries executed in the previous hour:
 
-```
+```sql
 SELECT text,
        execution_count,
        avg_rows_scanned
@@ -715,7 +715,7 @@ ORDER BY avg_rows_scanned DESC;
 
 You can use the number of rows written (or bytes written) by DML as a measure of the amount of data that the query modified. The following query returns the number of rows written by DML statements executed in the previous hour:
 
-```
+```sql
 SELECT text,
        execution_count,
        avg_rows_written
@@ -730,7 +730,7 @@ ORDER BY avg_rows_written DESC;
 
 The following query returns the number of CPU hours used in the previous hour:
 
-```
+```sql
 SELECT (avg_cpu_seconds * execution_count / 60 / 60)
   AS total_cpu_hours
 FROM spanner_sys.query_stats_total_hour
@@ -743,7 +743,7 @@ WHERE interval_end =
 
 The following query returns the raw data including execution count and average latency of failed queries for the top queries in the previous minute. These statistics don't track failed and canceled partitioned DML statements.
 
-```
+```sql
 SELECT text,
        request_tag,
        interval_end,
@@ -764,7 +764,7 @@ ORDER BY interval_end;
 
 The following query returns the total number of queries that failed to execute in the most recent complete 1 minute interval. These statistics don't track failed and canceled partitioned DML statements.
 
-```
+```sql
 SELECT interval_end,
        all_failed_execution_count
 FROM spanner_sys.query_stats_total_minute
@@ -778,7 +778,7 @@ ORDER BY interval_end;
 
 The following query returns the queries with the highest timeout count in the previous hour.
 
-```
+```sql
 SELECT text,
        execution_count AS count,
        timed_out_execution_count AS timeout_count,
@@ -796,7 +796,7 @@ ORDER BY timed_out_execution_count DESC;
 
 The following query returns the combined average latency, average latency for successful executions, and average latency for failed executions for a specific query. These statistics don't track failed and cancelled partitioned DML statements.
 
-```
+```sql
 SELECT avg_latency_seconds AS combined_avg_latency,
        all_failed_avg_latency_seconds AS failed_execution_latency,
        ( avg_latency_seconds * execution_count -
@@ -813,7 +813,7 @@ WHERE  text LIKE "select x from table where x=@foo;";
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT
   IF(latency_dist IS NOT NULL,
     SPANNER_SYS.DISTRIBUTION_PERCENTILE(latency_dist, 99.0),
@@ -887,7 +887,7 @@ After selecting a time period to start your investigation, look at statistics ga
 
 The following query returns the aggregated query statistics from **16:30** to **17:30** UTC inclusive. The query uses [`ROUND`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/mathematical_functions#round) to restrict the number of decimal places for display purposes.
 
-```
+```sql
 SELECT interval_end,
        execution_count AS count,
        ROUND(avg_latency_seconds,2) AS latency,
@@ -920,7 +920,7 @@ In the preceding table, notice that average CPU time, the **avg_cpu** column in 
 
 With a time interval to investigate selected, query the `QUERY_STATS_TOP_10MINUTE` table. The results of this query can help indicate which queries cause high CPU usage.
 
-```
+```sql
 SELECT text_fingerprint AS fingerprint,
        execution_count AS count,
        ROUND(avg_latency_seconds,2) AS latency,
@@ -955,7 +955,7 @@ Having narrowed down the investigation, check the `QUERY_STATS_TOP_MINUTE` table
 
 Investigate the query exhibiting highest average CPU usage and highest latency by running the following statement which filters on the text_fingerprint of that query.
 
-```
+```sql
 SELECT interval_end,
        ROUND(avg_latency_seconds,2) AS latency,
        avg_rows AS rows_returned,
@@ -987,7 +987,7 @@ Examining the preceding results, notice that the number of rows scanned, CPU use
 
 Use the following query to retrieve the query text for the query you are investigating.
 
-```
+```sql
 SELECT text,
        text_truncated
 FROM spanner_sys.query_stats_top_hour
@@ -1011,7 +1011,7 @@ Queries that don't complete successfully still consume resources before they tim
 
 To check whether failed queries are a significant contributor to system utilization, first check how many queries failed in the time interval of interest.
 
-```
+```sql
 SELECT interval_end,
        all_failed_execution_count AS failed_count,
        all_failed_avg_latency_seconds AS latency
@@ -1029,7 +1029,7 @@ ORDER BY interval_end;
 
 Investigating further, look for queries that are most likely to fail using the following query.
 
-```
+```sql
 SELECT interval_end,
        text_fingerprint,
        execution_count,
@@ -1051,7 +1051,7 @@ ORDER BY interval_end;
 
 As the preceding table shows, the query with fingerprint `5505124206529314852` has failed multiple times during different time intervals. Given a pattern of failures such as this, it is then interesting to compare latency of successful and unsuccessful runs.
 
-```
+```sql
 SELECT interval_end,
        avg_latency_seconds AS combined_avg_latency,
        all_failed_avg_latency_seconds AS failed_execution_latency,

@@ -18,7 +18,7 @@ To use the Go SQL package to connect to Spanner Omni, ensure you meet the follow
 
 - Add the following module to your `go.mod` file to use the driver in your application:
 
-  ```
+  ```bash
   go get github.com/googleapis/go-sql-spanner
   ```
 
@@ -30,7 +30,7 @@ Run one of the following commands to establish a connection with Spanner Omni:
 
 To establish a plain-text communication channel, run the following command:
 
-```
+```go
 db, err := sql.Open("spanner", "ENDPOINT/databases/DATABASE_ID?use_plain_text=true;is_experimental_host=true")
 ```
 
@@ -38,7 +38,7 @@ db, err := sql.Open("spanner", "ENDPOINT/databases/DATABASE_ID?use_plain_text=tr
 
 To establish a secure TLS connection, run the following command:
 
-```
+```go
 db, err := sql.Open("spanner", "ENDPOINT/databases/DATABASE_ID?ca_cert_file=PATH_TO_CA_CRT;is_experimental_host=true")
 ```
 
@@ -46,6 +46,6 @@ db, err := sql.Open("spanner", "ENDPOINT/databases/DATABASE_ID?ca_cert_file=PATH
 
 To establish a mutual TLS (mTLS) connection, run the following command:
 
-```
+```go
 db, err := sql.Open("spanner", "ENDPOINT/databases/DATABASE_ID?ca_cert_file=PATH_TO_CA_CRT;client_cert_file=PATH_TO_CLIENT_CRT;client_cert_key=PATH_TO_CLIENT_KEY;is_experimental_host=true")
 ```

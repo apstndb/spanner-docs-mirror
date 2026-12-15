@@ -22,7 +22,7 @@ To use Spanner Omni with the JDBC driver, use the Spanner JDBC driver version 2.
 
 If you use Maven without the Bill of Materials (BOM), add the following to the `pom.xml` file dependencies:
 
-```
+```xml
 <dependency>
   <groupId>com.google.cloud</groupId>
   <artifactId>google-cloud-spanner-jdbc</artifactId>
@@ -44,7 +44,7 @@ The following examples show how to establish a connection with Spanner Omni usin
 
 To establish a plain-text connection, use a connection URL similar to the following:
 
-```
+```java
 String url = "jdbc:spanner://HOST_ADDRESS:PORT/databases/DATABASE_ID;usePlainText=true;type=omni";
 try (java.sql.Connection connection = DriverManager.getConnection(url)) {
   try (ResultSet rs = connection.createStatement().executeQuery("SELECT * FROM Singers")) {
@@ -62,7 +62,7 @@ try (java.sql.Connection connection = DriverManager.getConnection(url)) {
 
 To establish a TLS connection, add the CA certificate to the Java truststore or specify a custom truststore when you run the application, as described in [Configure the Java truststore](https://docs.cloud.google.com/spanner-omni/java#configure-truststore) . The JDBC URL does not require any additional authentication parameters:
 
-```
+```java
 String url = "jdbc:spanner://HOST_ADDRESS:PORT/databases/DATABASE_ID;type=omni";
 ```
 
@@ -70,7 +70,7 @@ String url = "jdbc:spanner://HOST_ADDRESS:PORT/databases/DATABASE_ID;type=omni";
 
 To establish a TLS connection with username and password authentication, add the CA certificate to the Java truststore as described in [Configure the Java truststore](https://docs.cloud.google.com/spanner-omni/java#configure-truststore) , and specify the `username` and `password` properties in the JDBC URL:
 
-```
+```java
 String url = "jdbc:spanner://HOST_ADDRESS:PORT/databases/DATABASE_ID;type=omni;username=USERNAME;password=PASSWORD";
 ```
 
@@ -78,6 +78,6 @@ String url = "jdbc:spanner://HOST_ADDRESS:PORT/databases/DATABASE_ID;type=omni;u
 
 To establish an mTLS connection, add the CA certificate to the Java truststore as described in [Configure the Java truststore](https://docs.cloud.google.com/spanner-omni/java#configure-truststore) , and specify the `clientCertificate` and `clientKey` parameters in the JDBC URL. The client private key must be in a Java-compliant PKCS#8 format, as described in the [Java SDK mTLS instructions](https://docs.cloud.google.com/spanner-omni/java#mtls) :
 
-```
+```java
 String url = "jdbc:spanner://HOST_ADDRESS:PORT/databases/DATABASE_ID;type=omni;clientCertificate=PATH_TO_CLIENT_CERT;clientKey=PATH_TO_CLIENT_KEY";
 ```

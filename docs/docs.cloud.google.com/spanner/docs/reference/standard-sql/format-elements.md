@@ -71,7 +71,7 @@ Format strings generally support the following elements:
 
 Examples:
 
-```
+```googlesql
 SELECT FORMAT_DATE("%b-%d-%Y", DATE "2008-12-25") AS formatted;
 
 /*-------------+
@@ -81,7 +81,7 @@ SELECT FORMAT_DATE("%b-%d-%Y", DATE "2008-12-25") AS formatted;
  +-------------*/
 ```
 
-```
+```googlesql
 SELECT FORMAT_TIMESTAMP("%b %Y %Ez", TIMESTAMP "2008-12-25 15:30:00+00")
   AS formatted;
 
@@ -92,7 +92,7 @@ SELECT FORMAT_TIMESTAMP("%b %Y %Ez", TIMESTAMP "2008-12-25 15:30:00+00")
  +-----------------*/
 ```
 
-```
+```googlesql
 SELECT PARSE_DATE("%Y%m%d", "20081225") AS parsed;
 
 /*------------+
@@ -102,7 +102,7 @@ SELECT PARSE_DATE("%Y%m%d", "20081225") AS parsed;
  +------------*/
 ```
 
-```
+```googlesql
 SELECT PARSE_TIMESTAMP("%c", "Thu Dec 25 07:30:00 2008") AS parsed;
 
 -- Display of results may differ, depending upon the environment and

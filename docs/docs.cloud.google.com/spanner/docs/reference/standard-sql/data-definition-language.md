@@ -40,7 +40,7 @@ Some words have special meaning in the GoogleSQL language and are reserved in it
 
 For example:
 
-```
+```sql
 CREATE TABLE MyTable (
   RowId INT64 NOT NULL PRIMARY KEY,
   `Order` INT64
@@ -70,21 +70,21 @@ The following rules apply to names for **schemas** , **tables** , **change strea
 
 - Spanner objects can't be created with the same name as another object in the same database, including names that only differ in capitalization. For example, the second statement in the following snippet fails because the table names differ only by case.
 
-  ```
+  ```sql
   CREATE TABLE MyTable (col1 INT64 PRIMARY KEY);
   CREATE TABLE MYTABLE (col1 INT64 PRIMARY KEY);
   ```
 
   The following snippet fails because two different objects use the same name:
 
-  ```
+  ```sql
   CREATE TABLE MyTable (col1 INT64 PRIMARY KEY);
   CREATE SCHEMA MyTable;
   ```
 
 - When referring to other schema objects in a DDL statement (for example, a column name for a primary key, or table and column names in an index), make sure to use the original case for the name of each entity. As an example, consider the table `Singers` created with the following statement.
 
-  ```
+  ```sql
   CREATE TABLE Singers (
     SingerId   INT64 NOT NULL PRIMARY KEY,
     FirstName  STRING(1024),
@@ -96,19 +96,19 @@ The following rules apply to names for **schemas** , **tables** , **change strea
 
   The following command fails with the message `Table not found: singers` because it uses a different case for the `Singers` table.
 
-  ```
+  ```sql
   CREATE INDEX SingersByFirstLastName ON singers(FirstName, LastName)
   ```
 
 - Schema object names are case insensitive in SQL queries. As an example, consider the table `MyTable2` created with the following statement.
 
-  ```
+  ```sql
   CREATE TABLE MyTable2 (col1 INT64 PRIMARY KEY);
   ```
 
   The following queries all succeed because schema object names are case-insensitive for queries.
 
-  ```
+  ```sql
   SELECT col1 FROM MyTable2 LIMIT 1;
   SELECT COL1 FROM MYTABLE2 LIMIT 1;
   SELECT COL1 FROM mytable2 LIMIT 1;
@@ -117,7 +117,7 @@ The following rules apply to names for **schemas** , **tables** , **change strea
 
 - When a column name in a table is identical to the table name, the table must use an alias for the query to work. As an example, consider the table `Singer` created with the following statement.
 
-  ```
+  ```sql
   CREATE TABLE Singer (
     Singer     INT64 NOT NULL PRIMARY KEY,
     FirstName  STRING(1024),
@@ -128,7 +128,7 @@ The following rules apply to names for **schemas** , **tables** , **change strea
 
   The following query succeeds because the table uses an alias when the table name is identical to the column name.
 
-  ```
+  ```sql
   SELECT S.FirstName, S.Singer FROM Singer S;
   ```
 
@@ -248,7 +248,7 @@ If your application uses data structures like vectors or repeated fields, you ca
 
 Here's an example of an alternate definition of `Singers` that uses multiple columns of `ARRAY` type:
 
-```
+```googlesql
 CREATE TABLE Singers (
   SingerId INT64,
   FeaturedSingerIds ARRAY<INT64>,
@@ -282,7 +282,7 @@ GoogleSQL supports `PROTO` and arrays of `PROTO` . Protocol buffers are a flexib
 
 The following is an example of a table named `Singers` with a `SingerInfo` proto message column and an `SingerInfoArray` proto message array column:
 
-```
+```sql
 CREATE TABLE Singers (
  SingerId   INT64 NOT NULL PRIMARY KEY,
  FirstName  STRING(1024),
@@ -294,7 +294,7 @@ CREATE TABLE Singers (
 
 It has the following definition of the `SingerInfo` proto type:
 
-```
+```sql
   package googlesql.example;
   message SingerInfo {
   optional string    nationality = 1;
@@ -584,7 +584,7 @@ Use the `CREATE PROTO BUNDLE` statement to load types available from imported pr
 
 #### Syntax
 
-```
+```sql
 CREATE PROTO BUNDLE ("
                       (<proto_type_name>) ("," <proto_type_name>)*
                     ")
@@ -617,7 +617,7 @@ The `ALTER PROTO BUNDLE` statement is used to update the proto information store
 
 #### Syntax
 
-```
+```sql
 ALTER PROTO BUNDLE
 [ INSERT ( <proto_type_name> , .... ) ]
 [ UPDATE ( <proto_type_name> , .... ) ]
@@ -645,7 +645,7 @@ The DROP PROTO BUNDLE statement is used to drop all proto type information store
 
 #### Syntax
 
-```
+```sql
 DROP PROTO BUNDLE
 ```
 
@@ -1135,7 +1135,7 @@ and table_options_def is:
 
 - `SET INTERLEAVE IN PARENT` migrates an interleaved table to use `IN PARENT` semantics, which require that the parent row exist for each child row. While executing this schema change, the child rows are validated to ensure there are no referential integrity violations. If there are, the schema change fails. If no `ON DELETE` clause is specified, `NO ACTION` is the default. Note that directly migrating from an `INTERLEAVE IN` table to `IN PARENT ON DELETE CASCADE` is not supported. This must be done in two steps. The first step is to migrate `INTERLEAVE IN` to `INTERLEAVE IN PARENT T [ON DELETE NO ACTION]` and the second step is to migrate to `INTERLEAVE IN PARENT T ON DELETE CASCADE` . If referential integrity validation fails, use a query like the following to identify missing parent rows.
 
-  ```
+  ```sql
       SELECT pk1, pk2 FROM child
       EXCEPT DISTINCT
       SELECT pk1, pk2 FROM parent;
@@ -1328,7 +1328,7 @@ Renames a table or multiple tables simultaneously, for example, if the table nam
 
 This example shows how to change the names of multiple tables atomically.
 
-```
+```googlesql
 RENAME TABLE Singers TO Artists, Albums TO Recordings;
 ```
 
@@ -2044,7 +2044,7 @@ and queue_option is:
 
 - `SET INTERLEAVE IN PARENT` migrates an interleaved queue to use `IN PARENT` semantics, which require that the parent row exist for each child row. While executing this schema change, the child rows are validated to ensure there are no referential integrity violations. If there are, the schema change fails. If no `ON DELETE` clause is specified, `NO ACTION` is the default. Note that directly migrating from an `INTERLEAVE IN` queue to `IN PARENT ON DELETE CASCADE` is not supported. This must be done in two steps. The first step is to migrate `INTERLEAVE IN` to `INTERLEAVE IN PARENT T [ON DELETE NO ACTION]` and the second step is to migrate to `INTERLEAVE IN PARENT T ON DELETE CASCADE` . If referential integrity validation fails, use a query like the following to identify missing parent rows:
 
-  ```
+  ```sql
       SELECT pk1, pk2 FROM child
       EXCEPT DISTINCT
       SELECT pk1, pk2 FROM parent;
@@ -2445,49 +2445,49 @@ For [fine-grained access control](https://docs.cloud.google.com/spanner/docs/fga
 
 The following example grants `SELECT` on the `employees` table to the `hr_rep` role. Grantees of the `hr_rep` role can read all columns of `employees` .
 
-```
+```sql
 GRANT SELECT ON TABLE employees TO ROLE hr_rep;
 ```
 
 The next example grants `SELECT` on a subset of columns of the `contractors` table to the `hr_rep` role. Grantees of the `hr_rep` role can read-only the named columns.
 
-```
+```sql
 GRANT SELECT(name, address, phone) ON TABLE contractors TO ROLE hr_rep;
 ```
 
 The next example mixes table-level and column-level grants. `hr_manager` can read all table columns, but can update only the `location` column.
 
-```
+```sql
 GRANT SELECT, UPDATE(location) ON TABLE employees TO ROLE hr_manager;
 ```
 
 The next example makes column-level grants on two tables. Both tables must contain the `name` , `level` , and `location` columns.
 
-```
+```sql
 GRANT SELECT(name, level, location), UPDATE(location) ON TABLE employees, contractors TO ROLE hr_manager;
 ```
 
 The next example grants `INSERT` on a subset of columns of the `employees` table.
 
-```
+```sql
 GRANT INSERT(name, cost_center, location, manager) ON TABLE employees TO ROLE hr_manager;
 ```
 
 The next example grants the database role `pii_access` to the roles `hr_manager` and `hr_director` . The `hr_manager` and `hr_director` roles are *members* of `pii_access` and inherit the privileges that were granted to `pii_access` . For more information, see [Database role hierarchies and inheritance](https://docs.cloud.google.com/spanner/docs/fgac-about#role_hierarchy) .
 
-```
+```sql
 GRANT ROLE pii_access TO ROLE hr_manager, hr_director;
 ```
 
 The following example grants `SELECT` and `UPDATE` on the `sequence_object` sequence to the `app_developer` role.
 
-```
+```sql
 GRANT SELECT, UPDATE ON SEQUENCE sequence_object TO ROLE app_developer;
 ```
 
 The next example grants `SELECT` on all sequences in the `default` schema to the `data_analyst` role.
 
-```
+```sql
 GRANT SELECT ON ALL SEQUENCES IN SCHEMA default TO ROLE data_analyst;
 ```
 
@@ -2634,7 +2634,7 @@ Creates a sequence object.
 
 #### Syntax
 
-```
+```sql
 CREATE SEQUENCE
     [ IF NOT EXISTS ] sequence_name
     [ sequence_option_clause ... ]
@@ -2664,7 +2664,7 @@ When you use a `CREATE SEQUENCE` statement, Spanner creates a schema object that
 
 - Use this clause to set an option on the specified sequence. Each sequence option uses a `key=value` pair, where key is the option name, and value is a literal. Multiple options are separated by commas. Options use the following syntax:
 
-  ```
+  ```sql
   OPTIONS (option_name = value [,...])
   ```
 
@@ -2676,7 +2676,7 @@ When you use a `CREATE SEQUENCE` statement, Spanner creates a schema object that
 
 #### Examples
 
-```
+```sql
 # Create a positive bit-reversed sequence to use in a primary key.
 
 CREATE SEQUENCE MySequence OPTIONS (
@@ -2697,7 +2697,7 @@ CREATE TABLE Singers (
 
 Use the following SQL to query information about sequences.
 
-```
+```sql
 SELECT * FROM information_schema.sequences;
 SELECT * FROM information_schema.sequence_options;
 ```
@@ -2708,7 +2708,7 @@ Makes changes to the sequence object.
 
 #### Syntax
 
-```
+```sql
 ALTER SEQUENCE sequence_name
     { SET OPTIONS sequence_options | sequence_option_clause ...  }
 
@@ -2731,7 +2731,7 @@ where sequence_option_clause is:
 
 - Use this clause to set an option on the specified sequence. Each sequence option uses a `key=value` pair, where key is the option name, and value is a literal. Multiple options are separated by commas. Options use the following syntax:
 
-  ```
+  ```sql
   SET OPTIONS (option_name = value [,...])
   ```
 
@@ -2739,7 +2739,7 @@ where sequence_option_clause is:
 
 #### Examples
 
-```
+```sql
 # Alter the sequence to include a skipped range. This is useful when you are
 # migrating from a regular sequence with sequential data
 ALTER SEQUENCE MySequence
@@ -2752,7 +2752,7 @@ Drops a specific sequence.
 
 #### Syntax
 
-```
+```sql
 DROP SEQUENCE [IF EXISTS] sequence_name
 ```
 
@@ -2808,7 +2808,7 @@ and options_def is:
 
   To fetch existing statistics packages, run the following query:
 
-  ```
+  ```sql
   SELECT s.package_name AS package_name, s.allow_gc AS allow_gc FROM INFORMATION_SCHEMA.SPANNER_STATISTICS s;
   ```
 
@@ -2884,7 +2884,7 @@ Spanner creates the service agent and grants the necessary permissions when Span
 
 If the Spanner service agent account doesn't exist for your Spanner project, [create](https://docs.cloud.google.com/sdk/gcloud/reference/beta/services/identity/create) it by running the following command:
 
-```
+```bash
 gcloud beta services identity create --service=spanner.googleapis.com --project={PROJECT}`
 ```
 
@@ -3076,7 +3076,7 @@ The following index options are supported:
 
 The following example creates a vector index `Singer_vector_index` on the `embedding` column of the `Singers` table and defines the distance type:
 
-```
+```sql
 CREATE TABLE Singers(id INT64, genre STRING, embedding ARRAY<FLOAT32>(vector_length=>128))
 PRIMARY KEY(id);
 
@@ -3088,7 +3088,7 @@ OPTIONS(distance_type = 'COSINE');
 
 The following example creates a vector index `Singer_vector_index` on the `embedding` column of the `Singers` table and defines the distance type and search tree specifications, which are optional:
 
-```
+```sql
 CREATE TABLE Singers(id INT64, embedding ARRAY<FLOAT32>(vector_length=>128))
 PRIMARY KEY(id);
 
@@ -3154,7 +3154,7 @@ and options_def is:
 
 The following `ALTER VECTOR INDEX` statement modifies the vector index by removing the stored column `genre` :
 
-```
+```sql
 ALTER VECTOR INDEX Singer_vector_index
 DROP STORED COLUMN genre;
 ```
@@ -3165,7 +3165,7 @@ Deletes a vector index on a table.
 
 #### Syntax
 
-```
+```sql
 DROP [ VECTOR ] INDEX index_name;
 ```
 
@@ -3177,6 +3177,6 @@ DROP [ VECTOR ] INDEX index_name;
 
 The following example deletes the vector index `Singer_vector_index` :
 
-```
+```sql
 DROP VECTOR INDEX Singer_vector_index;
 ```

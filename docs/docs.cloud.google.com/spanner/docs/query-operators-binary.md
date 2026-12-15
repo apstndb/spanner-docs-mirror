@@ -72,7 +72,7 @@ CREATE TABLE Concerts (
 
 You can use the following Data Manipulation Language (DML) statements to add data to these tables:
 
-```
+```sql
 INSERT INTO Singers (SingerId, FirstName, LastName, BirthDate)
 VALUES (1, "Marc", "Richards", "1970-09-03"),
        (2, "Catalina", "Smith", "1990-08-17"),
@@ -143,7 +143,7 @@ The following query demonstrates this operator:
 
 The query requests the first name of each singer, along with the name of only one of the singer's songs.
 
-```
+```googlesql
  SELECT si.firstname,
        (SELECT so.songname
         FROM   songs AS so
@@ -194,7 +194,7 @@ The *semi apply* operator returns input columns only when a match occurs on the 
 
 The following query uses a semi join to find which singers do have an Album:
 
-```
+```googlesql
 SELECT
   FirstName,
   LastName
@@ -227,7 +227,7 @@ An *Anti-semi apply* operator is similar to a [semi apply](https://docs.cloud.go
 
 The following query uses an anti-semi join to find which singers don't have an Album:
 
-```
+```googlesql
 SELECT
   FirstName,
   LastName
@@ -262,7 +262,7 @@ A *hash join* operator is a hash-based implementation of SQL joins. Hash joins e
 
 The following query demonstrates this operator:
 
-```
+```googlesql
 SELECT a.albumtitle,
        s.songname
 FROM   albums AS a join@{join_method=hash_join} songs AS s
@@ -327,7 +327,7 @@ A *merge join* operator is a merge-based implementation of SQL join. Both sides 
 
 *Merge join* isn't selected automatically by the optimizer. To use this operator, set the join method to [`MERGE_JOIN`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#join-methods) on the query hint, as shown in the following example:
 
-```
+```googlesql
 SELECT a.albumtitle,
        s.songname
 FROM   albums AS a join@{join_method=merge_join} songs AS s
@@ -357,7 +357,7 @@ In this execution plan, the merge join is distributed so that the join executes 
 
 Consider another *merge join* example using the following query:
 
-```
+```googlesql
 SELECT a.albumtitle,
        s.songname
 FROM   albums AS a join@{join_method=merge_join} songs AS s
@@ -436,7 +436,7 @@ Execution statistics
 
 A *recursive union* operator performs a union of two inputs, one that represents a `base` case, and the other that represents a `recursive` case. It's used in graph queries with quantified path traversals. The base input is processed first and exactly once. The recursive input is processed until the recursion terminates. The recursion terminates when the upper bound, if specified, is reached, or when the recursion doesn't produce any new results. In the following example, the `Collaborations` table is added to the schema, and a property graph called `MusicGraph` is created.
 
-```
+```googlesql
 CREATE TABLE Collaborations (
     SingerId INT64 NOT NULL,
     FeaturingSingerId INT64 NOT NULL,
@@ -468,7 +468,7 @@ EDGE TABLES(
 
 The following graph query finds singers who have collaborated with a given singer or collaborated with those collaborators.
 
-```
+```googlesql
 GRAPH MusicGraph
 MATCH (singer:Singers {singerId:42})-[c:CollabWith]->{1,2}(featured:Singers)
 RETURN singer.SingerId AS singer, featured.SingerId AS featured

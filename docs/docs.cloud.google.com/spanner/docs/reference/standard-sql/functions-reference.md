@@ -19,11 +19,11 @@ The following rules apply to all built-in GoogleSQL functions unless explicitly 
 
 **Syntax:**
 
-```
+```googlesql
 (arg[, ...]) -> body_expression
 ```
 
-```
+```googlesql
 arg -> body_expression
 ```
 
@@ -41,7 +41,7 @@ For some functions, GoogleSQL supports lambdas as builtin function arguments. A 
 
 **Syntax:**
 
-```
+```googlesql
 SAFE.function_name()
 ```
 
@@ -60,7 +60,7 @@ If you begin a scalar function with the `SAFE.` prefix, it will return `NULL` in
 
 In the following example, the first use of the `SUBSTR` function would normally return an error, because the function doesn't support length arguments with negative values. However, the `SAFE.` prefix causes the function to return `NULL` instead. The second use of the `SUBSTR` function provides the expected output: the `SAFE.` prefix has no effect.
 
-```
+```googlesql
 SELECT SAFE.SUBSTR('foo', 0, -2) AS safe_output UNION ALL
 SELECT SAFE.SUBSTR('bar', 0, 2) AS safe_output;
 
@@ -78,7 +78,7 @@ The following hints are available for GoogleSQL functions:
 
 ### DISABLE_INLINE
 
-```
+```googlesql
 function_name() @{DISABLE_INLINE = TRUE}
 ```
 
@@ -92,7 +92,7 @@ You can't use `DISABLE_INLINE` with a few functions, including those that don't 
 
 In the following example, inline expressions are enabled by default for `x` . `x` is computed twice, once by each reference:
 
-```
+```googlesql
 SELECT
   SUBSTRING(CAST(x AS STRING), 2, 5) AS w,
   SUBSTRING(CAST(x AS STRING), 3, 7) AS y
@@ -101,7 +101,7 @@ FROM (SELECT SHA512(z) AS x FROM t)
 
 In the following example, inline expressions are disabled for `x` . `x` is computed once, and the result is used by each reference:
 
-```
+```googlesql
 SELECT
   SUBSTRING(CAST(x AS STRING), 2, 5) AS w,
   SUBSTRING(CAST(x AS STRING), 3, 7) AS y

@@ -30,7 +30,7 @@ To create a graph using views:
 
 4.  Optional: If your views use arbitrary SQL queries that don't follow the supported uniqueness patterns, add the `OPTIONS (validate_element_key_uniqueness = false)` clause to the `CREATE PROPERTY GRAPH` statement. Ensure that the `KEY` clause columns produce unique values for every node or edge row:
 
-    ```
+    ```googlesql
     CREATE PROPERTY GRAPH MyGraph
       NODE TABLES (
         CustomerViewTrusted KEY(id)
@@ -41,7 +41,7 @@ To create a graph using views:
 
 5.  Optional: If your views call a [remote function](https://docs.cloud.google.com/spanner/docs/cloud-run-remote-function) or have other volatile columns, add the `OPTIONS (allow_view_with_volatile_column = true)` clause to the `CREATE PROPERTY GRAPH` statement:
 
-    ```
+    ```googlesql
     CREATE PROPERTY GRAPH MyGraph
       NODE TABLES (
         AccountRemoteUdfView KEY(account_id)
@@ -64,7 +64,7 @@ This example creates the following views over `Customer` and `Account` tables: `
 
 First, create the data tables. The following code creates the `Customer` and `Account` tables.
 
-```
+```googlesql
 CREATE TABLE Customer (
   customer_id INT64 NOT NULL,
   name STRING(MAX),
@@ -89,7 +89,7 @@ CREATE TABLE Account (
 
 Next, create views to transform or filter data from the tables. These views filter the tables to include only customers and accounts in Asia. Unless `validate_element_key_uniqueness` is set to `false` , views used to create graph elements must [follow supported patterns to ensure that rows in the view are unique](https://docs.cloud.google.com/spanner/docs/graph/graph-with-views-overview#graph-view-requirements) .
 
-```
+```googlesql
 -- View for 'Customer' nodes, filtered for Asia
 CREATE VIEW AsiaCustomer
   SQL SECURITY INVOKER AS
@@ -116,7 +116,7 @@ CREATE VIEW AsiaAccountsOwnership
 
 Now, create the `AsiaFinGraph` using the views you created. The `CREATE PROPERTY GRAPH` statement includes the `KEY` clause for each graph element definition to specify columns that uniquely identify the graph elements.
 
-```
+```googlesql
 CREATE PROPERTY GRAPH AsiaFinGraph
   NODE TABLES (
     AsiaCustomer AS Customer KEY(customer_id),
@@ -142,7 +142,7 @@ For example, to restrict graph access to only employees in an engineering cost c
 
 When you define a graph node table using this view, users running graph queries with the `engineering_data_reader` role can see only the rows filtered by the view, which include engineering employees.
 
-```
+```googlesql
 -- The table containing all employee data.
 CREATE TABLE Employee (
   id INT64 NOT NULL,
@@ -178,7 +178,7 @@ For example, you can `UNNEST` data from an `ARRAY` column (or an array field wit
 
 In the following supply chain schema example, a `Parts` table stores a list of sub-components in a `dependent_parts` array. A view can use the `UNNEST` operator to transform each element of that array into distinct rows. This view can then serve as an edge table, letting you model a `PartDependsOnPart` edge to represent dependency relationships between parts.
 
-```
+```googlesql
 -- Parts table with an ARRAY of dependent parts.
 CREATE TABLE Parts (
   part_id INT64 NOT NULL,
@@ -209,7 +209,7 @@ CREATE PROPERTY GRAPH SupplyChainGraph
 
 You can also use a [remote function](https://docs.cloud.google.com/spanner/docs/cloud-run-remote-function) in a view to compute derived properties for graph elements by setting `allow_view_with_volatile_column = true` in the `OPTIONS` clause of the `CREATE PROPERTY GRAPH` statement. For more information, see [Enable volatile columns when views use remote functions](https://docs.cloud.google.com/spanner/docs/graph/graph-with-views-overview#allow-volatile-columns) .
 
-```
+```googlesql
 -- Define a remote function.
 CREATE FUNCTION rudf_identity_func(x INT64)
   RETURNS INT64 NOT DETERMINISTIC LANGUAGE REMOTE
@@ -262,7 +262,7 @@ The following example demonstrates the workflow for transitioning from a schemal
 
 4.  Create the final, strongly-typed graph that uses these views as its node and edge tables.
 
-```
+```googlesql
 -- 1. Create the canonical tables for a schemaless model.
 CREATE TABLE GraphNode (
   id INT64 NOT NULL,

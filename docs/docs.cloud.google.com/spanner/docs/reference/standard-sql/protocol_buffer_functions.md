@@ -16,7 +16,7 @@ GoogleSQL for Spanner supports the following protocol buffer functions.
 
 ## `REPLACE_FIELDS`
 
-```
+```googlesql
 REPLACE_FIELDS(proto_expression, value AS field_path [, ... ])
 ```
 
@@ -37,7 +37,7 @@ Type of `proto_expression`
 
 The following example uses protocol buffer messages `Book` and `BookDetails` .
 
-```
+```googlesql
 message Book {
   required string title = 1;
   repeated string reviews = 2;
@@ -52,7 +52,7 @@ message BookDetails {
 
 This statement replaces the values of the field `title` and subfield `chapters` of proto type `Book` . Note that field `details` must be set for the statement to succeed.
 
-```
+```googlesql
 SELECT REPLACE_FIELDS(
   NEW Book(
     "The Hummingbird" AS title,
@@ -70,7 +70,7 @@ AS proto;
 
 The function can replace value of repeated fields.
 
-```
+```googlesql
 SELECT REPLACE_FIELDS(
   NEW Book("The Hummingbird" AS title,
     NEW BookDetails(10 AS chapters) AS details),
@@ -87,7 +87,7 @@ AS proto;
 
 The function can also set a field to `NULL` .
 
-```
+```googlesql
 SELECT REPLACE_FIELDS(
   NEW Book("The Hummingbird" AS title,
     NEW BookDetails(10 AS chapters) AS details),

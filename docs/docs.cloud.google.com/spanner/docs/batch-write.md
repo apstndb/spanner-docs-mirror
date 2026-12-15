@@ -369,7 +369,7 @@ public class BatchWriteAtLeastOnceSample {
 
 ### Node
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner, MutationGroup} = require('@google-cloud/spanner');
 

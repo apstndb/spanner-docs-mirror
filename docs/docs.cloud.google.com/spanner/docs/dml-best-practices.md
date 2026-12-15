@@ -18,7 +18,7 @@ To modify data as efficiently as possible, use a `WHERE` clause that enables Spa
 
 For example, suppose that one of the musicians in the `Singers` table changes their first name, and you need to update the name in your database. You could execute the following DML statement, but it forces Spanner to scan the entire table and acquires shared locks that cover the entire table. As a result, Spanner must read more data than necessary, and concurrent transactions cannot modify the data in parallel:
 
-```
+```sql
 -- ANTI-PATTERN: SENDING AN UPDATE WITHOUT THE PRIMARY KEY COLUMN
 -- IN THE WHERE CLAUSE
 
@@ -28,7 +28,7 @@ WHERE FirstName = "Marc" AND LastName = "Richards";
 
 To make the update more efficient, include the `SingerId` column in the `WHERE` clause. The `SingerId` column is the only primary key column for the `Singers` table:
 
-```
+```sql
 -- ANTI-PATTERN: SENDING AN UPDATE THAT MUST SCAN THE ENTIRE TABLE
 
 UPDATE Singers SET FirstName = "Marcel"
@@ -39,7 +39,7 @@ If there is no index on `FirstName` or `LastName` , you need to scan the entire 
 
 The `SingerId` column is the only primary key column for the `Singers` table. To find it, run `SELECT` in a separate, read-only transaction prior to the update transaction:
 
-```
+```bash
   SELECT SingerId
   FROM Singers
   WHERE FirstName = "Marc" AND LastName = "Richards"
@@ -88,7 +88,7 @@ Batch DML can apply optimizations to groups of statements within a batch to enab
 
   For example, consider a scenario where you want to insert a large set of new rows into a table called `Albums` . To let Spanner optimize all the required `INSERT` statements into a single, efficient server-side action, begin by writing an appropriate DML statement that uses SQL query parameters:
 
-  ```
+  ```sql
   INSERT INTO Albums (SingerId, AlbumId, AlbumTitle) VALUES (@Singer, @Album, @Title);
   ```
 
@@ -100,7 +100,7 @@ Batch DML can apply optimizations to groups of statements within a batch to enab
 
   For example, our sample schema has the tables `Singers` , `Albums` , and `Accounts` . `Albums` is interleaved within `Singers` and stores information about albums for `Singers` . The following contiguous group of statements writes new rows to multiple tables and doesn't have complex data dependencies.
 
-  ```
+  ```sql
   INSERT INTO Singers (SingerId, Name) VALUES(1, "John Doe");
   INSERT INTO Singers (SingerId, Name) VALUES(2, "Marcel Richards");
   INSERT INTO Albums(SingerId, AlbumId, AlbumTitle) VALUES (1, 10001, "Album 1");
@@ -119,7 +119,7 @@ By default, `auto_batch_dml` is set to `false` . You can enable it by setting it
 
 For example:
 
-```
+```java
 String url = "jdbc:cloudspanner:/projects/my-project/instances/my-instance/databases/my-database;auto_batch_dml=true";
 try (Connection connection = DriverManager.getConnection(url)) {
     // Include your DML statements for batching here
@@ -155,7 +155,7 @@ It is supported and enabled by default when using the autocommit mode in the fol
 
 ### GoogleSQL
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -198,7 +198,7 @@ func updateDmlWithLastStatement(w io.Writer, db string) error {
 
 ### PostgreSQL
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -243,7 +243,7 @@ func pgUpdateDmlWithLastStatement(w io.Writer, db string) error {
 
 ### GoogleSQL
 
-```
+```java
 static void UpdateUsingLastStatement(DatabaseClient client) {
     client
         .readWriteTransaction()
@@ -265,7 +265,7 @@ static void UpdateUsingLastStatement(DatabaseClient client) {
 
 ### PostgreSQL
 
-```
+```java
 static void UpdateUsingLastStatement(DatabaseClient client) {
     client
         .readWriteTransaction()
@@ -288,7 +288,7 @@ static void UpdateUsingLastStatement(DatabaseClient client) {
 
 ### GoogleSQL
 
-```
+```python
 def dml_last_statement_option(instance_id, database_id):
 """Updates using DML where the update set the last statement option."""
 # [START spanner_dml_last_statement]
@@ -313,7 +313,7 @@ database.run_in_transaction(update_singers)
 
 ### PostgreSQL
 
-```
+```python
 def dml_last_statement_option(instance_id, database_id):
 """Updates using DML where the update set the last statement option."""
 # instance_id = "your-spanner-instance"

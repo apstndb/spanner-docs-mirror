@@ -88,7 +88,7 @@ This section includes several example SQL statements that retrieve aggregate col
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT interval_end,
           table_name,
           column_name,
@@ -118,7 +118,7 @@ SELECT interval_end,
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT interval_end,
           table_name,
           column_name,
@@ -148,7 +148,7 @@ SELECT interval_end,
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT interval_end,
           read_count,
           query_count,
@@ -186,7 +186,7 @@ Where:
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT interval_end,
        read_count,
        query_count,

@@ -26,6 +26,8 @@ Before deploying Spanner Omni, ensure that your environment meets the following 
 
 - Choose a [topology for your deployment](https://docs.cloud.google.com/spanner-omni/overview#deployment-topologies) .
 
+- Optional: To verify the Helm chart and container images before you deploy, see [Verify Helm charts](https://docs.cloud.google.com/spanner-omni/download#verify-helm-charts) and [Verify container images](https://docs.cloud.google.com/spanner-omni/download#verify-container-images) . For production deployments, pin verified image digests with `--set image.digest= `` SERVER_IMAGE_DIGEST` instead of relying on tags. If the console is enabled (the default when `global.insecureMode` is `true` ), also pass `--set console.image.digest= `` CONSOLE_IMAGE_DIGEST` .
+
 ## Prepare the Helm configuration
 
 Create a Helm configuration. For more information, see [Create a Helm configuration](https://docs.cloud.google.com/spanner-omni/create-helm-configuration) .
@@ -38,7 +40,7 @@ Install the Helm chart with the specific overrides. The following are sample com
 
 To run Spanner Omni on a single server on GKE with the monitoring stack, run the following command:
 
-```
+```bash
   kubectl create ns monitoring
   helm upgrade --install spanner-omni oci://us-docker.pkg.dev/spanner-omni/charts/spanner-omni --version 2.0.0 \
     --set global.platform=gke \
@@ -55,7 +57,7 @@ To run Spanner Omni on a single server on GKE with the monitoring stack, run the
 
 To run Spanner Omni on multiple servers in a single zone ( `us-central1-a` ) in GKE, run the following command:
 
-```
+```bash
   kubectl create ns monitoring
   helm upgrade --install spanner-omni oci://us-docker.pkg.dev/spanner-omni/charts/spanner-omni --version 2.0.0 \
     --set global.platform=gke \
@@ -75,7 +77,7 @@ The number of root servers per zone must be an odd number between one and nine, 
 
 This deployment keeps three copies of data, allowing Spanner Omni to continue working even if a zone experiences an outage. To create this deployment, run the following command:
 
-```
+```bash
   kubectl create ns monitoring
   helm upgrade --install spanner-omni oci://us-docker.pkg.dev/spanner-omni/charts/spanner-omni --version 2.0.0 \
     --set global.platform=gke \
@@ -91,13 +93,13 @@ This deployment keeps three copies of data, allowing Spanner Omni to continue wo
 
 To check the status of the pods, run the following command:
 
-```
+```bash
   kubectl get pods --watch --namespace spanner-ns
 ```
 
 Example output:
 
-```
+```bash
   NAME          READY   STATUS    RESTARTS   AGE
   spanner-a-0   1/1     Running   0          4m
   spanner-a-1   1/1     Running   0          4m
@@ -122,7 +124,7 @@ After the pods are running, you can connect to your deployment and interact with
 
 1.  Run the following command to get the service address:
 
-    ```
+    ```bash
     kubectl get service spanner -n spanner-ns
     ```
 
@@ -136,7 +138,7 @@ After the pods are running, you can connect to your deployment and interact with
 
     To create and interact with a GoogleSQL database, run the following:
 
-    ```
+    ```bash
     spanner databases create DATABASE_NAME \
       --deployment-endpoint=DEPLOYMENT_ENDPOINT
     spanner sql --database=DATABASE_NAME \
@@ -147,7 +149,7 @@ After the pods are running, you can connect to your deployment and interact with
 
     To create and interact with a PostgreSQL database, run the following:
 
-    ```
+    ```bash
     spanner databases create POSTGRESQL_DATABASE_NAME \
       --database-dialect=POSTGRESQL \
       --deployment-endpoint=DEPLOYMENT_ENDPOINT
@@ -169,7 +171,7 @@ For a list of the exported metrics, see [Prometheus metrics reference](https://d
 
 To get the service details, run the following commands:
 
-```
+```bash
   # Prometheus service details. Default port is 9090.
   kubectl get service prometheus-service -n monitoring
 

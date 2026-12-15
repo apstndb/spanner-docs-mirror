@@ -62,7 +62,7 @@ Creates a property graph.
 
   The following example represents three node definitions: `Account` , `Customer` , and `GeoLocation` .
 
-  ```
+  ```googlesql
   NODE TABLES (
     Account,
     Customer
@@ -78,7 +78,7 @@ Creates a property graph.
 
   The following example represents two edge definitions: `Own` and `Transfer` .
 
-  ```
+  ```googlesql
   EDGE TABLES (
     Own
       SOURCE KEY (cid) REFERENCES Customer (cid)
@@ -166,7 +166,7 @@ column_name_list:
 
 Adds an element definition to the property graph. For example:
 
-```
+```googlesql
 Customer
   LABEL Client
     PROPERTIES (cid, name)
@@ -193,13 +193,13 @@ In a graph, labels and properties are uniquely identified by their names. Labels
 
 - `node_element_key` : The element key for a node.
 
-  ```
+  ```googlesql
   KEY (item1_column, item2_column)
   ```
 
 - `edge_element_keys` : The element key, source key, and destination key for an edge.
 
-  ```
+  ```googlesql
   KEY (item1_column, item2_column)
   SOURCE KEY (item1_column) REFERENCES item_node (item_node_column)
   DESTINATION KEY (item2_column) REFERENCES item_node (item_node_column)
@@ -207,19 +207,19 @@ In a graph, labels and properties are uniquely identified by their names. Labels
 
 - `element_key` : An optional key that identifies the node or edge element. If `element_key` isn't provided, then the primary key of the table is used.
 
-  ```
+  ```googlesql
   KEY (item1_column, item2_column)
   ```
 
 - `source_key` : The key for the source node of the edge.
 
-  ```
+  ```googlesql
   SOURCE KEY (item1_column) REFERENCES item_node (item_node_column)
   ```
 
 - `destination_key` : The key for the destination node of the edge.
 
-  ```
+  ```googlesql
   DESTINATION KEY (item2_column) REFERENCES item_node (item_node_column)
   ```
 
@@ -276,13 +276,13 @@ Adds a list of labels and properties to an element.
 
 - `label_and_properties` : The label to add to the element and the properties exposed by that label. For example:
 
-  ```
+  ```googlesql
   LABEL Tourist PROPERTIES (home_city, home_country)
   ```
 
   When `label_and_properties` isn't specified, the following is applied implicitly:
 
-  ```
+  ```googlesql
   DEFAULT LABEL PROPERTIES ARE ALL COLUMNS
   ```
 
@@ -339,23 +339,23 @@ Adds properties associated with a label.
 
   If you don't include this definition, all columns are included by default, and the following definition is applied implicitly:
 
-  ```
+  ```googlesql
   PROPERTIES ARE ALL COLUMNS
   ```
 
   In the following examples, all columns in a table are included as element properties:
 
-  ```
+  ```googlesql
   PROPERTIES ARE ALL COLUMNS
   ```
 
-  ```
+  ```googlesql
   PROPERTIES ALL COLUMNS
   ```
 
   In the following example, all columns in a table except for `home_city` and `home_country` are included as element properties:
 
-  ```
+  ```googlesql
   PROPERTIES ARE ALL COLUMNS EXCEPT (home_city, home_country)
   ```
 
@@ -369,7 +369,7 @@ Adds properties associated with a label.
 
   In the following example, the `id` and `name` columns are included as properties. Additionally, the result of the `salary + bonus` expression are included as the `income` property:
 
-  ```
+  ```googlesql
   PROPERTIES (id, name, salary + bonus AS income)
   ```
 
@@ -443,7 +443,7 @@ The following property graph, `FinGraph` , contains two node definitions ( `Acco
 
 > **Note:** all GQL examples in the GQL reference use the `FinGraph` property graph example. To set up this property graph, see [Set up and query Spanner Graph](https://cloud.google.com/spanner/docs/graph/set-up) .
 
-```
+```googlesql
 CREATE OR REPLACE PROPERTY GRAPH FinGraph
   NODE TABLES (
     Account,
@@ -463,7 +463,7 @@ CREATE OR REPLACE PROPERTY GRAPH FinGraph
 
 Once the property graph is created, you can use it in [GQL](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-query-statements) queries. For example, the following query matches all nodes labeled `Person` and then returns the `name` values in the results.
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (p:Person)
 RETURN p.name
@@ -481,7 +481,7 @@ RETURN p.name
 
 The following property graph, `FinGraph` , contains a unified node and unified edge definition with dynamic label and dynamic properties to store all nodes and edges.
 
-```
+```googlesql
 CREATE PROPERTY GRAPH FinGraph
   NODE TABLES (
     GraphNode
@@ -499,7 +499,7 @@ CREATE PROPERTY GRAPH FinGraph
 
 Compared to the previous example, to add `Account` and `Person` nodes in a dynamic label model, insert entries into `GraphNode` with the label as `Account` or `Person` to indicate which node type that entry specifies. Dynamic properties must be added as JSON.
 
-```
+```googlesql
 INSERT INTO GraphNode (id, label, properties)
 VALUES (1, "person", JSON '{"name": "Alex", "age": 33}');
 ```
@@ -523,7 +523,7 @@ Deletes a property graph.
 
 **Example**
 
-```
+```googlesql
 DROP PROPERTY GRAPH FinGraph;
 ```
 

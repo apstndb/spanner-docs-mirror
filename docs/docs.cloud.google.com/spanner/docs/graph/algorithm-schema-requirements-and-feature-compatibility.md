@@ -21,7 +21,7 @@ Spanner Graph algorithms can run on graphs with schemas that meet the following 
 
 The following is an example of an unsupported schema:
 
-```
+```sql
 -- Unsupported: Both `Person` and `Account` can only be referred to via label `Entity`.
 CREATE PROPERTY GRAPH FinGraph
   NODE TABLES (
@@ -34,7 +34,7 @@ CREATE PROPERTY GRAPH FinGraph
 
 The following is an example of a supported schema:
 
-```
+```sql
 -- Supported: Even though label `Entity` refers to both `Person` and `Account`,
 -- label `Customer` uniquely identifies `Person`, label `Account` uniquely identifies `Account`.
 CREATE PROPERTY GRAPH FinGraph
@@ -63,7 +63,7 @@ When you use the `MATCH` clause in [algorithm query structure](https://docs.clou
 
 The following examples demonstrate supported `MATCH` clauses:
 
-```
+```sql
 -- Supported: Assuming only 1 element table has `Account` label:
 MATCH (a:Account)
 
@@ -76,7 +76,7 @@ MATCH -[e:Transfers WHERE e.amount < 500]->
 
 The following examples demonstrate unsupported `MATCH` clauses:
 
-```
+```sql
 -- Unsupported: End nodes for edge patterns cannot have labels or named variables.
 MATCH (a:Account)-[]->
 
@@ -102,7 +102,7 @@ The `RETURN` clause in [algorithm query structure](https://docs.cloud.google.com
 
 The following examples demonstrate supported `RETURN` clauses:
 
-```
+```sql
 -- Supported.
 CALL PageRank(...) YIELD node, score
 RETURN ELEMENT_DEFINITION_NAME(node) AS node_type, node.id, score
@@ -119,7 +119,7 @@ RETURN source_node.id AS source_id, target_node.id AS target_id,
 
 The following examples demonstrate unsupported `RETURN` clauses:
 
-```
+```sql
 -- Unsupported: You cannot return the graph element `node` directly.
 RETURN node, score
 

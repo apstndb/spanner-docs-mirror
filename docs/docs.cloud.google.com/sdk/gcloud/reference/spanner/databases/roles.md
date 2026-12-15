@@ -35,10 +35,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner databases roles
 ```
 
-```
+```bash
 gcloud beta spanner databases roles
 ```

@@ -36,19 +36,19 @@ In particular, make sure that you run [`gcloud auth application-default login`](
 
 2.  Clone the sample app repository to your local machine:
 
-    ```
+    ```rust
     git clone https://github.com/googleapis/google-cloud-rust.git
     ```
 
 3.  Change to the directory that contains the Spanner sample code:
 
-    ```
+    ```rust
     cd google-cloud-rust/src/spanner/examples
     ```
 
 4.  Build the sample applications:
 
-    ```
+    ```rust
     cargo build
     ```
 
@@ -72,7 +72,7 @@ Take a look through the `src/spanner/examples/src/lib.rs` file, which shows how 
 
 ### GoogleSQL
 
-```
+```googlesql
 cargo run --bin spanner_sample -- \
     createdatabase test-instance example-db
 ```
@@ -86,7 +86,7 @@ cargo run --bin pg_spanner_sample -- \
 
 You should see:
 
-```
+```rust
 Created database [projects/PROJECT_ID/instances/test-instance/databases/example-db] successfully.
 ```
 
@@ -299,7 +299,7 @@ Run the sample using the `writeusingdml` argument.
 
 ### GoogleSQL
 
-```
+```googlesql
 cargo run --bin spanner_sample -- \
     writeusingdml test-instance example-db
 ```
@@ -329,14 +329,14 @@ Execute the following SQL statement to read the values of all columns from the `
 
 ### GoogleSQL
 
-```
+```googlesql
 gcloud spanner databases execute-sql example-db --instance=test-instance \
     --sql='SELECT SingerId, AlbumId, AlbumTitle FROM Albums'
 ```
 
 ### GoogleSQL Pipe syntax
 
-```
+```sql
 gcloud spanner databases execute-sql example-db --instance=test-instance \
     --sql='FROM Albums |> SELECT SingerId, AlbumId, AlbumTitle'
 ```
@@ -345,7 +345,7 @@ gcloud spanner databases execute-sql example-db --instance=test-instance \
 
 The result shows:
 
-```
+```rust
 SingerId AlbumId AlbumTitle
 1        1       Total Junk
 1        2       Go, Go, Go
@@ -413,7 +413,7 @@ Run the sample using the `query` argument.
 
 ### GoogleSQL
 
-```
+```googlesql
 cargo run --bin spanner_sample -- \
     query test-instance example-db
 ```
@@ -491,7 +491,7 @@ Run the sample using the `querywithparameter` argument.
 
 ### GoogleSQL
 
-```
+```googlesql
 cargo run --bin spanner_sample -- \
     querywithparameter test-instance example-db
 ```
@@ -540,7 +540,7 @@ pub async fn sample(client: &DatabaseClient) -> anyhow::Result<()> {
 
 Run the sample using the `read` argument.
 
-```
+```rust
 cargo run --bin spanner_sample -- \
     read test-instance example-db
 ```
@@ -559,7 +559,7 @@ Use the following [`ALTER TABLE`](https://docs.cloud.google.com/spanner/docs/ref
 
 ### GoogleSQL
 
-```
+```googlesql
 gcloud spanner databases ddl update example-db --instance=test-instance \
     --ddl='ALTER TABLE Albums ADD COLUMN MarketingBudget INT64'
 ```
@@ -573,7 +573,7 @@ gcloud spanner databases ddl update example-db --instance=test-instance \
 
 You should see:
 
-```
+```rust
 Schema updating...done.
 ```
 
@@ -627,7 +627,7 @@ Run the sample using the `addmarketingbudget` argument.
 
 ### GoogleSQL
 
-```
+```googlesql
 cargo run --bin spanner_sample -- \
     addmarketingbudget test-instance example-db
 ```
@@ -641,7 +641,7 @@ cargo run --bin pg_spanner_sample -- \
 
 You should see:
 
-```
+```rust
 Added MarketingBudget column.
 ```
 
@@ -684,7 +684,7 @@ pub async fn sample(client: &DatabaseClient) -> anyhow::Result<()> {
 
 Run the sample using the `update` argument.
 
-```
+```rust
 cargo run --bin spanner_sample -- \
     update test-instance example-db
 ```
@@ -752,7 +752,7 @@ To execute this query, run the sample using the `querymarketingbudget` argument.
 
 ### GoogleSQL
 
-```
+```googlesql
 cargo run --bin spanner_sample -- \
     querymarketingbudget test-instance example-db
 ```
@@ -914,7 +914,7 @@ Run the sample using the `updateusingdml` argument.
 
 ### GoogleSQL
 
-```
+```googlesql
 cargo run --bin spanner_sample -- \
     updateusingdml test-instance example-db
 ```
@@ -944,14 +944,14 @@ You can add an index on the command line using the gcloud CLI or programmaticall
 
 Use the following [`CREATE INDEX`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#create_index) command to add an index to the database:
 
-```
+```bash
 gcloud spanner databases ddl update example-db --instance=test-instance \
     --ddl='CREATE INDEX AlbumsByAlbumTitle ON Albums(AlbumTitle)'
 ```
 
 You should see:
 
-```
+```rust
 Schema updating...done.
 ```
 
@@ -1005,7 +1005,7 @@ Run the sample using the `addindex` argument.
 
 ### GoogleSQL
 
-```
+```googlesql
 cargo run --bin spanner_sample -- \
     addindex test-instance example-db
 ```
@@ -1019,7 +1019,7 @@ cargo run --bin pg_spanner_sample -- \
 
 Adding an index can take a few minutes. After the index is added, you should see:
 
-```
+```rust
 Added index.
 ```
 
@@ -1081,7 +1081,7 @@ Run the sample using the `readindex` argument.
 
 ### GoogleSQL
 
-```
+```googlesql
 cargo run --bin spanner_sample -- \
     readindex test-instance example-db
 ```
@@ -1103,7 +1103,7 @@ Create an alternate definition of `AlbumsByAlbumTitle` that stores a copy of `Ma
 
 ### GoogleSQL
 
-```
+```googlesql
 gcloud spanner databases ddl update example-db --instance=test-instance \
     --ddl='CREATE INDEX AlbumsByAlbumTitle2 ON Albums(AlbumTitle) STORING (MarketingBudget)
 ```
@@ -1117,7 +1117,7 @@ gcloud spanner databases ddl update example-db --instance=test-instance \
 
 Adding an index can take a few minutes. After the index is added, you should see:
 
-```
+```rust
 Schema updating...done.
 ```
 
@@ -1173,7 +1173,7 @@ Run the sample using the `addstoringindex` argument.
 
 ### GoogleSQL
 
-```
+```googlesql
 cargo run --bin spanner_sample -- \
     addstoringindex test-instance example-db
 ```
@@ -1253,7 +1253,7 @@ Run the sample using the `readstoringindex` argument.
 
 ### GoogleSQL
 
-```
+```googlesql
 cargo run --bin spanner_sample -- \
     readstoringindex test-instance example-db
 ```
@@ -1353,7 +1353,7 @@ Run the sample using the `readonlytransaction` argument.
 
 ### GoogleSQL
 
-```
+```googlesql
 cargo run --bin spanner_sample -- \
     readonlytransaction test-instance example-db
 ```
@@ -1375,7 +1375,7 @@ If you delete an instance, all databases within it are automatically deleted. Th
 
 #### On the command line
 
-```
+```rust
 gcloud spanner databases delete example-db --instance=test-instance
 ```
 
@@ -1397,7 +1397,7 @@ Deleting an instance automatically drops all databases created in that instance.
 
 #### On the command line
 
-```
+```rust
 gcloud spanner instances delete test-instance
 ```
 

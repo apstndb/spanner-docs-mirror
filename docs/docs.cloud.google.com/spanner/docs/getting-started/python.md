@@ -36,7 +36,7 @@ In particular, make sure that you run [`gcloud auth application-default login`](
 
 2.  Clone the sample app repository to your local machine:
 
-    ```
+    ```python
     git clone https://github.com/googleapis/google-cloud-python.git
     ```
 
@@ -44,13 +44,13 @@ In particular, make sure that you run [`gcloud auth application-default login`](
 
 3.  Change to the directory that contains the Spanner sample code:
 
-    ```
+    ```python
     cd google-cloud-python/packages/google-cloud-spanner/samples/samples
     ```
 
 4.  Create an isolated Python environment, and install dependencies:
 
-    ```
+    ```python
     python3 -m venv env
     source env/bin/activate
     pip install -r requirements.txt
@@ -76,7 +76,7 @@ Take a look through the `snippets.py` file, which shows how to use Spanner. The 
 
 ### GoogleSQL
 
-```
+```googlesql
 python snippets.py test-instance --database-id example-db create_database
 ```
 
@@ -88,7 +88,7 @@ python pg_snippets.py test-instance --database-id example-db create_database
 
 You should see:
 
-```
+```python
 Created database example-db on instance test-instance
 ```
 
@@ -257,13 +257,13 @@ database.run_in_transaction(insert_singers)
 
 Run the sample using the `insert_with_dml` argument.
 
-```
+```python
 python snippets.py test-instance --database-id example-db insert_with_dml
 ```
 
 You should see:
 
-```
+```python
 4 record(s) inserted.
 ```
 
@@ -320,13 +320,13 @@ def insert_data(instance_id, database_id):
 
 Run the sample using the `insert_data` argument.
 
-```
+```python
 python snippets.py test-instance --database-id example-db insert_data
 ```
 
 You should see:
 
-```
+```python
 Inserted data.
 ```
 
@@ -342,14 +342,14 @@ Execute the following SQL statement to read the values of all columns from the `
 
 ### GoogleSQL
 
-```
+```googlesql
 gcloud spanner databases execute-sql example-db --instance=test-instance \
     --sql='SELECT SingerId, AlbumId, AlbumTitle FROM Albums'
 ```
 
 ### GoogleSQL Pipe syntax
 
-```
+```sql
 gcloud spanner databases execute-sql example-db --instance=test-instance \
     --sql='FROM Albums |> SELECT SingerId, AlbumId, AlbumTitle'
 ```
@@ -358,7 +358,7 @@ gcloud spanner databases execute-sql example-db --instance=test-instance \
 
 The result shows:
 
-```
+```python
 SingerId AlbumId AlbumTitle
 1        1       Total Junk
 1        2       Go, Go, Go
@@ -393,13 +393,13 @@ def query_data(instance_id, database_id):
 
 Run the sample using the `query_data` argument.
 
-```
+```python
 python snippets.py test-instance --database-id example-db query_data
 ```
 
 You should see the following result:
 
-```
+```python
 SingerId: 2, AlbumId: 2, AlbumTitle: Forever Hold Your Peace
 SingerId: 1, AlbumId: 2, AlbumTitle: Go, Go, Go
 SingerId: 2, AlbumId: 1, AlbumTitle: Green
@@ -466,7 +466,7 @@ python pg_snippets.py test-instance --database-id example-db query_data_with_par
 
 You should see the following result:
 
-```
+```python
 SingerId: 12, FirstName: Melissa, LastName: Garcia
 ```
 
@@ -497,13 +497,13 @@ def read_data(instance_id, database_id):
 
 Run the sample using the `read_data` argument.
 
-```
+```python
 python snippets.py test-instance --database-id example-db read_data
 ```
 
 You should see output similar to:
 
-```
+```python
 SingerId: 1, AlbumId: 1, AlbumTitle: Total Junk
 SingerId: 1, AlbumId: 2, AlbumTitle: Go, Go, Go
 SingerId: 2, AlbumId: 1, AlbumTitle: Green
@@ -525,7 +525,7 @@ Use the following [`ALTER TABLE`](https://docs.cloud.google.com/spanner/docs/ref
 
 ### GoogleSQL
 
-```
+```googlesql
 gcloud spanner databases ddl update example-db --instance=test-instance \
     --ddl='ALTER TABLE Albums ADD COLUMN MarketingBudget INT64'
 ```
@@ -539,7 +539,7 @@ gcloud spanner databases ddl update example-db --instance=test-instance \
 
 You should see:
 
-```
+```python
 Schema updating...done.
 ```
 
@@ -611,7 +611,7 @@ python pg_snippets.py test-instance --database-id example-db add_column
 
 You should see:
 
-```
+```python
 Added the MarketingBudget column.
 ```
 
@@ -646,7 +646,7 @@ def update_data(instance_id, database_id):
 
 Run the sample using the `update_data` argument.
 
-```
+```python
 python snippets.py test-instance --database-id example-db update_data
 ```
 
@@ -679,13 +679,13 @@ def query_data_with_new_column(instance_id, database_id):
 
 To execute this query, run the sample using the `query_data_with_new_column` argument.
 
-```
+```python
 python snippets.py test-instance --database-id example-db query_data_with_new_column
 ```
 
 You should see:
 
-```
+```python
 SingerId: 2, AlbumId: 2, MarketingBudget: 500000
 SingerId: 1, AlbumId: 2, MarketingBudget: None
 SingerId: 2, AlbumId: 1, MarketingBudget: None
@@ -761,13 +761,13 @@ database.run_in_transaction(transfer_budget)
 
 Run the sample using the `write_with_dml_transaction` argument.
 
-```
+```python
 python snippets.py test-instance --database-id example-db write_with_dml_transaction
 ```
 
 You should see:
 
-```
+```python
 Transferred 200000 from Album2's budget to Album1's
 ```
 
@@ -789,14 +789,14 @@ You can add an index on the command line using the gcloud CLI or programmaticall
 
 Use the following [`CREATE INDEX`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#create_index) command to add an index to the database:
 
-```
+```bash
 gcloud spanner databases ddl update example-db --instance=test-instance \
     --ddl='CREATE INDEX AlbumsByAlbumTitle ON Albums(AlbumTitle)'
 ```
 
 You should see:
 
-```
+```python
 Schema updating...done.
 ```
 
@@ -830,13 +830,13 @@ def add_index(instance_id, database_id):
 
 Run the sample using the `add_index` argument.
 
-```
+```python
 python snippets.py test-instance --database-id example-db add_index
 ```
 
 Adding an index can take a few minutes. After the index is added, you should see:
 
-```
+```python
 Added the AlbumsByAlbumTitle index.
 ```
 
@@ -876,13 +876,13 @@ def read_data_with_index(instance_id, database_id):
 
 Run the sample using the `read_data_with_index` argument.
 
-```
+```python
 python snippets.py test-instance --database-id example-db read_data_with_index
 ```
 
 You should see:
 
-```
+```python
 AlbumId: 2, AlbumTitle: Forever Hold Your Peace
 AlbumId: 2, AlbumTitle: Go, Go, Go
 AlbumId: 1, AlbumTitle: Green
@@ -900,7 +900,7 @@ Create an alternate definition of `AlbumsByAlbumTitle` that stores a copy of `Ma
 
 ### GoogleSQL
 
-```
+```googlesql
 gcloud spanner databases ddl update example-db --instance=test-instance \
     --ddl='CREATE INDEX AlbumsByAlbumTitle2 ON Albums(AlbumTitle) STORING (MarketingBudget)
 ```
@@ -914,7 +914,7 @@ gcloud spanner databases ddl update example-db --instance=test-instance \
 
 Adding an index can take a few minutes. After the index is added, you should see:
 
-```
+```python
 Schema updating...done.
 ```
 
@@ -951,13 +951,13 @@ def add_storing_index(instance_id, database_id):
 
 Run the sample using the `add_storing_index` argument.
 
-```
+```python
 python snippets.py test-instance --database-id example-db add_storing_index
 ```
 
 You should see:
 
-```
+```python
 Added the AlbumsByAlbumTitle2 index.
 ```
 
@@ -995,13 +995,13 @@ def read_data_with_storing_index(instance_id, database_id):
 
 Run the sample using the `read_data_with_storing_index` argument.
 
-```
+```python
 python snippets.py test-instance --database-id example-db read_data_with_storing_index
 ```
 
 You should see output similar to:
 
-```
+```python
 AlbumId: 2, AlbumTitle: Forever Hold Your Peace, MarketingBudget: 300000
 AlbumId: 2, AlbumTitle: Go, Go, Go, MarketingBudget: None
 AlbumId: 1, AlbumTitle: Green, MarketingBudget: None
@@ -1051,13 +1051,13 @@ def read_only_transaction(instance_id, database_id):
 
 Run the sample using the `read_only_transaction` argument.
 
-```
+```python
 python snippets.py test-instance --database-id example-db read_only_transaction
 ```
 
 You should see output similar to:
 
-```
+```python
 Results from first read:
 SingerId: 2, AlbumId: 2, AlbumTitle: Forever Hold Your Peace
 SingerId: 1, AlbumId: 2, AlbumTitle: Go, Go, Go
@@ -1082,7 +1082,7 @@ If you delete an instance, all databases within it are automatically deleted. Th
 
 #### On the command line
 
-```
+```python
 gcloud spanner databases delete example-db --instance=test-instance
 ```
 
@@ -1104,7 +1104,7 @@ Deleting an instance automatically drops all databases created in that instance.
 
 #### On the command line
 
-```
+```python
 gcloud spanner instances delete test-instance
 ```
 

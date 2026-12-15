@@ -22,7 +22,7 @@ EXAMPLES
 
 To delete a backup, run:
 
-```
+```bash
 gcloud spanner backups delete BACKUP_NAME --instance=INSTANCE_NAME
 ```
 
@@ -68,10 +68,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner backups delete
 ```
 
-```
+```bash
 gcloud beta spanner backups delete
 ```

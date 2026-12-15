@@ -22,7 +22,7 @@ EXAMPLES
 
 To generate schema file from the source database:
 
-```
+```bash
 gcloud alpha spanner migrate schema --source=postgresql < ~/cart.pg_dump
 ```
 

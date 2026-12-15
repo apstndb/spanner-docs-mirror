@@ -37,7 +37,7 @@ To manage fine-grained access control, you use the following DDL statements:
 
   ### GoogleSQL
 
-  ```
+  ```googlesql
   CREATE ROLE hr_rep;
   GRANT SELECT ON TABLE employees TO ROLE hr_rep;
   ```
@@ -91,7 +91,7 @@ For example, consider the following `GRANT` statements:
 
 ### GoogleSQL
 
-```
+```googlesql
 GRANT SELECT ON TABLE employees TO ROLE pii_access;
 GRANT ROLE pii_access TO ROLE hr_manager, hr_director;
 ```

@@ -406,7 +406,7 @@ You can send this configuration with a `POST` command to a running Kafka Connect
 
 The following is an example `POST` command:
 
-```
+```html
 POST /connectors HTTP/1.1
 Host: http://localhost:8083
 Accept: application/json
@@ -427,7 +427,7 @@ Accept: application/json
 
 Example successful response:
 
-```
+```html
 HTTP/1.1 201 Created
 Content-Type: application/json
 {
@@ -456,7 +456,7 @@ To update the connector configuration, send a `PUT` command to the running Kafka
 
 Assume that we have a connector running with the configuration from the previous section. The following is an example `PUT` command:
 
-```
+```html
 PUT /connectors/spanner-connector/config HTTP/1.1
 Host: http://localhost:8083
 Accept: application/json
@@ -474,7 +474,7 @@ Accept: application/json
 
 Example successful response:
 
-```
+```html
 HTTP/1.1 200 OK
 Content-Type: application/json
 {
@@ -496,14 +496,14 @@ To stop the connector, send a `DELETE` command to the running Kafka Connect serv
 
 Assume that we have a connector running with the configuration from the previous section. The following is an example `DELETE` command:
 
-```
+```html
 DELETE /connectors/spanner-connector HTTP/1.1
 Host: http://localhost:8083
 ```
 
 Example successful response:
 
-```
+```html
 HTTP/1.1 204 No Content
 ```
 

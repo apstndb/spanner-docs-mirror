@@ -28,7 +28,7 @@ For all available skills, see the [Spanner skills on GitHub](https://github.com/
 
 ## Set up the Spanner instance
 
-1.  [Enable the Spanner API in the Google Cloud project](https://console.cloud.google.com/apis/enableflow?apiid=spanner.googleapis.com&redirect=https://console.cloud.google.com/) .
+1.  [Enable the Cloud Spanner API in the Google Cloud project](https://console.cloud.google.com/apis/enableflow?apiid=spanner.googleapis.com&redirect=https://console.cloud.google.com/) .
 
 2.  [Create or select a Spanner instance and database](https://docs.cloud.google.com/spanner/docs/create-query-database-console) .
 
@@ -72,13 +72,13 @@ For all available skills, see the [Spanner skills on GitHub](https://github.com/
 
 2.  Make the binary executable:
 
-    ```
+    ```bash
     chmod +x toolbox
     ```
 
 3.  Verify the installation:
 
-    ```
+    ```bash
     ./toolbox --version
     ```
 
@@ -505,7 +505,7 @@ The most recommended way to connect to [Antigravity](https://antigravity.google/
 1.  Open [Antigravity](https://antigravity.google/docs/mcp) and open the editor's **agent panel** .
 2.  Click the **Menu** icon at the top of the panel and select **MCP Servers** .
 3.  Locate **Spanner** in the list of available servers and click **Install** .
-4.  Follow the on-screen steps to authorize Antigravity to access your Google Cloud Project. This lets Antigravity access the Spanner instance on your project.
+4.  Follow the on-screen steps to authorize Antigravity to access your Google Cloud project. This lets Antigravity access the Spanner instance on your project.
 
 Once you install the Spanner server in the MCP Store, the resources and skills from the server are available to the editor.
 

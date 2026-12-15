@@ -58,7 +58,7 @@ For example, this batch of statements will use a single schema version:
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE Singers (
 SingerId   INT64 NOT NULL,
 FirstName  STRING(1024),
@@ -82,7 +82,7 @@ In contrast, this batch will use many schema versions, because `UnrelatedIndex` 
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE Singers (
 SingerId   INT64 NOT NULL,
 FirstName  STRING(1024),

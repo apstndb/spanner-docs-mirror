@@ -26,7 +26,7 @@ Pipe syntax has the following key characteristics:
 
 Consider the following table called `Produce` :
 
-````
+```` googlesql
 CREATE TABLE Produce(
   item STRING(MAX),
   sales INT64,
@@ -74,7 +74,7 @@ ORDER BY item DESC;
 
 **Pipe syntax**
 
-```
+```googlesql
 FROM Produce
 |> WHERE
     item != 'bananas'
@@ -122,7 +122,7 @@ A query with only a `FROM` clause, like `FROM table_name` , is allowed in pipe s
 
 The following queries use the [`Produce` table](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/pipe-syntax#query_comparison) :
 
-```
+```googlesql
 FROM Produce;
 
 /*---------+-------+-----------+
@@ -135,7 +135,7 @@ FROM Produce;
  +---------+-------+-----------*/
 ```
 
-```
+```googlesql
 -- Join tables in the FROM clause and then apply pipe operators.
 FROM
   Produce AS p1
@@ -177,7 +177,7 @@ GoogleSQL supports the following pipe operators. For operators that correspond o
 
 ### `SELECT` pipe operator
 
-```
+```sql
 |> SELECT expression [[AS] alias] [, ...]
 ```
 
@@ -198,7 +198,7 @@ For cases where `SELECT` would be used in standard syntax to rearrange columns, 
 
 **Examples**
 
-```
+```googlesql
 FROM (SELECT 'apples' AS item, 2 AS sales)
 |> SELECT item AS fruit_name;
 
@@ -211,7 +211,7 @@ FROM (SELECT 'apples' AS item, 2 AS sales)
 
 ### `EXTEND` pipe operator
 
-```
+```sql
 |> EXTEND expression [[AS] alias] [, ...]
 ```
 
@@ -221,7 +221,7 @@ Propagates the existing table and adds computed columns, similar to [`SELECT *, 
 
 **Examples**
 
-```
+```googlesql
 (
   SELECT 'apples' AS item, 2 AS sales
   UNION ALL
@@ -239,7 +239,7 @@ Propagates the existing table and adds computed columns, similar to [`SELECT *, 
 
 ### `SET` pipe operator
 
-```
+```sql
 |> SET column = expression [, ...]
 ```
 
@@ -251,7 +251,7 @@ After a `SET` operation, the referenced top-level columns (like `x` ) are update
 
 **Example**
 
-```
+```googlesql
 (
   SELECT 1 AS x, 11 AS y
   UNION ALL
@@ -267,7 +267,7 @@ After a `SET` operation, the referenced top-level columns (like `x` ) are update
  +---+---*/
 ```
 
-```
+```googlesql
 FROM (SELECT 2 AS x, 3 AS y) AS t
 |> SET x = x * x, y = 8
 |> SELECT t.x AS original_x, x, y;
@@ -281,7 +281,7 @@ FROM (SELECT 2 AS x, 3 AS y) AS t
 
 ### `DROP` pipe operator
 
-```
+```sql
 |> DROP column [, ...]
 ```
 
@@ -293,7 +293,7 @@ After a `DROP` operation, the referenced top-level columns (like `x` ) are remov
 
 **Example**
 
-```
+```googlesql
 SELECT 'apples' AS item, 2 AS sales, 'fruit' AS category
 |> DROP sales, category;
 
@@ -304,7 +304,7 @@ SELECT 'apples' AS item, 2 AS sales, 'fruit' AS category
  +--------*/
 ```
 
-```
+```googlesql
 FROM (SELECT 1 AS x, 2 AS y) AS t
 |> DROP x
 |> SELECT t.x AS original_x, y;
@@ -318,7 +318,7 @@ FROM (SELECT 1 AS x, 2 AS y) AS t
 
 ### `RENAME` pipe operator
 
-```
+```sql
 |> RENAME old_column_name [AS] new_column_name [, ...]
 ```
 
@@ -330,7 +330,7 @@ After a `RENAME` operation, the referenced top-level columns (like `x` ) are ren
 
 **Example**
 
-```
+```googlesql
 SELECT 1 AS x, 2 AS y, 3 AS z
 |> AS t
 |> RENAME y AS renamed_y
@@ -345,7 +345,7 @@ SELECT 1 AS x, 2 AS y, 3 AS z
 
 ### `AS` pipe operator
 
-```
+```sql
 |> AS alias
 ```
 
@@ -357,7 +357,7 @@ The `AS` operator can be useful after operators like [`SELECT`](https://docs.clo
 
 **Example**
 
-```
+```googlesql
 (
   SELECT "000123" AS id, "apples" AS item, 2 AS sales
   UNION ALL
@@ -380,7 +380,7 @@ The `AS` operator can be useful after operators like [`SELECT`](https://docs.clo
 
 ### `WHERE` pipe operator
 
-```
+```sql
 |> WHERE boolean_expression
 ```
 
@@ -392,7 +392,7 @@ In pipe syntax, the `WHERE` operator also replaces the [`HAVING` clause](https:/
 
 **Example**
 
-```
+```googlesql
 (
   SELECT 'apples' AS item, 2 AS sales
   UNION ALL
@@ -412,18 +412,18 @@ In pipe syntax, the `WHERE` operator also replaces the [`HAVING` clause](https:/
 
 ### `AGGREGATE` pipe operator
 
-```
+```sql
 -- Full-table aggregation
 |> AGGREGATE aggregate_expression [[AS] alias] [, ...]
 ```
 
-```
+```sql
 -- Aggregation with grouping
 |> AGGREGATE [aggregate_expression [[AS] alias] [, ...]]
    GROUP BY groupable_item [[AS] alias] [, ...]
 ```
 
-```
+```sql
 -- Aggregation with grouping and shorthand ordering syntax
 |> AGGREGATE [aggregate_expression [[AS] alias] [order_suffix] [, ...]]
    GROUP [AND ORDER] BY groupable_item [[AS] alias] [order_suffix] [, ...]
@@ -456,7 +456,7 @@ Because output columns are fully specified by the `AGGREGATE` operator, the `SEL
 
 **Standard syntax**
 
-```
+```sql
 -- Aggregation in standard syntax
 SELECT SUM(col1) AS total, col2, col3, col4...
 FROM table1
@@ -465,7 +465,7 @@ GROUP BY col2, col3, col4...
 
 **Pipe syntax**
 
-```
+```sql
 -- The same aggregation in pipe syntax
 FROM table1
 |> AGGREGATE SUM(col1) AS total
@@ -474,7 +474,7 @@ FROM table1
 
 **Examples**
 
-```
+```googlesql
 -- Full-table aggregation
 (
   SELECT 'apples' AS item, 2 AS sales
@@ -492,7 +492,7 @@ FROM table1
  +-----------+-------------*/
 ```
 
-```
+```googlesql
 -- Aggregation with grouping
 (
   SELECT 'apples' AS item, 2 AS sales
@@ -516,7 +516,7 @@ FROM table1
 
 The `AGGREGATE` operator supports a shorthand ordering syntax, which is equivalent to applying the [`ORDER BY` operator](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/pipe-syntax#order_by_pipe_operator) as part of the `AGGREGATE` operator without repeating the column list:
 
-```
+```sql
 -- Aggregation with grouping and shorthand ordering syntax
 |> AGGREGATE [aggregate_expression [[AS] alias] [order_suffix] [, ...]]
    GROUP [AND ORDER] BY groupable_item [[AS] alias] [order_suffix] [, ...]
@@ -534,7 +534,7 @@ Adding these suffixes is equivalent to adding an `ORDER BY` clause that includes
 
 Consider the following table called `Produce` :
 
-```
+```googlesql
 /*---------+-------+-----------+
  | item    | sales | category  |
  +---------+-------+-----------+
@@ -547,7 +547,7 @@ Consider the following table called `Produce` :
 
 The following two equivalent examples show you how to order by all grouping columns using the `GROUP AND ORDER BY` clause or a separate `ORDER BY` clause:
 
-```
+```googlesql
 -- Order by all grouping columns using GROUP AND ORDER BY.
 FROM Produce
 |> AGGREGATE SUM(sales) AS total_sales
@@ -562,7 +562,7 @@ FROM Produce
  +-----------+---------+-------------*/
 ```
 
-```
+```googlesql
 --Order by columns using ORDER BY after performing aggregation.
 FROM Produce
 |> AGGREGATE SUM(sales) AS total_sales
@@ -572,7 +572,7 @@ FROM Produce
 
 You can add an ordering suffix to a column in the `AGGREGATE` list. Although the `AGGREGATE` list appears before the `GROUP BY` list in the query, ordering suffixes on columns in the `GROUP BY` list are applied first.
 
-```
+```googlesql
 FROM Produce
 |> AGGREGATE SUM(sales) AS total_sales ASC
    GROUP BY item, category DESC;
@@ -588,7 +588,7 @@ FROM Produce
 
 The previous query is equivalent to the following:
 
-```
+```googlesql
 -- Order by specified grouping and aggregate columns.
 FROM Produce
 |> AGGREGATE SUM(sales) AS total_sales
@@ -598,7 +598,7 @@ FROM Produce
 
 ### `JOIN` pipe operator
 
-```
+```sql
 |> [join_type] JOIN from_item [[AS] alias] [{on_clause | using_clause}]
 ```
 
@@ -610,7 +610,7 @@ An alias can be assigned to the input table on the right side of the join, but n
 
 **Example**
 
-```
+```googlesql
 (
   SELECT 'apples' AS item, 2 AS sales
   UNION ALL
@@ -634,7 +634,7 @@ An alias can be assigned to the input table on the right side of the join, but n
 
 ### `ORDER BY` pipe operator
 
-```
+```sql
 |> ORDER BY expression [sort_options] [, ...]
 ```
 
@@ -646,7 +646,7 @@ In pipe syntax, the [`AGGREGATE` operator](https://docs.cloud.google.com/spanner
 
 **Example**
 
-```
+```googlesql
 (
   SELECT 1 AS x
   UNION ALL
@@ -667,7 +667,7 @@ In pipe syntax, the [`AGGREGATE` operator](https://docs.cloud.google.com/spanner
 
 ### `LIMIT` pipe operator
 
-```
+```sql
 |> LIMIT count [OFFSET skip_rows]
 ```
 
@@ -677,7 +677,7 @@ Limits the number of rows to return in a query, with an optional `OFFSET` clause
 
 **Examples**
 
-```
+```googlesql
 (
   SELECT 'apples' AS item, 2 AS sales
   UNION ALL
@@ -695,7 +695,7 @@ Limits the number of rows to return in a query, with an optional `OFFSET` clause
  +---------+-------*/
 ```
 
-```
+```googlesql
 (
   SELECT 'apples' AS item, 2 AS sales
   UNION ALL
@@ -715,7 +715,7 @@ Limits the number of rows to return in a query, with an optional `OFFSET` clause
 
 ### `UNION` pipe operator
 
-```
+```sql
 query
 |> UNION {ALL | DISTINCT} (query) [, (query), ...]
 ```
@@ -728,7 +728,7 @@ The `UNION` pipe operator behaves the same as the [`UNION` set operator](https:/
 
 For example, compare the following equivalent queries:
 
-```
+```googlesql
 -- Standard syntax
 SELECT * FROM ...
 UNION ALL
@@ -745,7 +745,7 @@ SELECT * FROM ...
 
 **Examples**
 
-```
+```googlesql
 SELECT * FROM UNNEST(ARRAY<INT64>[1, 2, 3]) AS number
 |> UNION ALL (SELECT 1);
 
@@ -759,7 +759,7 @@ SELECT * FROM UNNEST(ARRAY<INT64>[1, 2, 3]) AS number
  +--------*/
 ```
 
-```
+```googlesql
 SELECT * FROM UNNEST(ARRAY<INT64>[1, 2, 3]) AS number
 |> UNION DISTINCT (SELECT 1);
 
@@ -774,7 +774,7 @@ SELECT * FROM UNNEST(ARRAY<INT64>[1, 2, 3]) AS number
 
 The following example shows multiple input queries to the right of the pipe operator:
 
-```
+```googlesql
 SELECT * FROM UNNEST(ARRAY<INT64>[1, 2, 3]) AS number
 |> UNION DISTINCT
     (SELECT 1),
@@ -791,7 +791,7 @@ SELECT * FROM UNNEST(ARRAY<INT64>[1, 2, 3]) AS number
 
 ### `INTERSECT` pipe operator
 
-```
+```sql
 query
 |> INTERSECT {ALL | DISTINCT} (query) [, (query), ...]
 ```
@@ -804,7 +804,7 @@ The `INTERSECT` pipe operator behaves the same as the [`INTERSECT` set operator]
 
 For example, compare the following equivalent queries:
 
-```
+```googlesql
 -- Standard syntax
 SELECT * FROM ...
 INTERSECT ALL
@@ -821,7 +821,7 @@ SELECT * FROM ...
 
 **Examples**
 
-```
+```googlesql
 SELECT * FROM UNNEST(ARRAY<INT64>[1, 2, 3, 3, 4]) AS number
 |> INTERSECT ALL
     (SELECT * FROM UNNEST(ARRAY<INT64>[2, 3, 3, 5]) AS number);
@@ -835,7 +835,7 @@ SELECT * FROM UNNEST(ARRAY<INT64>[1, 2, 3, 3, 4]) AS number
  +--------*/
 ```
 
-```
+```googlesql
 SELECT * FROM UNNEST(ARRAY<INT64>[1, 2, 3, 3, 4]) AS number
 |> INTERSECT DISTINCT
     (SELECT * FROM UNNEST(ARRAY<INT64>[2, 3, 3, 5]) AS number);
@@ -850,7 +850,7 @@ SELECT * FROM UNNEST(ARRAY<INT64>[1, 2, 3, 3, 4]) AS number
 
 The following example shows multiple input queries to the right of the pipe operator:
 
-```
+```googlesql
 SELECT * FROM UNNEST(ARRAY<INT64>[1, 2, 3, 3, 4]) AS number
 |> INTERSECT DISTINCT
     (SELECT * FROM UNNEST(ARRAY<INT64>[2, 3, 3, 5]) AS number),
@@ -865,7 +865,7 @@ SELECT * FROM UNNEST(ARRAY<INT64>[1, 2, 3, 3, 4]) AS number
 
 ### `EXCEPT` pipe operator
 
-```
+```sql
 query
 |> EXCEPT {ALL | DISTINCT} (query) [, (query), ...]
 ```
@@ -878,7 +878,7 @@ The `EXCEPT` pipe operator behaves the same as the [`EXCEPT` set operator](https
 
 For example, compare the following equivalent queries:
 
-```
+```googlesql
 -- Standard syntax
 SELECT * FROM ...
 EXCEPT ALL
@@ -895,7 +895,7 @@ SELECT * FROM ...
 
 Parentheses can be used to group set operations and control order of operations. In `EXCEPT` set operations, query results can vary depending on the operation grouping.
 
-```
+```googlesql
 -- Default operation grouping
 (
   SELECT * FROM ...
@@ -925,7 +925,7 @@ SELECT * FROM ...
 
 **Examples**
 
-```
+```googlesql
 SELECT * FROM UNNEST(ARRAY<INT64>[1, 2, 3, 3, 4]) AS number
 |> EXCEPT ALL
     (SELECT * FROM UNNEST(ARRAY<INT64>[1, 2]) AS number)
@@ -940,7 +940,7 @@ SELECT * FROM UNNEST(ARRAY<INT64>[1, 2, 3, 3, 4]) AS number
  +--------*/
 ```
 
-```
+```googlesql
 SELECT * FROM UNNEST(ARRAY<INT64>[1, 2, 3, 3, 4]) AS number
 |> EXCEPT DISTINCT
     (SELECT * FROM UNNEST(ARRAY<INT64>[1, 2]) AS number)
@@ -956,7 +956,7 @@ SELECT * FROM UNNEST(ARRAY<INT64>[1, 2, 3, 3, 4]) AS number
 
 The following example shows multiple input queries to the right of the pipe operator:
 
-```
+```googlesql
 SELECT * FROM UNNEST(ARRAY<INT64>[1, 2, 3, 3, 4]) AS number
 |> EXCEPT DISTINCT
     (SELECT * FROM UNNEST(ARRAY<INT64>[1, 2]) AS number),
@@ -971,7 +971,7 @@ SELECT * FROM UNNEST(ARRAY<INT64>[1, 2, 3, 3, 4]) AS number
 
 The following example groups the set operations to modify the order of operations. The first input query is used against the result of the last two queries instead of the values of the last two queries individually.
 
-```
+```googlesql
 SELECT * FROM UNNEST(ARRAY<INT64>[1, 2, 3, 3, 4]) AS number
 |> EXCEPT DISTINCT
 (
@@ -991,7 +991,7 @@ SELECT * FROM UNNEST(ARRAY<INT64>[1, 2, 3, 3, 4]) AS number
 
 ### `TABLESAMPLE` pipe operator
 
-```
+```sql
 |> TABLESAMPLE sample_method (sample_size {PERCENT | ROWS}) [, ...]
 ```
 
@@ -1003,7 +1003,7 @@ Selects a random sample of rows from the input table. The `TABLESAMPLE` pipe ope
 
 The following example samples approximately 1% of data from a table called `LargeTable` :
 
-```
+```googlesql
 FROM LargeTable
 |> TABLESAMPLE SYSTEM (1 PERCENT);
 ```

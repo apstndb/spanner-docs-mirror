@@ -19,9 +19,11 @@ Before you can use the Spanner Omni CLI, ensure you meet the following requireme
 
 1.  Download the Spanner Omni CLI from the `spanner-omni` Cloud Storage bucket.
 
-2.  Extract the tar file.
+2.  Optional: To verify the archive before you use it, see [Verify standalone binaries](https://docs.cloud.google.com/spanner-omni/download#verify-standalone-binaries) .
 
-    ```
+3.  Extract the tar file:
+
+    ```bash
     tar -xvf CLI_TAR_FILE
     ```
 
@@ -35,7 +37,7 @@ By default, the Spanner Omni CLI attempts to connect to `localhost:15000` . To c
 
 For example, the following command lists the zones in your deployment:
 
-```
+```bash
 spanner deployment zones list \
     --deployment-endpoint=LOAD_BALANCER_IP_OR_SERVER_IP:PORT
 ```
@@ -48,7 +50,7 @@ The following are common administrative commands you can run with the Spanner Om
 
 To see a list of available commands and global flags, run:
 
-```
+```bash
 spanner --help
 ```
 
@@ -56,7 +58,7 @@ spanner --help
 
 To create a new database in your deployment, run:
 
-```
+```bash
 spanner databases create DATABASE_NAME \
     --deployment-endpoint=LOAD_BALANCER_IP_OR_SERVER_IP:PORT
 ```
@@ -65,7 +67,7 @@ spanner databases create DATABASE_NAME \
 
 To list all databases in your deployment, run:
 
-```
+```bash
 spanner databases list \
     --deployment-endpoint=LOAD_BALANCER_IP_OR_SERVER_IP:PORT
 ```
@@ -76,14 +78,14 @@ The Spanner Omni CLI includes an interactive SQL shell for running queries. By s
 
 To start the SQL shell, run:
 
-```
+```bash
 spanner sql --database=DATABASE_NAME \
     --deployment-endpoint=LOAD_BALANCER_IP_OR_SERVER_IP:PORT
 ```
 
 After the shell starts, you see the `sql>` prompt:
 
-```
+```bash
 spanner-cli>
 ```
 

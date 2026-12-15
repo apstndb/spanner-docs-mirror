@@ -22,7 +22,7 @@ EXAMPLES
 
 To describe a Cloud Spanner instance, run:
 
-```
+```bash
 gcloud spanner instances describe my-instance-id
 ```
 
@@ -41,10 +41,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner instances describe
 ```
 
-```
+```bash
 gcloud beta spanner instances describe
 ```

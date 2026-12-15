@@ -88,7 +88,7 @@ Each item in the `SELECT` list is one of:
 
 `SELECT *` , often referred to as *select star* , produces one output column for each column that's visible after executing the full query.
 
-```
+```googlesql
 SELECT * FROM (SELECT "apple" AS fruit, "carrot" AS vegetable);
 
 /*-------+-----------+
@@ -112,7 +112,7 @@ An item in a `SELECT` list can also take the form of `expression.*` . This produ
 
 The following query produces one output column for each column in the table `groceries` , aliased as `g` .
 
-```
+```googlesql
 WITH groceries AS
   (SELECT "milk" AS dairy,
    "eggs" AS protein,
@@ -129,7 +129,7 @@ FROM groceries AS g;
 
 More examples:
 
-```
+```googlesql
 WITH locations AS
   (SELECT STRUCT("Seattle" AS city, "Washington" AS state) AS location
   UNION ALL
@@ -145,7 +145,7 @@ FROM locations l;
  +---------+------------*/
 ```
 
-```
+```googlesql
 WITH locations AS
   (SELECT ARRAY<STRUCT<city STRING, state STRING>>[("Seattle", "Washington"),
     ("Phoenix", "Arizona")] AS location)
@@ -163,7 +163,7 @@ FROM locations l;
 
 A `SELECT * EXCEPT` statement specifies the names of one or more columns to exclude from the result. All matching column names are omitted from the output.
 
-```
+```googlesql
 WITH orders AS
   (SELECT 5 as order_id,
   "sprocket" as item_name,
@@ -186,7 +186,7 @@ A `SELECT * REPLACE` statement specifies one or more `expression AS identifier` 
 
 A `SELECT * REPLACE` statement doesn't change the names or order of columns. However, it can change the value and the value type.
 
-```
+```googlesql
 WITH orders AS
   (SELECT 5 as order_id,
   "sprocket" as item_name,
@@ -234,23 +234,23 @@ A `SELECT ALL` statement returns all rows, including duplicate rows. `SELECT ALL
 
 - Queries that return a `STRUCT` at the root of the return type aren't supported in Spanner APIs. For example, the following query is supported **only as a subquery** :
 
-  ```
+  ```googlesql
   SELECT STRUCT(1, 2) FROM Users;
   ```
 
 - Returning an array of structs is supported. For example, the following queries **are** supported in Spanner APIs:
 
-  ```
+  ```googlesql
   SELECT ARRAY(SELECT STRUCT(1 AS A, 2 AS B)) FROM Users;
   ```
 
-  ```
+  ```googlesql
   SELECT ARRAY(SELECT AS STRUCT 1 AS a, 2 AS b) FROM Users;
   ```
 
 - However, query shapes that can return an `ARRAY<STRUCT<...>>` typed `NULL` value or an `ARRAY<STRUCT<...>>` typed value with an element that's `NULL` aren't supported in Spanner APIs, so the following query is supported **only as a subquery** :
 
-  ```
+  ```googlesql
   SELECT ARRAY(SELECT IF(STARTS_WITH(Users.username, "a"), NULL, STRUCT(1, 2)))
   FROM Users;
   ```
@@ -263,7 +263,7 @@ Also see notes about using `STRUCTs` in [subqueries](https://docs.cloud.google.c
 
 ### `SELECT AS STRUCT`
 
-```
+```googlesql
 SELECT AS STRUCT expr [[AS] struct_field_name1] [,...]
 ```
 
@@ -271,7 +271,7 @@ This produces a [value table](https://docs.cloud.google.com/spanner/docs/referen
 
 Example:
 
-```
+```googlesql
 SELECT ARRAY(SELECT AS STRUCT 1 a, 2 b)
 ```
 
@@ -281,7 +281,7 @@ Anonymous columns are allowed.
 
 Example:
 
-```
+```googlesql
 SELECT AS STRUCT 1 x, 2, 3
 ```
 
@@ -289,7 +289,7 @@ The query above produces STRUCT values of type `STRUCT<int64 x, int64, int64>.` 
 
 The example above produces the same result as this `SELECT AS VALUE` query using a struct constructor:
 
-```
+```googlesql
 SELECT AS VALUE STRUCT(1 AS x, 2, 3)
 ```
 
@@ -297,7 +297,7 @@ Duplicate columns are allowed.
 
 Example:
 
-```
+```googlesql
 SELECT AS STRUCT 1 x, 2 y, 3 x
 ```
 
@@ -305,13 +305,13 @@ The query above produces STRUCT values of type `STRUCT<int64 x, int64 y, int64 x
 
 The example above produces the same result as this `SELECT AS VALUE` query using a struct constructor:
 
-```
+```googlesql
 SELECT AS VALUE STRUCT(1 AS x, 2 AS y, 3 AS x)
 ```
 
 ### `SELECT AS typename`
 
-```
+```googlesql
 SELECT AS typename
   expr [[AS] field]
   [, ...]
@@ -325,7 +325,7 @@ When used with `SELECT DISTINCT` , or `GROUP BY` or `ORDER BY` using column ordi
 
 The following is an example of a `SELECT AS typename` query.
 
-```
+```googlesql
 SELECT AS tests.TestProtocolBuffer mytable.key int64_val, mytable.name string_val
 FROM mytable;
 ```
@@ -340,7 +340,7 @@ To learn more about protocol buffers, see [Work with protocol buffers](https://d
 
 Example:
 
-```
+```googlesql
 SELECT AS VALUE 1
 ```
 
@@ -348,7 +348,7 @@ The query above produces a table with row type INT64.
 
 Example:
 
-```
+```googlesql
 SELECT AS VALUE STRUCT(1 AS a, 2 AS b) xyz
 ```
 
@@ -356,7 +356,7 @@ The query above produces a table with row type `STRUCT<a int64, b int64>` .
 
 Example:
 
-```
+```googlesql
 SELECT AS VALUE v FROM (SELECT AS STRUCT 1 a, true b) v WHERE v.b
 ```
 
@@ -418,7 +418,7 @@ In the `FROM` clause, `field_path` is any path that resolves to a field within a
 
 Some examples of valid `field_path` values include:
 
-```
+```googlesql
 SELECT * FROM T1 t1, t1.array_column;
 
 SELECT * FROM T1 t1, t1.struct_column.array_field;
@@ -446,7 +446,7 @@ Common table expressions (CTEs) in a [`WITH` Clause](https://docs.cloud.google.c
 
 Example:
 
-```
+```googlesql
 WITH
   subQ1 AS (SELECT * FROM Roster WHERE SchoolID = 52),
   subQ2 AS (SELECT SchoolID FROM subQ1)
@@ -493,7 +493,7 @@ Input values:
 
   Example:
 
-  ```
+  ```googlesql
   SELECT * FROM UNNEST ([10,20,30]) as numbers WITH OFFSET;
 
   /*---------+--------+
@@ -517,7 +517,7 @@ For an input array of structs, `UNNEST` returns a row for each struct, with a se
 
 Example:
 
-```
+```googlesql
 SELECT *
 FROM UNNEST(
   ARRAY<
@@ -546,7 +546,7 @@ For an input array of protocol buffers, `UNNEST` returns a row for each protocol
 
 Example:
 
-```
+```googlesql
 SELECT *
 FROM UNNEST(
   ARRAY<googlesql.examples.music.Album>[
@@ -566,7 +566,7 @@ FROM UNNEST(
 
 As with structs, you can alias `UNNEST` to define a range variable. You can reference this alias in the `SELECT` list to return a value table where each row is a protocol buffer element from the array.
 
-```
+```googlesql
 SELECT proto_value
 FROM UNNEST(
   ARRAY<googlesql.examples.music.Album>[
@@ -595,7 +595,7 @@ Consider a table called `Music` with a protocol buffer column called `album` of 
 
 The following query unnests the repeated scalar `song` field:
 
-```
+```googlesql
 -- Unnest a repeated scalar field (song)
 SELECT
   Music.album.album_name,
@@ -616,7 +616,7 @@ CROSS JOIN
 
 When you unnest repeated message fields, you can access the fields of each nested protocol buffer message using the dot operator:
 
-```
+```googlesql
 -- Unnest a repeated message field (residence in singer)
 SELECT
   Music.album.album_name,
@@ -637,7 +637,7 @@ CROSS JOIN
 
 To include rows where the repeated field is empty or `NULL` (for example, when a parent message is unset), use `LEFT JOIN UNNEST` :
 
-```
+```googlesql
 -- Preserve albums with no songs
 SELECT
   Music.album.album_name,
@@ -659,7 +659,7 @@ LEFT JOIN
 
 To return the zero-based index of each element in the repeated field, use `WITH OFFSET` :
 
-```
+```googlesql
 -- Include the track number (offset) of each song
 SELECT
   Music.album.album_name,
@@ -687,7 +687,7 @@ Array unnesting can be either explicit or implicit. To learn more, see the follo
 
 The `UNNEST` keyword is required in explicit unnesting. For example:
 
-```
+```googlesql
 WITH Coordinates AS (SELECT [1,2] AS position)
 SELECT results FROM Coordinates, UNNEST(Coordinates.position) AS results;
 ```
@@ -700,7 +700,7 @@ The `UNNEST` keyword isn't used in implicit unnesting.
 
 For example:
 
-```
+```googlesql
 WITH Coordinates AS (SELECT [1,2] AS position)
 SELECT results FROM Coordinates, Coordinates.position AS results;
 ```
@@ -709,7 +709,7 @@ SELECT results FROM Coordinates, Coordinates.position AS results;
 
 When you use `array_path` with implicit `UNNEST` , `array_path` must be prepended with the table. For example:
 
-```
+```googlesql
 WITH Coordinates AS (SELECT [1,2] AS position)
 SELECT results FROM Coordinates, Coordinates.position AS results;
 ```
@@ -753,21 +753,21 @@ The following examples illustrate the use of the `TABLESAMPLE` operator.
 
 Select from a table using the `RESERVOIR` sampling method:
 
-```
+```googlesql
 SELECT MessageId
 FROM Messages TABLESAMPLE RESERVOIR (100 ROWS);
 ```
 
 Select from a table using the `BERNOULLI` sampling method:
 
-```
+```googlesql
 SELECT MessageId
 FROM Messages TABLESAMPLE BERNOULLI (0.1 PERCENT);
 ```
 
 Use `TABLESAMPLE` with a subquery:
 
-```
+```googlesql
 SELECT Subject FROM
 (SELECT MessageId, Subject FROM Messages WHERE ServerId="test")
 TABLESAMPLE BERNOULLI(50 PERCENT)
@@ -776,7 +776,7 @@ WHERE MessageId > 3;
 
 Use a `TABLESAMPLE` operation with a join to another table.
 
-```
+```googlesql
 SELECT S.Subject
 FROM
 (SELECT MessageId, ThreadId FROM Messages WHERE ServerId="test") AS R
@@ -831,7 +831,7 @@ The `JOIN` operation combines two `from_item` s so that the `SELECT` clause can 
 
 An `INNER JOIN` , or simply `JOIN` , effectively calculates the Cartesian product of the two `from_item` s and discards all rows that don't meet the join condition. *Effectively* means that it's possible to implement an `INNER JOIN` without actually calculating the Cartesian product.
 
-```
+```googlesql
 FROM A INNER JOIN B ON A.w = B.y
 
 /*
@@ -848,7 +848,7 @@ Table A       Table B       Result
 */
 ```
 
-```
+```googlesql
 FROM A INNER JOIN B USING (x)
 
 /*
@@ -869,7 +869,7 @@ Table A       Table B       Result
 
 This query performs an `INNER JOIN` on the [`Roster`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#roster_table) and [`TeamMascot`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#teammascot_table) tables.
 
-```
+```googlesql
 SELECT Roster.LastName, TeamMascot.Mascot
 FROM Roster JOIN TeamMascot ON Roster.SchoolID = TeamMascot.SchoolID;
 
@@ -893,7 +893,7 @@ If the rows of the two `from_item` s are independent, then the result has *M \* 
 
 In a `FROM` clause, a `CROSS JOIN` can be written like this:
 
-```
+```googlesql
 FROM A CROSS JOIN B
 
 /*
@@ -915,7 +915,7 @@ You can use a [correlated](https://docs.cloud.google.com/spanner/docs/reference/
 
 This query performs an `CROSS JOIN` on the [`Roster`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#roster_table) and [`TeamMascot`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#teammascot_table) tables.
 
-```
+```googlesql
 SELECT Roster.LastName, TeamMascot.Mascot
 FROM Roster CROSS JOIN TeamMascot;
 
@@ -940,7 +940,7 @@ FROM Roster CROSS JOIN TeamMascot;
 
 A comma cross join looks like this in a `FROM` clause:
 
-```
+```googlesql
 FROM A, B
 
 /*
@@ -958,7 +958,7 @@ Table A       Table B       Result
 
 You can't write comma cross joins inside parentheses. To learn more, see [Join operations in a sequence](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#sequences_of_joins) .
 
-```
+```googlesql
 FROM (A, B)  // INVALID
 ```
 
@@ -968,7 +968,7 @@ You can use a [correlated](https://docs.cloud.google.com/spanner/docs/reference/
 
 This query performs a comma cross join on the [`Roster`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#roster_table) and [`TeamMascot`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#teammascot_table) tables.
 
-```
+```googlesql
 SELECT Roster.LastName, TeamMascot.Mascot
 FROM Roster, TeamMascot;
 
@@ -991,7 +991,7 @@ FROM Roster, TeamMascot;
 
 A `FULL OUTER JOIN` (or simply `FULL JOIN` ) returns all fields for all matching rows in both `from_items` that meet the join condition. If a given row from one `from_item` doesn't join to any row in the other `from_item` , the row returns with `NULL` values for all columns from the other `from_item` .
 
-```
+```googlesql
 FROM A FULL OUTER JOIN B ON A.w = B.y
 
 /*
@@ -1010,7 +1010,7 @@ Table A       Table B       Result
 */
 ```
 
-```
+```googlesql
 FROM A FULL OUTER JOIN B USING (x)
 
 /*
@@ -1033,7 +1033,7 @@ Table A       Table B       Result
 
 This query performs a `FULL JOIN` on the [`Roster`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#roster_table) and [`TeamMascot`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#teammascot_table) tables.
 
-```
+```googlesql
 SELECT Roster.LastName, TeamMascot.Mascot
 FROM Roster FULL JOIN TeamMascot ON Roster.SchoolID = TeamMascot.SchoolID;
 
@@ -1055,7 +1055,7 @@ The result of a `LEFT OUTER JOIN` (or simply `LEFT JOIN` ) for two `from_item` s
 
 All rows from the *left* `from_item` are retained; if a given row from the left `from_item` doesn't join to any row in the *right* `from_item` , the row will return with `NULL` values for all columns exclusively from the right `from_item` . Rows from the right `from_item` that don't join to any row in the left `from_item` are discarded.
 
-```
+```googlesql
 FROM A LEFT OUTER JOIN B ON A.w = B.y
 
 /*
@@ -1073,7 +1073,7 @@ Table A       Table B       Result
 */
 ```
 
-```
+```googlesql
 FROM A LEFT OUTER JOIN B USING (x)
 
 /*
@@ -1095,7 +1095,7 @@ Table A       Table B       Result
 
 This query performs a `LEFT JOIN` on the [`Roster`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#roster_table) and [`TeamMascot`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#teammascot_table) tables.
 
-```
+```googlesql
 SELECT Roster.LastName, TeamMascot.Mascot
 FROM Roster LEFT JOIN TeamMascot ON Roster.SchoolID = TeamMascot.SchoolID;
 
@@ -1116,7 +1116,7 @@ The result of a `RIGHT OUTER JOIN` (or simply `RIGHT JOIN` ) for two `from_item`
 
 All rows from the *right* `from_item` are returned; if a given row from the right `from_item` doesn't join to any row in the *left* `from_item` , the row will return with `NULL` values for all columns exclusively from the left `from_item` . Rows from the left `from_item` that don't join to any row in the right `from_item` are discarded.
 
-```
+```googlesql
 FROM A RIGHT OUTER JOIN B ON A.w = B.y
 
 /*
@@ -1134,7 +1134,7 @@ Table A       Table B       Result
 */
 ```
 
-```
+```googlesql
 FROM A RIGHT OUTER JOIN B USING (x)
 
 /*
@@ -1156,7 +1156,7 @@ Table A       Table B       Result
 
 This query performs a `RIGHT JOIN` on the [`Roster`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#roster_table) and [`TeamMascot`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#teammascot_table) tables.
 
-```
+```googlesql
 SELECT Roster.LastName, TeamMascot.Mascot
 FROM Roster RIGHT JOIN TeamMascot ON Roster.SchoolID = TeamMascot.SchoolID;
 
@@ -1181,7 +1181,7 @@ When you use the `JOIN` keyword, you typically need an `ON` or `USING` clause to
 
 #### `ON` clause
 
-```
+```googlesql
 ON bool_expression
 ```
 
@@ -1205,7 +1205,7 @@ If a column-order sensitive operation such as `UNION` or `SELECT *` is used with
 
 The following examples show how to use the `ON` clause:
 
-```
+```googlesql
 WITH
   A AS ( SELECT 1 as x UNION ALL SELECT 2 UNION ALL SELECT 3),
   B AS ( SELECT 2 as x UNION ALL SELECT 3 UNION ALL SELECT 4)
@@ -1228,7 +1228,7 @@ Table A   Table B   Result (A.x, B.x)
 */
 ```
 
-```
+```googlesql
 WITH
   A AS ( SELECT 1 as x UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT NULL),
   B AS ( SELECT 2 as x UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5)
@@ -1252,7 +1252,7 @@ Table A    Table B   Result
 */
 ```
 
-```
+```googlesql
 WITH
   A AS ( SELECT 1 as x UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT NULL),
   B AS ( SELECT 2 as x UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5)
@@ -1280,7 +1280,7 @@ Table A    Table B   Result
 
 #### `USING` clause
 
-```
+```googlesql
 USING ( column_name_list )
 
 column_name_list:
@@ -1314,7 +1314,7 @@ If the join is an `INNER JOIN` or a `LEFT OUTER JOIN` , the output columns are p
 
 The following example shows how to use the `USING` clause with one column name in the column name list:
 
-```
+```googlesql
 WITH
   A AS ( SELECT 1 as x UNION ALL SELECT 2 UNION ALL SELECT 9 UNION ALL SELECT NULL),
   B AS ( SELECT 2 as x UNION ALL SELECT 9 UNION ALL SELECT 9 UNION ALL SELECT 5)
@@ -1335,7 +1335,7 @@ Table A    Table B   Result
 
 The following example shows how to use the `USING` clause with multiple column names in the column name list:
 
-```
+```googlesql
 WITH
   A AS (
     SELECT 1 as x, 15 as y UNION ALL
@@ -1364,7 +1364,7 @@ Table A         Table B        Result
 
 The following examples show additional ways in which to use the `USING` clause with one column name in the column name list:
 
-```
+```googlesql
 WITH
   A AS ( SELECT 1 as x UNION ALL SELECT 2 UNION ALL SELECT 9 UNION ALL SELECT NULL),
   B AS ( SELECT 2 as x UNION ALL SELECT 9 UNION ALL SELECT 9 UNION ALL SELECT 5)
@@ -1383,7 +1383,7 @@ Table A    Table B   Result
 */
 ```
 
-```
+```googlesql
 WITH
   A AS ( SELECT 1 as x UNION ALL SELECT 2 UNION ALL SELECT 9 UNION ALL SELECT NULL),
   B AS ( SELECT 2 as x UNION ALL SELECT 9 UNION ALL SELECT 9 UNION ALL SELECT 5)
@@ -1403,7 +1403,7 @@ Table A    Table B   Result
 */
 ```
 
-```
+```googlesql
 WITH
   A AS ( SELECT 1 as x UNION ALL SELECT 2 UNION ALL SELECT 2 UNION ALL SELECT NULL),
   B AS ( SELECT 2 as x UNION ALL SELECT 9 UNION ALL SELECT 9 UNION ALL SELECT 5)
@@ -1423,7 +1423,7 @@ Table A    Table B   Result
 */
 ```
 
-```
+```googlesql
 WITH
   A AS ( SELECT 1 as x UNION ALL SELECT 2 UNION ALL SELECT 2 UNION ALL SELECT NULL),
   B AS ( SELECT 2 as x UNION ALL SELECT 9 UNION ALL SELECT 9 UNION ALL SELECT 5)
@@ -1447,7 +1447,7 @@ Table A    Table B   Result
 
 The following example shows how to use the `USING` clause with only some column names in the column name list.
 
-```
+```googlesql
 WITH
   A AS (
     SELECT 1 as x, 15 as y UNION ALL
@@ -1476,7 +1476,7 @@ Table A         Table B         Result
 
 The following query performs an `INNER JOIN` on the [`Roster`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#roster_table) and [`TeamMascot`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#teammascot_table) table. The query returns the rows from `Roster` and `TeamMascot` where `Roster.SchoolID` is the same as `TeamMascot.SchoolID` . The results include a single `SchoolID` column.
 
-```
+```googlesql
 SELECT * FROM Roster INNER JOIN TeamMascot USING (SchoolID);
 
 /*----------------------------------------+
@@ -1495,7 +1495,7 @@ The [`ON`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/que
 
 In the following examples, observe what is returned when all rows are produced for inner and outer joins. Also, look at how each join condition handles `NULL` values.
 
-```
+```googlesql
 WITH
   A AS (SELECT 1 as x UNION ALL SELECT 2 UNION ALL SELECT 3),
   B AS (SELECT 2 as x UNION ALL SELECT 3 UNION ALL SELECT 4)
@@ -1518,7 +1518,7 @@ Table A   Table B   Result ON     Result USING
 */
 ```
 
-```
+```googlesql
 WITH
   A AS (SELECT 1 as x UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT NULL),
   B AS (SELECT 2 as x UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5)
@@ -1542,7 +1542,7 @@ Table A    Table B   Result ON           Result USING
 */
 ```
 
-```
+```googlesql
 WITH
   A AS (SELECT 1 as x UNION ALL SELECT 2 UNION ALL SELECT 3),
   B AS (SELECT 2 as x UNION ALL SELECT 3 UNION ALL SELECT 4)
@@ -1570,7 +1570,7 @@ Although `ON` and `USING` aren't equivalent, they can return the same results in
 
 In the following examples, observe what is returned when a specific row is produced for inner and outer joins. Also, look at how each join condition handles `NULL` values.
 
-```
+```googlesql
 WITH
   A AS (SELECT 1 as x UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT NULL),
   B AS (SELECT 2 as x UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5)
@@ -1594,7 +1594,7 @@ Table A    Table B   Result ON     Result USING
 */
 ```
 
-```
+```googlesql
 WITH
   A AS (SELECT 1 as x UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT NULL),
   B AS (SELECT 2 as x UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5)
@@ -1618,7 +1618,7 @@ Table A    Table B   Result ON    Result USING
 */
 ```
 
-```
+```googlesql
 WITH
   A AS (SELECT 1 as x UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT NULL),
   B AS (SELECT 2 as x UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5)
@@ -1644,7 +1644,7 @@ Table A    Table B   Result ON    Result USING
 */
 ```
 
-```
+```googlesql
 WITH
   A AS (SELECT 1 as x UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT NULL),
   B AS (SELECT 2 as x UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5)
@@ -1672,7 +1672,7 @@ Table A    Table B   Result ON    Result USING
 
 In the following example, observe what is returned when `COALESCE` is used with the `ON` clause. It provides the same results as a query with the `USING` clause.
 
-```
+```googlesql
 WITH
   A AS (SELECT 1 as x UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT NULL),
   B AS (SELECT 2 as x UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5)
@@ -1702,7 +1702,7 @@ Table A    Table B   Result ON    Result USING
 
 The `FROM` clause can contain multiple `JOIN` operations in a sequence. `JOIN` s are bound from left to right. For example:
 
-```
+```googlesql
 FROM A JOIN B USING (x) JOIN C USING (x)
 
 -- A JOIN B USING (x)        = result_1
@@ -1712,7 +1712,7 @@ FROM A JOIN B USING (x) JOIN C USING (x)
 
 You can also insert parentheses to group `JOIN` s:
 
-```
+```googlesql
 FROM ( (A JOIN B USING (x)) JOIN C USING (x) )
 
 -- A JOIN B USING (x)        = result_1
@@ -1722,7 +1722,7 @@ FROM ( (A JOIN B USING (x)) JOIN C USING (x) )
 
 With parentheses, you can group `JOIN` s so that they are bound in a different order:
 
-```
+```googlesql
 FROM ( A JOIN (B JOIN C USING (x)) USING (x) )
 
 -- B JOIN C USING (x)       = result_1
@@ -1732,7 +1732,7 @@ FROM ( A JOIN (B JOIN C USING (x)) USING (x) )
 
 When comma cross joins are present in a query with a sequence of JOINs, they group from left to right like other `JOIN` types:
 
-```
+```googlesql
 FROM A JOIN B USING (x) JOIN C USING (x), D
 
 -- A JOIN B USING (x)        = result_1
@@ -1742,23 +1742,23 @@ FROM A JOIN B USING (x) JOIN C USING (x), D
 
 There can't be a `RIGHT JOIN` or `FULL JOIN` after a comma cross join unless it's parenthesized:
 
-```
+```googlesql
 FROM A, B RIGHT JOIN C ON TRUE // INVALID
 ```
 
-```
+```googlesql
 FROM A, B FULL JOIN C ON TRUE  // INVALID
 ```
 
-```
+```googlesql
 FROM A, B JOIN C ON TRUE       // VALID
 ```
 
-```
+```googlesql
 FROM A, (B RIGHT JOIN C ON TRUE) // VALID
 ```
 
-```
+```googlesql
 FROM A, (B FULL JOIN C ON TRUE)  // VALID
 ```
 
@@ -1772,7 +1772,7 @@ All correlated join operations must reference an array in the right `from_item` 
 
 This is a conceptual example of a correlated join operation that includes a [correlated subquery](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/subqueries#correlated_subquery_concepts) :
 
-```
+```googlesql
 FROM A JOIN UNNEST(ARRAY(SELECT AS STRUCT * FROM B WHERE A.ID = B.ID)) AS C
 ```
 
@@ -1782,23 +1782,23 @@ FROM A JOIN UNNEST(ARRAY(SELECT AS STRUCT * FROM B WHERE A.ID = B.ID)) AS C
 
 This is another conceptual example of a correlated join operation. `array_of_IDs` is part of the left `from_item` but is referenced in the right `from_item` .
 
-```
+```googlesql
 FROM A JOIN UNNEST(A.array_of_IDs) AS C
 ```
 
 The [`UNNEST` operator](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#unnest_operator) can be explicit or implicit. These are both allowed:
 
-```
+```googlesql
 FROM A JOIN UNNEST(A.array_of_IDs) AS IDs
 ```
 
-```
+```googlesql
 FROM A JOIN A.array_of_IDs AS IDs
 ```
 
 In a correlated join operation, the right `from_item` is re-evaluated against each distinct row from the left `from_item` . In the following conceptual example, the correlated join operation first evaluates `A` and `B` , then `A` and `C` :
 
-```
+```googlesql
 FROM
   A
   JOIN
@@ -1815,7 +1815,7 @@ FROM
 
 This is an example of a correlated join, using the [Roster](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#roster_table) and [PlayerStats](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#playerstats_table) tables:
 
-```
+```googlesql
 SELECT *
 FROM
   Roster
@@ -1838,7 +1838,7 @@ JOIN
 
 A common pattern for a correlated `LEFT JOIN` is to have an `UNNEST` operation on the right side that references an array from some column introduced by input on the left side. For rows where that array is empty or `NULL` , the `UNNEST` operation produces no rows on the right input. In that case, a row with a `NULL` entry in each column of the right input is created to join with the row from the left input. For example:
 
-```
+```googlesql
 SELECT A.name, item, ARRAY_LENGTH(A.items) item_count_for_name
 FROM
   UNNEST(
@@ -1865,7 +1865,7 @@ LEFT JOIN
 
 In the case of a correlated `INNER JOIN` or `CROSS JOIN` , when the input on the right side is empty for some row from the left side, the final row is dropped from the results. For example:
 
-```
+```googlesql
 SELECT A.name, item
 FROM
   UNNEST(
@@ -1917,27 +1917,27 @@ The `WHERE` clause only references columns available via the `FROM` clause; it c
 
 This query returns all rows from the [`Roster`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#roster_table) table where the `SchoolID` column has the value `52` :
 
-```
+```googlesql
 SELECT * FROM Roster
 WHERE SchoolID = 52;
 ```
 
 The `bool_expression` can contain multiple sub-conditions:
 
-```
+```googlesql
 SELECT * FROM Roster
 WHERE STARTS_WITH(LastName, "Mc") OR STARTS_WITH(LastName, "Mac");
 ```
 
 Expressions in an `INNER JOIN` have an equivalent expression in the `WHERE` clause. For example, a query using `INNER` `JOIN` and `ON` has an equivalent expression using `CROSS JOIN` and `WHERE` . For example, the following two queries are equivalent:
 
-```
+```googlesql
 SELECT Roster.LastName, TeamMascot.Mascot
 FROM Roster INNER JOIN TeamMascot
 ON Roster.SchoolID = TeamMascot.SchoolID;
 ```
 
-```
+```googlesql
 SELECT Roster.LastName, TeamMascot.Mascot
 FROM Roster CROSS JOIN TeamMascot
 WHERE Roster.SchoolID = TeamMascot.SchoolID;
@@ -1985,7 +1985,7 @@ The `GROUP BY` clause can include [groupable](https://docs.cloud.google.com/span
 
 The `GROUP BY` clause can group rows in a table with non-distinct values in the `GROUP BY` clause. For example:
 
-```
+```googlesql
 WITH PlayerStats AS (
   SELECT 'Adams' as LastName, 'Noam' as FirstName, 3 as PointsScored UNION ALL
   SELECT 'Buchanan', 'Jie', 0 UNION ALL
@@ -2007,7 +2007,7 @@ GROUP BY LastName;
 
 `GROUP BY` clauses may also refer to aliases. If a query contains aliases in the `SELECT` clause, those aliases override names in the corresponding `FROM` clause. For example:
 
-```
+```googlesql
 WITH PlayerStats AS (
   SELECT 'Adams' as LastName, 'Noam' as FirstName, 3 as PointsScored UNION ALL
   SELECT 'Buchanan', 'Jie', 0 UNION ALL
@@ -2033,7 +2033,7 @@ To learn more about the data types that are supported for values in the `GROUP B
 
 The `GROUP BY` clause can refer to expression names in the `SELECT` list. The `GROUP BY` clause also allows ordinal references to expressions in the `SELECT` list, using integer values. `1` refers to the first value in the `SELECT` list, `2` the second, and so forth. The value list can combine ordinals and value names. The following queries are equivalent:
 
-```
+```googlesql
 WITH PlayerStats AS (
   SELECT 'Adams' as LastName, 'Noam' as FirstName, 3 as PointsScored UNION ALL
   SELECT 'Buchanan', 'Jie', 0 UNION ALL
@@ -2053,7 +2053,7 @@ GROUP BY LastName, FirstName;
  +--------------+----------+-----------*/
 ```
 
-```
+```googlesql
 WITH PlayerStats AS (
   SELECT 'Adams' as LastName, 'Noam' as FirstName, 3 as PointsScored UNION ALL
   SELECT 'Buchanan', 'Jie', 0 UNION ALL
@@ -2097,7 +2097,7 @@ Evaluation order doesn't always match syntax order.
 
 The `HAVING` clause references columns available via the `FROM` clause, as well as `SELECT` list aliases. Expressions referenced in the `HAVING` clause must either appear in the `GROUP BY` clause or they must be the result of an aggregate function:
 
-```
+```googlesql
 SELECT LastName
 FROM Roster
 GROUP BY LastName
@@ -2106,7 +2106,7 @@ HAVING SUM(PointsScored) > 15;
 
 If a query contains aliases in the `SELECT` clause, those aliases override names in a `FROM` clause.
 
-```
+```googlesql
 SELECT LastName, SUM(PointsScored) AS ps
 FROM Roster
 GROUP BY LastName
@@ -2119,7 +2119,7 @@ Aggregation doesn't have to be present in the `HAVING` clause itself, but aggreg
 
 #### Aggregation function in the `SELECT` list.
 
-```
+```googlesql
 SELECT LastName, SUM(PointsScored) AS total
 FROM PlayerStats
 GROUP BY LastName
@@ -2128,7 +2128,7 @@ HAVING total > 15;
 
 #### Aggregation function in the `HAVING` clause.
 
-```
+```googlesql
 SELECT LastName
 FROM PlayerStats
 GROUP BY LastName
@@ -2139,7 +2139,7 @@ HAVING SUM(PointsScored) > 15;
 
 When aggregation functions are present in both the `SELECT` list and `HAVING` clause, the aggregation functions and the columns they reference don't need to be the same. In the example below, the two aggregation functions, `COUNT()` and `SUM()` , are different and also use different columns.
 
-```
+```googlesql
 SELECT LastName, COUNT(*)
 FROM PlayerStats
 GROUP BY LastName
@@ -2172,7 +2172,7 @@ The `ORDER BY` clause specifies a column or expression as the sort criterion for
 
 Use the default sort order (ascending).
 
-```
+```googlesql
 SELECT x, y
 FROM (SELECT 1 AS x, true AS y UNION ALL
       SELECT 9, true)
@@ -2188,7 +2188,7 @@ ORDER BY x;
 
 Use descending sort order.
 
-```
+```googlesql
 SELECT x, y
 FROM (SELECT 1 AS x, true AS y UNION ALL
       SELECT 9, true)
@@ -2204,7 +2204,7 @@ ORDER BY x DESC;
 
 It's possible to order by multiple columns. In the example below, the result set is ordered first by `SchoolID` and then by `LastName` :
 
-```
+```googlesql
 SELECT LastName, PointsScored, OpponentID
 FROM PlayerStats
 ORDER BY SchoolID, LastName;
@@ -2214,7 +2214,7 @@ When used in conjunction with [set operators](https://docs.cloud.google.com/span
 
 This query without parentheses:
 
-```
+```googlesql
 SELECT * FROM Roster
 UNION ALL
 SELECT * FROM TeamMascot
@@ -2223,7 +2223,7 @@ ORDER BY SchoolID;
 
 is equivalent to this query with parentheses:
 
-```
+```googlesql
 ( SELECT * FROM Roster
   UNION ALL
   SELECT * FROM TeamMascot )
@@ -2232,7 +2232,7 @@ ORDER BY SchoolID;
 
 but isn't equivalent to this query, where the `ORDER BY` clause applies only to the second `SELECT` statement:
 
-```
+```googlesql
 SELECT * FROM Roster
 UNION ALL
 ( SELECT * FROM TeamMascot
@@ -2243,14 +2243,14 @@ You can also use integer literals as column references in `ORDER BY` clauses. An
 
 Example - the following two queries are equivalent:
 
-```
+```googlesql
 SELECT SUM(PointsScored), LastName
 FROM PlayerStats
 GROUP BY LastName
 ORDER BY LastName;
 ```
 
-```
+```googlesql
 SELECT SUM(PointsScored), LastName
 FROM PlayerStats
 GROUP BY 2
@@ -2259,7 +2259,7 @@ ORDER BY 2;
 
 Collate results using English - Canada:
 
-```
+```googlesql
 SELECT Place
 FROM Locations
 ORDER BY Place COLLATE "en_CA"
@@ -2267,7 +2267,7 @@ ORDER BY Place COLLATE "en_CA"
 
 Collate results using a parameter:
 
-```
+```googlesql
 #@collate_param = "arg_EG"
 SELECT Place
 FROM Locations
@@ -2276,7 +2276,7 @@ ORDER BY Place COLLATE @collate_param
 
 Using multiple `COLLATE` clauses in a statement:
 
-```
+```googlesql
 SELECT APlace, BPlace, CPlace
 FROM Locations
 ORDER BY APlace COLLATE "en_US" ASC,
@@ -2286,7 +2286,7 @@ ORDER BY APlace COLLATE "en_US" ASC,
 
 Case insensitive collation:
 
-```
+```googlesql
 SELECT Place
 FROM Locations
 ORDER BY Place COLLATE "en_US:ci"
@@ -2294,7 +2294,7 @@ ORDER BY Place COLLATE "en_US:ci"
 
 Default Unicode case-insensitive collation:
 
-```
+```googlesql
 SELECT Place
 FROM Locations
 ORDER BY Place COLLATE "und:ci"
@@ -2343,7 +2343,7 @@ Set operators combine or filter results from two or more input queries into a si
 
 The following examples illustrate the use of parentheses with set operations:
 
-```
+```googlesql
 -- Same set operations, no parentheses.
 query1
 UNION ALL
@@ -2352,7 +2352,7 @@ UNION ALL
 query3;
 ```
 
-```
+```googlesql
 -- Different set operations, parentheses needed.
 query1
 UNION ALL
@@ -2363,7 +2363,7 @@ UNION ALL
 );
 ```
 
-```
+```googlesql
 -- Invalid
 query1
 UNION ALL
@@ -2372,7 +2372,7 @@ UNION DISTINCT
 query3;
 ```
 
-```
+```googlesql
 -- Same set operations, no parentheses.
 query1
 EXCEPT ALL
@@ -2390,7 +2390,7 @@ EXCEPT ALL
 query3;
 ```
 
-```
+```googlesql
 -- Different execution order with a subquery, parentheses needed.
 query1
 EXCEPT ALL
@@ -2419,7 +2419,7 @@ The `UNION` operator returns the combined results of the left and right input qu
 
 **Examples**
 
-```
+```googlesql
 SELECT * FROM UNNEST(ARRAY<INT64>[1, 2, 3]) AS number
 UNION ALL
 SELECT 1;
@@ -2434,7 +2434,7 @@ SELECT 1;
  +--------*/
 ```
 
-```
+```googlesql
 SELECT * FROM UNNEST(ARRAY<INT64>[1, 2, 3]) AS number
 UNION DISTINCT
 SELECT 1;
@@ -2450,7 +2450,7 @@ SELECT 1;
 
 The following example shows multiple chained operators:
 
-```
+```googlesql
 SELECT * FROM UNNEST(ARRAY<INT64>[1, 2, 3]) AS number
 UNION DISTINCT
 SELECT 1
@@ -2472,7 +2472,7 @@ The `INTERSECT` operator returns rows that are found in the results of both the 
 
 **Examples**
 
-```
+```googlesql
 SELECT * FROM UNNEST(ARRAY<INT64>[1, 2, 3, 3, 4]) AS number
 INTERSECT ALL
 SELECT * FROM UNNEST(ARRAY<INT64>[2, 3, 3, 5]) AS number;
@@ -2486,7 +2486,7 @@ SELECT * FROM UNNEST(ARRAY<INT64>[2, 3, 3, 5]) AS number;
  +--------*/
 ```
 
-```
+```googlesql
 SELECT * FROM UNNEST(ARRAY<INT64>[1, 2, 3, 3, 4]) AS number
 INTERSECT DISTINCT
 SELECT * FROM UNNEST(ARRAY<INT64>[2, 3, 3, 5]) AS number;
@@ -2501,7 +2501,7 @@ SELECT * FROM UNNEST(ARRAY<INT64>[2, 3, 3, 5]) AS number;
 
 The following example shows multiple chained operations:
 
-```
+```googlesql
 SELECT * FROM UNNEST(ARRAY<INT64>[1, 2, 3, 3, 4]) AS number
 INTERSECT DISTINCT
 SELECT * FROM UNNEST(ARRAY<INT64>[2, 3, 3, 5]) AS number
@@ -2521,7 +2521,7 @@ The `EXCEPT` operator returns rows from the left input query that aren't present
 
 **Examples**
 
-```
+```googlesql
 SELECT * FROM UNNEST(ARRAY<INT64>[1, 2, 3, 3, 4]) AS number
 EXCEPT ALL
 SELECT * FROM UNNEST(ARRAY<INT64>[1, 2]) AS number;
@@ -2535,7 +2535,7 @@ SELECT * FROM UNNEST(ARRAY<INT64>[1, 2]) AS number;
  +--------*/
 ```
 
-```
+```googlesql
 SELECT * FROM UNNEST(ARRAY<INT64>[1, 2, 3, 3, 4]) AS number
 EXCEPT DISTINCT
 SELECT * FROM UNNEST(ARRAY<INT64>[1, 2]) AS number;
@@ -2550,7 +2550,7 @@ SELECT * FROM UNNEST(ARRAY<INT64>[1, 2]) AS number;
 
 The following example shows multiple chained operations:
 
-```
+```googlesql
 SELECT * FROM UNNEST(ARRAY<INT64>[1, 2, 3, 3, 4]) AS number
 EXCEPT DISTINCT
 SELECT * FROM UNNEST(ARRAY<INT64>[1, 2]) AS number
@@ -2566,7 +2566,7 @@ SELECT * FROM UNNEST(ARRAY<INT64>[1, 4]) AS number;
 
 The following example modifies the execution behavior of the set operations. The first input query is used against the result of the last two input queries instead of the values of the last two queries individually. In this example, the `EXCEPT` result of the last two input queries is `2` . Therefore, the `EXCEPT` results of the entire query are any values other than `2` in the first input query.
 
-```
+```googlesql
 SELECT * FROM UNNEST(ARRAY<INT64>[1, 2, 3, 3, 4]) AS number
 EXCEPT DISTINCT
 (
@@ -2586,7 +2586,7 @@ EXCEPT DISTINCT
 
 ## `LIMIT` and `OFFSET` clause
 
-```
+```googlesql
 LIMIT count [ OFFSET skip_rows ]
 ```
 
@@ -2614,7 +2614,7 @@ A constant expression can be represented by a general expression, literal, or pa
 
 **Examples**
 
-```
+```googlesql
 SELECT *
 FROM UNNEST(ARRAY<STRING>['a', 'b', 'c', 'd', 'e']) AS letter
 ORDER BY letter ASC LIMIT 2;
@@ -2627,7 +2627,7 @@ ORDER BY letter ASC LIMIT 2;
  +---------*/
 ```
 
-```
+```googlesql
 SELECT *
 FROM UNNEST(ARRAY<STRING>['a', 'b', 'c', 'd', 'e']) AS letter
 ORDER BY letter ASC LIMIT 3 OFFSET 1;
@@ -2643,7 +2643,7 @@ ORDER BY letter ASC LIMIT 3 OFFSET 1;
 
 ## `FOR UPDATE` clause
 
-```
+```googlesql
 SELECT expression
 FOR UPDATE;
 
@@ -2657,7 +2657,7 @@ Unlike in serializable isolation, `FOR UPDATE` doesn't acquire locks under repea
 
 Example:
 
-```
+```googlesql
 SELECT MarketingBudget
 FROM Albums
 WHERE SingerId = 1 and AlbumId = 1
@@ -2699,7 +2699,7 @@ A common table expression (CTE) contains a [subquery](https://docs.cloud.google.
 
 In this example, a `WITH` clause defines two CTEs that are referenced in the related set operation, where one CTE is referenced by each of the set operation's input query expressions:
 
-```
+```googlesql
 WITH subQ1 AS (SELECT SchoolID FROM Roster),
      subQ2 AS (SELECT OpponentID FROM PlayerStats)
 SELECT * FROM subQ1
@@ -2709,7 +2709,7 @@ SELECT * FROM subQ2
 
 `WITH` isn't supported *in* a subquery. This returns an error:
 
-```
+```googlesql
 SELECT account
 FROM (
   WITH result AS (SELECT * FROM NPCs)
@@ -2721,14 +2721,14 @@ You can use a `FOR UPDATE` clause in a CTE subquery to lock the scanned range of
 
 The following query exclusively locks `col1` and `col2` in table `t` .
 
-```
+```googlesql
 WITH t1 AS (SELECT col1, col2 FROM t FOR UPDATE)
 SELECT * FROM t1;
 ```
 
 However, a `FOR UPDATE` clause in the outer query won't propagate into the CTE. In the following example, an exclusive lock won't apply to any cells in table `t` .
 
-```
+```googlesql
 WITH t2 AS (SELECT col1, col2 FROM t)
 SELECT * FROM t2 FOR UPDATE;
 ```
@@ -2762,7 +2762,7 @@ This is what happens when you have two CTEs that reference themselves or each ot
 
 This produces an error. `A` can't reference itself because self-references aren't supported:
 
-```
+```googlesql
 WITH
   A AS (SELECT 1 AS n UNION ALL (SELECT n + 1 FROM A WHERE n < 3))
 SELECT * FROM A
@@ -2772,7 +2772,7 @@ SELECT * FROM A
 
 This produces an error. `A` can't reference `B` because references between CTEs can go backwards but not forwards:
 
-```
+```googlesql
 WITH
   A AS (SELECT * FROM B),
   B AS (SELECT 1 AS n)
@@ -2783,7 +2783,7 @@ SELECT * FROM B
 
 `B` can reference `A` because references between CTEs can go backwards:
 
-```
+```googlesql
 WITH
   A AS (SELECT 1 AS n),
   B AS (SELECT * FROM A)
@@ -2798,7 +2798,7 @@ SELECT * FROM B
 
 This produces an error. `A` and `B` reference each other, which creates a cycle:
 
-```
+```googlesql
 WITH
   A AS (SELECT * FROM B),
   B AS (SELECT * FROM A)
@@ -2819,7 +2819,7 @@ In a `FROM` clause, you can introduce explicit aliases for any item, including t
 
 Example:
 
-```
+```googlesql
 SELECT s.FirstName, s2.SongName
 FROM Singers AS s, (SELECT * FROM Songs) AS s2;
 ```
@@ -2828,7 +2828,7 @@ You can introduce explicit aliases for any expression in the `SELECT` list using
 
 Example:
 
-```
+```googlesql
 SELECT s.FirstName AS name, LOWER(s.FirstName) AS lname
 FROM Singers s;
 ```
@@ -2866,14 +2866,14 @@ Example:
 
 Assume the `Singers` table had a `Concerts` column of `ARRAY` type.
 
-```
+```googlesql
 SELECT FirstName
 FROM Singers AS s, s.Concerts;
 ```
 
 Invalid:
 
-```
+```googlesql
 SELECT FirstName
 FROM s.Concerts, Singers AS s;  // INVALID.
 ```
@@ -2882,7 +2882,7 @@ FROM s.Concerts, Singers AS s;  // INVALID.
 
 Invalid:
 
-```
+```googlesql
 SELECT FirstName
 FROM Singers AS s, (SELECT (2020 - ReleaseDate) FROM s)  // INVALID.
 ```
@@ -2891,7 +2891,7 @@ You can use any column name from a table in the `FROM` as an alias anywhere in t
 
 Example:
 
-```
+```googlesql
 SELECT FirstName, s.ReleaseDate
 FROM Singers s WHERE ReleaseDate = 1975;
 ```
@@ -2900,14 +2900,14 @@ If the `FROM` clause contains an explicit alias, you must use the explicit alias
 
 Example:
 
-```
+```googlesql
 SELECT * FROM Singers as s, Songs as s2
 ORDER BY s.LastName
 ```
 
 Invalid — `ORDER BY` doesn't use the table alias:
 
-```
+```googlesql
 SELECT * FROM Singers as s, Songs as s2
 ORDER BY Singers.LastName;  // INVALID.
 ```
@@ -2922,7 +2922,7 @@ Aliases in the `SELECT` list are visible only to the following clauses:
 
 Example:
 
-```
+```googlesql
 SELECT LastName AS last, SingerID
 FROM Singers
 ORDER BY last;
@@ -2930,7 +2930,7 @@ ORDER BY last;
 
 Invalid:
 
-```
+```googlesql
 SELECT LastName AS last, SingerID
 FROM Singers
 WHERE last = "Smith";  // INVALID.
@@ -2949,7 +2949,7 @@ These three clauses, `GROUP BY` , `ORDER BY` , and `HAVING` , can refer to only 
 
 Example:
 
-```
+```googlesql
 SELECT SingerID AS sid, COUNT(Songid) AS s2id
 FROM Songs
 GROUP BY 1
@@ -2958,7 +2958,7 @@ ORDER BY 2 DESC;
 
 The previous query is equivalent to:
 
-```
+```googlesql
 SELECT SingerID AS sid, COUNT(Songid) AS s2id
 FROM Songs
 GROUP BY sid
@@ -2971,7 +2971,7 @@ A `SELECT` list or subquery containing multiple explicit or implicit aliases of 
 
 Example:
 
-```
+```googlesql
 SELECT 1 AS a, 2 AS a;
 
 /*---+---+
@@ -2987,14 +2987,14 @@ GoogleSQL provides an error if accessing a name is ambiguous, meaning it can res
 
 The following query contains column names that conflict between tables, since both `Singers` and `Songs` have a column named `SingerID` :
 
-```
+```googlesql
 SELECT SingerID
 FROM Singers, Songs;
 ```
 
 The following query contains aliases that are ambiguous in the `GROUP BY` clause because they are duplicated in the `SELECT` list:
 
-```
+```googlesql
 SELECT FirstName AS name, LastName AS name,
 FROM Singers
 GROUP BY name;
@@ -3007,7 +3007,7 @@ The following query contains aliases that are ambiguous in the `SELECT` list and
 
 The alias `P` is ambiguous and will produce an error because `P.FirstName` in the `GROUP BY` clause could refer to either `Person.FirstName` or `Person.PrimaryContact.FirstName` .
 
-```
+```googlesql
 SELECT FirstName, LastName, PrimaryContact AS P
 FROM Person AS P
 GROUP BY P.FirstName;
@@ -3015,7 +3015,7 @@ GROUP BY P.FirstName;
 
 A name is *not* ambiguous in `GROUP BY` , `ORDER BY` or `HAVING` if it's both a column name and a `SELECT` list alias, as long as the name resolves to the same underlying object. In the following example, the alias `BirthYear` isn't ambiguous because it resolves to the same underlying column, `Singers.BirthYear` .
 
-```
+```googlesql
 SELECT LastName, BirthYear AS BirthYear
 FROM Singers
 GROUP BY BirthYear;
@@ -3035,7 +3035,7 @@ In these examples, the `WITH` clause is used to emulate a temporary table called
 
 The following example selects column `x` from range variable `Coordinate` , which in effect selects column `x` from table `Grid` .
 
-```
+```googlesql
 WITH Grid AS (SELECT 1 x, 2 y)
 SELECT Coordinate.x FROM Grid AS Coordinate;
 
@@ -3048,7 +3048,7 @@ SELECT Coordinate.x FROM Grid AS Coordinate;
 
 The following example selects all columns from range variable `Coordinate` , which in effect selects all columns from table `Grid` .
 
-```
+```googlesql
 WITH Grid AS (SELECT 1 x, 2 y)
 SELECT Coordinate.* FROM Grid AS Coordinate;
 
@@ -3061,7 +3061,7 @@ SELECT Coordinate.* FROM Grid AS Coordinate;
 
 The following example selects the range variable `Coordinate` , which is a reference to rows in table `Grid` . Since `Grid` isn't a value table, the result type of `Coordinate` is a struct that contains all the columns from `Grid` .
 
-```
+```googlesql
 WITH Grid AS (SELECT 1 x, 2 y)
 SELECT Coordinate FROM Grid AS Coordinate;
 
@@ -3094,11 +3094,11 @@ While the syntax varies, the available hints and their intended effects remain l
 
 **Examples**
 
-```
+```googlesql
 @{KEY_ONE=TRUE}
 ```
 
-```
+```googlesql
 @{KEY_TWO=10, KEY_THREE=FALSE}
 ```
 
@@ -3280,7 +3280,7 @@ The following table hints are supported:
 
 The following example shows how to use a [secondary index](https://docs.cloud.google.com/spanner/docs/secondary-indexes.md) when reading from a table, by appending an index directive of the form `@{FORCE_INDEX=index_name}` to the table name:
 
-```
+```googlesql
 SELECT s.SingerId, s.FirstName, s.LastName, s.SingerInfo
 FROM Singers@{FORCE_INDEX=SingersByFirstLastName} AS s
 WHERE s.FirstName = "Catalina" AND s.LastName > "M";
@@ -3288,7 +3288,7 @@ WHERE s.FirstName = "Catalina" AND s.LastName > "M";
 
 You can include multiple indexes in a query, though only a single index is supported for each distinct table reference. Example:
 
-```
+```googlesql
 SELECT s.SingerId, s.FirstName, s.LastName, s.SingerInfo, c.ConcertDate
 FROM Singers@{FORCE_INDEX=SingersByFirstLastName} AS s JOIN
      Concerts@{FORCE_INDEX=ConcertsBySingerId} AS c ON s.SingerId = c.SingerId
@@ -3349,7 +3349,7 @@ The following group hints specify the implementation method for the `GROUP BY` o
 
 The following example forces stream-based aggregation for a `GROUP BY` clause:
 
-```
+```googlesql
 SELECT SingerId, COUNT(*) AS SongCount
 FROM Songs
 GROUP @{GROUP_METHOD=STREAM_GROUP} BY SingerId;
@@ -3365,7 +3365,7 @@ In addition to standard SQL *tables* , GoogleSQL supports *value tables* . In a 
 
 In the following example, a value table for a `STRUCT` is produced with the `SELECT AS VALUE` statement:
 
-```
+```googlesql
 SELECT * FROM (SELECT AS VALUE STRUCT(123 AS a, FALSE AS b))
 
 /*-----+-------+
@@ -3401,7 +3401,7 @@ The following tables are used to illustrate the behavior of different query clau
 
 The `Roster` table includes a list of player names ( `LastName` ) and the unique ID assigned to their school ( `SchoolID` ). It looks like this:
 
-```
+```googlesql
 /*-----------------------+
  | LastName   | SchoolID |
  +-----------------------+
@@ -3415,7 +3415,7 @@ The `Roster` table includes a list of player names ( `LastName` ) and the unique
 
 You can use this `WITH` clause to emulate a temporary table name for the examples in this reference:
 
-```
+```googlesql
 WITH Roster AS
  (SELECT 'Adams' as LastName, 50 as SchoolID UNION ALL
   SELECT 'Buchanan', 52 UNION ALL
@@ -3429,7 +3429,7 @@ SELECT * FROM Roster
 
 The `PlayerStats` table includes a list of player names ( `LastName` ) and the unique ID assigned to the opponent they played in a given game ( `OpponentID` ) and the number of points scored by the athlete in that game ( `PointsScored` ).
 
-```
+```googlesql
 /*----------------------------------------+
  | LastName   | OpponentID | PointsScored |
  +----------------------------------------+
@@ -3443,7 +3443,7 @@ The `PlayerStats` table includes a list of player names ( `LastName` ) and the u
 
 You can use this `WITH` clause to emulate a temporary table name for the examples in this reference:
 
-```
+```googlesql
 WITH PlayerStats AS
  (SELECT 'Adams' as LastName, 51 as OpponentID, 3 as PointsScored UNION ALL
   SELECT 'Buchanan', 77, 0 UNION ALL
@@ -3457,7 +3457,7 @@ SELECT * FROM PlayerStats
 
 The `TeamMascot` table includes a list of unique school IDs ( `SchoolID` ) and the mascot for that school ( `Mascot` ).
 
-```
+```googlesql
 /*---------------------+
  | SchoolID | Mascot   |
  +---------------------+
@@ -3470,7 +3470,7 @@ The `TeamMascot` table includes a list of unique school IDs ( `SchoolID` ) and t
 
 You can use this `WITH` clause to emulate a temporary table name for the examples in this reference:
 
-```
+```googlesql
 WITH TeamMascot AS
  (SELECT 50 as SchoolID, 'Jaguars' as Mascot UNION ALL
   SELECT 51, 'Knights' UNION ALL
@@ -3483,7 +3483,7 @@ SELECT * FROM TeamMascot
 
 Example:
 
-```
+```googlesql
 SELECT LastName, SUM(PointsScored)
 FROM PlayerStats
 GROUP BY LastName;
@@ -3501,7 +3501,7 @@ The `UNION` operator combines the result sets of two or more `SELECT` statements
 
 Example:
 
-```
+```googlesql
 SELECT Mascot AS X, SchoolID AS Y
 FROM TeamMascot
 UNION ALL
@@ -3527,7 +3527,7 @@ Results:
 
 This query returns the last names that are present in both Roster and PlayerStats.
 
-```
+```googlesql
 SELECT LastName
 FROM Roster
 INTERSECT ALL
@@ -3547,7 +3547,7 @@ Results:
 
 The query below returns last names in Roster that are **not** present in PlayerStats.
 
-```
+```googlesql
 SELECT LastName
 FROM Roster
 EXCEPT DISTINCT
@@ -3564,7 +3564,7 @@ Results:
 
 Reversing the order of the `SELECT` statements will return last names in PlayerStats that are **not** present in Roster:
 
-```
+```googlesql
 SELECT LastName
 FROM PlayerStats
 EXCEPT DISTINCT
@@ -3574,6 +3574,6 @@ FROM Roster;
 
 Results:
 
-```
+```googlesql
 (empty)
 ```

@@ -63,7 +63,7 @@ CREATE TABLE Concerts (
 
 You can use the following Data Manipulation Language (DML) statements to add data to these tables:
 
-```
+```sql
 INSERT INTO Singers (SingerId, FirstName, LastName, BirthDate)
 VALUES (1, "Marc", "Richards", "1970-09-03"),
        (2, "Catalina", "Smith", "1990-08-17"),
@@ -96,7 +96,7 @@ VALUES (2, 1, 1, "Let's Get Back Together", 182, "COUNTRY"),
 
 The following query demonstrates a scalar expression operator:
 
-```
+```googlesql
 SELECT firstname,
   IF(firstname = 'Alice', (SELECT Count(*)
                           FROM   songs
@@ -124,7 +124,7 @@ Spanner sometimes converts scalar subqueries into another operator such as a joi
 
 The following query demonstrates this operator:
 
-```
+```googlesql
 SELECT *
 FROM   songs
 WHERE  duration = (SELECT Max(duration)

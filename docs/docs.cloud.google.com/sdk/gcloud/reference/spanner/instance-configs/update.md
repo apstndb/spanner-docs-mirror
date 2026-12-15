@@ -22,25 +22,25 @@ EXAMPLES
 
 To update display name of a custom Cloud Spanner instance configuration 'custom-instance-config', run:
 
-```
+```bash
 gcloud spanner instance-configs update custom-instance-config --display-name=nam3-RO-us-central1
 ```
 
 To modify the instance config 'custom-instance-config' by adding label 'k0', with value 'value1' and label 'k1' with value 'value2' and removing labels with key 'k3', run:
 
-```
+```bash
 gcloud spanner instance-configs update custom-instance-config --update-labels=k0=value1,k1=value2 --remove-labels=k3
 ```
 
 To clear all labels of a custom Cloud Spanner instance configuration 'custom-instance-config', run:
 
-```
+```bash
 gcloud spanner instance-configs update custom-instance-config --clear-labels
 ```
 
 To remove an existing label of a custom Cloud Spanner instance configuration 'custom-instance-config', run:
 
-```
+```bash
 gcloud spanner instance-configs update custom-instance-config --remove-labels=KEY1,KEY2
 ```
 
@@ -80,13 +80,13 @@ Remove all labels. If `--update-labels` is also specified then `--clear-labels` 
 
 For example, to remove all labels:
 
-```
+```bash
 gcloud spanner instance-configs update --clear-labels
 ```
 
 To remove all existing labels and create two new labels, `foo` and `baz` :
 
-```
+```bash
 gcloud spanner instance-configs update --clear-labels --update-labels foo=bar,baz=qux
 ```
 
@@ -103,10 +103,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner instance-configs update
 ```
 
-```
+```bash
 gcloud beta spanner instance-configs update
 ```

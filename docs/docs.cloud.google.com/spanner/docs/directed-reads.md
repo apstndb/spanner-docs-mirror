@@ -114,7 +114,7 @@ void DirectedRead(std::string const& project_id, std::string const& instance_id,
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using Google.Cloud.Spanner.V1;
 using System.Collections.Generic;
@@ -640,7 +640,7 @@ For example, to perform directed reads in `us-central1` using `executeSQL` :
 
 3.  For **Request body** , use the following:
 
-    ```
+    ```restructuredtext
     {
       "directedReadOptions": {
         "includeReplicas": {

@@ -22,13 +22,13 @@ EXAMPLES
 
 To copy a backup within the same project, run:
 
-```
+```bash
 gcloud spanner backups copy --source-instance=SOURCE_INSTANCE_ID --source-backup=SOURCE_BACKUP_ID --destination-instance=DESTINATION_INSTANCE_ID --destination-backup=DESTINATION_BACKUP_ID --expiration-date=2020-03-29T10:49:41Z
 ```
 
 To copy a backup to a different project, run:
 
-```
+```bash
 gcloud spanner backups copy --source-backup=projects/SOURCE_PROJECT_ID/instances/SOURCE_INSTANCE_ID/backups/SOURCE_BACKUP_ID --destination-backup=projects/DESTINATION_PROJECT_ID/instances/DESTINATION_INSTANCE_ID/backups/DESTINATION_BACKUP_ID --expiration-date=2020-03-29T10:49:41Z
 ```
 
@@ -192,10 +192,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner backups copy
 ```
 
-```
+```bash
 gcloud beta spanner backups copy
 ```

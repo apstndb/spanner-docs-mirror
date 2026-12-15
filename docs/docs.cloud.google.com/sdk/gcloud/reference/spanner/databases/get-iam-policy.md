@@ -22,7 +22,7 @@ EXAMPLES
 
 To print the IAM policy for a given Cloud Spanner database, run:
 
-```
+```bash
 gcloud spanner databases get-iam-policy my-database-id
 ```
 
@@ -80,10 +80,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner databases get-iam-policy
 ```
 
-```
+```bash
 gcloud beta spanner databases get-iam-policy
 ```

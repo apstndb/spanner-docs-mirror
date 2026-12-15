@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 This page describes how to protect Spanner databases from accidental deletion.
 
-Spanner database deletion protection prevents the accidental deletion of existing databases by users or service accounts that have the necessary IAM permissions to delete the database. By enabling database deletion protection, you can safeguard databases that are important to your application and services. Use database deletion protection along with [point-in-time recovery](https://docs.cloud.google.com/spanner/docs/pitr) and [backup features](https://docs.cloud.google.com/spanner/docs/backup) to provide a comprehensive set of data protection capabilities for your Spanner databases.
+Spanner database deletion protection prevents the accidental deletion of existing databases by users or service accounts that have the necessary Identity and Access Management (IAM) permissions to delete the database. By enabling database deletion protection, you can safeguard databases that are important to your application and services. Use database deletion protection along with [point-in-time recovery](https://docs.cloud.google.com/spanner/docs/pitr) and [backup features](https://docs.cloud.google.com/spanner/docs/backup) to provide a comprehensive set of data protection capabilities for your Spanner databases.
 
 By default, the deletion protection setting is disabled when you create your new database. You can [enable the deletion protection setting](https://docs.cloud.google.com/spanner/docs/prevent-database-deletion#enable) after the database creation succeeds. Additionally, you can enable this setting on an existing database. If you want to protect multiple databases, enable the setting on each database individually. Enabling or disabling deletion protection doesn't have any performance impact on the database. If you need to delete a database that has database protection enabled, you need to disable the protection before you can delete the database.
 
@@ -35,7 +35,7 @@ You can enable the database deletion protection setting on an existing database 
 
 ## Enable database deletion protection
 
-You can enable database deletion protection using the gcloud CLI, the client libraries, and the [REST](https://cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.databases/patch) or [RPC](https://cloud.google.com/spanner/docs/reference/rpc/google.spanner.admin.database.v1#google.spanner.admin.database.v1.DatabaseAdmin.UpdateDatabase) APIs. You can't enable database deletion protection using the Google Cloud console.
+You can enable database deletion protection using the Google Cloud CLI, the client libraries, and the [REST](https://cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.databases/patch) or [RPC](https://cloud.google.com/spanner/docs/reference/rpc/google.spanner.admin.database.v1#google.spanner.admin.database.v1.DatabaseAdmin.UpdateDatabase) APIs. You can't enable database deletion protection using the Google Cloud console.
 
 ### gcloud
 

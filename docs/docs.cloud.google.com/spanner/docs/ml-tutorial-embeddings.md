@@ -72,7 +72,7 @@ Depending on the model you use, generating embeddings might take some time. For 
 
 In GoogleSQL, you must register a model before using it with the `ML.PREDICT` function. To register the Agent Platform text embedding model in a Spanner database, [execute](https://docs.cloud.google.com/spanner/docs/schema-updates) the following DDL [statement](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#create_model) :
 
-```
+```sql
 CREATE MODEL MODEL_NAME
 INPUT(
   content STRING(MAX),
@@ -105,7 +105,7 @@ Schema discovery and validation is not available for Generative AI models. You m
 
 To generate embeddings, pass a piece of text directly to the [`ML.PREDICT`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/ml-functions#mlpredict) function using the following SQL:
 
-```
+```sql
 SELECT embeddings.values
 FROM ML.PREDICT(
   MODEL MODEL_NAME,
@@ -115,7 +115,7 @@ FROM ML.PREDICT(
 
 To generate embeddings for data stored in a table, use the following SQL:
 
-```
+```sql
 SELECT id, embeddings.values
 FROM ML.PREDICT(
   MODEL MODEL_NAME,
@@ -125,7 +125,7 @@ FROM ML.PREDICT(
 
 To specify [task type](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/embeddings/task-types) and [output dimensions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/embeddings/get-text-embeddings#choose_an_embedding_dimension) :
 
-```
+```sql
 UPDATE Products p
 SET description_embedding = (
   SELECT embeddings.values
@@ -157,7 +157,7 @@ After generating the embeddings in a read-only transaction, store them in Spanne
 
 For workloads that are less performance sensitive, you can generate and insert embeddings with the following SQL in a read-write transaction. Specifying `vector_length` is optional for storing embeddings, [recommended for KNN search](https://docs.cloud.google.com/spanner/docs/vector-search-best-practices#annotate-embedding-column) , and required for [vector indexes](https://docs.cloud.google.com/spanner/docs/vector-indexes) . Replace `VECTOR_LENGTH` with your model's output dimension, such as `3072` or `768` , or omit `vector_length` if the column stores vectors of varying dimensions:
 
-```
+```sql
 CREATE TABLE Products(
   id INT64 NOT NULL,
   description STRING(MAX),
@@ -165,7 +165,7 @@ CREATE TABLE Products(
 ) PRIMARY KEY(id);
 ```
 
-```
+```sql
 INSERT INTO Products (id, description, embeddings)
 SELECT @Id, @Description, embeddings.values
 FROM ML.PREDICT(
@@ -180,7 +180,7 @@ FROM ML.PREDICT(
 
 To generate embeddings, pass a piece of text directly to the [`spanner.ML_PREDICT_ROW`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/functions#ml) function using the following SQL:
 
-```
+```sql
 SELECT
   spanner.ML_PREDICT_ROW(
     'projects/PROJECT/locations/LOCATION/publishers/google/models/$MODEL_NAME',
@@ -198,7 +198,7 @@ The `spanner.ML_PREDICT_ROW` function returns a `JSONB` object with a `predictio
 
 To generate embeddings for data stored in a table, use the following SQL:
 
-```
+```sql
 SELECT id, spanner.ML_PREDICT_ROW(
     'projects/PROJECT/locations/LOCATION/publishers/google/models/$MODEL_NAME',
     JSONB_BUILD_OBJECT('instances', JSONB_BUILD_ARRAY(JSONB_BUILD_OBJECT('content', description))))
@@ -214,7 +214,7 @@ Replace the following:
 
 To specify [task type](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/embeddings/task-types) and [output dimensions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/embeddings/get-text-embeddings#choose_an_embedding_dimension) :
 
-```
+```sql
 UPDATE Products p
 SET description_embedding = spanner.float64_array(
   spanner.ML_PREDICT_ROW(
@@ -265,7 +265,7 @@ After generating the embeddings in a read-only transaction, store them in Spanne
 
 For workloads that are less performance sensitive, you can generate and insert embeddings with the following SQL in a read-write transaction. Specifying `VECTOR LENGTH` is optional for storing embeddings, [recommended for KNN search](https://docs.cloud.google.com/spanner/docs/vector-search-best-practices#annotate-embedding-column) , and required for [vector indexes](https://docs.cloud.google.com/spanner/docs/vector-indexes) . Replace `VECTOR_LENGTH` with your model's output dimension, such as `3072` or `768` , or omit `VECTOR LENGTH` if the column stores vectors of varying dimensions:
 
-```
+```sql
 CREATE TABLE Products (
   id INT8 NOT NULL,
   description TEXT,
@@ -274,7 +274,7 @@ CREATE TABLE Products (
 );
 ```
 
-```
+```sql
 INSERT INTO Products (id, description, embeddings)
 SELECT @Id, @Description, spanner.FLOAT32_ARRAY(spanner.ML_PREDICT_ROW(
     'projects/PROJECT/locations/LOCATION/publishers/google/models/$MODEL_NAME',
@@ -297,7 +297,7 @@ To update the `Products` table in the previous example, use the following SQL:
 
 ### GoogleSQL
 
-```
+```sql
 UPDATE Products
 SET
   description = @description,
@@ -313,7 +313,7 @@ Replace the following:
 
 ### PostgreSQL
 
-```
+```sql
 UPDATE
   Products
 SET

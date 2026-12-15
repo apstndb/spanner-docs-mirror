@@ -22,13 +22,13 @@ EXAMPLES
 
 To update the display name of a Spanner instance partition, run:
 
-```
+```bash
 gcloud spanner instance-partitions update my-instance-partition-id --instance=my-instance-id --description=my-new-display-name
 ```
 
 To update the node count of a Spanner instance partition, run:
 
-```
+```bash
 gcloud spanner instance-partitions update my-instance-partition-id --instance=my-instance-id --nodes=1
 ```
 
@@ -128,10 +128,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner instance-partitions update
 ```
 
-```
+```bash
 gcloud beta spanner instance-partitions update
 ```

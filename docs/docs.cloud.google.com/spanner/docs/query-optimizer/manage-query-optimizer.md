@@ -16,7 +16,7 @@ The Spanner query optimizer determines the most efficient way to execute a SQL q
 
   ### GoogleSQL
 
-  ```
+  ```googlesql
   ALTER STATISTICS <package_name> SET OPTIONS (allow_gc=false)
   ```
 
@@ -38,7 +38,7 @@ The query optimizer version is an integer value, incremented by 1 with each upda
 
 Execute the following SQL statement to return a list of all supported optimizer versions, along with their corresponding release dates and whether that version is the default. The largest version number returned is the latest supported version of the optimizer.
 
-```
+```sql
 SELECT * FROM SPANNER_SYS.SUPPORTED_OPTIMIZER_VERSIONS;
 ```
 
@@ -48,7 +48,7 @@ By default, Spanner starts using the latest version of the optimizer at least 30
 
 To find the default version, execute the following SQL statement:
 
-```
+```sql
 SELECT * FROM SPANNER_SYS.SUPPORTED_OPTIMIZER_VERSIONS;
 ```
 
@@ -62,7 +62,7 @@ Each new optimizer statistics package that Spanner creates is assigned a package
 
 The format of the package name is `auto_{PACKAGE_TIMESTAMP}UTC` . In GoogleSQL, the [`ANALYZE`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#analyze-statistics) statement triggers the creation of the statistics package name. In PostgreSQL, the [`ANALYZE`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/data-definition-language#analyze-statistics) statement performs this task. The format of the statistics package name is **`analyze_`**` {PACKAGE_TIMESTAMP} `**`UTC`** , where `{PACKAGE_TIMESTAMP}` is the timestamp, in UTC timezone, of when the statistics construction started. Execute the following SQL statement to return a list of all available optimizer statistics packages.
 
-```
+```sql
 SELECT * FROM INFORMATION_SCHEMA.SPANNER_STATISTICS;
 ```
 
@@ -100,7 +100,7 @@ To set the default optimizer version on a database, use the following [`ALTER DA
 
 ### GoogleSQL
 
-```
+```googlesql
 ALTER DATABASE MyDatabase
 SET OPTIONS (optimizer_version =  9);
 ```
@@ -115,7 +115,7 @@ You can set the statistics package similarly, as shown in the following example.
 
 ### GoogleSQL
 
-```
+```googlesql
 ALTER DATABASE MyDatabase
 SET OPTIONS (optimizer_statistics_package = "auto_20191128_14_47_22UTC");
 ```
@@ -131,24 +131,24 @@ You can also set more than one option at the same time, as shown in the followin
 
 ### GoogleSQL
 
-```
+```googlesql
 ALTER DATABASE MyDatabase
 SET OPTIONS (optimizer_version = 9,
             optimizer_statistics_package = "auto_20191128_14_47_22UTC");
 ```
 
-You can run `ALTER DATABASE` in gcloud CLI with the [`gcloud CLI databases ddl update`](https://docs.cloud.google.com/sdk/gcloud/reference/spanner/databases/ddl/update) command as follows.
+You can run `ALTER DATABASE` in the Google Cloud CLI with the [`gcloud spanner databases ddl update` command](https://docs.cloud.google.com/sdk/gcloud/reference/spanner/databases/ddl/update) as follows.
 
 ### GoogleSQL
 
-```
+```bash
 gcloud spanner databases ddl update MyDatabase --instance=test-instance \
     --ddl='ALTER DATABASE MyDatabase SET OPTIONS ( optimizer_version = 9 )'
 ```
 
 ### PostgreSQL
 
-```
+```bash
 gcloud spanner databases ddl update MyDatabase --instance=test-instance \
   --ddl='ALTER DATABASE MyDatabase SET spanner.optimizer_version = 9'
 ```
@@ -159,7 +159,7 @@ To see the current value of these options for a database, query the [`INFORMATIO
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT
   s.OPTION_NAME,
   s.OPTION_VALUE
@@ -192,7 +192,7 @@ The `OPTIMIZER_VERSION` hint has the highest optimizer version precedence. If th
 
 ### GoogleSQL
 
-```
+```googlesql
 @{OPTIMIZER_VERSION=9} SELECT * FROM MyTable;
 ```
 
@@ -206,7 +206,7 @@ You can also use the **latest_version** literal to set the optimizer version for
 
 ### GoogleSQL
 
-```
+```googlesql
 @{OPTIMIZER_VERSION=latest_version} SELECT * FROM MyTable;
 ```
 
@@ -220,7 +220,7 @@ Setting the `OPTIMIZER_STATISTICS_PACKAGE` hint on a statement forces that query
 
 ### GoogleSQL
 
-```
+```googlesql
 ALTER STATISTICS <package_name> SET OPTIONS (allow_gc=false)
 ```
 
@@ -232,13 +232,13 @@ ALTER STATISTICS spanner."<package_name>" SET OPTIONS (allow_gc=false)
 
 The `OPTIMIZER_STATISTICS_PACKAGE` hint has the highest optimizer package setting precedence. If the statement hint is specified, it's used regardless of all other optimizer package version settings.
 
-```
+```sql
 @{OPTIMIZER_STATISTICS_PACKAGE=auto_20191128_14_47_22UTC} SELECT * FROM MyTable;
 ```
 
 You can also use the **latest** literal to use the latest statistics package.
 
-```
+```sql
 @{OPTIMIZER_STATISTICS_PACKAGE=latest} SELECT * FROM MyTable;
 ```
 
@@ -248,7 +248,7 @@ The **default_version** literal sets the optimizer version for a query to the de
 
 ### GoogleSQL
 
-```
+```googlesql
 @{OPTIMIZER_VERSION=default_version, OPTIMIZER_STATISTICS_PACKAGE=auto_20191128_14_47_22UTC} SELECT * FROM MyTable;
 ```
 
@@ -270,7 +270,7 @@ An application can set optimizer options globally on the client library by confi
 
 ### C++
 
-```
+```c++
 namespace spanner = ::google::cloud::spanner;
 spanner::Client client(
     spanner::MakeConnection(db),
@@ -282,7 +282,7 @@ spanner::Client client(
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -330,7 +330,7 @@ public class CreateConnectionWithQueryOptionsAsyncSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -384,7 +384,7 @@ func createClientWithQueryOptions(w io.Writer, database string) error {
 
 ### Java
 
-```
+```java
 static void clientWithQueryOptions(DatabaseId db) {
   SpannerOptions options =
       SpannerOptions.newBuilder()
@@ -413,7 +413,7 @@ static void clientWithQueryOptions(DatabaseId db) {
 
 ### Node.js
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -471,7 +471,7 @@ try {
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 use Google\Cloud\Spanner\Database;
 
@@ -513,7 +513,7 @@ function create_client_with_query_options(string $instanceId, string $databaseId
 
 ### Python
 
-```
+```python
 # instance_id = "your-spanner-instance"
 # database_id = "your-spanner-db-id"
 spanner_client = spanner.Client(
@@ -536,7 +536,7 @@ with database.snapshot() as snapshot:
 
 ### Ruby
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"
@@ -567,14 +567,14 @@ To make it easier to try different optimizer settings without having to recompil
 
 ### Linux / macOS
 
-```
+```bash
 export SPANNER_OPTIMIZER_VERSION="9"
 export SPANNER_OPTIMIZER_STATISTICS_PACKAGE="auto_20191128_14_47_22UTC"
 ```
 
 ### Windows
 
-```
+```bash
 set SPANNER_OPTIMIZER_VERSION="9"
   set SPANNER_OPTIMIZER_STATISTICS_PACKAGE="auto_20191128_14_47_22UTC"
 ```
@@ -587,7 +587,7 @@ You can specify a value for optimizer version or statistics package version at t
 
 ### C++
 
-```
+```c++
 void QueryWithQueryOptions(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
   auto sql = spanner::SqlStatement("SELECT SingerId, FirstName FROM Singers");
@@ -609,7 +609,7 @@ void QueryWithQueryOptions(google::cloud::spanner::Client client) {
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -653,7 +653,7 @@ public class RunCommandWithQueryOptionsAsyncSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -705,7 +705,7 @@ func queryWithQueryOptions(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 static void queryWithQueryOptions(DatabaseClient dbClient) {
   try (ResultSet resultSet =
       dbClient
@@ -731,7 +731,7 @@ static void queryWithQueryOptions(DatabaseClient dbClient) {
 
 ### Node.js
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -786,7 +786,7 @@ try {
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 use Google\Cloud\Spanner\Database;
 
@@ -827,7 +827,7 @@ function query_data_with_query_options(string $instanceId, string $databaseId): 
 
 ### Python
 
-```
+```python
 # instance_id = "your-spanner-instance"
 # database_id = "your-spanner-db-id"
 spanner_client = spanner.Client()
@@ -849,7 +849,7 @@ with database.snapshot() as snapshot:
 
 ### Ruby
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"
@@ -879,7 +879,7 @@ You can override the default value of the optimizer version and statistics packa
 
 These options are only supported in the latest versions of the [Spanner JDBC driver](https://docs.cloud.google.com/spanner/docs/open-source-jdbc) .
 
-```
+```java
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
@@ -925,7 +925,7 @@ class ConnectionWithQueryOptionsExample {
 
 You can also set the query optimizer version using the `SET OPTIMIZER_VERSION` statement as shown in the following example.
 
-```
+```java
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
@@ -989,7 +989,7 @@ You can pin your database or query to any [available statistics package](https:/
 
 ## Determine the query optimizer version used to run a query
 
-The optimizer version used for a query is visible through the Google Cloud console and in the Google Cloud CLI.
+The optimizer version used for a query is visible through the Google Cloud console and in the gcloud CLI.
 
 ### Google Cloud console
 
@@ -1001,7 +1001,7 @@ Query optimizer version: 9
 
 To see the version used when running a query in gcloud CLI, set the `--query-mode` flag to `PROFILE` as shown in the following snippet.
 
-```
+```bash
 gcloud spanner databases execute-sql MyDatabase --instance=test-instance \
     --query-mode=PROFILE --sql='SELECT * FROM MyTable'
 ```
@@ -1027,4 +1027,4 @@ To set up a similar chart for your instance:
 
 Not shown in this example is the case where a different optimizer version is being used for different queries in the same database. In that case, the chart would display a bar segment for each combination of database and optimizer version.
 
-To learn how to use Cloud Monitoring to monitor your Spanner instances, see [Monitoring with Cloud Monitoring](https://docs.cloud.google.com/spanner/docs/monitoring-cloud)
+To learn how to monitor your Spanner instances, see [Monitor instances with Cloud Monitoring](https://docs.cloud.google.com/spanner/docs/monitoring-cloud) .

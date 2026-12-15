@@ -65,7 +65,7 @@ This section includes several example SQL statements that retrieve aggregate tab
 
 The following query returns the 4 largest tables and indexes for the most recent interval:
 
-```
+```sql
 SELECT interval_end,
       table_name,
       used_bytes + columnar_used_bytes AS total_used_bytes
@@ -92,7 +92,7 @@ The following query returns the size of the table over the last 24 hours:
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT interval_end,
       used_bytes + columnar_used_bytes AS total_used_bytes
   FROM spanner_sys.table_sizes_stats_1hour
@@ -156,7 +156,7 @@ The following query returns the row-based storage size, columnar storage size, a
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT interval_end,
       table_name,
       used_bytes,
@@ -199,7 +199,7 @@ The following query returns the columnar storage size and coverage ratio for a s
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT interval_end,
       columnar_used_bytes,
       columnar_coverage_ratio

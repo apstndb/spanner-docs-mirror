@@ -22,7 +22,7 @@ EXAMPLES
 
 To list the user added split points of the given Spanner database, run:
 
-```
+```bash
 gcloud spanner databases splits list my-database-id --instance=my-instance-id
 ```
 
@@ -80,10 +80,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner databases splits list
 ```
 
-```
+```bash
 gcloud beta spanner databases splits list
 ```

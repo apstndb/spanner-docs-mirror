@@ -22,7 +22,7 @@ To start the Spanner Omni console with a single-server deployment:
 
 3.  Start the Spanner Omni console. If you are using containers, run the following command:
 
-    ```
+    ```bash
     docker exec -it spanneromni /google/spanner/bin/omni-jre/bin/java -jar /google/spanner/bin/spanner-console
     ```
 
@@ -30,7 +30,7 @@ To start the Spanner Omni console with a single-server deployment:
 
     - To run with TLS, use:
 
-      ```
+      ```bash
       docker exec -it spanneromni /google/spanner/bin/omni-jre/bin/java -jar \
           /google/spanner/bin/spanner-console \
           --ca-certificate-file=PATH_TO_CA_FILE
@@ -38,7 +38,7 @@ To start the Spanner Omni console with a single-server deployment:
 
     - To run with mTLS, use:
 
-      ```
+      ```bash
       docker exec -it spanneromni /google/spanner/bin/omni-jre/bin/java -jar \
           /google/spanner/bin/spanner-console \
           --ca-certificate-file=PATH_TO_CA_FILE \
@@ -58,7 +58,7 @@ For Kubernetes-based deployments, the Spanner Omni console is deployed when you 
 
 Replace ` HOST_ADDRESS ` with the `EXTERNAL_IP` for `spanner-omni-console` that's in the output of the following command:
 
-```
+```bash
 kubectl get svc -n spanner-ns
 ```
 

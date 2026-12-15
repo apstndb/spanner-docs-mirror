@@ -40,7 +40,7 @@ The search functions are grouped into the following categories, based on their b
 
 ## `DEBUG_TOKENLIST`
 
-```
+```googlesql
 DEBUG_TOKENLIST(tokenlist)
 ```
 
@@ -70,7 +70,7 @@ The following query illustrates how attributes and positions are represented:
 - Token `db` has no attributes.
 - In `[#world, world](boundary)` , `#world` and `world` are both tokens added to the tokenlist, at the same position. `boundary` is the attribute for both of them. This can match either `#world` or `world` query terms.
 
-```
+```googlesql
 SELECT DEBUG_TOKENLIST(TOKENIZE_FULLTEXT('Hello DB #World')) AS Result;
 
 /*------------------------------------------------+
@@ -85,7 +85,7 @@ The following query illustrates how equality and range are represented:
 - `==1` and `==10` represent equality tokens for `1` and `10` .
 - `[1, 1]` represents a range token with `1` as the lower bound and `1` as the upper bound.
 
-```
+```googlesql
 SELECT DEBUG_TOKENLIST(TOKENIZE_NUMBER([1, 10], min=> 1, max=>10)) AS Result;
 
 /*--------------------------------------------------------------------------------+
@@ -97,7 +97,7 @@ SELECT DEBUG_TOKENLIST(TOKENIZE_NUMBER([1, 10], min=> 1, max=>10)) AS Result;
 
 ## `SCORE`
 
-```
+```googlesql
 SCORE(
   tokens,
   search_query
@@ -181,7 +181,7 @@ The following examples reference a table called `Albums` and a search index call
 
 The `Albums` table contains a column called `DescriptionTokens` , which tokenizes the input added to the `Description` column, and then saves those tokens in the `DescriptionTokens` column. Finally, `AlbumsIndex` indexes `DescriptionTokens` . Once `DescriptionTokens` is indexed, it can be used with the `SCORE` function.
 
-```
+```googlesql
 CREATE TABLE Albums (
   SingerId INT64 NOT NULL,
   AlbumId INT64 NOT NULL,
@@ -197,7 +197,7 @@ INSERT INTO Albums (SingerId, AlbumId, Description) VALUES (1, 2, 'classical and
 
 The following query searches the column called `Description` for a token called `classical album` . If this token is found for singer ID `1` , the matching `Description` are returned with the corresponding score. Both `classical album` and `classical and rock album` have the terms `classical` and `album` , but the first one has a higher score because the terms are adjacent.
 
-```
+```googlesql
 SELECT
   a.Description, SCORE(a.DescriptionTokens, 'classical album') AS Score
 FROM
@@ -215,7 +215,7 @@ WHERE
 
 The following query is like the previous one. However, scores are boosted more with `bigram_weight` on adjacent positions.
 
-```
+```googlesql
 SELECT
   a.Description,
   SCORE(
@@ -236,7 +236,7 @@ WHERE SEARCH(a.DescriptionTokens, 'classical album');
 
 The following query uses `SCORE` in the `ORDER BY` clause to get the row with the highest score.
 
-```
+```googlesql
 SELECT a.Description
 FROM Albums a
 WHERE SEARCH(a.DescriptionTokens, 'classical album')
@@ -252,7 +252,7 @@ LIMIT 1;
 
 ## `SCORE_NGRAMS`
 
-```
+```googlesql
 SCORE_NGRAMS(
   tokens,
   ngrams_query
@@ -299,7 +299,7 @@ The following examples reference a table called `Albums` and a search index call
 
 The `Albums` table contains a column `DescriptionSubstrTokens` which tokenizes `Description` column using `TOKENIZE_SUBSTRING` . Finally, `AlbumsIndex` stores `Description` , so that the query below doesn't have to join with the base table.
 
-```
+```googlesql
 CREATE TABLE Albums (
   AlbumId INT64 NOT NULL,
   Description STRING(MAX),
@@ -316,7 +316,7 @@ INSERT INTO Albums (AlbumId, Description) VALUES (2, 'classical album');
 
 The following query scores `Description` with `clasic albun` , which is misspelled.
 
-```
+```googlesql
 SELECT
   a.Description, SCORE_NGRAMS(a.DescriptionSubstrTokens, 'clasic albun') AS Score
 FROM
@@ -332,7 +332,7 @@ FROM
 
 The following query uses `SCORE_NGRAMS` in the `ORDER BY` clause to produce the row with the highest score.
 
-```
+```googlesql
 SELECT a.Description
 FROM Albums a
 WHERE SEARCH_NGRAMS(a.DescriptionSubstrTokens, 'clasic albun')
@@ -348,7 +348,7 @@ LIMIT 1
 
 ## `SEARCH`
 
-```
+```googlesql
 SEARCH(
   tokens,
   search_query
@@ -407,7 +407,7 @@ Search query uses rquery syntax by default. You can specify other supported synt
 
   - The `OR` operator implies disjunction between two terms, such as `big OR time` . The predicate `SEARCH(tl, 'big time OR fast car')` is equivalent to:
 
-    ```
+    ```googlesql
     SEARCH(tl, 'big')
     AND (SEARCH(tl, 'time')
         OR SEARCH(tl, 'fast'))
@@ -472,7 +472,7 @@ The following examples reference a table called `Albums` and a search index call
 
 The `Albums` table contains a column called `DescriptionTokens` , which tokenizes the `Description` column using `TOKENIZE_FULLTEXT` , and then saves those tokens in the `DescriptionTokens` column. Finally, `AlbumsIndex` indexes `DescriptionTokens` . Once `DescriptionTokens` is indexed, it can be used with the `SEARCH` function.
 
-```
+```googlesql
 CREATE TABLE Albums (
   SingerId INT64 NOT NULL,
   AlbumId INT64 NOT NULL,
@@ -489,7 +489,7 @@ INSERT INTO Albums (SingerId, AlbumId, Description) VALUES (1, 2, 'classical alb
 
 The following query searches the column called `Description` for a token called `classical` . If this token is found for singer ID `1` , the matching rows are returned.
 
-```
+```googlesql
 SELECT a.AlbumId, a.Description
 FROM Albums a
 WHERE a.SingerId = 1 AND SEARCH(a.DescriptionTokens, 'classical');
@@ -503,7 +503,7 @@ WHERE a.SingerId = 1 AND SEARCH(a.DescriptionTokens, 'classical');
 
 The following query is like the previous one. However, if `Description` contains the `classical` or `rock` token, the matching rows are returned.
 
-```
+```googlesql
 SELECT a.AlbumId, a.Description
 FROM Albums a
 WHERE a.SingerId = 1 AND SEARCH(a.DescriptionTokens, 'classical OR rock');
@@ -518,7 +518,7 @@ WHERE a.SingerId = 1 AND SEARCH(a.DescriptionTokens, 'classical OR rock');
 
 The following query is like the previous ones. However, if `Description` contains the `classic` and `albums` token, the matching rows are returned. When `enhance_query` is enabled, it includes similar matches of `classical` and `album` .
 
-```
+```googlesql
 SELECT a.AlbumId, a.Description
 FROM Albums a
 WHERE a.SingerId = 1 AND SEARCH(a.DescriptionTokens, 'classic albums', enhance_query => TRUE);
@@ -532,7 +532,7 @@ WHERE a.SingerId = 1 AND SEARCH(a.DescriptionTokens, 'classic albums', enhance_q
 
 ## `SEARCH_NGRAMS`
 
-```
+```googlesql
 SEARCH_NGRAMS(
   tokens,
   ngrams_query
@@ -575,7 +575,7 @@ The following examples reference a table called `Albums` and a search index call
 
 The `Albums` table contains columns `DescriptionSubstrTokens` and `DescriptionNgramsTokens` which tokenize a `Description` column using `TOKENIZE_SUBSTRING` and `TOKENIZE_NGRAMS` , respectively. Finally, `AlbumsIndex` indexes `DescriptionSubstrTokens` and `DescriptionNgramsTokens` .
 
-```
+```googlesql
 CREATE TABLE Albums (
   AlbumId INT64 NOT NULL,
   Description STRING(MAX),
@@ -596,7 +596,7 @@ The following query searches the column `Description` for `clasic` . The query i
 
 `SEARCH_NGRAMS` first transforms the query `clasic` into n-grams of size 3 (the value of `DescriptionSubstrTokens` 's `ngram_size_max` ), producing `['asi', 'cla', 'las', 'sic']` . Then it finds rows that have at least two of these n-grams (the default value for `min_ngrams` ) in the `DescriptionSubstrTokens` column.
 
-```
+```googlesql
 SELECT
   a.AlbumId, a.Description
 FROM
@@ -613,7 +613,7 @@ WHERE
 
 If we change the `min_ngrams` to 1, then the query will also return the row with `last` which has one n-gram match with `las` . This example illustrates the decreased relevancy of the returned results when this parameter is set low.
 
-```
+```googlesql
 SELECT
   a.AlbumId, a.Description
 FROM
@@ -631,7 +631,7 @@ WHERE
 
 The following query searches the column `Description` for `clasic albun` . As the `DescriptionSubstrTokens` is tokenized by `TOKENIZE_SUBSTRING` , the query is segmented into `['clasic', 'albun']` first, then n-gram tokens are generated from those words, producing the following: `['alb', 'asi', 'bun', 'cla', 'las', 'lbu', 'sic']` .
 
-```
+```googlesql
 SELECT
   a.AlbumId, a.Description
 FROM
@@ -649,7 +649,7 @@ WHERE
 
 The following query searches the column `Description` for `l al` , but using the `DescriptionNgramsTokens` this time. As the `DescriptionNgramsTokens` is generated by `TOKENIZE_NGRAMS` , there is no splitting into words before making n-gram tokens, so the query n-gram tokens are generated as the following: `['%20al', 'l%20a']` .
 
-```
+```googlesql
 SELECT
   a.AlbumId, a.Description
 FROM
@@ -666,7 +666,7 @@ WHERE
 
 ## `SEARCH_SUBSTRING`
 
-```
+```googlesql
 SEARCH_SUBSTRING(
   tokens,
   substring_query
@@ -716,7 +716,7 @@ The following examples reference a table called `Albums` and a search index call
 
 The `Albums` table contains a column called `DescriptionSubstrTokens` , which tokenizes the input added to the `Description` column using `TOKENIZE_SUBSTRING` , and then saves those substring tokens in the `DescriptionSubstrTokens` column. Finally, `AlbumsIndex` indexes `DescriptionSubstrTokens` . Once `DescriptionSubstrTokens` is indexed, it can be used with the `SEARCH_SUBSTRING` function.
 
-```
+```googlesql
 CREATE TABLE Albums (
   SingerId INT64 NOT NULL,
   AlbumId INT64 NOT NULL,
@@ -733,7 +733,7 @@ INSERT INTO Albums (SingerId, AlbumId, Description) VALUES (1, 2, 'classical alb
 
 The following query searches the column called `Description` for a token called `ssic` . If this token is found for singer ID `1` , the matching rows are returned.
 
-```
+```googlesql
 SELECT
   a.AlbumId, a.Description
 FROM
@@ -750,7 +750,7 @@ WHERE
 
 The following query searches the column called `Description` for a token called both `lbu` and `oc` . If these tokens are found for singer ID `1` , the matching rows are returned.
 
-```
+```googlesql
 SELECT
   a.AlbumId, a.Description
 FROM
@@ -767,7 +767,7 @@ WHERE
 
 The following query searches the column called `Description` for a token called `al` at the start of a word. If this token is found for singer ID `1` , the matching rows are returned.
 
-```
+```googlesql
 SELECT
   a.AlbumId, a.Description
 FROM
@@ -785,7 +785,7 @@ WHERE
 
 The following query searches the column called `Description` for a token called `al` at the start of tokens. If this token is found for singer ID `1` , the matching rows are returned. Because there are no matches, no rows are returned.
 
-```
+```googlesql
 SELECT
   a.AlbumId, a.Description
 FROM
@@ -802,7 +802,7 @@ WHERE
 
 ## `SNIPPET`
 
-```
+```googlesql
 SNIPPET(
   data_to_search,
   raw_search_query
@@ -858,7 +858,7 @@ This function returns `NULL` when `data_to_search` or `raw_search_query` is `NUL
 
 The `JSON` value has this format and definitions:
 
-```
+```json
 {
   "snippets":[
     {
@@ -888,7 +888,7 @@ The `JSON` value has this format and definitions:
 
 The following query produces a single snippet, `Rock albums rock.` with two highlighted positions for the matching raw search query term, `rock` :
 
-```
+```googlesql
 SELECT SNIPPET('Rock albums rock.', 'rock') AS Snippet;
 
 /*--------------------------------------------------------------------------------------------------------------------------------------------------+
@@ -900,7 +900,7 @@ SELECT SNIPPET('Rock albums rock.', 'rock') AS Snippet;
 
 ## `TOKEN`
 
-```
+```googlesql
 TOKEN(value_to_tokenize)
 ```
 
@@ -924,7 +924,7 @@ Constructs an exact match `TOKENLIST` value by tokenizing a `BYTE` or `STRING` v
 
 The `Albums` table contains a column called `SingerNameToken` and `SongTitlesToken` , which tokenizes the `SingerName` and `SongTitles` columns respectively using the `TOKEN` function. Finally, `AlbumsIndex` indexes `SingerNameToken` and `SongTitlesToken` , which makes it possible for Spanner to use the index to accelerate exact-match expressions in SQL.
 
-```
+```googlesql
 CREATE TABLE Albums (
   SingerId INT64 NOT NULL,
   AlbumId INT64 NOT NULL,
@@ -945,7 +945,7 @@ INSERT INTO Albums (SingerId, AlbumId, SingerName, SongTitles)
 
 The following query finds the column `SingerName` is equal to `Catalina Smith` . The query optimizer could choose to accelerate the condition using `AlbumsIndex` with `SingerNameToken` . Optionally, the query can provide `@{force_index = AlbumsIndex}` to force the optimizer to use `AlbumsIndex` .
 
-```
+```googlesql
 SELECT a.AlbumId
 FROM Albums @{force_index = AlbumsIndex} a
 WHERE a.SingerName = 'Catalina Smith';
@@ -959,7 +959,7 @@ WHERE a.SingerName = 'Catalina Smith';
 
 The following query is like the previous ones. However, this time the query searches for `SongTitles` that contain the string `Starting Again` . Array conditions should use `ARRAY_INCLUDES` , `ARRAY_INCLUDES_ANY` or `ARRAY_INCLUDES_ALL` functions to be eligible for using a search index for acceleration.
 
-```
+```googlesql
 SELECT a.AlbumId
 FROM Albums a
 WHERE ARRAY_INCLUDES(a.SongTitles, 'Starting Again');
@@ -973,7 +973,7 @@ WHERE ARRAY_INCLUDES(a.SongTitles, 'Starting Again');
 
 ## `TOKENIZE_BOOL`
 
-```
+```googlesql
 TOKENIZE_BOOL(value_to_tokenize)
 ```
 
@@ -997,7 +997,7 @@ Constructs a boolean `TOKENLIST` value by tokenizing a `BOOL` value to accelerat
 
 The `Albums` table contains a column called `IsAwardedToken` , which tokenizes the `IsAwarded` column using `TOKENIZE_BOOL` function. Finally, `AlbumsIndex` indexes `IsAwardedToken` , which makes it possible for Spanner to use the index to accelerate boolean-match expressions in SQL.
 
-```
+```googlesql
 CREATE TABLE Albums (
   SingerId INT64 NOT NULL,
   AlbumId INT64 NOT NULL,
@@ -1019,7 +1019,7 @@ INSERT INTO Albums (SingerId, AlbumId) VALUES (1, 3);
 
 The following query finds the column `IsAwarded` is equal to `TRUE` . The query optimizer could choose to accelerate the condition using `AlbumsIndex` with `IsAwardedToken` . Optionally, the query can provide `@{force_index = AlbumsIndex}` to force the optimizer to use `AlbumsIndex` .
 
-```
+```googlesql
 SELECT a.AlbumId
 FROM Albums @{force_index = AlbumsIndex} a
 WHERE IsAwarded = TRUE;
@@ -1027,7 +1027,7 @@ WHERE IsAwarded = TRUE;
 
 ## `TOKENIZE_FULLTEXT`
 
-```
+```googlesql
 TOKENIZE_FULLTEXT(
   value_to_tokenize
   [, language_tag => value ]
@@ -1078,7 +1078,7 @@ Constructs a full-text `TOKENLIST` value by tokenizing text for full-text matchi
 
 In the following example, a `TOKENLIST` column is created using the `TOKENIZE_FULLTEXT` function:
 
-```
+```googlesql
 CREATE TABLE Albums (
   SingerId INT64 NOT NULL,
   AlbumId INT64 NOT NULL,
@@ -1106,7 +1106,7 @@ To query a full-text `TOKENLIST` column, see the [SEARCH](https://docs.cloud.goo
 
 ## `TOKENIZE_JSON`
 
-```
+```googlesql
 TOKENIZE_JSON(value_to_tokenize)
 ```
 
@@ -1130,7 +1130,7 @@ Constructs a JSON `TOKENLIST` value by tokenizing a `JSON` value to accelerate J
 
 The `Albums` table contains a column called `MetadataTokens` , which tokenizes the `Metadata` column using the `TOKENIZE_JSON` function. `AlbumsIndex` indexes `MetadataToken` , which makes it possible for Spanner to use the index to accelerate JSON predicate expressions in SQL.
 
-```
+```googlesql
 CREATE TABLE Albums (
   SingerId INT64 NOT NULL,
   AlbumId INT64 NOT NULL,
@@ -1149,7 +1149,7 @@ INSERT INTO Albums (SingerId, AlbumId, Metadata)
 
 The following queries perform equality comparisons, containment checks, and existence checks on the `Metadata` column. The query optimizer might choose to accelerate these conditions using `AlbumsIndex` and `MetadataTokens` .
 
-```
+```googlesql
 -- Query for albums with a multi-disc count of 2.
 SELECT a.AlbumId
 FROM Albums a
@@ -1197,7 +1197,7 @@ WHERE a.Metadata.ReissueDate IS NOT NULL;
 
 ## `TOKENIZE_NGRAMS`
 
-```
+```googlesql
 TOKENIZE_NGRAMS(
   value_to_tokenize
   [, ngram_size_min => value ]
@@ -1246,7 +1246,7 @@ Second, any n-grams with length equal to `ngram_size_max` are stored in sequence
 
 `..., eavy, "avy ", "vy M", "y Me", " Met", Meta, etal`
 
-```
+```googlesql
 CREATE TABLE Albums (
   AlbumId INT64 NOT NULL,
   Description STRING(MAX),
@@ -1262,7 +1262,7 @@ To query an n-gram `TOKENLIST` column, see the [SEARCH_NGRAMS](https://docs.clou
 
 ## `TOKENIZE_NUMBER`
 
-```
+```googlesql
 TOKENIZE_NUMBER(
   value_to_tokenize,
   [, comparison_type => { "all" | "equality" } ]
@@ -1324,7 +1324,7 @@ Constructs a numeric `TOKENLIST` value by tokenizing numeric values to accelerat
 
 The `Albums` table contains a column called the `RatingTokens` , which tokenizes the `Rating` column using the `TOKENIZE_NUMBER` function. Finally, `AlbumsIndex` indexes `RatingTokens` , which makes it possible for Spanner to use the index to accelerate numeric comparison expressions in SQL.
 
-```
+```googlesql
 CREATE TABLE Albums (
   SingerId INT64 NOT NULL,
   AlbumId INT64 NOT NULL,
@@ -1344,7 +1344,7 @@ INSERT INTO Albums (SingerId, AlbumId, Rating, TrackRating) VALUES (1, 2, 5, [3,
 
 The following query finds rows in which the column `Rating` is equal to `5` . The query optimizer might choose to accelerate the condition using `AlbumsIndex` with `RatingTokens` . Optionally, the query can provide `@{force_index = AlbumsIndex}` to force the optimizer to use `AlbumsIndex` .
 
-```
+```googlesql
 SELECT a.AlbumId
 FROM Albums @{force_index = AlbumsIndex} a
 WHERE a.Rating = 5;
@@ -1358,7 +1358,7 @@ WHERE a.Rating = 5;
 
 The following query is like the previous one. However, the condition is on the array column of `TrackRating` this time. Array conditions should use `ARRAY_INCLUDES` , `ARRAY_INCLUDES_ANY` or `ARRAY_INCLUDES_ALL` functions to be eligible for using a search index for acceleration.
 
-```
+```googlesql
 SELECT a.AlbumId
 FROM Albums a
 WHERE ARRAY_INCLUDES_ALL(a.TrackRating, [2, 3]);
@@ -1383,7 +1383,7 @@ WHERE ARRAY_INCLUDES_ANY(a.TrackRating, [3, 4, 5]);
 
 The following query is like the previous ones. However, the condition is range this time. This query can also be accelerated, as default `comparison_type` is `all` which covers both `equality` and `range` comparisons.
 
-```
+```googlesql
 SELECT a.AlbumId
 FROM Albums a
 WHERE a.Rating >= 2;
@@ -1398,7 +1398,7 @@ WHERE a.Rating >= 2;
 
 ## `TOKENIZE_SUBSTRING`
 
-```
+```googlesql
 TOKENIZE_SUBSTRING(
   value_to_tokenize
   [, language_tag => value ]
@@ -1475,7 +1475,7 @@ Second, any n-grams with length equal to `ngram_size_max` are stored in subseque
 
 `..., heav, eavy, <gap(1)>, meta, etal`
 
-```
+```googlesql
 CREATE TABLE Albums (
   SingerId INT64 NOT NULL,
   AlbumId INT64 NOT NULL,
@@ -1492,7 +1492,7 @@ To query a substring `TOKENLIST` column, see the [SEARCH_SUBSTRING](https://docs
 
 ## `TOKENLIST_CONCAT`
 
-```
+```googlesql
 TOKENLIST_CONCAT(value1 [, ...])
 ```
 
@@ -1515,7 +1515,7 @@ Constructs a `TOKENLIST` value by concatenating one or more `TOKENLIST` values.
 
 In the following example, full-text `TOKENLIST` columns are created using the `TOKENIZE_FULLTEXT` function, then another full-text `TOKENLIST` column is created using the `TOKENLIST_CONCAT` function:
 
-```
+```googlesql
 CREATE TABLE Albums (
   SingerId INT64 NOT NULL,
   AlbumId INT64 NOT NULL,
@@ -1536,7 +1536,7 @@ INSERT INTO Albums (SingerId, AlbumId, SingerName, AlbumName) VALUES (2, 1, 'Cat
 
 The following query searches for a token `alice` in the `SingerOrAlbumNameColumnTokens` . The rows that match `alice` in either `SingerNameTokens` or `AlbumNameTokens` are returned.
 
-```
+```googlesql
 SELECT a.SingerId, a.AlbumId
 FROM Albums a
 WHERE SEARCH(a.SingerOrAlbumNameTokens, 'alice');
@@ -1551,7 +1551,7 @@ WHERE SEARCH(a.SingerOrAlbumNameTokens, 'alice');
 
 The following query is like the previous one. However, `TOKENLIST_CONCAT` is called directly inside of a `SEARCH` function this time.
 
-```
+```googlesql
 SELECT a.SingerId, a.AlbumId
 FROM Albums a
 WHERE SEARCH(TOKENLIST_CONCAT([a.SingerNameTokens, a.AlbumNameTokens]), 'alice');

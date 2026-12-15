@@ -124,7 +124,7 @@ Many game developers implement indexes on many of the inventory fields to optimi
 
 In the following example, there is a table for long-term player high-score records:
 
-```
+```sql
 CREATE TABLE Ranking (
         PlayerID STRING(36) NOT NULL,
         GameMode INT64 NOT NULL,
@@ -138,7 +138,7 @@ This table contains the player ID (UUIDv4), a number representing a game mode, s
 
 In order to speed up queries that filter for the game mode, consider the following index:
 
-```
+```sql
 CREATE INDEX idx_score_ranking ON Ranking (
         GameMode,
         Score DESC
@@ -149,7 +149,7 @@ If everyone plays the same game mode called `1` , this index creates a hotspot w
 
 If you change the order of the previous index, you can solve this hotspot problem:
 
-```
+```sql
 CREATE INDEX idx_score_ranking ON Ranking (
         Score DESC,
         GameMode
@@ -160,7 +160,7 @@ This index won't create a significant hotspot from players competing in the same
 
 As a result, the reordered index solves the previous hotspot on game mode but still has room for improvement, as illustrated in the following design.
 
-```
+```sql
 CREATE TABLE GameMode1Ranking (
         PlayerID STRING(36) NOT NULL,
         Score INT64 NOT NULL
@@ -219,7 +219,7 @@ The studio wants to index this attribute in order to speed up important queries 
 
 Based on this data, the studio created the following Spanner table, with a primary key using the `PlayerID` and a secondary index on `Attribute` .
 
-```
+```sql
 CREATE TABLE Player (
         PlayerID STRING(36) NOT NULL,
         Attribute INT64 NOT NULL
@@ -230,7 +230,7 @@ CREATE INDEX idx_attribute ON Player(Attribute)
 
 And the index was queried to find up to ten players with `Attribute=23` , like this:
 
-```
+```sql
 SELECT PlayerID
         FROM Player@{force_index=idx_attribute}
         WHERE Attribute = 23
@@ -247,7 +247,7 @@ Although the synthetic data used in the load test is similar to the eventual ste
 
 In the following diagram, adding an `IndexPartition` column to the schema after the launch resolves the hotspot issue, and players are evenly distributed across the available Spanner splits. The updated command for creating the table and index looks like this:
 
-```
+```sql
 CREATE TABLE Player (
         PlayerID STRING(36) NOT NULL,
         IndexPartition INT64 NOT NULL
@@ -267,7 +267,7 @@ Alternative methods could be to assign a random number to each player, or assign
 
 Updating the previous query to use this improved index looks like the following:
 
-```
+```sql
 SELECT PlayerID
         FROM Player@{force_index=idx_attribute}
         WHERE IndexPartition BETWEEN 1 and 6

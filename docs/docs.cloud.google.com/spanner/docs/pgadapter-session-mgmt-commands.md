@@ -20,7 +20,7 @@ The following statements make changes to or display properties of the current co
 
 A boolean indicating whether or not the connection is in read-only mode. The default is `false` .
 
-```
+```sql
 SHOW [VARIABLE] SPANNER.READONLY
 SET SPANNER.READONLY {TO|=} { true | false }
 ```
@@ -31,7 +31,7 @@ You can change the value of this property only while there is no active transact
 
 The following example shows how to use this property to execute read-only transactions in Spanner.
 
-```
+```sql
 SET SPANNER.READONLY = TRUE;
 -- This transaction is a read-only transaction.
 BEGIN TRANSACTION;
@@ -59,7 +59,7 @@ A boolean indicating whether or not the connection is in autocommit mode. The de
 
 **NOTE** : You don't normally need to modify the value of this variable when using a PostgreSQL driver with PGAdapter. These drivers manage transactions automatically for you by executing `BEGIN` and `COMMIT` when necessary. You can turn off `autocommit` when using command-line tools like psql to prevent accidental data modifications from being committed automatically.
 
-```
+```sql
 SHOW [VARIABLE] AUTOCOMMIT
 SET AUTOCOMMIT {TO|=} { true | false }
 ```
@@ -72,7 +72,7 @@ When `AUTOCOMMIT` is set to false, a new transaction is initiated automatically 
 
 The following example shows how to use the `autocommit` property.
 
-```
+```sql
 -- The default value for AUTOCOMMIT is true.
 SHOW AUTOCOMMIT;
 
@@ -107,7 +107,7 @@ COMMIT;
 
 A boolean indicating whether the connection automatically retries aborted transactions. The default is `true` .
 
-```
+```sql
 SHOW [VARIABLE] SPANNER.RETRY_ABORTS_INTERNALLY
 SET SPANNER.RETRY_ABORTS_INTERNALLY {TO|=} { true | false }
 ```
@@ -122,7 +122,7 @@ This setting is enabled by default. We recommend turning off this setting if you
 
 A `STRING` property indicating the autocommit mode for [Data Manipulation Language (DML)](https://docs.cloud.google.com/spanner/docs/reference/postgresql/dml-syntax) statements.
 
-```
+```sql
 SHOW [VARIABLE] SPANNER.AUTOCOMMIT_DML_MODE
 SET SPANNER.AUTOCOMMIT_DML_MODE {TO|=} { 'TRANSACTIONAL' | 'PARTITIONED_NON_ATOMIC' }
 ```
@@ -138,7 +138,7 @@ The default is `TRANSACTIONAL` .
 
 The following example shows how to execute [Partitioned DML](https://docs.cloud.google.com/spanner/docs/dml-partitioned) using PGAdapter.
 
-```
+```sql
 -- Change autocommit DML mode to use Partitioned DML.
 SET SPANNER.AUTOCOMMIT_DML_MODE = 'PARTITIONED_NON_ATOMIC';
 
@@ -156,7 +156,7 @@ SET SPANNER.AUTOCOMMIT_DML_MODE = 'TRANSACTIONAL';
 
 A property of type `STRING` indicating the current timeout value for statements.
 
-```
+```sql
 SHOW [VARIABLE] STATEMENT_TIMEOUT
 SET STATEMENT_TIMEOUT {TO|=} { '<int8>{ s | ms | us | ns }' | <int8> | DEFAULT }
 ```
@@ -172,7 +172,7 @@ The supported time units are:
 
 The `DEFAULT` is 0 seconds, which means no timeout. An `int8` number without units indicates `int8 ms` . For example, the following commands both set the statement timeout to 2 seconds.
 
-```
+```sql
 SET STATEMENT_TIMEOUT TO 2000;
 SET STATEMENT_TIMEOUT TO '2s';
 ```
@@ -229,7 +229,7 @@ You can modify the value of this property only while there is no active transact
 
 The following example shows how to execute queries using a custom staleness value with PGAdapter.
 
-```
+```sql
 -- Set the read-only staleness to MAX_STALENESS 10 seconds.
 SET SPANNER.READ_ONLY_STALENESS = 'MAX_STALENESS 10s';
 
@@ -268,7 +268,7 @@ ORDER BY last_name;
 
 A property of type `STRING` indicating the [optimizer version](https://docs.cloud.google.com/spanner/docs/query-optimizer/versions) . The version is either numeric or ' `LATEST` '.
 
-```
+```sql
 SHOW [VARIABLE] SPANNER.OPTIMIZER_VERSION
 SET SPANNER.OPTIMIZER_VERSION {TO|=} { 'version'|'LATEST'|'' }
 ```
@@ -281,7 +281,7 @@ The default is `''` .
 
 The following example shows how to execute queries using a specific [optimizer version](https://docs.cloud.google.com/spanner/docs/query-optimizer/versions) with PGAdapter.
 
-```
+```sql
 -- Set the optimizer version to 5 and execute a query.
 SET SPANNER.OPTIMIZER_VERSION = '5';
 
@@ -309,7 +309,7 @@ ORDER BY last_name;
 
 A property of type `STRING` indicating the current [optimizer statistics package](https://docs.cloud.google.com/spanner/docs/query-optimizer/manage-query-optimizer) that is used by this connection.
 
-```
+```sql
 SHOW [VARIABLE] SPANNER.OPTIMIZER_STATISTICS_PACKAGE
 SET SPANNER.OPTIMIZER_STATISTICS_PACKAGE {TO|=} { 'package'|'' }
 ```
@@ -322,7 +322,7 @@ The default is `''` .
 
 The following example shows how to execute queries using a specific [optimizer statistics package](https://docs.cloud.google.com/spanner/docs/query-optimizer/versions) with PGAdapter.
 
-```
+```sql
 -- Show the available optimizer statistics packages in this database.
 SELECT * FROM INFORMATION_SCHEMA.SPANNER_STATISTICS;
 
@@ -345,7 +345,7 @@ ORDER BY last_name;
 
 A property of type `BOOL` indicating whether statistics should be returned for transactions on this connection. You can see returned statistics by executing the `SHOW [VARIABLE] COMMIT_RESPONSE` command.
 
-```
+```sql
 SHOW [VARIABLE] SPANNER.RETURN_COMMIT_STATS
 SET SPANNER.RETURN_COMMIT_STATS {TO|=} { true | false }
 ```
@@ -356,7 +356,7 @@ The default is `false` .
 
 The following example shows how to view commit statistics for a transaction with PGAdapter.
 
-```
+```sql
 -- Enable the returning of commit stats.
 SET SPANNER.RETURN_COMMIT_STATS = true;
 
@@ -375,7 +375,7 @@ SHOW SPANNER.COMMIT_RESPONSE;
 
 A property of type `STRING` indicating the relative priority for Spanner requests. The priority acts as a hint to the Spanner scheduler and does not guarantee order of execution.
 
-```
+```sql
 SHOW [VARIABLE] SPANNER.RPC_PRIORITY
 SET SPANNER.RPC_PRIORITY {TO|=} {'HIGH'|'MEDIUM'|'LOW'|'NULL'}
 ```
@@ -386,7 +386,7 @@ The default is `'NULL'` .
 
 You can also use a statement hint to specify the RPC priority:
 
-```
+```sql
 /*@RPC_PRIORITY=PRIORITY_LOW*/ SELECT * FROM Albums
 ```
 
@@ -398,7 +398,7 @@ The following statements manage and commit Spanner transactions.
 
 #### TRANSACTION ISOLATION LEVEL
 
-```
+```sql
 SHOW [ VARIABLE ] TRANSACTION ISOLATION LEVEL
 ```
 
@@ -406,7 +406,7 @@ Returns a result set with one row and one column of type `STRING` . The returned
 
 #### SPANNER.READ_TIMESTAMP
 
-```
+```sql
 SHOW [VARIABLE] SPANNER.READ_TIMESTAMP
 ```
 
@@ -416,7 +416,7 @@ Returns a result set with one row and one column of type `TIMESTAMP` containing 
 
 The following example shows how to view the last read timestamp for a read-only operation with PGAdapter.
 
-```
+```sql
 -- Execute a query in autocommit mode using the default read-only staleness
 -- (strong).
 SELECT first_name, last_name
@@ -464,7 +464,7 @@ COMMIT;
 
 #### SPANNER.COMMIT_TIMESTAMP
 
-```
+```sql
 SHOW [VARIABLE] SPANNER.COMMIT_TIMESTAMP
 ```
 
@@ -474,7 +474,7 @@ Returns a result set with one row and one column of type `TIMESTAMP` containing 
 
 The following example shows how to view the last commit timestamp for a write operation with PGAdapter.
 
-```
+```sql
 -- Execute a DML statement.
 INSERT INTO T (id, col_a, col_b)
 VALUES (1, 100, 1), (2, 200, 2), (3, 300, 3);
@@ -485,7 +485,7 @@ SHOW SPANNER.COMMIT_TIMESTAMP;
 
 #### SPANNER.COMMIT_RESPONSE
 
-```
+```sql
 SHOW [VARIABLE] SPANNER.COMMIT_RESPONSE
 ```
 
@@ -500,7 +500,7 @@ The mutation count is available only if `SET RETURN_COMMIT_STATS` was set to `tr
 
 The following example shows how to view the last commit response for a write operation with PGAdapter.
 
-```
+```sql
 -- Enable returning commit stats in addition to the commit timestamp.
 SET SPANNER.RETURN_COMMIT_STATS = true;
 
@@ -514,7 +514,7 @@ SHOW SPANNER.COMMIT_RESPONSE;
 
 #### { START \| BEGIN } \[ TRANSACTION \| WORK \]
 
-```
+```sql
 { START | BEGIN } [ TRANSACTION | WORK ] [{ READ ONLY | READ WRITE }]
 ```
 
@@ -530,7 +530,7 @@ You can execute this statement only while there is no active transaction.
 
 The following example shows how to start different types of transactions with PGAdapter.
 
-```
+```sql
 -- This starts a transaction using the current defaults of this connection.
 -- The value of SPANNER.READONLY determines whether the transaction is a
 -- read/write or a read-only transaction.
@@ -562,7 +562,7 @@ COMMIT;
 
 #### COMMIT \[TRANSACTION \| WORK\]
 
-```
+```sql
 COMMIT [TRANSACTION | WORK]
 ```
 
@@ -577,7 +577,7 @@ You can execute this statement only while there is an active transaction.
 
 The following example shows how to commit a transaction with PGAdapter.
 
-```
+```sql
 -- Execute a regular read/write transaction.
 BEGIN;
 INSERT INTO T (id, col_a, col_b)
@@ -596,7 +596,7 @@ COMMIT;
 
 #### ROLLBACK \[TRANSACTION \| WORK\]
 
-```
+```sql
 ROLLBACK [TRANSACTION | WORK]
 ```
 
@@ -611,7 +611,7 @@ You can execute this statement only while there is an active transaction.
 
 The following example shows how to rollback a transaction with PGAdapter.
 
-```
+```sql
 -- Use ROLLBACK to undo the effects of a transaction.
 BEGIN;
 INSERT INTO T (id, col_a, col_b)
@@ -632,7 +632,7 @@ ROLLBACK;
 
 #### SET TRANSACTION
 
-```
+```sql
 SET TRANSACTION { READ ONLY | READ WRITE }
 ```
 
@@ -648,7 +648,7 @@ This statement sets the transaction mode for the current transaction only. When 
 
 The following example shows how to set transaction characteristics with PGAdapter.
 
-```
+```sql
 -- Start a transaction and set the transaction mode to read-only.
 BEGIN;
 SET TRANSACTION READ ONLY;
@@ -672,7 +672,7 @@ COMMIT;
 
 #### SET SESSION CHARACTERISTICS
 
-```
+```sql
 SET SESSION CHARACTERISTICS AS TRANSACTION { READ ONLY | READ WRITE }
 ```
 
@@ -684,7 +684,7 @@ The [`SET TRANSACTION`](https://docs.cloud.google.com/spanner/docs/pgadapter-ses
 
 The following example shows how to set session characteristics with PGAdapter.
 
-```
+```sql
 -- Set the default transaction mode to read-only.
 SET SESSION CHARACTERISTICS AS TRANSACTION READ ONLY;
 
@@ -710,7 +710,7 @@ COMMIT;
 
 A property of type `STRING` that contains the request tag for the next statement.
 
-```
+```sql
 SHOW [ VARIABLE ] SPANNER.STATEMENT_TAG
 SET SPANNER.STATEMENT_TAG {TO|=} 'tag-name'
 ```
@@ -723,7 +723,7 @@ You can set both transaction tags and statement tags for the same statement.
 
 You can also use a statement hint to add a statement tag:
 
-```
+```sql
 /*@STATEMENT_TAG='my-tag'*/ SELECT * FROM albums
 ```
 
@@ -733,7 +733,7 @@ For more information, see [Troubleshooting with request tags and transaction tag
 
 The following example shows how to set statement tags with PGAdapter.
 
-```
+```sql
 -- Set the statement tag that should be included with the next statement.
 SET SPANNER.STATEMENT_TAG = 'tag1';
 SELECT first_name, last_name
@@ -760,7 +760,7 @@ ORDER BY track_number;
 
 A property of type `STRING` that contains the transaction tag for the next transaction.
 
-```
+```sql
 SHOW [ VARIABLE ] SPANNER.TRANSACTION_TAG
 SET SPANNER.TRANSACTION_TAG {TO|=} 'tag-name'
 ```
@@ -777,7 +777,7 @@ For more information, see [Troubleshooting with request tags and transaction tag
 
 The following example shows how to set transaction tags with PGAdapter.
 
-```
+```sql
 BEGIN;
 -- Set the transaction tag for the current transaction.
 SET SPANNER.TRANSACTION_TAG = 'transaction-tag-1';
@@ -809,7 +809,7 @@ The following statements manage batches of DDL statements and send those batches
 
 #### START BATCH DDL
 
-```
+```sql
 START BATCH DDL
 ```
 
@@ -821,7 +821,7 @@ You can execute this statement only while there is no active transaction.
 
 The following example shows how to execute a DDL batch with PGAdapter.
 
-```
+```sql
 -- Start a DDL batch. All following statements must be DDL statements.
 START BATCH DDL;
 
@@ -846,7 +846,7 @@ RUN BATCH;
 
 #### RUN BATCH
 
-```
+```sql
 RUN BATCH
 ```
 
@@ -866,7 +866,7 @@ You can execute this statement only when a DDL batch is active. You can use `ABO
 
 The following example shows how to abort a DDL batch with PGAdapter.
 
-```
+```sql
 -- Start a DDL batch. All following statements must be DDL statements.
 START BATCH DDL;
 
@@ -891,7 +891,7 @@ ABORT BATCH;
 
 The following statements batch the two DML statements together and send these in one call to the server. A DML batch can be executed as part of a transaction or in autocommit mode.
 
-```
+```sql
 START BATCH DML;
 INSERT INTO MYTABLE (ID, NAME) VALUES (1, 'ONE');
 INSERT INTO MYTABLE (ID, NAME) VALUES (2, 'TWO');
@@ -902,7 +902,7 @@ RUN BATCH;
 
 The following example shows how to execute a DML batch with PGAdapter.
 
-```
+```sql
 -- Start a DML batch. All following statements must be a DML statement.
 START BATCH DML;
 
@@ -939,7 +939,7 @@ The following statements enable and disable emulated savepoints in transactions.
 
 #### SPANNER.SAVEPOINT_SUPPORT
 
-```
+```sql
 SHOW [VARIABLE] SPANNER.SAVEPOINT_SUPPORT
 SET SPANNER.SAVEPOINT_SUPPORT = { 'DISABLED' | 'FAIL_AFTER_ROLLBACK' | 'ENABLED' }
 ```
@@ -956,7 +956,7 @@ You can execute this statement only while there is no active transaction.
 
 #### SAVEPOINT savepoint_name
 
-```
+```sql
 SAVEPOINT savepoint-name;
 ```
 
@@ -966,7 +966,7 @@ SAVEPOINT savepoint-name;
 
 The following example shows how to savepoints with PGAdapter.
 
-```
+```sql
 -- Start a transaction and execute an insert statement.
 BEGIN;
 INSERT INTO T (id, col_a, col_b) VALUES (1, 100, 1);
@@ -985,7 +985,7 @@ COMMIT;
 
 #### ROLLBACK TO savepoint_name
 
-```
+```sql
 ROLLBACK TO savepoint_name
 ```
 
@@ -995,7 +995,7 @@ Rolling back to a savepoint is not guaranteed to be successful in all cases. Rol
 
 #### RELEASE \[SAVEPOINT\] savepoint_name
 
-```
+```sql
 RELEASE savepoint_name
 ```
 
@@ -1007,7 +1007,7 @@ The following statements create and execute prepared statements.
 
 #### PREPARE
 
-```
+```sql
 PREPARE statement_name [(data_type, ...)] AS statement
 ```
 
@@ -1017,7 +1017,7 @@ Prepares a statement on this connection. The statement is parsed and validated b
 
 The following example shows how to create and execute prepared statements with PGAdapter.
 
-```
+```sql
 -- Create a prepared statement that can be used to insert a single row.
 PREPARE insert_t AS INSERT INTO T (id, col_a, col_b) VALUES ($1, $2, $3);
 
@@ -1045,7 +1045,7 @@ DEALLOCATE insert_t;
 
 #### EXECUTE
 
-```
+```sql
 EXECUTE statement_name [(value, ...)]
 ```
 
@@ -1055,7 +1055,7 @@ Executes a statement that has been created on this connection with `PREPARE` .
 
 The following example shows how to prepare and execute statements with PGAdapter.
 
-```
+```sql
 -- Create a prepared statement.
 PREPARE my_statement AS insert into my_table (id, value) values ($1, $2);
 
@@ -1066,7 +1066,7 @@ EXECUTE my_statement (2, 'Two');
 
 #### DEALLOCATE
 
-```
+```sql
 DEALLOCATE statement_name
 ```
 
@@ -1078,7 +1078,7 @@ PGAdapter supports a subset of the PostgreSQL `COPY` command.
 
 #### COPY table_name FROM STDIN
 
-```
+```sql
 COPY table_name FROM STDIN [BINARY]
 ```
 
@@ -1090,26 +1090,26 @@ Copies data from `stdin` to Spanner. It is more efficient to use `COPY` to impor
 
 The following examples show how to copy data to and from Spanner with PGAdapter.
 
-```
+```sql
 create table numbers (number bigint not null primary key, name varchar);
 ```
 
 Execute an atomic `COPY` operation:
 
-```
+```bash
 cat numbers.txt | psql -h /tmp -d test-db -c "copy numbers from stdin;"
 ```
 
 Execute a non-atomic `COPY` operation:
 
-```
+```bash
 cat numbers.txt | psql -h /tmp -d test-db \
   -c "set spanner.autocommit_dml_mode='partitioned_non_atomic'; copy numbers from stdin;"
 ```
 
 Copy data from PostgreSQL to Spanner:
 
-```
+```bash
 psql -h localhost -p 5432 -d my-local-db \
   -c "copy (select i, to_char(i, 'fm000') from generate_series(1, 1000000) s(i)) to stdout binary" \
   | psql -h localhost -p 5433 -d my-spanner-db \
@@ -1122,7 +1122,7 @@ For more examples, see [PGAdapter - COPY support](https://github.com/GoogleCloud
 
 #### COPY table_name TO STDOUT \[BINARY\]
 
-```
+```sql
 COPY table_name TO STDOUT [BINARY]
 ```
 
@@ -1130,7 +1130,7 @@ Copies the data in a table or from a query to `stdout` .
 
 ### Data Boost and partitioned query statements
 
-[Data Boost](https://docs.cloud.google.com/spanner/docs/databoost/databoost-overview) lets you execute analytics queries and data exports with near-zero impact to existing workloads on the provisioned Spanner instance. Data boost is only supported for [partitioned queries](https://docs.cloud.google.com/spanner/docs/reads#read_data_in_parallel) .
+[Spanner Data Boost](https://docs.cloud.google.com/spanner/docs/databoost/databoost-overview) lets you execute analytics queries and data exports with near-zero impact to existing workloads on the provisioned Spanner instance. Data Boost is only supported for [partitioned queries](https://docs.cloud.google.com/spanner/docs/reads#read_data_in_parallel) .
 
 You can enable Data Boost with the `SET SPANNER.DATA_BOOST_ENABLED` statement.
 
@@ -1144,7 +1144,7 @@ Each of these methods are described in the following sections.
 
 #### SPANNER.DATA_BOOST_ENABLED
 
-```
+```sql
 SHOW SPANNER.DATA_BOOST_ENABLED
 SET SPANNER.DATA_BOOST_ENABLED {TO|=} { true | false }
 ```
@@ -1155,9 +1155,9 @@ The default is `false` .
 
 ##### ▶ Example: Execute a query using Data Boost (Click to expand)
 
-The following example shows how to a query using Data Boost with PGAdapter.
+The following example shows how to run a query using Data Boost with PGAdapter.
 
-```
+```sql
 -- Enable Data Boost on this connection.
 SET SPANNER.DATA_BOOST_ENABLED = true;
 
@@ -1167,7 +1167,7 @@ RUN PARTITIONED QUERY SELECT FirstName, LastName FROM Singers;
 
 #### SPANNER.AUTO_PARTITION_MODE
 
-```
+```sql
 SHOW SPANNER.AUTO_PARTITION_MODE
 SET SPANNER.AUTO_PARTITION_MODE {TO|=} { true | false}
 ```
@@ -1181,9 +1181,9 @@ The default is `false` .
 
 ##### ▶ Example: Execute (Click to expand)
 
-This example executes two queries with PGAdapter using [Data Boost](https://docs.cloud.google.com/spanner/docs/databoost/databoost-overview)
+This example executes two queries with PGAdapter using [Data Boost](https://docs.cloud.google.com/spanner/docs/databoost/databoost-overview) :
 
-```
+```sql
 SET SPANNER.AUTO_PARTITION_MODE = true
 SET SPANNER.DATA_BOOST_ENABLED = true
 SELECT first_name, last_name FROM singers
@@ -1192,13 +1192,13 @@ SELECT singer_id, title FROM albums
 
 #### RUN PARTITIONED QUERY
 
-```
+```sql
 RUN PARTITIONED QUERY <sql>
 ```
 
 Executes a query as a partitioned query on Spanner. Ensure that `SPANNER.DATA_BOOST_ENABLED` is set to `true` to execute the query with [Data Boost](https://docs.cloud.google.com/spanner/docs/databoost/databoost-overview) :
 
-```
+```sql
 SET SPANNER.DATA_BOOST_ENABLED = true
 RUN PARTITIONED QUERY SELECT FirstName, LastName FROM Singers
 ```
@@ -1207,7 +1207,7 @@ PGAdapter internally partitions the query and executes partitions in parallel. T
 
 #### PARTITION \<SQL\>
 
-```
+```sql
 PARTITION <sql>
 ```
 
@@ -1217,7 +1217,7 @@ Creates a list of partitions to execute a query against Spanner and returns thes
 
 The following example shows how to partition a query and then execute each partition separately using PGAdapter.
 
-```
+```sql
 -- Partition a query. This returns a list of partition tokens that can be
 -- executed either on this connection or on any other connection to the same
 -- database.
@@ -1230,7 +1230,7 @@ RUN PARTITION 'partition-token-2';
 
 #### RUN PARTITION 'partition-token'
 
-```
+```sql
 RUN PARTITION 'partition-token'
 ```
 
@@ -1243,7 +1243,7 @@ A property of type `bigint` indicating the number of worker threads PGAdapter us
 - `SPANNER.AUTO_PARTITION_MODE = true`
 - `RUN PARTITIONED QUERY sql`
 
-```
+```sql
 SHOW SPANNER.MAX_PARTITIONED_PARALLELISM
 SET SPANNER.MAX_PARTITIONED_PARALLELISM {TO|=} <bigint>
 ```

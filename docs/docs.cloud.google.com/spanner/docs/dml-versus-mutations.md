@@ -66,7 +66,7 @@ If a transaction contains both DML statements and mutations in the commit reques
 
 The following Java example illustrates potentially surprising behavior. The code inserts two rows into Albums using the Mutation API. The snippet, then calls `executeUpdate()` to update the newly inserted rows and calls `executeQuery()` to read updated albums.
 
-```
+```java
 static void updateMarketingBudget(DatabaseClient dbClient) {
   dbClient
       .readWriteTransaction()

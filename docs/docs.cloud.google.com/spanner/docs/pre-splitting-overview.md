@@ -41,7 +41,7 @@ Consider the following when determining split points for your database:
 
 Assume your database has the table structures defined by the following DDL:
 
-```
+```sql
 CREATE TABLE UserInfo (
  UserId INT64 NOT NULL,
  Info BYTES(MAX),

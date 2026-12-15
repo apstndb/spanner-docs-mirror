@@ -41,10 +41,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner rows
 ```
 
-```
+```bash
 gcloud beta spanner rows
 ```

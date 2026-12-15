@@ -18,7 +18,7 @@ This document explains how to run algorithms on Spanner Graph.
 
 A Spanner Graph algorithm query has the following structure:
 
-```
+```googlesql
 EXPORT DATA OPTIONS (export_option_list) AS
 GRAPH graph_name
 match_clause
@@ -270,7 +270,7 @@ To run the example Spanner Graph algorithm queries, you must first complete the 
 
 Add a new column named `page_rank` to the `Account` table. Spanner writes algorithm results to this new column. Then, refresh the graph definition so you can access `page_rank` as a node property.
 
-```
+```googlesql
 -- Add `page_rank` as a column. Data type of this column matches the data type defined in `PageRank` output signature.
 ALTER TABLE Account ADD COLUMN page_rank FLOAT64;
 
@@ -293,7 +293,7 @@ CREATE OR REPLACE PROPERTY GRAPH FinGraph
 
 This example runs the `PageRank` statement to rank the accounts based on the transfers they participate in. The query results are persisted to a Cloud Storage bucket in the CSV format as `my-bucket-name/my-output.csv` .
 
-```
+```googlesql
 EXPORT DATA OPTIONS (
   uri = "gs://my-bucket-name/my-output.csv",
   format = "csv"
@@ -309,7 +309,7 @@ In Cloud Storage, you should see a CSV file with two columns ( `id` and `page_ra
 
 This example uses the `MATCH` pattern to dynamically match a logical subgraph containing all `Account` nodes and only `Transfer` edges with an amount less than 500. This logical subgraph is the input to the `PageRank` algorithm. Spanner persists algorithm results back to the `Account` table.
 
-```
+```googlesql
 EXPORT DATA OPTIONS (
   format = "CLOUD_SPANNER",
   table = "Account",
@@ -328,7 +328,7 @@ RETURN node.id, score AS page_rank
 
 After the query completes successfully, run the following query:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (n:Account)
 RETURN n.id, ROUND(n.page_rank, 2) AS page_rank
@@ -361,7 +361,7 @@ When a graph algorithm query completes successfully, it returns zero rows and `S
 
 The following sample query lists graph queries that have not yet completed successfully:
 
-```
+```googlesql
 SELECT
   query_id,
   query_text,

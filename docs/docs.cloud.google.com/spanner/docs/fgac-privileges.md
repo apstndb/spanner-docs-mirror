@@ -35,7 +35,7 @@ Allows the role to read or query from a table, view, change stream, sequence, or
 
   If you create a view with invoker's rights, to query the view, the database role or user needs the `SELECT` privilege on the view, and also the `SELECT` privilege on the underlying objects referenced in the view. For example, suppose the view `SingerNames` is created on the `Singers` table.
 
-  ```
+  ```sql
   CREATE VIEW SingerNames SQL SECURITY INVOKER AS
   SELECT Singers.SingerId, Singers.FirstName, Singers.LastName FROM Singers;
   ```
@@ -44,7 +44,7 @@ Allows the role to read or query from a table, view, change stream, sequence, or
 
   If you create a view with definer's rights, to query the view, the database role or user only needs the `SELECT` privilege on the view. For example, suppose the view `AlbumsBudget` is created on the `Albums` table.
 
-  ```
+  ```sql
   CREATE VIEW AlbumsBudget SQL SECURITY DEFINER AS
   SELECT Albums.Id, Albums.AlbumTitle, MarketingBudget FROM Albums;
   ```
@@ -67,7 +67,7 @@ Allows the role to read or query from a table, view, change stream, sequence, or
 
 ### GoogleSQL
 
-```
+```googlesql
 GRANT SELECT ON TABLE employees TO ROLE hr_director;
 
 GRANT SELECT ON TABLE customers, orders, items TO ROLE account_mgr;
@@ -113,7 +113,7 @@ Allows the role to insert rows into the specified tables. If a column list is sp
 
 ### GoogleSQL
 
-```
+```googlesql
 GRANT INSERT ON TABLE employees, contractors TO ROLE hr_manager;
 
 GRANT INSERT(name, address, phone) ON TABLE employees TO ROLE hr_rep;
@@ -139,7 +139,7 @@ In addition to the `UPDATE` privilege, the role needs the `SELECT` privilege on 
 
 ### GoogleSQL
 
-```
+```googlesql
 GRANT UPDATE ON TABLE employees, contractors TO ROLE hr_manager;
 
 GRANT UPDATE(name, address, phone) ON TABLE employees TO ROLE hr_rep;
@@ -167,7 +167,7 @@ Allows the role to delete rows from the specified tables.
 
 ### GoogleSQL
 
-```
+```googlesql
 GRANT DELETE ON TABLE employees, contractors TO ROLE hr_admin;
 ```
 
@@ -189,7 +189,7 @@ The following example shows how to grant `EXECUTE` on the read function for the 
 
 ### GoogleSQL
 
-```
+```googlesql
 GRANT EXECUTE ON TABLE FUNCTION READ_my_change_stream TO ROLE hr_analyst;
 ```
 

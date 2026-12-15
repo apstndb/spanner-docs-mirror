@@ -14,7 +14,7 @@ The Spanner Graph notebook supports plain text, TLS, and mutual TLS (mTLS) conne
 
 To install the [Spanner Graph notebook](https://github.com/cloudspannerecosystem/spanner-graph-notebook) package (version 1.1.11 or later) in your Python or Jupyter environment, run the following `pip` command:
 
-```
+```bash
 pip install "spanner-graph-notebook>=1.1.11"
 ```
 
@@ -22,7 +22,7 @@ pip install "spanner-graph-notebook>=1.1.11"
 
 To load the Spanner Graph extension in your Jupyter notebook, use the following command:
 
-```
+```python
 %load_ext spanner_graphs
 ```
 
@@ -34,7 +34,7 @@ To connect to your Spanner Omni database, make sure you've loaded the extension,
 
 To establish a plain-text connection, run the following:
 
-```
+```python
 %%spanner_graph --instance_type omni --endpoint OMNI_ENDPOINT:PORT --database DATABASE_NAME --use_plain_text
 ```
 
@@ -50,7 +50,7 @@ Replace the following:
 
 To establish a TLS connection, specify the path to the CA certificate:
 
-```
+```python
 %%spanner_graph --instance_type omni --endpoint OMNI_ENDPOINT:PORT --database DATABASE_NAME --ca_certificate PATH_TO_CA_CERT
 ```
 
@@ -68,7 +68,7 @@ Replace the following:
 
 To establish an mTLS connection, specify the CA certificate, client certificate, and private client key:
 
-```
+```python
 %%spanner_graph --instance_type omni --endpoint OMNI_ENDPOINT:PORT --database DATABASE_NAME --ca_certificate PATH_TO_CA_CERT --client_certificate PATH_TO_CLIENT_CERT --client_key PATH_TO_CLIENT_KEY
 ```
 
@@ -94,7 +94,7 @@ To visualize graph query results in the notebook, your queries must return graph
 
 The following example visualizes the path connecting a person to the accounts they own:
 
-```
+```sql
 %%spanner_graph --instance_type omni --endpoint OMNI_ENDPOINT:PORT --database DATABASE_NAME --use_plain_text
 
 GRAPH FinGraph
@@ -106,7 +106,7 @@ RETURN SAFE_TO_JSON(query_path) AS path_json
 
 The following example visualizes a variable-length path (1 to 3 hops) of transfers between accounts:
 
-```
+```sql
 %%spanner_graph --instance_type omni --endpoint OMNI_ENDPOINT:PORT --database DATABASE_NAME --use_plain_text
 
 GRAPH FinGraph
@@ -118,7 +118,7 @@ RETURN SAFE_TO_JSON(query_path) AS path_json
 
 The following example returns and visualizes multiple graph paths in a single query:
 
-```
+```sql
 %%spanner_graph --instance_type omni --endpoint OMNI_ENDPOINT:PORT --database DATABASE_NAME --use_plain_text
 
 GRAPH FinGraph

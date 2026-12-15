@@ -42,7 +42,7 @@ select '{abc}'::text[] || NULL::text[] || '{def}'::text[];
 
 In the PostgreSQL interface, the `array_to_string(array text_array, delimiter text [, null_string text ])` function returns NULL if the `null_string` argument is NULL. However, in open source PostgreSQL, this function ignores the NULL array elements and returns a concatenation of all non-NULL elements as a string representation if the `null_string` argument is NULL. For example:
 
-```
+```sql
 -- Returns `a,b,c` in open source PostgreSQL.
 -- Returns NULL in the PostgreSQL interface.
 select array_to_string('{a,b,NULL,c}'::text[], ',', NULL);

@@ -32,7 +32,7 @@ You need a Spanner instance and database to complete this tutorial. If you don't
 
 4.  Enter the following DDL statement to create the `checked_items` table:
 
-    ```
+    ```googlesql
     CREATE TABLE checked_items(
       bag_id INT64,
       item_timestamp TIMESTAMP,
@@ -47,7 +47,7 @@ You need a Spanner instance and database to complete this tutorial. If you don't
 
 6.  After Spanner creates the table, enter the following statement to insert sample data into the table:
 
-    ```
+    ```googlesql
     INSERT INTO checked_items (bag_id, item_timestamp, loc_code, scan_type, location, customer_id) VALUES
     (101, '2023-10-26 10:00:00', 'ABC', 'I', 'Warehouse A', 123),
     (102, '2023-10-26 10:15:30', 'DEF', 'O', 'Loading Dock B', 456),
@@ -65,7 +65,7 @@ Create a view with `SQL SECURITY DEFINER` that filters rows from `checked_items`
 
 1.  In the query editor, enter the following statement to create the `secure_checked_items` view:
 
-    ```
+    ```googlesql
     CREATE VIEW secure_checked_items
     SQL SECURITY DEFINER AS
     (SELECT bag_id, item_timestamp, location
@@ -81,13 +81,13 @@ To ensure that users can only access data through the parameterized view, create
 
 1.  In the query editor, enter the following statement to create the `pv_user` role:
 
-    ```
+    ```googlesql
     CREATE ROLE pv_user;
     ```
 
 2.  Grant access to the view:
 
-    ```
+    ```googlesql
     GRANT SELECT ON VIEW secure_checked_items TO ROLE pv_user;
     ```
 

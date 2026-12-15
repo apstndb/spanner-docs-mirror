@@ -19,7 +19,7 @@ GoogleSQL for Spanner supports the following machine learning (ML) and AI functi
 
 ## `AI.CLASSIFY`
 
-```
+```googlesql
 AI.CLASSIFY(prompt, categories)
 ```
 
@@ -40,13 +40,13 @@ The following are common use cases:
 
   - With descriptions: Use an `ARRAY<STRUCT<STRING, STRING>>` value where each struct contains the category name, followed by a description of the category. The array can only contain string literals. For example, you can use colors to classify sentiment:
 
-    ```
+    ```googlesql
     [('green', 'positive'), ('yellow', 'neutral'), ('red', 'negative')]
     ```
 
     You can optionally name the fields of the struct for your own readability, but the field names aren't used by the function:
 
-    ```
+    ```googlesql
     [STRUCT('green' AS label, 'positive' AS description),
     STRUCT('yellow' AS label, 'neutral' AS description),
     STRUCT('red' AS label, 'negative' AS description)]
@@ -74,7 +74,7 @@ If the call to Agent Platform is unsuccessful for any reason, such as exceeding 
 
 The following query categorizes news articles into high-level categories:
 
-```
+```googlesql
 -- Classify text by topic
 SELECT
   title,
@@ -89,7 +89,7 @@ LIMIT 100;
 
 The following query classifies movie reviews of *The English Patient* by sentiment according to a custom color scheme. For example, a review that is positive is classified as 'green'.
 
-```
+```googlesql
 -- Classify reviews by sentiment
 SELECT
   AI.CLASSIFY(
@@ -108,7 +108,7 @@ WHERE
 
 ## `AI.IF`
 
-```
+```googlesql
 AI.IF(prompt)
 ```
 
@@ -141,7 +141,7 @@ You can use the `AI.IF` function to filter or join data based on conditions desc
 
 The following query uses the `AI.IF` function to filter news stories to those that cover a natural disaster:
 
-```
+```googlesql
 -- Filter text by topic.
 SELECT
   title, body
@@ -154,7 +154,7 @@ WHERE
 
 The following query first filters by the equality operator, and then filters using the `AI.IF` function:
 
-```
+```googlesql
 -- Combine filters.
 SELECT
   title, body
@@ -167,7 +167,7 @@ WHERE
 
 The following query joins tables based on whether the news is about a product:
 
-```
+```googlesql
 -- Join tables based on semantic understanding.
 SELECT
   news.title, news.body, products.product_name
@@ -187,7 +187,7 @@ WHERE
 
 ## `AI.SCORE`
 
-```
+```googlesql
 AI.SCORE(prompt)
 ```
 
@@ -221,7 +221,7 @@ If the call to Agent Platform is unsuccessful for any reason, such as exceeding 
 
 The following query uses the `AI.SCORE` function to assign ratings based on movie reviews of *The English Patient* , alongside the ratings that the human reviewers gave. It returns the top 10 highest AI rated reviews.
 
-```
+```googlesql
 -- Rate reviews
 SELECT
   AI.SCORE(CONCAT(
@@ -241,7 +241,7 @@ LIMIT 10;
 
 The following query builds on the previous example by using the `AI.IF` function to filter the results to show reviews that mention at least one of the film's main characters:
 
-```
+```googlesql
 -- Rate and filter reviews
 SELECT
   AI.SCORE(
@@ -262,7 +262,7 @@ LIMIT 10;
 
 ## `ML.PREDICT`
 
-```
+```googlesql
 ML.PREDICT(input_model, input_relation[, model_parameters])
 
 input_model:
@@ -325,7 +325,7 @@ The examples in this section reference a model called `DiamondAppraise` and an i
 
 The following query predicts the value of a diamond based on the diamond's carat, cut, and color.
 
-```
+```googlesql
 SELECT id, color, value
 FROM ML.PREDICT(MODEL DiamondAppraise, TABLE Diamonds);
 
@@ -339,7 +339,7 @@ FROM ML.PREDICT(MODEL DiamondAppraise, TABLE Diamonds);
 
 You can include model-specific parameters. For example, in the following query, the `maxOutputTokens` parameter specifies that `output` , the model inference, can contain 10 or fewer tokens. This query succeeds because the model `TextBison` contains a parameter called `maxOutputTokens` .
 
-```
+```googlesql
 SELECT prompt, output
 FROM ML.PREDICT(
   MODEL TextBison,
@@ -354,7 +354,7 @@ FROM ML.PREDICT(
 
 The following example generates an embedding for a natural language query. The example then uses that embedding to find the most similar entries in a database that are indexed by vector embeddings.
 
-```
+```googlesql
 -- Generate the embedding from a natural language prompt
 WITH embedding AS (
   SELECT embeddings.values
@@ -376,7 +376,7 @@ LIMIT 5;
 
 You can use `ML.PREDICT` in any DQL/DML statements, such as `INSERT` or `UPDATE` . For example:
 
-```
+```googlesql
 INSERT INTO AppraisedDiamond (id, color, carat, value)
 SELECT
   1 AS id,

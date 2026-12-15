@@ -78,7 +78,7 @@ To configure Data Access audit logs using the Spanner Omni CLI, create a JSON po
 
 1.  Create a policy file named `policy.json` :
 
-    ```
+    ```json
     {
       "auditConfigs": [
         {
@@ -104,13 +104,13 @@ To configure Data Access audit logs using the Spanner Omni CLI, create a JSON po
 
 2.  Apply the policy using the `spanner instances set-iam-policy` command:
 
-    ```
+    ```bash
     spanner instances set-iam-policy default policy.json
     ```
 
 To view the current Data Access audit log configuration, run the following command:
 
-```
+```bash
 spanner instances get-iam-policy default
 ```
 

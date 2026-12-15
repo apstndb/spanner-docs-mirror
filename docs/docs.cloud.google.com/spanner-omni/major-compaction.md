@@ -10,7 +10,7 @@ This document explains how to manually trigger a major compaction in your Spanne
 
 - To trigger a major compaction for a Spanner Omni database, use the following command in the Spanner Omni CLI:
 
-  ```
+  ```bash
   spanner admin alpha compact database DATABASE_ID
   ```
 

@@ -56,7 +56,7 @@ Note that after you designate your primary key, you can't add or remove a primar
 
 PostgreSQL [b-tree indexes](https://www.postgresql.org/docs/10/static/indexes-types.html) are similar to [secondary indexes](https://docs.cloud.google.com/spanner/docs/secondary-indexes) in Spanner. In a Spanner database you use secondary indexes to index commonly searched columns for better performance, and to replace any `UNIQUE` constraints specified in your tables. For example, if your PostgreSQL DDL has this statement:
 
-```
+```sql
      CREATE TABLE customer (
         id CHAR (5) PRIMARY KEY,
         first_name VARCHAR (50),
@@ -88,7 +88,7 @@ Value lookups using secondary indexes are effectively the same as a query with a
 
 Spanner's query optimizer is more likely to use a secondary index when the index itself stores all the columns being queried (a covered query). To force the use of an index when querying columns that are not stored in the index, you must use a [FORCE INDEX directive](https://docs.cloud.google.com/spanner/docs/secondary-indexes#index_directive) in the SQL statement, for example:
 
-```
+```sql
 SELECT *
 FROM MyTable /*@ FORCE_INDEX=MyTableIndex */
 WHERE IndexedColumn=$1;
@@ -96,7 +96,7 @@ WHERE IndexedColumn=$1;
 
 Here is an example DDL statement creating a secondary index for the Albums table:
 
-```
+```sql
 CREATE INDEX AlbumsByAlbumTitle ON Albums(AlbumTitle);
 ```
 
@@ -120,7 +120,7 @@ You can define `ON DELETE` actions for child tables to determine what happens wh
 
 Here is an example of creating an Albums table interleaved in the parent Singers table defined earlier:
 
-```
+```sql
 CREATE TABLE Albums (
  SingerID      bigint,
  AlbumID       bigint,

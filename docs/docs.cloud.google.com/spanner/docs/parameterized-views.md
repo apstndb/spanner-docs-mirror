@@ -24,7 +24,7 @@ The `SECURE_CONTEXT()` function provides the SQL interface for accessing these s
 
 For example, to filter data based on the ID of the user who makes the query, you can include the following in your view's `WHERE` clause:
 
-```
+```googlesql
 CREATE VIEW MyUserData
 SQL SECURITY DEFINER AS
 (SELECT *
@@ -34,7 +34,7 @@ WHERE UserID = CAST(SECURE_CONTEXT('user_id'), INT));
 
 This lets the application see their data, but no one else's data. You can also create a view that lets moderators view less sensitive data from any user:
 
-```
+```googlesql
 CREATE VIEW SafeUserData
 SQL SECURITY DEFINER AS
 (SELECT UserID, AccountCreationTime, PublicProfileText
@@ -54,7 +54,7 @@ A recommended pattern is to combine parameterized views with [definer's rights v
 
 For example:
 
-```
+```googlesql
 -- Create a role for the application user
 CREATE ROLE pv_user;
 
@@ -77,7 +77,7 @@ For example, an application can pass the current user's ID in the secure context
 
 The application then executes a standard SQL query against the view. The view uses this `user_id` in its `WHERE` clause to return only the records that belong to that user:
 
-```
+```googlesql
 --Query executed by the application
 SELECT * FROM MyUserData;
 ```

@@ -22,7 +22,7 @@ When you create or alter a sequence, you can configure its behavior using sequen
 
 For example, the following command creates a standard GoogleSQL sequence that uses these options:
 
-```
+```sql
 CREATE SEQUENCE IF NOT EXISTS customer_garage_seq_seed OPTIONS (
     sequence_kind = 'bit_reversed_positive',
     start_with_counter = 1000,
@@ -38,7 +38,7 @@ The following code example creates a sequence `Seq` , uses it in the primary key
 
 ### C++
 
-```
+```c++
 void CreateSequence(
     google::cloud::spanner_admin::DatabaseAdminClient admin_client,
     google::cloud::spanner::Client client, std::string const& project_id,
@@ -94,7 +94,7 @@ void CreateSequence(
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Admin.Database.V1;
 using Google.Cloud.Spanner.Common.V1;
 using Google.Cloud.Spanner.Data;
@@ -148,7 +148,7 @@ public class CreateSequenceSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -226,7 +226,7 @@ func createSequence(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 import com.google.cloud.spanner.DatabaseClient;
 import com.google.cloud.spanner.DatabaseId;
 import com.google.cloud.spanner.ResultSet;
@@ -311,7 +311,7 @@ public class CreateSequenceSample {
 
 ### Node.js
 
-```
+```javascript
 // Imports the Google Cloud client library.
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -398,7 +398,7 @@ await createSequence(instanceId, databaseId);
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\Admin\Database\V1\Client\DatabaseAdminClient;
 use Google\Cloud\Spanner\Admin\Database\V1\UpdateDatabaseDdlRequest;
 use Google\Cloud\Spanner\SpannerClient;
@@ -472,7 +472,7 @@ function create_sequence(string $projectId, string $instanceId, string $database
 
 ### Python
 
-```
+```python
 def create_sequence(instance_id, database_id):
     """Creates the Sequence and insert data"""
 
@@ -531,7 +531,7 @@ def create_sequence(instance_id, database_id):
 
 ### Ruby
 
-```
+```ruby
 require "google/cloud/spanner"
 
 ##
@@ -564,7 +564,7 @@ end
 
 ### C++
 
-```
+```c++
 void CreateSequence(
     google::cloud::spanner_admin::DatabaseAdminClient admin_client,
     google::cloud::spanner::Database const& database,
@@ -618,7 +618,7 @@ void CreateSequence(
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Common.V1;
 using System.Threading.Tasks;
 using System;
@@ -671,7 +671,7 @@ public class CreateSequencePostgresqlSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -749,7 +749,7 @@ func pgCreateSequence(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 import com.google.cloud.spanner.DatabaseClient;
 import com.google.cloud.spanner.DatabaseId;
 import com.google.cloud.spanner.ResultSet;
@@ -831,7 +831,7 @@ public class PgCreateSequenceSample {
 
 ### Node.js
 
-```
+```javascript
 // Imports the Google Cloud client library.
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -919,7 +919,7 @@ await createSequence(instanceId, databaseId);
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\Admin\Database\V1\Client\DatabaseAdminClient;
 use Google\Cloud\Spanner\Admin\Database\V1\UpdateDatabaseDdlRequest;
 use Google\Cloud\Spanner\SpannerClient;
@@ -992,7 +992,7 @@ function pg_create_sequence(
 
 ### Python
 
-```
+```python
 def create_sequence(instance_id, database_id):
     """Creates the Sequence and insert data"""
 
@@ -1050,7 +1050,7 @@ def create_sequence(instance_id, database_id):
 
 ### Ruby
 
-```
+```ruby
 require "google/cloud/spanner"
 
 ##
@@ -1087,7 +1087,7 @@ The following code example alters the sequence `Seq` to skip a value range from 
 
 ### C++
 
-```
+```c++
 void AlterSequence(
     google::cloud::spanner_admin::DatabaseAdminClient admin_client,
     google::cloud::spanner::Client client, std::string const& project_id,
@@ -1137,7 +1137,7 @@ void AlterSequence(
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Admin.Database.V1;
 using Google.Cloud.Spanner.Common.V1;
 using Google.Cloud.Spanner.Data;
@@ -1189,7 +1189,7 @@ public class AlterSequenceSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -1266,7 +1266,7 @@ func alterSequence(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 import com.google.cloud.spanner.DatabaseClient;
 import com.google.cloud.spanner.DatabaseId;
 import com.google.cloud.spanner.ResultSet;
@@ -1348,7 +1348,7 @@ public class AlterSequenceSample {
 
 ### Node.js
 
-```
+```javascript
 // Imports the Google Cloud client library.
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -1433,7 +1433,7 @@ await alterSequence(instanceId, databaseId);
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\Admin\Database\V1\Client\DatabaseAdminClient;
 use Google\Cloud\Spanner\Admin\Database\V1\UpdateDatabaseDdlRequest;
 use Google\Cloud\Spanner\Result;
@@ -1505,7 +1505,7 @@ function alter_sequence(string $projectId, string $instanceId, string $databaseI
 
 ### Python
 
-```
+```python
 def alter_sequence(instance_id, database_id):
     """Alters the Sequence and insert data"""
 
@@ -1560,7 +1560,7 @@ def alter_sequence(instance_id, database_id):
 
 ### Ruby
 
-```
+```ruby
 require "google/cloud/spanner"
 
 ##
@@ -1592,7 +1592,7 @@ end
 
 ### C++
 
-```
+```c++
 void AlterSequence(
     google::cloud::spanner_admin::DatabaseAdminClient admin_client,
     google::cloud::spanner::Database const& database,
@@ -1639,7 +1639,7 @@ void AlterSequence(
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Admin.Database.V1;
 using Google.Cloud.Spanner.Common.V1;
 using Google.Cloud.Spanner.Data;
@@ -1689,7 +1689,7 @@ public class AlterSequencePostgresqlSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -1766,7 +1766,7 @@ func pgAlterSequence(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 import com.google.cloud.spanner.DatabaseClient;
 import com.google.cloud.spanner.DatabaseId;
 import com.google.cloud.spanner.ResultSet;
@@ -1843,7 +1843,7 @@ public class PgAlterSequenceSample {
 
 ### Node.js
 
-```
+```javascript
 // Imports the Google Cloud client library.
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -1927,7 +1927,7 @@ await alterSequence(instanceId, databaseId);
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\Admin\Database\V1\Client\DatabaseAdminClient;
 use Google\Cloud\Spanner\Admin\Database\V1\UpdateDatabaseDdlRequest;
 use Google\Cloud\Spanner\SpannerClient;
@@ -1997,7 +1997,7 @@ function pg_alter_sequence(
 
 ### Python
 
-```
+```python
 def alter_sequence(instance_id, database_id):
     """Alters the Sequence and insert data"""
 
@@ -2049,7 +2049,7 @@ def alter_sequence(instance_id, database_id):
 
 ### Ruby
 
-```
+```ruby
 require "google/cloud/spanner"
 
 ##
@@ -2085,7 +2085,7 @@ The following code example alters the table `Customers` to remove the sequence `
 
 ### C++
 
-```
+```c++
 void DropSequence(
     google::cloud::spanner_admin::DatabaseAdminClient admin_client,
     std::string const& project_id, std::string const& instance_id,
@@ -2112,7 +2112,7 @@ void DropSequence(
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Admin.Database.V1;
 using Google.Cloud.Spanner.Common.V1;
 using System;
@@ -2144,7 +2144,7 @@ public class DropSequenceSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -2187,7 +2187,7 @@ func dropSequence(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 import com.google.cloud.spanner.Spanner;
 import com.google.cloud.spanner.SpannerExceptionFactory;
 import com.google.cloud.spanner.SpannerOptions;
@@ -2240,7 +2240,7 @@ public class DropSequenceSample {
 
 ### Node.js
 
-```
+```javascript
 // Imports the Google Cloud client library.
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -2297,7 +2297,7 @@ await dropSequence(instanceId, databaseId);
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\Admin\Database\V1\Client\DatabaseAdminClient;
 use Google\Cloud\Spanner\Admin\Database\V1\UpdateDatabaseDdlRequest;
 
@@ -2345,7 +2345,7 @@ function drop_sequence(
 
 ### Python
 
-```
+```python
 def drop_sequence(instance_id, database_id):
     """Drops the Sequence"""
 
@@ -2380,7 +2380,7 @@ def drop_sequence(instance_id, database_id):
 
 ### Ruby
 
-```
+```ruby
 require "google/cloud/spanner"
 
 ##
@@ -2413,7 +2413,7 @@ end
 
 ### C++
 
-```
+```c++
 void DropSequence(
     google::cloud::spanner_admin::DatabaseAdminClient admin_client,
     google::cloud::spanner::Database const& database) {
@@ -2437,7 +2437,7 @@ void DropSequence(
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Admin.Database.V1;
 using Google.Cloud.Spanner.Common.V1;
 using System;
@@ -2469,7 +2469,7 @@ public class DropSequenceSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -2512,7 +2512,7 @@ func dropSequence(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 import com.google.cloud.spanner.Spanner;
 import com.google.cloud.spanner.SpannerExceptionFactory;
 import com.google.cloud.spanner.SpannerOptions;
@@ -2567,7 +2567,7 @@ public class PgDropSequenceSample {
 
 ### Node.js
 
-```
+```javascript
 // Imports the Google Cloud client library.
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -2624,7 +2624,7 @@ await dropSequence(instanceId, databaseId);
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\Admin\Database\V1\Client\DatabaseAdminClient;
 use Google\Cloud\Spanner\Admin\Database\V1\UpdateDatabaseDdlRequest;
 
@@ -2673,7 +2673,7 @@ function pg_drop_sequence(
 
 ### Python
 
-```
+```python
 def drop_sequence(instance_id, database_id):
     """Drops the Sequence"""
 
@@ -2707,7 +2707,7 @@ def drop_sequence(instance_id, database_id):
 
 ### Ruby
 
-```
+```ruby
 require "google/cloud/spanner"
 
 ##
@@ -2752,7 +2752,7 @@ The following example creates a sequence called `UserIdSequence` , creates a tab
 
 ### GoogleSQL
 
-```
+```googlesql
 -- Sequence for generating unique UserIds
 CREATE SEQUENCE UserIdSequence
 OPTIONS (
@@ -2796,7 +2796,7 @@ When you insert a row without specifying `UserId` , Spanner gets the next unique
 
 ### GoogleSQL
 
-```
+```googlesql
 INSERT INTO Users (Location, Name, Email)
 VALUES ('us', 'John Doe', 'john@example.com')
 THEN RETURN UserId;

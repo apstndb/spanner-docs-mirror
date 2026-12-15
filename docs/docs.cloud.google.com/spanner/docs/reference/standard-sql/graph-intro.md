@@ -28,7 +28,7 @@ Each statement generates intermediate results (the working table) and then passe
 
 #### Examples
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (p:Person)-[o:Owns]->(a:Account)
 FILTER p.birthday < '1990-01-10'
@@ -50,7 +50,7 @@ You can use a set operator to combine multiple linear query statements into one.
 
 A set operator between two linear query statements with the same set of output column names and types but with different column orders is supported. For example:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (p:Person)
 RETURN p.name, 1 AS group_id
@@ -80,7 +80,7 @@ The final linear query statement must produce non-GQL data types, but linear que
 
 The following is an example of a graph query chaining multiple linear query statements using `NEXT` :
 
-```
+```googlesql
 GRAPH FinGraph
 
 MATCH (a:Account {is_blocked: TRUE})

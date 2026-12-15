@@ -22,7 +22,7 @@ EXAMPLES
 
 To list the sessions for a given Cloud Spanner database, run:
 
-```
+```bash
 gcloud spanner databases sessions list --instance=my-instance-id --database=my-database-id
 ```
 
@@ -88,10 +88,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner databases sessions list
 ```
 
-```
+```bash
 gcloud beta spanner databases sessions list
 ```

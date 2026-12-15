@@ -43,7 +43,7 @@ The following DDL statement creates a `Documents` table with an embedding column
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE Documents (
   UserId INT64 NOT NULL,
   DocId INT64 NOT NULL,
@@ -74,7 +74,7 @@ After you populate your `Documents` table, you can create a vector index on the 
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE VECTOR INDEX DocEmbeddingIndex
   ON Documents(DocEmbedding)
   STORING (WordCount)
@@ -96,7 +96,7 @@ If your embedding column isn't marked as `NOT NULL` in the table definition, you
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE VECTOR INDEX DocEmbeddingThreeLevelIndex
   ON Documents(NullableDocEmbedding)
   STORING (WordCount)
@@ -125,7 +125,7 @@ In the following example, the table `Documents2` has a column called `Category` 
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE Documents2 (
   UserId INT64 NOT NULL,
   DocId INT64 NOT NULL,
@@ -158,7 +158,7 @@ Then, we create a vector index with a filter. The `TechDocEmbeddingIndex` vector
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE VECTOR INDEX TechDocEmbeddingIndex
   ON Documents2(DocEmbedding)
   STORING(NullIfFiltered)
@@ -181,7 +181,7 @@ When Spanner runs the following query, which has filters that match the `TechDoc
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT *
 FROM Documents2
 WHERE DocEmbedding IS NOT NULL AND NullIfFiltered IS NOT NULL
@@ -207,7 +207,7 @@ In the index creation statement, you must list these additional key columns afte
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE VECTOR INDEX DocEmbeddingIndexWithKeys
   ON Documents2(DocEmbedding, DocName, Author)
   STORING(NullIfFiltered)

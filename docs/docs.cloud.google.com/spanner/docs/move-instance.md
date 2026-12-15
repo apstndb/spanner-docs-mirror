@@ -113,7 +113,7 @@ Before moving your instance, read the [Limitations](https://docs.cloud.google.co
 
     - If the [managed autoscaler](https://docs.cloud.google.com/spanner/docs/managed-autoscaler) is enabled on the instance, you must switch the instance to [manual allocation](https://docs.cloud.google.com/spanner/docs/create-manage-instances#change-compute-capacity) before starting the move, using the number of nodes you determined is needed to keep peak high-priority CPU utilization under 40%:
 
-      ```
+      ```bash
       gcloud spanner instances update INSTANCE_ID \
         --nodes=PEAK_NODES
       ```
@@ -122,7 +122,7 @@ Before moving your instance, read the [Limitations](https://docs.cloud.google.co
 
     - Create the temporary `placeholder-source` and `placeholder-dest` instances discussed in the [Backups and backup schedules](https://docs.cloud.google.com/spanner/docs/move-instance#move-backups) section, and copy your critical backups to them using the [`gcloud spanner backups copy`](https://docs.cloud.google.com/sdk/gcloud/reference/spanner/backups/copy) command:
 
-      ```
+      ```bash
       gcloud spanner backups copy \
         --source-instance=INSTANCE_ID \
         --source-backup=SOURCE_BACKUP_ID \
@@ -133,7 +133,7 @@ Before moving your instance, read the [Limitations](https://docs.cloud.google.co
 
     - Verify that all backup copy operations on the placeholder instances have completed before deleting backups on the moving instance:
 
-      ```
+      ```bash
       gcloud spanner operations list \
         --instance=PLACEHOLDER_INSTANCE_ID \
         --type=BACKUP
@@ -141,12 +141,12 @@ Before moving your instance, read the [Limitations](https://docs.cloud.google.co
 
     - [Delete all existing backups](https://docs.cloud.google.com/spanner/docs/backup/manage-backups#delete_a_backup) and [delete all backup schedules](https://docs.cloud.google.com/spanner/docs/backup/create-manage-backup-schedules#delete-backup-schedule) on every database in the moving instance:
 
-      ```
+      ```bash
       gcloud spanner backups delete BACKUP_ID \
         --instance=INSTANCE_ID
       ```
 
-      ```
+      ```bash
       gcloud spanner backup-schedules delete SCHEDULE_ID \
         --instance=INSTANCE_ID \
         --database=DATABASE_ID
@@ -162,7 +162,7 @@ Before moving your instance, read the [Limitations](https://docs.cloud.google.co
 
     - Inspect the destination instance configuration to identify all constituent read-write, read-only, and witness regions:
 
-      ```
+      ```bash
       gcloud spanner instance-configs describe TARGET_CONFIG
       ```
 
@@ -190,7 +190,7 @@ If your instance meets these pre-move guidelines, the move typically completes w
 
 Use the [`gcloud spanner instances move`](https://docs.cloud.google.com/sdk/gcloud/reference/spanner/instances/move) command to move the instance.
 
-```
+```bash
 gcloud spanner instances move INSTANCE_ID \
 --target-config=TARGET_CONFIG
 ```
@@ -202,7 +202,7 @@ Replace the following:
 
 For example, to move your instance `test-instance` from its current instance configuration to `nam3` , run the following:
 
-```
+```bash
   gcloud spanner instances move test-instance --target-config=nam3
 ```
 
@@ -210,14 +210,14 @@ Optional: If you want to add a read-only replica in the `us-west2` region to the
 
 1.  Clone the base configuration and add the read-only replica to the new custom instance configuration `custom-nam3-us-west2` :
 
-    ```
+    ```bash
     gcloud spanner instance-configs create custom-nam3-us-west2 \
     --clone-config=nam3 --add-replicas=location=us-west2, type=READ_ONLY
     ```
 
 2.  Move your instance `test-instance` from its current instance configuration to this new `custom-nam3-us-west2` instance configuration:
 
-    ```
+    ```bash
     gcloud spanner instances move test-instance --target-config=custom-nam3-us-west2
     ```
 
@@ -249,7 +249,7 @@ gcloud spanner instances move INSTANCE_ID \
 
 Configure the ` CONFIG_FILE_PATH ` file with your database IDs and Cloud KMS keys. The following configuration file example contains the Cloud KMS keys for two databases, `database-1` and `database-2` , with the same keys in `us-east4` , `us-east1` , and `us-central1` to cover all the regions in `nam3` :
 
-```
+```json
 [
   {
     "database-id": "database-1",
@@ -272,7 +272,7 @@ To track the progress of an instance move or instance move cancellation operatio
 
 1.  Get the operation ID for your instance move operation by running:
 
-    ```
+    ```bash
     gcloud spanner operations list --instance="INSTANCE_ID"
     ```
 
@@ -284,7 +284,7 @@ To track the progress of an instance move or instance move cancellation operatio
 
 2.  Run the `gcloud spanner operations describe` command to view progress percentage and status:
 
-    ```
+    ```bash
     gcloud spanner operations describe OPERATION_ID --instance=INSTANCE_ID
     ```
 
@@ -323,7 +323,7 @@ The **Total storage** and **Total database storage by databases** graphs in the 
 
 2.  To create a dashboard in a project, use the `gcloud monitoring dashboards create` command:
 
-    ```
+    ```bash
     gcloud monitoring dashboards create --config-from-file=move-instance-dashboard.json
     ```
 
@@ -351,7 +351,7 @@ This command requires the operation ID of the in progress instance move operatio
 
 1.  Get the operation ID by running:
 
-    ```
+    ```bash
     gcloud spanner operations list --type=INSTANCE --instance="INSTANCE_ID"
     --filter="done:False AND metadata.@type:MoveInstanceMetadata"
     ```
@@ -364,7 +364,7 @@ This command requires the operation ID of the in progress instance move operatio
 
 2.  Run the `gcloud spanner operations cancel` command to cancel the instance move:
 
-    ```
+    ```bash
     gcloud spanner operations cancel OPERATION_ID
     ```
 

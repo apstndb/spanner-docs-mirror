@@ -42,7 +42,7 @@ In particular, make sure that you run [`gcloud auth application-default login`](
 
 3.  Clone the sample app repository to your local machine:
 
-    ```
+    ```php
     git clone https://github.com/GoogleCloudPlatform/php-docs-samples
     ```
 
@@ -50,13 +50,13 @@ In particular, make sure that you run [`gcloud auth application-default login`](
 
 4.  Change to the directory that contains the Spanner sample code:
 
-    ```
+    ```php
     cd php-docs-samples/spanner
     ```
 
 5.  Install dependencies:
 
-    ```
+    ```php
     composer install
     ```
 
@@ -82,19 +82,19 @@ Take a look at the functions in `src/create_database.php` and `src/add_column.ph
 
 ### GoogleSQL
 
-```
+```bash
 php src/create_database.php test-instance example-db
 ```
 
 ### PostgreSQL
 
-```
+```bash
 php src/pg_create_database.php test-instance example-db
 ```
 
 You should see:
 
-```
+```php
 Created database example-db on instance test-instance
 ```
 
@@ -313,13 +313,13 @@ function write_data_with_dml(string $instanceId, string $databaseId): void
 
 Run the sample file `src/write_data_with_dml.php` .
 
-```
+```php
 php src/write_data_with_dml.php test-instance example-db
 ```
 
 You should see:
 
-```
+```php
 Inserted 4 row(s).
 ```
 
@@ -378,13 +378,13 @@ function insert_data(string $instanceId, string $databaseId): void
 
 Run the sample file `src/insert_data.php` .
 
-```
+```php
 php src/insert_data.php test-instance example-db
 ```
 
 You should see:
 
-```
+```php
 Inserted data.
 ```
 
@@ -400,14 +400,14 @@ Execute the following SQL statement to read the values of all columns from the `
 
 ### GoogleSQL
 
-```
+```googlesql
 gcloud spanner databases execute-sql example-db --instance=test-instance \
     --sql='SELECT SingerId, AlbumId, AlbumTitle FROM Albums'
 ```
 
 ### GoogleSQL Pipe syntax
 
-```
+```sql
 gcloud spanner databases execute-sql example-db --instance=test-instance \
     --sql='FROM Albums |> SELECT SingerId, AlbumId, AlbumTitle'
 ```
@@ -416,7 +416,7 @@ gcloud spanner databases execute-sql example-db --instance=test-instance \
 
 The result shows:
 
-```
+```php
 SingerId AlbumId AlbumTitle
 1        1       Total Junk
 1        2       Go, Go, Go
@@ -465,13 +465,13 @@ function query_data(string $instanceId, string $databaseId): void
 
 Run the sample file `src/query_data.php` .
 
-```
+```php
 php src/query_data.php test-instance example-db
 ```
 
 You should see the following result:
 
-```
+```php
 SingerId: 2, AlbumId: 2, AlbumTitle: Forever Hold Your Peace
 SingerId: 1, AlbumId: 2, AlbumTitle: Go, Go, Go
 SingerId: 2, AlbumId: 1, AlbumTitle: Green
@@ -561,13 +561,13 @@ function pg_query_parameter(string $instanceId, string $databaseId): void
 
 Run the sample file `src/query_data_with_parameter.php` .
 
-```
+```php
 php src/query_data_with_parameter.php test-instance example-db
 ```
 
 You should see the following result:
 
-```
+```php
 SingerId: 12, FirstName: Melissa, LastName: Garcia
 ```
 
@@ -614,13 +614,13 @@ function read_data(string $instanceId, string $databaseId): void
 
 Run the sample in `read_data.php` file.
 
-```
+```php
 php read_data.php test-instance example-db
 ```
 
 You should see output similar to:
 
-```
+```php
 SingerId: 1, AlbumId: 1, AlbumTitle: Total Junk
 SingerId: 1, AlbumId: 2, AlbumTitle: Go, Go, Go
 SingerId: 2, AlbumId: 1, AlbumTitle: Green
@@ -642,7 +642,7 @@ Use the following [`ALTER TABLE`](https://docs.cloud.google.com/spanner/docs/ref
 
 ### GoogleSQL
 
-```
+```googlesql
 gcloud spanner databases ddl update example-db --instance=test-instance \
     --ddl='ALTER TABLE Albums ADD COLUMN MarketingBudget INT64'
 ```
@@ -656,7 +656,7 @@ gcloud spanner databases ddl update example-db --instance=test-instance \
 
 You should see:
 
-```
+```php
 Schema updating...done.
 ```
 
@@ -734,13 +734,13 @@ function pg_add_column(string $projectId, string $instanceId, string $databaseId
 
 Run the sample file `src/add_column.php` .
 
-```
+```php
 php src/add_column.php test-instance example-db
 ```
 
 You should see:
 
-```
+```php
 Added the MarketingBudget column.
 ```
 
@@ -787,13 +787,13 @@ function update_data(string $instanceId, string $databaseId): void
 
 Run the sample file `src/update_data.php` .
 
-```
+```php
 php src/update_data.php test-instance example-db
 ```
 
 You should see:
 
-```
+```php
 Updated data.
 ```
 
@@ -839,13 +839,13 @@ function query_data_with_new_column(string $instanceId, string $databaseId): voi
 
 To execute this query, run the sample file `src/query-data-with-new-column.php` .
 
-```
+```php
 php src/query_data_with_new_column.php test-instance example-db
 ```
 
 You should see:
 
-```
+```php
 SingerId: 1, AlbumId: 1, MarketingBudget: 100000
 SingerId: 1, AlbumId: 2, MarketingBudget: 0
 SingerId: 2, AlbumId: 1, MarketingBudget: 0
@@ -1018,13 +1018,13 @@ function pg_dml_getting_started_update(string $instanceId, string $databaseId): 
 
 Run the sample file `src/write_data_with_dml_transaction.php` .
 
-```
+```php
 php src/write_data_with_dml_transaction.php test-instance example-db
 ```
 
 You should see:
 
-```
+```php
 Transaction complete.
 ```
 
@@ -1046,14 +1046,14 @@ You can add an index on the command line using the gcloud CLI or programmaticall
 
 Use the following [`CREATE INDEX`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#create_index) command to add an index to the database:
 
-```
+```bash
 gcloud spanner databases ddl update example-db --instance=test-instance \
     --ddl='CREATE INDEX AlbumsByAlbumTitle ON Albums(AlbumTitle)'
 ```
 
 You should see:
 
-```
+```php
 Schema updating...done.
 ```
 
@@ -1097,13 +1097,13 @@ function create_index(string $projectId, string $instanceId, string $databaseId)
 
 Run the sample file `src/create_index.php` .
 
-```
+```php
 php src/create_index.php test-instance example-db
 ```
 
 Adding an index can take a few minutes. After the index is added, you should see:
 
-```
+```php
 Added the AlbumsByAlbumTitle index.
 ```
 
@@ -1156,13 +1156,13 @@ function read_data_with_index(string $instanceId, string $databaseId): void
 
 Run the sample file `src/read_data_with_index.php` .
 
-```
+```php
 php src/read_data_with_index.php test-instance example-db
 ```
 
 You should see:
 
-```
+```php
 AlbumId: 2, AlbumTitle: Forever Hold your Peace
 AlbumId: 2, AlbumTitle: Go, Go, Go
 AlbumId: 1, AlbumTitle: Green
@@ -1180,7 +1180,7 @@ Create an alternate definition of `AlbumsByAlbumTitle` that stores a copy of `Ma
 
 ### GoogleSQL
 
-```
+```googlesql
 gcloud spanner databases ddl update example-db --instance=test-instance \
     --ddl='CREATE INDEX AlbumsByAlbumTitle2 ON Albums(AlbumTitle) STORING (MarketingBudget)
 ```
@@ -1194,7 +1194,7 @@ gcloud spanner databases ddl update example-db --instance=test-instance \
 
 Adding an index can take a few minutes. After the index is added, you should see:
 
-```
+```php
 Schema updating...done.
 ```
 
@@ -1246,13 +1246,13 @@ function create_storing_index(string $projectId, string $instanceId, string $dat
 
 Run the sample file `src/create_storing_index.php` .
 
-```
+```php
 php src/create_storing_index.php test-instance example-db
 ```
 
 You should see:
 
-```
+```php
 Added the AlbumsByAlbumTitle2 index.
 ```
 
@@ -1303,13 +1303,13 @@ function read_data_with_storing_index(string $instanceId, string $databaseId): v
 
 Run the sample file `src/read_data_with_storing_index.php` .
 
-```
+```php
 php src/read_data_with_storing_index.php test-instance example-db
 ```
 
 You should see output similar to:
 
-```
+```php
 AlbumId: 2, AlbumTitle: Forever Hold your Peace, MarketingBudget: 300000
 AlbumId: 2, AlbumTitle: Go, Go, Go, MarketingBudget: 0
 AlbumId: 1, AlbumTitle: Green, MarketingBudget: 0
@@ -1375,13 +1375,13 @@ function read_only_transaction(string $instanceId, string $databaseId): void
 
 Run the sample file `src/read_only_transaction.php` .
 
-```
+```php
 php src/read_only_transaction.php test-instance example-db
 ```
 
 You should see output similar to:
 
-```
+```php
 Results from first read:
 SingerId: 2, AlbumId: 2, AlbumTitle: Forever Hold Your Peace
 SingerId: 1, AlbumId: 2, AlbumTitle: Go, Go, Go
@@ -1406,7 +1406,7 @@ If you delete an instance, all databases within it are automatically deleted. Th
 
 #### On the command line
 
-```
+```php
 gcloud spanner databases delete example-db --instance=test-instance
 ```
 
@@ -1428,7 +1428,7 @@ Deleting an instance automatically drops all databases created in that instance.
 
 #### On the command line
 
-```
+```php
 gcloud spanner instances delete test-instance
 ```
 

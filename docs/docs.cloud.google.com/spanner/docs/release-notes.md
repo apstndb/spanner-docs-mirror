@@ -12,7 +12,19 @@ You can see the latest product updates for all of Google Cloud on the [Google Cl
 
 To get the latest product updates delivered to you, add the URL of this page to your [feed reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators) , or add the [feed URL](https://docs.cloud.google.com/feeds/spanner-release-notes.xml) directly.
 
+## December 14, 2026
+
+Feature
+
+The Spanner hotspots insights dashboard provides a latency impact correlation score. This score indicates whether a split is likely saturating server resources and affecting latency, helping you prioritize unsplittable hot splits during troubleshooting.
+
+For more information, see [Split statistics](https://docs.cloud.google.com/spanner/docs/introspection/hot-split-statistics) and [Find hotspots in your database](https://docs.cloud.google.com/spanner/docs/find-hotspots-in-database) .
+
 ## December 09, 2026
+
+Feature
+
+Spanner [remote functions](https://docs.cloud.google.com/spanner/docs/cloud-run-remote-function) are generally available ( [GA](https://cloud.google.com/products#product-launch-stages) ). Remote functions now also support the PostgreSQL dialect, in addition to GoogleSQL.
 
 Feature
 

@@ -22,7 +22,7 @@ For example, suppose you want to maintain a last access timestamp column on rows
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE UserAccessLogs (
   LastAccess TIMESTAMP NOT NULL,
   UserId STRING(1024),
@@ -70,7 +70,7 @@ For example, for the following table:
 
 ### GoogleSQL
 
-```
+```googlesql
   CREATE TABLE UserAccessLogs (
     LogEntryId UUID DEFAULT (NEW_UUID()),
     LastAccess TIMESTAMP NOT NULL,
@@ -91,7 +91,7 @@ You can use the generated UUID function to create new `LogEntryId` values.
 
 ### GoogleSQL
 
-```
+```googlesql
 INSERT INTO UserAccessLogs (LastAccess, UserId)
 VALUES ('2016-01-25 10:10:10.555555-05:00', 'TomSmith');
 ```
@@ -109,7 +109,7 @@ For example, for the following table:
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE UserAccessLogs (
   LogEntryId UUID NOT NULL,
   LastAccess TIMESTAMP NOT NULL,
@@ -131,7 +131,7 @@ You can insert GoogleSQL `NEW_UUID()` or PostgreSQL `gen_random_uuid()` to gener
 
 ### GoogleSQL
 
-```
+```googlesql
 INSERT INTO
   UserAccessLogs (LogEntryId, LastAccess, UserId)
 VALUES
@@ -151,7 +151,7 @@ You can also insert UUID values you've generated elsewhere, such as your backend
 
 ### GoogleSQL
 
-```
+```googlesql
 INSERT INTO
   UserAccessLogs (LogEntryId, LastAccess, UserId)
 VALUES
@@ -179,7 +179,7 @@ One way to spread writes over the key space more uniformly is to swap the order 
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE UserAccessLogs (
 UserId     INT64 NOT NULL,
 LastAccess TIMESTAMP NOT NULL,
@@ -214,7 +214,7 @@ You can use the hash value to create logical shards, or partitions, in your data
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE UserAccessLogs (
 ShardId     INT64 NOT NULL,
 LastAccess  TIMESTAMP NOT NULL,
@@ -239,7 +239,7 @@ To compute the `ShardId` , hash a combination of the primary key columns and the
 
 ### GoogleSQL
 
-```
+```googlesql
 ShardId = hash(LastAccess and UserId) % N
 ```
 
@@ -255,7 +255,7 @@ To do this in GoogleSQL, use the [FARM_FINGERPRINT](https://docs.cloud.google.co
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE UserAccessLogs (
 ShardId INT64 NOT NULL
 AS (MOD(FARM_FINGERPRINT(CAST(LastAccess AS STRING)), 2048)) STORED,
@@ -289,7 +289,7 @@ Add the `DESC` keyword to make the timestamp key descending. For example:
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE UserAccessLogs (
 UserId     INT64 NOT NULL,
 LastAccess TIMESTAMP NOT NULL,
@@ -309,7 +309,7 @@ For example, suppose you define the following table, in which `LastAccess` is a 
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE Users (
 UserId     INT64 NOT NULL,
 LastAccess TIMESTAMP,
@@ -332,7 +332,7 @@ It might seem convenient to define an index on the `LastAccess` column for quick
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE NULL_FILTERED INDEX UsersByLastAccess ON Users(LastAccess);
 ```
 
@@ -349,7 +349,7 @@ It's okay to create an interleaved index where last access rows are interleaved 
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE NULL_FILTERED INDEX UsersByLastAccess
 ON Users(UserId, LastAccess),
 INTERLEAVE IN Users;

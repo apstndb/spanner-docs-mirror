@@ -16,7 +16,7 @@ A generated column can be marked as `STORED` to save the cost of evaluating the 
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE Users (
 Id STRING(20) NOT NULL,
 FirstName STRING(50),
@@ -43,7 +43,7 @@ You can create a non-stored generated column by omitting the `STORED` attribute 
 
 ### GoogleSQL
 
-```
+```googlesql
 FullName STRING(MAX) AS (CONCAT(FirstName, " ", LastName))
 ```
 
@@ -100,7 +100,7 @@ The generated column can be queried just like any other column, as shown in the 
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT Id, FullName
 FROM Users;
 ```
@@ -116,7 +116,7 @@ The query using `Fullname` is equivalent to the query with the generated express
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT Id, ARRAY_TO_STRING([FirstName, LastName], " ") as FullName
 FROM Users;
 ```
@@ -136,7 +136,7 @@ To help with lookups on our `FullName` generated column, we can create a seconda
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE INDEX UsersByFullName ON Users (FullName);
 ```
 
@@ -154,7 +154,7 @@ Instead of adding a `VenueCity` generated column to the table and then creating 
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE Venues (
   Id INT64 NOT NULL,
   VenueData JSON
@@ -180,7 +180,7 @@ Using the following `ALTER TABLE` statement, we can add a generated column to th
 
 ### GoogleSQL
 
-```
+```googlesql
 ALTER TABLE Users ADD COLUMN Initials STRING(2)
 AS (ARRAY_TO_STRING([SUBSTR(FirstName, 0, 1), SUBSTR(LastName, 0, 1)], "")) STORED;
 ```
@@ -202,7 +202,7 @@ What if we only wanted to query users who are over 18? A full scan of the table 
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
     ALTER TABLE Users ADD COLUMN AgeAbove18 INT64
     AS (IF(Age > 18, Age, NULL));
     ```
@@ -218,7 +218,7 @@ What if we only wanted to query users who are over 18? A full scan of the table 
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
     CREATE NULL_FILTERED INDEX UsersAbove18ByAge
     ON Users (AgeAbove18);
     ```
@@ -234,7 +234,7 @@ What if we only wanted to query users who are over 18? A full scan of the table 
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
     SELECT Id, Age
     FROM Users@{FORCE_INDEX=UsersAbove18ByAge}
     WHERE AgeAbove18 IS NOT NULL;
@@ -252,7 +252,7 @@ What if we only wanted to query users who are over 18? A full scan of the table 
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
     SELECT Id, Age
     FROM Users@{FORCE_INDEX=UsersAbove18ByAge}
     WHERE AgeAbove18 > 21;
@@ -274,7 +274,7 @@ The following DDL statement drops a generated column from the `Users` table:
 
 ### GoogleSQL
 
-```
+```googlesql
   ALTER TABLE Users DROP COLUMN Initials;
 ```
 
@@ -288,7 +288,7 @@ The following DDL statement drops a generated column from the `Users` table:
 
 ### GoogleSQL
 
-```
+```googlesql
 ALTER TABLE Users ALTER COLUMN FullName STRING(100)
 AS (ARRAY_TO_STRING(ARRAY_TO_STRING([LastName, FirstName ], " ")));
 ```
@@ -310,7 +310,7 @@ The following example shows a DDL statement that creates the `UserInfoLog` table
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE UserInfoLog (
   ShardId INT64 NOT NULL
   AS (MOD(UserId, 2048)) STORED,
@@ -340,7 +340,7 @@ For example, for the following query:
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT * FROM UserInfoLog
 AS T WHERE T.UserId=1;
 ```
@@ -356,7 +356,7 @@ Spanner can infer the value of `ShardId` from the provided `UserId` . The previo
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT * FROM UserInfoLog
 AS T WHERE T.ShardId = MOD(1, 2048)
 AND T.UserId=1;
@@ -374,7 +374,7 @@ The next example shows how to create the `Students` table and use an expression 
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE Students (
   StudentId INT64 NOT NULL
   AS (INT64(StudentInfo.id)) STORED,
@@ -400,7 +400,7 @@ Spanner's `INFORMATION_SCHEMA` contains information about the generated columns 
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT c.TABLE_NAME, c.COLUMN_NAME, C.IS_STORED
 FROM INFORMATION_SCHEMA.COLUMNS as c
 WHERE c.GENERATION_EXPRESSION IS NOT NULL;
@@ -427,7 +427,7 @@ Use the following query to find the state of a column:
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT c.TABLE_NAME, c.COLUMN_NAME, c.SPANNER_STATE
 FROM INFORMATION_SCHEMA.COLUMNS AS c
 WHERE c.TABLE_NAME="Users" AND c.GENERATION_EXPRESSION IS NOT NULL;

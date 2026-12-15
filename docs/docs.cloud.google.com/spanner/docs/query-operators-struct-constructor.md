@@ -61,7 +61,7 @@ CREATE TABLE Concerts (
 
 You can use the following Data Manipulation Language (DML) statements to add data to these tables:
 
-```
+```sql
 INSERT INTO Singers (SingerId, FirstName, LastName, BirthDate)
 VALUES (1, "Marc", "Richards", "1970-09-03"),
        (2, "Catalina", "Smith", "1990-08-17"),
@@ -100,7 +100,7 @@ In a serialize result operation, the struct constructor creates a struct to seri
 
 The following query demonstrates this operator:
 
-```
+```googlesql
 SELECT IF(TRUE, struct(1 AS A, 1 AS B), struct(2 AS A , 2 AS B)).A;
 
 /*---+

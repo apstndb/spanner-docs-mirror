@@ -39,7 +39,7 @@ Consider a `Documents` table that has a column ( `DocEmbedding` ) of precomputed
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE Documents (
 UserId       INT64 NOT NULL,
 DocId        INT64 NOT NULL,
@@ -66,7 +66,7 @@ Assuming that an input embedding for "baseball, but not professional baseball" i
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT DocId, DocEmbedding FROM Documents
 ORDER BY EUCLIDEAN_DISTANCE(DocEmbedding,
 ARRAY<FLOAT32>[0.3, 0.3, 0.7, 0.8])
@@ -84,7 +84,7 @@ LIMIT 5;
 
 The expected results of this example:
 
-```
+```sql
 Documents
 +---------------------------+-----------------+
 | DocId                     | DocEmbedding    |
@@ -107,7 +107,7 @@ The query in the previous example can be modified by adding conditions to the `W
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT UserId, DocId, DocEmbedding FROM Documents
 WHERE UserId=18
 ORDER BY EUCLIDEAN_DISTANCE(DocEmbedding,
@@ -127,7 +127,7 @@ LIMIT 5;
 
 The expected results of this example:
 
-```
+```sql
 Documents
 +-----------+-----------------+-----------------+
 | UserId    | DocId           | DocEmbedding    |
@@ -148,7 +148,7 @@ If the `WHERE` clause filter you're using isn't part of the table's primary key,
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE INDEX DocsByAuthor
 ON Documents(Author)
 STORING (DocEmbedding);
@@ -176,7 +176,7 @@ LIMIT 5;
 
 The expected results of this example:
 
-```
+```sql
 Documents
 +------------+-----------------+-----------------+
 | Author     | DocId           | DocEmbedding    |

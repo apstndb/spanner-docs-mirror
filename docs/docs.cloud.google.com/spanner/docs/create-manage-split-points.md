@@ -22,7 +22,7 @@ This page describes how you can create and manage split points in your database.
 
   - You have configured gcloud CLI with your project. For example:
 
-    ```
+    ```bash
     gcloud config set core/project PROJECT_ID
     ```
 
@@ -91,7 +91,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner databases splits add DATABASE_ID \
 --splits-file=SPLITS_FILE \
 --instance=INSTANCE_ID \
@@ -103,7 +103,7 @@ gcloud spanner databases splits add DATABASE_ID \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner databases splits add DATABASE_ID `
 --splits-file=SPLITS_FILE `
 --instance=INSTANCE_ID `
@@ -115,7 +115,7 @@ gcloud spanner databases splits add DATABASE_ID `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner databases splits add DATABASE_ID ^
 --splits-file=SPLITS_FILE ^
 --instance=INSTANCE_ID ^
@@ -658,7 +658,7 @@ To get the split point count by querying the `SPANNER_SYS.USER_SPLIT_POINTS` vie
 
 4.  Type the following query in the text field:
 
-    ```
+    ```sql
         SELECT * FROM SPANNER_SYS.USER_SPLIT_POINTS
     ```
 
@@ -771,7 +771,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner databases splits add DATABASE_ID \
 --splits-file=SPLITS_FILE \
 --instance=INSTANCE_ID \
@@ -783,7 +783,7 @@ gcloud spanner databases splits add DATABASE_ID \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner databases splits add DATABASE_ID `
 --splits-file=SPLITS_FILE `
 --instance=INSTANCE_ID `
@@ -795,7 +795,7 @@ gcloud spanner databases splits add DATABASE_ID `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner databases splits add DATABASE_ID ^
 --splits-file=SPLITS_FILE ^
 --instance=INSTANCE_ID ^

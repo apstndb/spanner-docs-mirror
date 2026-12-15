@@ -54,7 +54,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner databases ddl update DATABASE_ID \
 --instance=INSTANCE_ID \
 --ddl-file=DDL_FILE_PATH
@@ -64,7 +64,7 @@ gcloud spanner databases ddl update DATABASE_ID \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner databases ddl update DATABASE_ID `
 --instance=INSTANCE_ID `
 --ddl-file=DDL_FILE_PATH
@@ -74,7 +74,7 @@ gcloud spanner databases ddl update DATABASE_ID `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner databases ddl update DATABASE_ID ^
 --instance=INSTANCE_ID ^
 --ddl-file=DDL_FILE_PATH

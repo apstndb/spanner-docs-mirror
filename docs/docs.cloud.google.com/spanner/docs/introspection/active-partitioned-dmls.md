@@ -57,7 +57,7 @@ You can run the following example SQL statements using the [client libraries](ht
 
 The following query returns a list of running partitioned DMLs sorted by the start time of the query.
 
-```
+```sql
 SELECT text,
        session_id,
        num_partitions_total,
@@ -108,7 +108,7 @@ In the following walkthrough, we examine active partitioned DMLs and determine w
 
 In our example scenario, we notice higher than normal CPU usage, so we decide to run the following query to return the count of active partitioned DMLs.
 
-```
+```sql
 SELECT count(*) as active_count
 FROM spanner_sys.active_partitioned_dmls;
 ```
@@ -123,7 +123,7 @@ The query yields the following result.
 
 We can then run a query to find more information about the top 2 oldest running partitioned DMLs sorted by the start time of the partitioned DML.
 
-```
+```sql
 SELECT text,
        session_id,
        num_partitions_total,
@@ -146,7 +146,7 @@ ORDER BY start_timestamp ASC LIMIT 2;
 
 We found a partitioned DML that has been running for days and isn't making progress. We can therefore run the following [`gcloud spanner databases sessions delete`](https://docs.cloud.google.com/sdk/gcloud/reference/spanner/databases/sessions/delete) command to delete the session using the session ID which cancels the partitioned DML.
 
-```
+```bash
 gcloud spanner databases sessions delete\
    5bd37a99-200c-5d2e-9021-15d0dbbd97e6 \
     --database=singer_db --instance=test-instance

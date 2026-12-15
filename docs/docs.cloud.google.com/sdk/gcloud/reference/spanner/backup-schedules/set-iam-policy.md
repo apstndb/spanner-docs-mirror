@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command reads an IAM policy defined in a JSON file `policy.json` and sets it for a Cloud Spanner backup schedule:
 
-```
+```bash
 gcloud spanner backup-schedules set-iam-policy backup-schedule-id --instance=instance-id --database=database-id policy.json
 ```
 
@@ -82,10 +82,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner backup-schedules set-iam-policy
 ```
 
-```
+```bash
 gcloud beta spanner backup-schedules set-iam-policy
 ```

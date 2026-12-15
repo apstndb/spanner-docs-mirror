@@ -14,7 +14,7 @@ The Spanner database/sql driver supports both GoogleSQL-dialect databases and Po
 
 To use the Spanner database/sql driver in your application, add the following module to your `go.mod` file:
 
-```
+```go
   github.com/googleapis/go-sql-spanner
 ```
 
@@ -24,7 +24,7 @@ To create a database/sql connection to a Spanner database, use `spanner` as the 
 
 ### GoogleSQL
 
-```
+```go
 import (
     "context"
     "database/sql"
@@ -57,7 +57,7 @@ func connect(projectId, instanceId, databaseId string) error {
 
 ### PostgreSQL
 
-```
+```go
 import (
     "context"
     "database/sql"
@@ -99,11 +99,11 @@ The [Spanner Go database/sql examples code directory](https://github.com/googlea
 
 ## Performance tips
 
-To get the best possible performance when using the Spanner database/sql driver, follow these best practices:
+To get the best possible performance when you use the Spanner database/sql driver, follow these best practices:
 
-- Query parameters: [Use query parameters](https://github.com/googleapis/go-sql-spanner/blob/-/examples/query-parameters/main.go) instead of inline values in SQL statements. This lets Spanner cache and reuse the execution plan for frequently used SQL statements.
-- Database Definition Language (DDL): [Group multiple DDL statements into one batch](https://github.com/googleapis/go-sql-spanner/blob/-/examples/ddl-batches/main.go) instead of executing them one by one.
-- Data Manipulation Language (DML): [Group multiple DML statements into one batch](https://github.com/googleapis/go-sql-spanner/blob/-/examples/dml-batches/main.go) instead of executing them one by one.
+- Query parameters: [Use query parameters](https://github.com/googleapis/go-sql-spanner/blob/-/examples/query-parameters/main.go) instead of inline values in SQL statements. Query parameters let Spanner cache and reuse the execution plan for frequently used SQL statements.
+- Data definition language (DDL): [Group multiple DDL statements into one batch](https://github.com/googleapis/go-sql-spanner/blob/-/examples/ddl-batches/main.go) instead of running the statements one by one.
+- Data manipulation language (DML): [Group multiple DML statements into one batch](https://github.com/googleapis/go-sql-spanner/blob/-/examples/dml-batches/main.go) instead of running the statements one by one.
 - Read-only transactions: [Use read-only transactions](https://github.com/googleapis/go-sql-spanner/blob/-/examples/read-only-transactions/main.go) for workloads that only read data. Read-only transactions don't take locks.
 - Tags: [Use request and transaction tags](https://github.com/googleapis/go-sql-spanner/blob/-/examples/tags/main.go) to [troubleshoot](https://docs.cloud.google.com/spanner/docs/introspection/troubleshooting-with-tags) .
 

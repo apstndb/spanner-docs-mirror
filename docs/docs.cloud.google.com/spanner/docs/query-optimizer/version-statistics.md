@@ -18,7 +18,7 @@ Spanner provides a built-in `SPANNER_SYS.SUPPORTED_OPTIMIZER_VERSIONS` table to 
 
 ### List all supported optimizer versions
 
-```
+```sql
 SELECT * FROM SPANNER_SYS.SUPPORTED_OPTIMIZER_VERSIONS
 ```
 

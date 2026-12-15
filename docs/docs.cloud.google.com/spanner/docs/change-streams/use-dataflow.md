@@ -100,7 +100,7 @@ The Apache Beam SpannerIO connector encapsulates the complexity of consuming the
 
 These objects can be consumed in other stages of the user's Dataflow pipeline. The change stream integration is part of the SpannerIO connector. To be able to use the SpannerIO connector, the dependency needs to be added to your `pom.xml` file:
 
-```
+```xml
 <dependency>
   <groupId>org.apache.beam</groupId>
   <artifactId>beam-sdks-java-io-google-cloud-platform</artifactId>
@@ -131,7 +131,7 @@ The owner of a Dataflow job that uses the SpannerIO connector needs to have the 
 
 The Spanner change streams connector can be configured as follows:
 
-```
+```java
 SpannerConfig spannerConfig = SpannerConfig
   .create()
   .withProjectId("my-project-id")
@@ -207,7 +207,7 @@ You can define your own transforms and specify sinks to write the data into. Apa
 
 This code sample emits data change records ordered by commit timestamp and grouped by primary keys using the Dataflow connector.
 
-```
+```java
 pipeline
   .apply(SpannerIO
     .readChangeStream()
@@ -247,7 +247,7 @@ Note that this code sample uses states and timers, instead of windows, to perfor
 
 Each data change record may contain several mods. Each mod represents an insert, update, or delete to a single primary key value. This function breaks each data change record into separate data change records, one per mod.
 
-```
+```java
 private static class BreakRecordByModFn extends DoFn<DataChangeRecord,
                                                      DataChangeRecord>  {
   @ProcessElement
@@ -282,7 +282,7 @@ private static class BreakRecordByModFn extends DoFn<DataChangeRecord,
 
 This function takes in a `DataChangeRecord` and outputs a `DataChangeRecord` keyed by the Spanner primary key hashed to an integer value.
 
-```
+```java
 private static class KeyByIdFn extends DoFn<DataChangeRecord, KV<String, DataChangeRecord>>  {
   // NUMBER_OF_BUCKETS should be configured by the user to match their key cardinality
   // Here, we are choosing to hash the Spanner primary keys to a bucket index, in order to have a deterministic number
@@ -315,7 +315,7 @@ This code utilizes a looping timer to determine when to flush the buffer:
 2.  When the timer fires, it adds all data change records in the buffer with timestamp less than the timer's expiration time to `recordsToOutput` . If the buffer has data change records whose timestamp is greater than or equal to the timer's expiration time, it adds those data change records back into the buffer instead of outputting them. It then sets the next timer to the current timer's expiration time plus `incrementIntervalInSeconds` .
 3.  If `recordsToOutput` is not empty, the function orders the data change records in `recordsToOutput` by commit timestamp and transaction ID and then outputs them.
 
-```
+```java
 private static class BufferKeyUntilOutputTimestamp extends
     DoFn<KV<String, DataChangeRecord>, KV<String, Iterable<DataChangeRecord>>>  {
   private static final Logger LOG =
@@ -445,7 +445,7 @@ This code sample reads data change records, assembles all data change records be
 
 This code sample uses buffers to assemble transactions from data change records. Upon receiving a data change record belonging to a transaction for the first time, it reads the `numberOfRecordsInTransaction` field in the data change record, which describes the expected number of data change records belonging to that transaction. It buffers the data change records belonging to that transaction until the number of buffered records matches `numberOfRecordsInTransaction` , upon which it outputs the bundled data change records.
 
-```
+```java
 pipeline
   .apply(SpannerIO
     .readChangeStream()
@@ -468,7 +468,7 @@ pipeline
 
 This function takes in a `DataChangeRecord` and outputs a `DataChangeRecord` keyed by the transaction ID.
 
-```
+```java
 private static class KeyByTransactionIdFn extends DoFn<DataChangeRecord, KV<String, DataChangeRecord>>  {
   @ProcessElement
   public void processElement(
@@ -485,7 +485,7 @@ private static class KeyByTransactionIdFn extends DoFn<DataChangeRecord, KV<Stri
 
 Here, we are assuming that `SortKey` is a user-defined class that represents a `{CommitTimestamp, TransactionId}` pair. For more information about the `SortKey` , see the [sample implementation](https://github.com/apache/beam/blob/master/sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/spanner/changestreams/it/SpannerChangeStreamTransactionBoundariesIT.java#L251) .
 
-```
+```java
 private static class TransactionBoundaryFn extends DoFn<KV<String, DataChangeRecord>, KV<SortKey, Iterable<DataChangeRecord>>>  {
   @StateId("buffer")
   private final StateSpec<BagState<DataChangeRecord>> buffer = StateSpecs.bag();
@@ -534,7 +534,7 @@ When a transaction modifying user data is tagged, the corresponding tag and its 
 
 User-defined tag filtering for `my-tx-tag` :
 
-```
+```java
 pipeline
   .apply(SpannerIO
     .readChangeStream()
@@ -556,7 +556,7 @@ pipeline
 
 System tag filtering/ [TTL](https://docs.cloud.google.com/spanner/docs/ttl) auditing:
 
-```
+```java
 pipeline
   .apply(SpannerIO
     .readChangeStream()
@@ -580,7 +580,7 @@ pipeline
 
 This example works with a Spanner table named `Singer` that has the following definition:
 
-```
+```sql
 CREATE TABLE Singers (
   SingerId INT64 NOT NULL,
   FirstName STRING(1024),
@@ -594,7 +594,7 @@ Note that the database retention policy might need to be changed to a value grea
 
 Also note that using the `NEW_ROW` value capture type is the recommended and more efficient way to do this, since it returns all tracked columns of the row by default and does not require an extra snapshot read into Spanner.
 
-```
+```java
 SpannerConfig spannerConfig = SpannerConfig
    .create()
    .withProjectId("my-project-id")
@@ -619,7 +619,7 @@ pipeline
 
 This transformation will perform a stale read at the commit timestamp of each record received, and map the full row to JSON.
 
-```
+```java
 public class ToFullRowJsonFn extends DoFn<DataChangeRecord, String> {
  // Since each instance of this DoFn will create its own session pool and will
  // perform calls to Spanner sequentially, we keep the number of sessions in
@@ -710,7 +710,7 @@ This code creates a Spanner database client to perform the full row fetch, and c
 
 In this scenario, the caller streams records to Pub/Sub as fast as possible, without any grouping or aggregation. This is a good fit for triggering downstream processing, such as streaming all new rows inserted into a Spanner table to [Pub/Sub](https://docs.cloud.google.com/pubsub/docs) for further processing.
 
-```
+```java
 pipeline
   .apply(SpannerIO
     .readChangeStream()
@@ -734,7 +734,7 @@ Note that the Pub/Sub sink can be configured to assure [exactly-once](https://do
 
 In this scenario, the caller groups all the records within a given window and saves the group in separate Cloud Storage files. This is a good fit for analytics and point-in-time archival, which is independent from Spanner's retention period.
 
-```
+```java
 pipeline
   .apply(SpannerIO
     .readChangeStream()
@@ -766,7 +766,7 @@ We also provide a Dataflow template for this use case: see [Connect change strea
 
 Here, the caller streams change records into BigQuery. Each data change record is reflected as one row in BigQuery. This is a good fit for analytics. This code uses the functions defined earlier, in the [Fetch full row](https://docs.cloud.google.com/spanner/docs/change-streams/use-dataflow#fetch-full-row) section, to retrieve the full row of the record and write it into BigQuery.
 
-```
+```java
 SpannerConfig spannerConfig = SpannerConfig
   .create()
   .withProjectId("my-project-id")
@@ -911,13 +911,13 @@ To use [OpenCensus](https://opencensus.io/) to monitor your pipeline, specify ve
 
 [A bug](https://issues.apache.org/jira/browse/BEAM-14405) in Apache Beam version `2.38.0` can cause a `NullPointerException` when starting the pipeline under certain conditions. This would prevent your job from starting, and display this error message instead:
 
-```
+```java
 java.lang.NullPointerException: null value in entry: Cloud Storage_PROJECT_ID=null
 ```
 
 To address this issue, either use Apache Beam version `2.39.0` or later, or manually specify the version of `beam-sdks-java-core` as `2.37.0` :
 
-```
+```xml
 <dependency>
   <groupId>org.apache.beam</groupId>
   <artifactId>beam-sdks-java-core</artifactId>

@@ -47,10 +47,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner instance-configs
 ```
 
-```
+```bash
 gcloud beta spanner instance-configs
 ```

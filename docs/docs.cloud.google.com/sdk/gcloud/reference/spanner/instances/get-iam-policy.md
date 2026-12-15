@@ -22,7 +22,7 @@ EXAMPLES
 
 To print the IAM policy for a given Cloud Spanner instance, run:
 
-```
+```bash
 gcloud spanner instances get-iam-policy my-instance
 ```
 
@@ -74,10 +74,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner instances get-iam-policy
 ```
 
-```
+```bash
 gcloud beta spanner instances get-iam-policy
 ```

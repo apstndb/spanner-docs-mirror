@@ -20,7 +20,7 @@ Suppose you have a table in Spanner with the following schema. This table contai
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE Products (
   product_id INT64 NOT NULL,
   name STRING(MAX),
@@ -47,7 +47,7 @@ Your goal is to generate vector embeddings for the `description` column in this 
 
 Register a text embedding model with the [Agent Platform model endpoint](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/embeddings/get-text-embeddings#supported-models) in your Spanner database:
 
-```
+```googlesql
 CREATE MODEL MODEL_NAME
 INPUT(
   content STRING(MAX)
@@ -84,7 +84,7 @@ You can execute a query to test that the embedding model is configured successfu
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT embeddings.values
 FROM SAFE.ML.PREDICT(
   MODEL MODEL_NAME,
@@ -118,7 +118,7 @@ Next, update the source table schema to add an embedding column. Specifying the 
 
 ### GoogleSQL
 
-```
+```googlesql
 ALTER TABLE TABLE_NAME
 ADD COLUMN EMBEDDING_COLUMN_NAME ARRAY<FLOAT32>(vector_length=>VECTOR_LENGTH);
 ```
@@ -146,7 +146,7 @@ For example, using the `products` table example, run:
 
 ### GoogleSQL
 
-```
+```googlesql
 ALTER TABLE Products
 ADD COLUMN desc_embed ARRAY<FLOAT32>(vector_length=>768);
 ```
@@ -162,7 +162,7 @@ You can add another column to manage the version of the embedding model.
 
 ### GoogleSQL
 
-```
+```googlesql
 ALTER TABLE Products
 ADD COLUMN desc_embed_model_version INT64;
 ```
@@ -184,7 +184,7 @@ Finally, [execute the following `UPDATE` statement using partitioned DML](https:
 
 ### GoogleSQL
 
-```
+```googlesql
 UPDATE TABLE_NAME
 SET
   TABLE_NAME.EMBEDDING_COLUMN_NAME = (
@@ -241,7 +241,7 @@ An example backfill query for the `products` table:
 
 ### GoogleSQL
 
-```
+```googlesql
 UPDATE products
 SET
   products.desc_embed = (
@@ -282,7 +282,7 @@ Partitioned DML executes the given DML statement on different partitions in para
 
 ### GoogleSQL
 
-```
+```googlesql
 @{pdml_max_parallelism=5} UPDATE products
 SET products.desc_embed =(
   SELECT embeddings.values

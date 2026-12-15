@@ -53,7 +53,7 @@ You can use the Spanner client libraries to enable leader-aware routing manually
 
 Use the [`RouteToLeaderOption`](https://docs.cloud.google.com/cpp/docs/reference/spanner/latest/structgoogle_1_1cloud_1_1spanner_1_1RouteToLeaderOption) structure to configure your client application with leader-aware routing enabled:
 
-```
+```c
 void RouteToLeaderOption(std::string const& project_id, std::string const& instance_id,
               std::string const& database_id) {
 namespace spanner = ::google::cloud::spanner;
@@ -70,7 +70,7 @@ auto client = spanner::Client(
 
 Use [`EnableLeaderRouting`](https://docs.cloud.google.com/dotnet/docs/reference/Google.Cloud.Spanner.Data/latest/Google.Cloud.Spanner.Data.SpannerConnectionStringBuilder#Google_Cloud_Spanner_Data_SpannerConnectionStringBuilder_EnableLeaderRouting) to configure your client application with leader-aware routing enabled:
 
-```
+```c
 // Create a client with leader-aware routing enabled.
 SpannerConnectionStringBuilder builder = new
 SpannerConnectionStringBuilder();
@@ -81,7 +81,7 @@ Builder.EnableLeaderRouting = true;
 
 Use [`ClientConfig`](https://docs.cloud.google.com/go/docs/reference/cloud.google.com/go/spanner/latest#cloud_google_com_go_spanner_ClientConfig) to configure your client application with leader-aware routing enabled:
 
-```
+```go
 type ClientConfig struct {
     // DisableRouteToLeader specifies if all the requests of type read-write
     // and PDML need to be routed to the leader region.
@@ -94,7 +94,7 @@ type ClientConfig struct {
 
 Use [`SpannerOptions.Builder`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.SpannerOptions.Builder#com_google_cloud_spanner_SpannerOptions_Builder_enableLeaderAwareRouting__) to configure your client application with leader-aware routing enabled:
 
-```
+```java
 SpannerOptions options = SpannerOptions.newBuilder().enableLeaderAwareRouting.build();
 Spanner spanner = options.getService();
 String instance = "my-instance";
@@ -105,7 +105,7 @@ String database = "my-database";
 
 Use [`SpannerOptions`](https://docs.cloud.google.com/nodejs/docs/reference/spanner/latest/spanner/spanneroptions#_google_cloud_spanner_SpannerOptions_routeToLeaderEnabled_member) to configure your client application with leader-aware routing enabled:
 
-```
+```javascript
 // Instantiates a client with routeToLeaderEnabled enabled
 const spanner = new Spanner({
 projectId: projectId,
@@ -117,7 +117,7 @@ routeToLeaderEnabled: true;
 
 Use `routeToLeader` to configure your client application with leader-aware routing enabled:
 
-```
+```php
 // Instantiates a client with leader-aware routing enabled
 use Google\Cloud\Spanner\SpannerClient;
 
@@ -129,7 +129,7 @@ $spanner = new SpannerClient($routeToLeader);
 
 Use [`route_to_leader_enabled`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/google.cloud.spanner_v1.client.Client#google_cloud_spanner_v1_client_Client_route_to_leader_enabled) to configure your client application with leader-aware routing enabled:
 
-```
+```python
 spanner_client = spanner.Client(
 route_to_leader_enabled=true
 )
@@ -141,7 +141,7 @@ database = instance.database(database_id)
 
 Use [`self.new`](https://docs.cloud.google.com/ruby/docs/reference/google-cloud-spanner/latest/Google-Cloud-Spanner#Google__Cloud__Spanner_new_class_) to configure your client application with leader-aware routing enabled:
 
-```
+```ruby
 def self.new(project_id: nil, credentials: nil, scope: nil, timeout: nil,
      endpoint: nil, project: nil, keyfile: nil, emulator_host: nil,
     lib_name: nil, lib_version: nil, enable_leader_aware_routing: true) ->
@@ -156,7 +156,7 @@ You can use the Spanner client libraries to disable leader-aware routing.
 
 Use the [`RouteToLeaderOption`](https://docs.cloud.google.com/cpp/docs/reference/spanner/latest/structgoogle_1_1cloud_1_1spanner_1_1RouteToLeaderOption) structure to configure your client application with leader-aware routing disabled:
 
-```
+```c
 void RouteToLeaderOption(std::string const& project_id, std::string const& instance_id,
               std::string const& database_id) {
 namespace spanner = ::google::cloud::spanner;
@@ -173,7 +173,7 @@ auto client = spanner::Client(
 
 Use [`EnableLeaderRouting`](https://docs.cloud.google.com/dotnet/docs/reference/Google.Cloud.Spanner.Data/latest/Google.Cloud.Spanner.Data.SpannerConnectionStringBuilder#Google_Cloud_Spanner_Data_SpannerConnectionStringBuilder_EnableLeaderRouting) to configure your client application with leader-aware routing disabled:
 
-```
+```c
 // Create a client with leader-aware routing disabled.
 SpannerConnectionStringBuilder builder = new
 SpannerConnectionStringBuilder();
@@ -184,7 +184,7 @@ Builder.EnableLeaderRouting = false;
 
 Use [`ClientConfig`](https://docs.cloud.google.com/go/docs/reference/cloud.google.com/go/spanner/latest#cloud_google_com_go_spanner_ClientConfig) to configure your client application with leader-aware routing disabled:
 
-```
+```go
 type ClientConfig struct {
     // DisableRouteToLeader specifies if all the requests of type read-write
     // and PDML need to be routed to the leader region.
@@ -197,7 +197,7 @@ type ClientConfig struct {
 
 Use [`SpannerOptions.Builder`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.SpannerOptions.Builder#com_google_cloud_spanner_SpannerOptions_Builder_disableLeaderAwareRouting__) to create a connection to a Spanner database with leader aware routing disabled:
 
-```
+```java
 SpannerOptions options = SpannerOptions.newBuilder().disableLeaderAwareRouting.build();
 Spanner spanner = options.getService();
 String instance = "my-instance";
@@ -208,7 +208,7 @@ String database = "my-database";
 
 Use [`SpannerOptions`](https://docs.cloud.google.com/nodejs/docs/reference/spanner/latest/spanner/spanneroptions#_google_cloud_spanner_SpannerOptions_routeToLeaderEnabled_member) to configure your client application with leader-aware routing disabled:
 
-```
+```javascript
 // Instantiates a client with routeToLeaderEnabled disabled
 const spanner = new Spanner({
 projectId: projectId,
@@ -220,7 +220,7 @@ routeToLeaderEnabled: false;
 
 Use `routeToLeader` to configure your client application with leader-aware routing disabled:
 
-```
+```php
 // Instantiates a client with leader-aware routing disabled
 use Google\Cloud\Spanner\SpannerClient;
 
@@ -232,7 +232,7 @@ $spanner = new SpannerClient($routeToLeader);
 
 Use [`route_to_leader_enabled`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/google.cloud.spanner_v1.client.Client#google_cloud_spanner_v1_client_Client_route_to_leader_enabled) to configure your client application with leader-aware routing disabled:
 
-```
+```python
 spanner_client = spanner.Client(
 route_to_leader_enabled=false
 )
@@ -244,7 +244,7 @@ database = instance.database(database_id)
 
 Use [`self.new`](https://docs.cloud.google.com/ruby/docs/reference/google-cloud-spanner/latest/Google-Cloud-Spanner#Google__Cloud__Spanner_new_class_) to configure your client application with leader-aware routing disabled:
 
-```
+```ruby
 def self.new(project_id: nil, credentials: nil, scope: nil, timeout: nil,
      endpoint: nil, project: nil, keyfile: nil, emulator_host: nil,
     lib_name: nil, lib_version: nil, enable_leader_aware_routing: false) ->

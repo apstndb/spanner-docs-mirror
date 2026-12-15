@@ -32,7 +32,7 @@ You can set a transaction timeout by using the Go, Java, Python, and Node.js cli
 
 ### Go
 
-```
+```go
 import (
     "context"
     "errors"
@@ -110,7 +110,7 @@ func transactionTimeout(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 import com.google.cloud.spanner.DatabaseClient;
 import com.google.cloud.spanner.DatabaseId;
 import com.google.cloud.spanner.ResultSet;
@@ -192,7 +192,7 @@ class TransactionTimeoutExample {
 
 ### Node.js
 
-```
+```javascript
 /**
  * TODO(developer): Uncomment the following lines before running the sample.
  */
@@ -244,7 +244,7 @@ executeTransactionWithTimeout();
 
 ### Python
 
-```
+```python
 # instance_id = "your-spanner-instance"
 # database_id = "your-spanner-db-id"
 spanner_client = spanner.Client()

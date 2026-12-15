@@ -18,7 +18,7 @@ To use the Python client library with Spanner Omni, use the [Python client libra
 
 To install the Spanner Omni Python package, run the following command:
 
-```
+```bash
 pip install google-cloud-spanner>=3.72.0
 ```
 
@@ -32,7 +32,7 @@ The following examples show how to configure the `Client` object for each suppor
 
 To establish a plain-text connection, specify `instance_type=InstanceType.OMNI` and `use_plain_text=True` :
 
-```
+```python
 from google.cloud import spanner
 from google.cloud.spanner_v1 import InstanceType
 
@@ -51,7 +51,7 @@ Replace the following:
 
 To establish a TLS connection, specify the path to your CA certificate using `ca_certificate` :
 
-```
+```python
 from google.cloud import spanner
 from google.cloud.spanner_v1 import InstanceType
 
@@ -72,7 +72,7 @@ Replace the following:
 
 To establish a TLS connection with username and password authentication, specify the `username` and `password` parameters alongside the CA certificate:
 
-```
+```python
 from google.cloud import spanner
 from google.cloud.spanner_v1 import InstanceType
 
@@ -99,7 +99,7 @@ Replace the following:
 
 To establish a mutual TLS (mTLS) connection, specify the CA certificate, client certificate, and private client key:
 
-```
+```python
 from google.cloud import spanner
 from google.cloud.spanner_v1 import InstanceType
 
@@ -126,7 +126,7 @@ Replace the following:
 
 After you configure the `Client` object, you can get a database. Because Spanner Omni does not use Google Cloud project or instance IDs, specify `default` for the instance ID when you create an `Instance` :
 
-```
+```python
 instance = spanner_client.instance("default")
 database = instance.database("DATABASE_ID")
 ```

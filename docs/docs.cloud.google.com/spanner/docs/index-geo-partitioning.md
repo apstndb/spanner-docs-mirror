@@ -26,7 +26,7 @@ Global indexes have the following characteristics:
 
 The following is an example of a global unique index:
 
-```
+```sql
 CREATE UNIQUE INDEX idx_customer_email ON customer(email);
 ```
 
@@ -46,7 +46,7 @@ The following is an example of creating a local index on the table `customer` , 
 
 ### GoogleSQL
 
-```
+```googlesql
 -- Create locations placement table
 CREATE TABLE locations (
   location STRING(MAX) NOT NULL PLACEMENT KEY,
@@ -91,7 +91,7 @@ When you query data in a read-write transaction, you must specify the primary ke
 
 ### GoogleSQL
 
-```
+```googlesql
 -- The location (the index key prefix) must be specified
 SELECT *
 FROM customer
@@ -113,7 +113,7 @@ A local index is also useful when the placement table is entity based and you wa
 
 ### GoogleSQL
 
-```
+```googlesql
 -- Create entity based customer placement table
 CREATE TABLE customer (
   customerId INT64 NOT NULL,
@@ -176,7 +176,7 @@ To use remote indexes with geo-partitioning, enable the root placement table dat
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
     ALTER DATABASE DATABASE_NAME SET OPTIONS
       (auto_managed_root_placement_table_name="TABLE_NAME");
     ```
@@ -188,14 +188,14 @@ To use remote indexes with geo-partitioning, enable the root placement table dat
 
     For example, the following statement creates a table called `root_placement_table` :
 
-    ```
+    ```googlesql
     ALTER DATABASE example_db SET OPTIONS
       (auto_managed_root_placement_table_name='root_placement_table');
     ```
 
     After you create the root placement table, Spanner creates an internal table with the following definition and automatically inserts and deletes rows when you create or drop a placement. You don't need to create this table yourself.
 
-    ```
+    ```googlesql
     -- This table is automatically created and populated with one row per placement.
     -- Don't run this statement.
     CREATE TABLE root_placement_table (
@@ -237,7 +237,7 @@ To use remote indexes with geo-partitioning, enable the root placement table dat
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
     -- Create a customer table with a primary key that is not the location
     CREATE TABLE customer (
       customerId INT64 NOT NULL,
@@ -271,7 +271,7 @@ To use remote indexes with geo-partitioning, enable the root placement table dat
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
     -- Specify the location (the index key prefix) in the query
     SELECT *
     FROM customer
@@ -320,7 +320,7 @@ The following example creates a global unique index and local index:
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE UNIQUE INDEX idx_customer_email ON customer(email);
 CREATE INDEX idx_customer_email_local ON customer(location, email), INTERLEAVE IN locations;
 ```
@@ -336,7 +336,7 @@ The following example creates a global unique index and a remote index:
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE UNIQUE INDEX idx_customer_email ON customer(email);
 CREATE INDEX idx_customer_email_remote ON customer(location, email), INTERLEAVE IN root_placement_table;
 ```
@@ -352,7 +352,7 @@ Based on the previous example indexes, the following example query has intra-reg
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT *
 FROM customer
 WHERE email = @email;
@@ -374,7 +374,7 @@ The following example creates a `customer` interleaved in parent table `location
 
 ### GoogleSQL
 
-```
+```googlesql
 -- Create locations placement table
 CREATE TABLE locations (
 location STRING(MAX) NOT NULL PLACEMENT KEY,
@@ -417,7 +417,7 @@ The optimization applies to queries like the following:
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT * FROM customer WHERE customerId = @customerId;
 ```
 
@@ -431,7 +431,7 @@ If you don't create the global unique index, then this query might require a ful
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT * FROM customer WHERE location = @location AND customerId = @customerId;
 ```
 

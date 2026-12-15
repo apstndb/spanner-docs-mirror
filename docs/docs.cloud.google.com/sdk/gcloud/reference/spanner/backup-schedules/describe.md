@@ -22,7 +22,7 @@ EXAMPLES
 
 To describe a Cloud Spanner backup schedule, run:
 
-```
+```bash
 gcloud spanner backup-schedules describe backup-schedule-id --instance=instance-id --database=database-id
 ```
 
@@ -74,10 +74,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner backup-schedules describe
 ```
 
-```
+```bash
 gcloud beta spanner backup-schedules describe
 ```

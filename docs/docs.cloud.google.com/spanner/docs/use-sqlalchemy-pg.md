@@ -18,7 +18,7 @@ You can use the SQLAlchemy 2 ORM in combination with the standard [PostgreSQL ps
 
 2.  Add SQLAlchemy 2 and psycopg3 to your `requirements.txt` file.
 
-    ```
+    ```sql
     psycopg~=3.1.8
     sqlalchemy~=2.0.1
     ```
@@ -27,7 +27,7 @@ You can use the SQLAlchemy 2 ORM in combination with the standard [PostgreSQL ps
 
     Optionally, specify a different port number if PGAdapter is configured to listen on a port other than the default PostgreSQL port (5432).
 
-    ```
+    ```sql
     conn_string = "postgresql+psycopg://user:password@localhost:5432/my-database"
     engine = create_engine(conn_string)
     ```

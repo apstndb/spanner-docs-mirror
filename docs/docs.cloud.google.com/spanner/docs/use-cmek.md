@@ -42,7 +42,7 @@ To learn more about CMEK, see the [Customer-managed encryption keys (CMEK) overv
 
     1.  In Cloud Shell, create and display the service agent, or display it if the account already exists:
 
-        ```
+        ```bash
         gcloud beta services identity create --service=spanner.googleapis.com \
             --project=PROJECT_ID
         ```
@@ -59,7 +59,7 @@ To learn more about CMEK, see the [Customer-managed encryption keys (CMEK) overv
 
     2.  Grant the [Cloud KMS CryptoKey Encrypter/Decrypter](https://docs.cloud.google.com/kms/docs/reference/permissions-and-roles#predefined) ( `cloudkms.cryptoKeyEncrypterDecrypter` ) role to the service account for each region ( `--location` ) in your Spanner instance configuration. To do so, run the [`gcloud kms keys add-iam-policybinding`](https://docs.cloud.google.com/sdk/gcloud/reference/kms/keys/add-iam-policy-binding) command:
 
-        ```
+        ```bash
         gcloud kms keys add-iam-policy-binding KMS_KEY \
             --location KMS_KEY_LOCATION \
             --keyring KMS_KEY_RING \
@@ -108,7 +108,7 @@ Use the console to create databases in regional instance configurations.
 
 To create a CMEK-enabled database in a regional, custom, or multi-region instance configuration, run the [`gcloud spanner databases create`](https://docs.cloud.google.com/sdk/gcloud/reference/spanner/databases/create) command:
 
-```
+```bash
 gcloud spanner databases create DATABASE \
   --project=SPANNER_PROJECT_ID \
   --instance=INSTANCE_ID \
@@ -121,7 +121,7 @@ gcloud spanner databases create DATABASE \
 
 To verify that a database is CMEK-enabled, run the [`gcloud spanner databases describe`](https://docs.cloud.google.com/sdk/gcloud/reference/spanner/databases/describe) command:
 
-```
+```bash
 gcloud spanner databases describe DATABASE \
   --project=SPANNER_PROJECT_ID \
   --instance=INSTANCE_ID
@@ -1129,7 +1129,7 @@ To enable CMEK on an existing database or change the Cloud KMS keys on a CMEK-en
 
     For a single-region or multi-region key:
 
-    ```
+    ```bash
     gcloud spanner databases update DATABASE \
         --project=SPANNER_PROJECT_ID \
         --instance=INSTANCE_ID \
@@ -1138,7 +1138,7 @@ To enable CMEK on an existing database or change the Cloud KMS keys on a CMEK-en
 
     For multiple regional keys in a custom, dual-region, or multi-region instance configuration, specify a comma-separated list containing the full set of required Cloud KMS key resource names for all regions in your instance configuration, even if you're only replacing a subset of the keys:
 
-    ```
+    ```bash
     gcloud spanner databases update DATABASE \
         --project=SPANNER_PROJECT_ID \
         --instance=INSTANCE_ID \
@@ -1191,7 +1191,7 @@ To remove CMEK from an existing database and revert it to Google-owned and Googl
 
     Run the [`gcloud spanner databases update`](https://docs.cloud.google.com/sdk/gcloud/reference/spanner/databases/update) command with the `--clear-kms-keys` flag:
 
-    ```
+    ```bash
     gcloud spanner databases update DATABASE \
         --project=SPANNER_PROJECT_ID \
         --instance=INSTANCE_ID \
@@ -1218,7 +1218,7 @@ The database update operation completes when the new `encryptionConfig` is saved
 
 To check the status of background re-encryption, run the [`gcloud spanner databases describe`](https://docs.cloud.google.com/sdk/gcloud/reference/spanner/databases/describe) command:
 
-```
+```bash
 gcloud spanner databases describe DATABASE \
     --project=SPANNER_PROJECT_ID \
     --instance=INSTANCE_ID \
@@ -1253,7 +1253,7 @@ When a key version rotates in Cloud KMS, `encryption_info` updates once the new 
 
 You can get a database's `encryption_info` by running the [`gcloud spanner databases describe`](https://docs.cloud.google.com/sdk/gcloud/reference/spanner/databases/describe) or [`gcloud spanner databases list`](https://docs.cloud.google.com/sdk/gcloud/reference/spanner/databases/list) command. For example:
 
-```
+```bash
 gcloud spanner databases describe DATABASE \
     --project=SPANNER_PROJECT_ID \
     --instance=INSTANCE_ID
@@ -1280,7 +1280,7 @@ encryptionInfo:
 
 3.  To confirm that the database is no longer accessible, execute a query in the CMEK-disabled database:
 
-    ```
+    ```bash
     gcloud spanner databases execute-sql DATABASE \
         --project=SPANNER_PROJECT_ID \
         --instance=INSTANCE_ID \
@@ -1297,7 +1297,7 @@ encryptionInfo:
 
 3.  To confirm that the database is no longer accessible, execute a query in the CMEK-enabled database:
 
-    ```
+    ```bash
     gcloud spanner databases execute-sql DATABASE \
         --project=SPANNER_PROJECT_ID \
         --instance=INSTANCE_ID \
@@ -1350,7 +1350,7 @@ The **Backups** table displays encryption information for each backup.
 
 To create a CMEK-enabled backup in a regional, custom, or multi-region instance configuration, run the [`gcloud spanner backups create`](https://docs.cloud.google.com/sdk/gcloud/reference/spanner/backups/create) command:
 
-```
+```bash
 gcloud spanner backups create BACKUP \
     --project=SPANNER_PROJECT_ID \
     --instance=INSTANCE_ID \
@@ -1366,7 +1366,7 @@ gcloud spanner backups create BACKUP \
 
 To verify that the backup created is CMEK encrypted:
 
-```
+```bash
 gcloud spanner backups describe BACKUP \
     --project=SPANNER_PROJECT_ID \
     --instance=INSTANCE_ID
@@ -2468,7 +2468,7 @@ Use the console to copy a backup in a regional instance configuration.
 
 To copy a backup, with a new encryption configuration, to a different instance in the same project, run the following [`gcloud spanner backups copy`](https://docs.cloud.google.com/sdk/gcloud/reference/spanner/backups/copy) command:
 
-```
+```bash
 gcloud spanner backups copy --async \
     --source-instance=INSTANCE_ID \
     --source-backup=SOURCE_BACKUP_NAME \
@@ -2481,7 +2481,7 @@ gcloud spanner backups copy --async \
 
 To copy a backup, with a new encryption configuration, to a different instance in a different project, run the following [`gcloud spanner backups copy`](https://docs.cloud.google.com/sdk/gcloud/reference/spanner/backups/copy) command:
 
-```
+```bash
 gcloud spanner backups copy --async \
     --source-backup=SOURCE_BACKUP_NAME \
     --destination-backup=DESTINATION_BACKUP_NAME \
@@ -2491,7 +2491,7 @@ gcloud spanner backups copy --async \
 
 To verify that the copied backup is CMEK encrypted:
 
-```
+```bash
 gcloud spanner backups describe BACKUP \
     --project=SPANNER_PROJECT_ID \
     --instance=INSTANCE_ID
@@ -3109,7 +3109,7 @@ Use the console to restore a backup in a regional instance configuration.
 
 To restore a backup, with a new encryption configuration, run the following [`gcloud spanner databases restore`](https://docs.cloud.google.com/sdk/gcloud/reference/spanner/databases/restore) command:
 
-```
+```bash
 gcloud spanner databases restore --async \
     --project=SPANNER_PROJECT_ID \
     --destination-instance=DESTINATION_INSTANCE_ID \
@@ -3120,7 +3120,7 @@ gcloud spanner databases restore --async \
 
 To verify that the restored database is CMEK encrypted:
 
-```
+```bash
 gcloud spanner databases describe DATABASE \
     --project=SPANNER_PROJECT_ID \
     --instance=INSTANCE_ID

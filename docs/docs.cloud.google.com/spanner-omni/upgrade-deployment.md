@@ -60,7 +60,7 @@ In VM deployments, download and extract the target release package, and then use
 
 2.  Download and extract the target release package:
 
-    ```
+    ```bash
     tar -xzf spanner-omni-server-TARGET_VERSION.tar.gz -C EXTRACT_DIR
     ```
 
@@ -71,7 +71,7 @@ In VM deployments, download and extract the target release package, and then use
 
 3.  Initiate rollout preparation by running the `rollouts prepare` command from the extracted CLI:
 
-    ```
+    ```bash
     EXTRACT_DIR/bin/spanner deployment rollouts prepare \
       --target-server-binary=EXTRACT_DIR/bin/spanner_server \
       --root-server=ROOT_SERVERS \
@@ -93,7 +93,7 @@ In Helm deployments, schema preparation depends on whether you run a multi-serve
 
 - **Single-server deployments ( `deployment.singleServer=true` )** : Because single-server mode binds internal services strictly to the loopback interface ( `127.0.0.1` ), network jobs can't reach them. Run the schema migration locally inside the running pod using an ephemeral debug container with the target container image:
 
-  ```
+  ```bash
   kubectl debug pod/POD_NAME -n NAMESPACE \
     --image=us-docker.pkg.dev/spanner-omni/images/spanner-omni:TARGET_VERSION \
     --container=upgrade-prepare -i \
@@ -112,7 +112,7 @@ If you deploy Spanner Omni on Kubernetes without Helm, run a standalone Kubernet
 
 1.  Create a file named `spanner-prepare-upgrade.yaml` with the following job manifest:
 
-    ```
+    ```yaml
     apiVersion: batch/v1
     kind: Job
     metadata:
@@ -157,7 +157,7 @@ If you deploy Spanner Omni on Kubernetes without Helm, run a standalone Kubernet
 
 2.  Apply the manifest to run the preparation job:
 
-    ```
+    ```bash
     kubectl apply -f spanner-prepare-upgrade.yaml
     ```
 
@@ -169,7 +169,7 @@ After the preparation step completes, verify that the rollout was created and in
 
 1.  List the active rollouts to retrieve the rollout ID:
 
-    ```
+    ```bash
     spanner deployment rollouts list \
       --deployment-endpoint=DEPLOYMENT_ENDPOINT
     ```
@@ -185,7 +185,7 @@ After the preparation step completes, verify that the rollout was created and in
 
 2.  Inspect the detailed rollout phase status:
 
-    ```
+    ```bash
     spanner deployment rollouts describe ROLLOUT_ID \
       --deployment-endpoint=DEPLOYMENT_ENDPOINT
     ```
@@ -244,7 +244,7 @@ In Helm deployments, run `helm upgrade` while preserving your existing configura
 
 - **Multi-server deployments (Production / HA)** :
 
-  ```
+  ```bash
   helm upgrade spanner-omni oci://us-docker.pkg.dev/spanner-omni/charts/spanner-omni \
     --version CHART_VERSION \
     -n NAMESPACE \
@@ -259,7 +259,7 @@ In Helm deployments, run `helm upgrade` while preserving your existing configura
 
   Explicitly pass `--set skipPrepareUpgrade=true` so Helm skips the pre-upgrade hook job, because you already completed Phase 1 locally:
 
-  ```
+  ```bash
   helm upgrade spanner-omni oci://us-docker.pkg.dev/spanner-omni/charts/spanner-omni \
     --version CHART_VERSION \
     -n NAMESPACE \
@@ -289,7 +289,7 @@ After you update all servers or pods to the target version, verify that the bina
 
 Check the rollout phase status:
 
-```
+```bash
 spanner deployment rollouts describe ROLLOUT_ID \
   --deployment-endpoint=DEPLOYMENT_ENDPOINT
 ```
@@ -330,7 +330,7 @@ For each remaining phase in the `PENDING` state (such as `enable_features` if pr
 
 1.  Schedule the phase:
 
-    ```
+    ```bash
     spanner deployment rollouts phases schedule PHASE_NAME \
       --rollout=ROLLOUT_ID \
       --deployment-endpoint=DEPLOYMENT_ENDPOINT
@@ -363,7 +363,7 @@ For each remaining phase in the `PENDING` state (such as `enable_features` if pr
 
 2.  Wait for the phase to succeed, and verify its status:
 
-    ```
+    ```bash
     spanner deployment rollouts describe ROLLOUT_ID \
       --deployment-endpoint=DEPLOYMENT_ENDPOINT
     ```
@@ -393,7 +393,7 @@ For each remaining phase in the `PENDING` state (such as `enable_features` if pr
 
 3.  Confirm the completed status in the rollouts list:
 
-    ```
+    ```bash
     spanner deployment rollouts list \
       --deployment-endpoint=DEPLOYMENT_ENDPOINT
     ```
@@ -430,7 +430,7 @@ In VM deployments, roll back the `spanner_server` binary across all VMs:
 
 In Helm deployments, update the container image tag back to the earlier version:
 
-```
+```bash
 helm upgrade spanner-omni oci://us-docker.pkg.dev/spanner-omni/charts/spanner-omni \
   --version CHART_VERSION \
   -n NAMESPACE \
@@ -455,7 +455,7 @@ Perform a rolling update across failure domains, updating one zone at a time and
 
 For optional rollout phases that support rollback (such as feature enablement phases), initiate the rollback by running the `rollouts rollback` command:
 
-```
+```bash
 spanner deployment rollouts rollback ROLLOUT_ID \
   --deployment-endpoint=DEPLOYMENT_ENDPOINT
 ```

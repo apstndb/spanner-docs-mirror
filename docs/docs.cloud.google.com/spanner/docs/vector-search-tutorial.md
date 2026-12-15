@@ -103,7 +103,7 @@ After your instance starts running, you can create your database. You define you
 
 6.  Copy and paste the following schema into the **DDL Templates** editor tab. The schema defines a `Products` table.
 
-    ```
+    ```googlesql
       CREATE TABLE products (
         categoryId INT64 NOT NULL,
         productId INT64 NOT NULL,
@@ -135,7 +135,7 @@ The following example demonstrates how to register an Agent Platform [text embed
 
 3.  Enter:
 
-    ```
+    ```googlesql
     CREATE MODEL EmbeddingsModel INPUT(
     content STRING(MAX),
     ) OUTPUT(
@@ -160,7 +160,7 @@ To load the Cymbal sample data into the `products` table, do the following:
 
 1.  In a new tab in **Spanner Studio** , copy and paste the following insert statement:
 
-    ```
+    ```googlesql
     INSERT INTO products (categoryId, productId, productName, productDescription, createTime, inventoryCount, priceInCents)
     VALUES (1, 1, "Cymbal Helios Helmet", "Safety meets style with the Cymbal children's bike helmet. Its lightweight design, superior ventilation, and adjustable fit ensure comfort and protection on every ride. Stay bright and keep your child safe under the sun with Cymbal Helios!", PENDING_COMMIT_TIMESTAMP(), 100, 10999),
           (1, 2, "Cymbal Sprout", "Let their cycling journey begin with the Cymbal Sprout, the ideal balance bike for beginning riders ages 2-4 years. Its lightweight frame, low seat height, and puncture-proof tires promote stability and confidence as little ones learn to balance and steer. Watch them sprout into cycling enthusiasts with Cymbal Sprout!", PENDING_COMMIT_TIMESTAMP(), 10, 13999),
@@ -184,7 +184,7 @@ In this step, you'll populate the `productDescriptionEmbedding` column by genera
 
 1.  In a new tab in **Spanner Studio** , copy and paste the following update statement:
 
-    ```
+    ```googlesql
     UPDATE products p1
     SET productDescriptionEmbedding =
       (SELECT embeddings.values
@@ -208,7 +208,7 @@ In the following example, you provide a natural language search request using a 
 
 1.  In a new tab in **Spanner Studio** , copy and paste the following query:
 
-    ```
+    ```googlesql
     SELECT productName, productDescription, inventoryCount,
       COSINE_DISTANCE(
         productDescriptionEmbedding,
@@ -229,7 +229,7 @@ In the following example, you provide a natural language search request using a 
 
     Example output:
 
-    ```
+    ```googlesql
     /*-----------------+--------------------+----------------+--------------------*
     | productName      | productDescription | inventoryCount | distance           |
     +------------------+--------------------+----------------+--------------------+
@@ -281,7 +281,7 @@ To create a vector index in your dataset, you need to modify the `productDescrip
 
 1.  In a new tab in **Spanner Studio** , copy and paste the following DDL statement to re-create the `productDescriptionEmbedding` column:
 
-    ```
+    ```googlesql
     ALTER TABLE products DROP COLUMN productDescriptionEmbedding;
     ALTER TABLE products
       ADD COLUMN productDescriptionEmbedding ARRAY<FLOAT32>(vector_length=>VECTOR_LENGTH_VALUE);
@@ -293,7 +293,7 @@ To create a vector index in your dataset, you need to modify the `productDescrip
 
 3.  Copy and paste the following insert statement to re-generate the vector embeddings:
 
-    ```
+    ```googlesql
     UPDATE products p1
     SET productDescriptionEmbedding =
     (SELECT embeddings.values from ML.PREDICT(MODEL EmbeddingsModel,
@@ -305,7 +305,7 @@ To create a vector index in your dataset, you need to modify the `productDescrip
 
 5.  Copy and paste the following DDL statement to create the vector index:
 
-    ```
+    ```googlesql
     CREATE VECTOR INDEX ProductDescriptionEmbeddingIndex
         ON products(productDescriptionEmbedding)
         WHERE productDescriptionEmbedding IS NOT NULL
@@ -329,7 +329,7 @@ To use ANN vector search in Spanner, modify the following in your SQL query:
 
 1.  In a new tab in **Spanner Studio** , copy and paste the following query to generate the prompt embedding and perform vector search:
 
-    ```
+    ```googlesql
     -- Generate the prompt embedding
     WITH embedding AS (
       SELECT embeddings.values
@@ -353,7 +353,7 @@ To use ANN vector search in Spanner, modify the following in your SQL query:
 
     Example output:
 
-    ```
+    ```googlesql
     /*-----------------+--------------------+----------------+--------------------*
     | productName      | productDescription | inventoryCount | distance           |
     +------------------+--------------------+----------------+--------------------+

@@ -38,7 +38,7 @@ Use the `ALTER DATABASE` statement ( [GoogleSQL DDL](https://docs.cloud.google.c
 
 #### GoogleSQL
 
-```
+```googlesql
 ALTER DATABASE my-database SET OPTIONS (
   default_transaction_isolation = 'repeatable read'
 );
@@ -56,7 +56,7 @@ Query `INFORMATION_SCHEMA.DATABASE_OPTIONS` to see the current database defaults
 
 ##### GoogleSQL
 
-```
+```googlesql
 SELECT
   s.option_name,
   s.option_value
@@ -376,7 +376,7 @@ void IsolationLevelSetting(std::string const& project_id,
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Threading;
@@ -421,7 +421,7 @@ public class IsolationLevelAsyncSample
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 use Google\Cloud\Spanner\Transaction;
 use Google\Cloud\Spanner\V1\TransactionOptions\IsolationLevel;
@@ -473,7 +473,7 @@ function isolation_level(string $instanceId, string $databaseId): void
 
 ### Ruby
 
-```
+```ruby
 require "google/cloud/spanner"
 
 def spanner_isolation_level project_id:, instance_id:, database_id:

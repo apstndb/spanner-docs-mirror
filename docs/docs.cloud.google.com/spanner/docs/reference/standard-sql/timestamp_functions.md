@@ -36,11 +36,11 @@ GoogleSQL for Spanner supports the following timestamp functions.
 
 ## `CURRENT_TIMESTAMP`
 
-```
+```googlesql
 CURRENT_TIMESTAMP()
 ```
 
-```
+```googlesql
 CURRENT_TIMESTAMP
 ```
 
@@ -62,7 +62,7 @@ Not applicable
 
 **Examples**
 
-```
+```googlesql
 SELECT CURRENT_TIMESTAMP() AS now;
 
 /*--------------------------------+
@@ -74,7 +74,7 @@ SELECT CURRENT_TIMESTAMP() AS now;
 
 ## `EXTRACT`
 
-```
+```googlesql
 EXTRACT(part FROM timestamp_expression [AT TIME ZONE time_zone])
 ```
 
@@ -113,7 +113,7 @@ Returned values truncate lower order time periods. For example, when extracting 
 
 In the following example, `EXTRACT` returns a value corresponding to the `DAY` time part.
 
-```
+```googlesql
 SELECT
   EXTRACT(
     DAY
@@ -133,7 +133,7 @@ SELECT
 
 In the following examples, `EXTRACT` returns values corresponding to different time parts from a column of type `TIMESTAMP` .
 
-```
+```googlesql
 SELECT
   EXTRACT(ISOYEAR FROM TIMESTAMP("2005-01-03 12:34:56+00")) AS isoyear,
   EXTRACT(ISOWEEK FROM TIMESTAMP("2005-01-03 12:34:56+00")) AS isoweek,
@@ -149,7 +149,7 @@ SELECT
  +---------+---------+------+------*/
 ```
 
-```
+```googlesql
 SELECT
   TIMESTAMP("2007-12-31 12:00:00+00") AS timestamp_value,
   EXTRACT(ISOYEAR FROM TIMESTAMP("2007-12-31 12:00:00+00")) AS isoyear,
@@ -166,7 +166,7 @@ SELECT
  +---------+---------+------+------*/
 ```
 
-```
+```googlesql
 SELECT
   TIMESTAMP("2009-01-01 12:00:00+00") AS timestamp_value,
   EXTRACT(ISOYEAR FROM TIMESTAMP("2009-01-01 12:00:00+00")) AS isoyear,
@@ -183,7 +183,7 @@ SELECT
  +---------+---------+------+------*/
 ```
 
-```
+```googlesql
 SELECT
   TIMESTAMP("2009-12-31 12:00:00+00") AS timestamp_value,
   EXTRACT(ISOYEAR FROM TIMESTAMP("2009-12-31 12:00:00+00")) AS isoyear,
@@ -200,7 +200,7 @@ SELECT
  +---------+---------+------+------*/
 ```
 
-```
+```googlesql
 SELECT
   TIMESTAMP("2017-01-02 12:00:00+00") AS timestamp_value,
   EXTRACT(ISOYEAR FROM TIMESTAMP("2017-01-02 12:00:00+00")) AS isoyear,
@@ -217,7 +217,7 @@ SELECT
  +---------+---------+------+------*/
 ```
 
-```
+```googlesql
 SELECT
   TIMESTAMP("2017-05-26 12:00:00+00") AS timestamp_value,
   EXTRACT(ISOYEAR FROM TIMESTAMP("2017-05-26 12:00:00+00")) AS isoyear,
@@ -236,7 +236,7 @@ SELECT
 
 ## `FORMAT_TIMESTAMP`
 
-```
+```googlesql
 FORMAT_TIMESTAMP(format_string, timestamp_expr[, time_zone])
 ```
 
@@ -256,7 +256,7 @@ Formats a `TIMESTAMP` value according to the specified format string.
 
 **Examples**
 
-```
+```googlesql
 SELECT FORMAT_TIMESTAMP("%c", TIMESTAMP "2050-12-25 15:30:55+00", "UTC")
   AS formatted;
 
@@ -267,7 +267,7 @@ SELECT FORMAT_TIMESTAMP("%c", TIMESTAMP "2050-12-25 15:30:55+00", "UTC")
  +--------------------------*/
 ```
 
-```
+```googlesql
 SELECT FORMAT_TIMESTAMP("%b-%d-%Y", TIMESTAMP "2050-12-25 15:30:55+00")
   AS formatted;
 
@@ -278,7 +278,7 @@ SELECT FORMAT_TIMESTAMP("%b-%d-%Y", TIMESTAMP "2050-12-25 15:30:55+00")
  +-------------*/
 ```
 
-```
+```googlesql
 SELECT FORMAT_TIMESTAMP("%b %Y", TIMESTAMP "2050-12-25 15:30:55+00")
   AS formatted;
 
@@ -289,7 +289,7 @@ SELECT FORMAT_TIMESTAMP("%b %Y", TIMESTAMP "2050-12-25 15:30:55+00")
  +-------------*/
 ```
 
-```
+```googlesql
 SELECT FORMAT_TIMESTAMP("%Y-%m-%dT%H:%M:%S%Z", TIMESTAMP "2050-12-25 15:30:55", "UTC")
   AS formatted;
 
@@ -302,7 +302,7 @@ SELECT FORMAT_TIMESTAMP("%Y-%m-%dT%H:%M:%S%Z", TIMESTAMP "2050-12-25 15:30:55", 
 
 ## `PARSE_TIMESTAMP`
 
-```
+```googlesql
 PARSE_TIMESTAMP(format_string, timestamp_string[, time_zone])
 ```
 
@@ -320,7 +320,7 @@ Converts a `STRING` value to a `TIMESTAMP` value.
 
 Each element in `timestamp_string` must have a corresponding element in `format_string` . The location of each element in `format_string` must match the location of each element in `timestamp_string` .
 
-```
+```googlesql
 -- This works because elements on both sides match.
 SELECT PARSE_TIMESTAMP("%a %b %e %I:%M:%S %Y", "Thu Dec 25 07:30:00 2008");
 
@@ -350,7 +350,7 @@ The following additional considerations apply when using the `PARSE_TIMESTAMP` f
 
 **Example**
 
-```
+```googlesql
 SELECT PARSE_TIMESTAMP("%c", "Thu Dec 25 07:30:00 2008") AS parsed;
 
 -- Display of results may differ, depending upon the environment and time zone where this query was executed.
@@ -363,7 +363,7 @@ SELECT PARSE_TIMESTAMP("%c", "Thu Dec 25 07:30:00 2008") AS parsed;
 
 ## `PENDING_COMMIT_TIMESTAMP`
 
-```
+```googlesql
 PENDING_COMMIT_TIMESTAMP()
 ```
 
@@ -383,7 +383,7 @@ TIMESTAMP
 
 The following DML statement updates the `LastUpdatedTime` column in the `Singers` table with the commit timestamp.
 
-```
+```googlesql
 UPDATE Performances SET LastUpdatedTime = PENDING_COMMIT_TIMESTAMP()
    WHERE SingerId=1 AND VenueId=2 AND EventDate="2015-10-21"
 ```
@@ -396,7 +396,7 @@ The following DML statement creates a table with the `PENDING_COMMIT_TIMESTAMP` 
 
 If no value is provided for the `CreatedTime` or `LastUpdatedTime` column in an `INSERT` command, then this default value is used. If no value is provided for the `LastUpdatedTime` column in an `UPDATE` command, then this `ON UPDATE` value is used.
 
-```
+```googlesql
 CREATE TABLE Performances (
     SingerId        INT64 NOT NULL,
     VenueId         INT64 NOT NULL,
@@ -412,7 +412,7 @@ CREATE TABLE Performances (
 
 ## `STRING`
 
-```
+```googlesql
 STRING(timestamp_expression[, time_zone])
 ```
 
@@ -426,7 +426,7 @@ Converts a timestamp to a string. Supports an optional parameter to specify a ti
 
 **Example**
 
-```
+```googlesql
 SELECT STRING(TIMESTAMP "2008-12-25 15:30:00+00", "UTC") AS string;
 
 /*-------------------------------+
@@ -438,7 +438,7 @@ SELECT STRING(TIMESTAMP "2008-12-25 15:30:00+00", "UTC") AS string;
 
 ## `TIMESTAMP`
 
-```
+```googlesql
 TIMESTAMP(string_expression[, time_zone])
 TIMESTAMP(date_expression[, time_zone])
 ```
@@ -456,7 +456,7 @@ This function supports an optional parameter to [specify a time zone](https://do
 
 **Examples**
 
-```
+```googlesql
 SELECT TIMESTAMP("2008-12-25 15:30:00+00") AS timestamp_str;
 
 -- Display of results may differ, depending upon the environment and time zone where this query was executed.
@@ -467,7 +467,7 @@ SELECT TIMESTAMP("2008-12-25 15:30:00+00") AS timestamp_str;
  +----------------------*/
 ```
 
-```
+```googlesql
 SELECT TIMESTAMP("2008-12-25 15:30:00", "America/Los_Angeles") AS timestamp_str;
 
 -- Display of results may differ, depending upon the environment and time zone where this query was executed.
@@ -478,7 +478,7 @@ SELECT TIMESTAMP("2008-12-25 15:30:00", "America/Los_Angeles") AS timestamp_str;
  +----------------------*/
 ```
 
-```
+```googlesql
 SELECT TIMESTAMP("2008-12-25 15:30:00 UTC") AS timestamp_str;
 
 -- Display of results may differ, depending upon the environment and time zone where this query was executed.
@@ -489,7 +489,7 @@ SELECT TIMESTAMP("2008-12-25 15:30:00 UTC") AS timestamp_str;
  +----------------------*/
 ```
 
-```
+```googlesql
 SELECT TIMESTAMP(DATE "2008-12-25") AS timestamp_date;
 
 -- Display of results may differ, depending upon the environment and time zone where this query was executed.
@@ -502,7 +502,7 @@ SELECT TIMESTAMP(DATE "2008-12-25") AS timestamp_date;
 
 ## `TIMESTAMP_ADD`
 
-```
+```googlesql
 TIMESTAMP_ADD(timestamp_expression, INTERVAL step_size step_unit)
 ```
 
@@ -526,7 +526,7 @@ Adds `step_size` units of `step_unit` to the `TIMESTAMP` object, independent of 
 
 **Example**
 
-```
+```googlesql
 SELECT
   TIMESTAMP("2008-12-25 15:30:00+00") AS original,
   TIMESTAMP_ADD(TIMESTAMP "2008-12-25 15:30:00+00", INTERVAL 10 MINUTE) AS later;
@@ -541,7 +541,7 @@ SELECT
 
 ## `TIMESTAMP_DIFF`
 
-```
+```googlesql
 TIMESTAMP_DIFF(end_timestamp, start_timestamp, granularity)
 ```
 
@@ -577,7 +577,7 @@ Produces an error if the computation overflows, such as if the difference in nan
 
 **Examples**
 
-```
+```googlesql
 SELECT
   TIMESTAMP("2010-07-07 10:20:00+00") AS later_timestamp,
   TIMESTAMP("2008-12-25 15:30:00+00") AS earlier_timestamp,
@@ -593,7 +593,7 @@ SELECT
 
 In the following example, the first timestamp occurs before the second timestamp, resulting in a negative output.
 
-```
+```googlesql
 SELECT TIMESTAMP_DIFF(TIMESTAMP "2018-08-14", TIMESTAMP "2018-10-14", DAY) AS negative_diff;
 
 /*---------------+
@@ -605,7 +605,7 @@ SELECT TIMESTAMP_DIFF(TIMESTAMP "2018-08-14", TIMESTAMP "2018-10-14", DAY) AS ne
 
 In this example, the result is 0 because only the number of whole specified `HOUR` intervals are included.
 
-```
+```googlesql
 SELECT TIMESTAMP_DIFF("2001-02-01 01:00:00", "2001-02-01 00:00:01", HOUR) AS diff;
 
 /*---------------+
@@ -617,7 +617,7 @@ SELECT TIMESTAMP_DIFF("2001-02-01 01:00:00", "2001-02-01 00:00:01", HOUR) AS dif
 
 In the following example, `TIMESTAMP_DIFF` truncates the output rather than rounding it. Both 3 hours 54 minutes (3.9 hours) and 3 hours 6 minutes (3.1 hours) truncate to 3 hours, and their negative counterparts truncate to -3 hours:
 
-```
+```googlesql
 SELECT
   TIMESTAMP_DIFF(TIMESTAMP '2021-05-01 04:54:00+00',
     TIMESTAMP '2021-05-01 01:00:00+00', HOUR) AS diff_3_9,
@@ -637,7 +637,7 @@ SELECT
 
 ## `TIMESTAMP_MICROS`
 
-```
+```googlesql
 TIMESTAMP_MICROS(int64_expression)
 ```
 
@@ -651,7 +651,7 @@ Interprets `int64_expression` as the number of microseconds since 1970-01-01 00:
 
 **Example**
 
-```
+```googlesql
 SELECT TIMESTAMP_MICROS(1230219000000000) AS timestamp_value;
 
 -- Display of results may differ, depending upon the environment and time zone where this query was executed.
@@ -664,7 +664,7 @@ SELECT TIMESTAMP_MICROS(1230219000000000) AS timestamp_value;
 
 ## `TIMESTAMP_MILLIS`
 
-```
+```googlesql
 TIMESTAMP_MILLIS(int64_expression)
 ```
 
@@ -678,7 +678,7 @@ Interprets `int64_expression` as the number of milliseconds since 1970-01-01 00:
 
 **Example**
 
-```
+```googlesql
 SELECT TIMESTAMP_MILLIS(1230219000000) AS timestamp_value;
 
 -- Display of results may differ, depending upon the environment and time zone where this query was executed.
@@ -691,7 +691,7 @@ SELECT TIMESTAMP_MILLIS(1230219000000) AS timestamp_value;
 
 ## `TIMESTAMP_SECONDS`
 
-```
+```googlesql
 TIMESTAMP_SECONDS(int64_expression)
 ```
 
@@ -705,7 +705,7 @@ Interprets `int64_expression` as the number of seconds since 1970-01-01 00:00:00
 
 **Example**
 
-```
+```googlesql
 SELECT TIMESTAMP_SECONDS(1230219000) AS timestamp_value;
 
 -- Display of results may differ, depending upon the environment and time zone where this query was executed.
@@ -718,7 +718,7 @@ SELECT TIMESTAMP_SECONDS(1230219000) AS timestamp_value;
 
 ## `TIMESTAMP_SUB`
 
-```
+```googlesql
 TIMESTAMP_SUB(timestamp_expression, INTERVAL step_size step_unit)
 ```
 
@@ -742,7 +742,7 @@ Subtracts `step_size` units of `step_unit` from the `TIMESTAMP` object, independ
 
 **Example**
 
-```
+```googlesql
 SELECT
   TIMESTAMP("2008-12-25 15:30:00+00") AS original,
   TIMESTAMP_SUB(TIMESTAMP "2008-12-25 15:30:00+00", INTERVAL 10 MINUTE) AS earlier;
@@ -757,7 +757,7 @@ SELECT
 
 ## `TIMESTAMP_TRUNC`
 
-```
+```googlesql
 TIMESTAMP_TRUNC(timestamp_value, timestamp_granularity[, time_zone])
 ```
 
@@ -827,7 +827,7 @@ The resulting value is always rounded to the beginning of `granularity` .
 
 **Examples**
 
-```
+```googlesql
 SELECT
   TIMESTAMP_TRUNC(TIMESTAMP "2008-12-25 15:30:00+00", DAY, "UTC") AS utc,
   TIMESTAMP_TRUNC(TIMESTAMP "2008-12-25 15:30:00+00", DAY, "America/Los_Angeles") AS la;
@@ -842,7 +842,7 @@ SELECT
 
 In the following example, the original `timestamp_expression` is in the Gregorian calendar year 2015. However, `TIMESTAMP_TRUNC` with the `ISOYEAR` date part truncates the `timestamp_expression` to the beginning of the ISO year, not the Gregorian calendar year. The first Thursday of the 2015 calendar year was 2015-01-01, so the ISO year 2015 begins on the preceding Monday, 2014-12-29. Therefore the ISO year boundary preceding the `timestamp_expression` 2015-06-15 00:00:00+00 is 2014-12-29.
 
-```
+```googlesql
 SELECT
   TIMESTAMP_TRUNC("2015-06-15 00:00:00+00", ISOYEAR) AS isoyear_boundary,
   EXTRACT(ISOYEAR FROM TIMESTAMP "2015-06-15 00:00:00+00") AS isoyear_number;
@@ -857,7 +857,7 @@ SELECT
 
 ## `UNIX_MICROS`
 
-```
+```googlesql
 UNIX_MICROS(timestamp_expression)
 ```
 
@@ -871,7 +871,7 @@ Returns the number of microseconds since `1970-01-01 00:00:00 UTC` . Truncates h
 
 **Examples**
 
-```
+```googlesql
 SELECT UNIX_MICROS(TIMESTAMP "2008-12-25 15:30:00+00") AS micros;
 
 /*------------------+
@@ -881,7 +881,7 @@ SELECT UNIX_MICROS(TIMESTAMP "2008-12-25 15:30:00+00") AS micros;
  +------------------*/
 ```
 
-```
+```googlesql
 SELECT UNIX_MICROS(TIMESTAMP "1970-01-01 00:00:00.0000018+00") AS micros;
 
 /*------------------+
@@ -893,7 +893,7 @@ SELECT UNIX_MICROS(TIMESTAMP "1970-01-01 00:00:00.0000018+00") AS micros;
 
 ## `UNIX_MILLIS`
 
-```
+```googlesql
 UNIX_MILLIS(timestamp_expression)
 ```
 
@@ -907,7 +907,7 @@ Returns the number of milliseconds since `1970-01-01 00:00:00 UTC` . Truncates h
 
 **Examples**
 
-```
+```googlesql
 SELECT UNIX_MILLIS(TIMESTAMP "2008-12-25 15:30:00+00") AS millis;
 
 /*---------------+
@@ -917,7 +917,7 @@ SELECT UNIX_MILLIS(TIMESTAMP "2008-12-25 15:30:00+00") AS millis;
  +---------------*/
 ```
 
-```
+```googlesql
 SELECT UNIX_MILLIS(TIMESTAMP "1970-01-01 00:00:00.0018+00") AS millis;
 
 /*---------------+
@@ -929,7 +929,7 @@ SELECT UNIX_MILLIS(TIMESTAMP "1970-01-01 00:00:00.0018+00") AS millis;
 
 ## `UNIX_SECONDS`
 
-```
+```googlesql
 UNIX_SECONDS(timestamp_expression)
 ```
 
@@ -943,7 +943,7 @@ Returns the number of seconds since `1970-01-01 00:00:00 UTC` . Truncates higher
 
 **Examples**
 
-```
+```googlesql
 SELECT UNIX_SECONDS(TIMESTAMP "2008-12-25 15:30:00+00") AS seconds;
 
 /*------------+
@@ -953,7 +953,7 @@ SELECT UNIX_SECONDS(TIMESTAMP "2008-12-25 15:30:00+00") AS seconds;
  +------------*/
 ```
 
-```
+```googlesql
 SELECT UNIX_SECONDS(TIMESTAMP "1970-01-01 00:00:01.8+00") AS seconds;
 
 /*------------+

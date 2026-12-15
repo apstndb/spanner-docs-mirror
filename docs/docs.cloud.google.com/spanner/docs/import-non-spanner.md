@@ -131,7 +131,7 @@ You must also create a file named `spanner-export.json` in your Cloud Storage bu
 
 The contents of the file have the following format:
 
-```
+```json
 {
   "tables": [
    {

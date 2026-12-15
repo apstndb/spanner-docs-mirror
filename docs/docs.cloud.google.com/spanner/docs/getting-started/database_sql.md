@@ -36,13 +36,13 @@ In particular, make sure that you run [`gcloud auth application-default login`](
 
 2.  Clone the sample repository to your local machine:
 
-    ```
+    ```sql
     git clone https://github.com/googleapis/go-sql-spanner.git
     ```
 
 3.  Change to the directory that contains the Spanner sample code:
 
-    ```
+    ```sql
     cd go-sql-spanner/snippets
     ```
 
@@ -66,7 +66,7 @@ Take a look through the `getting_started_guide.go` file, which shows how to use 
 
 ### GoogleSQL
 
-```
+```googlesql
 gcloud spanner databases create example-db --instance=test-instance
 ```
 
@@ -79,7 +79,7 @@ gcloud spanner databases create example-db --instance=test-instance \
 
 You should see:
 
-```
+```sql
 Creating database...done.
 ```
 
@@ -213,7 +213,7 @@ Run the sample with the following command:
 
 ### GoogleSQL
 
-```
+```googlesql
 go run getting_started_guide.go createtables projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
@@ -395,7 +395,7 @@ Run the sample with the following command:
 
 ### GoogleSQL
 
-```
+```googlesql
 go run getting_started_guide.go dmlwrite projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
@@ -407,7 +407,7 @@ go run getting_started_guide.go dmlwritepg projects/PROJECT_ID/instances/test-in
 
 The result shows:
 
-```
+```sql
 4 records inserted.
 ```
 
@@ -547,7 +547,7 @@ Run the following example using the `write` argument:
 
 ### GoogleSQL
 
-```
+```googlesql
 go run getting_started_guide.go write projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
@@ -569,14 +569,14 @@ Execute the following SQL statement to read the values of all columns from the `
 
 ### GoogleSQL
 
-```
+```googlesql
 gcloud spanner databases execute-sql example-db --instance=test-instance \
     --sql='SELECT SingerId, AlbumId, AlbumTitle FROM Albums'
 ```
 
 ### GoogleSQL Pipe syntax
 
-```
+```sql
 gcloud spanner databases execute-sql example-db --instance=test-instance \
     --sql='FROM Albums |> SELECT SingerId, AlbumId, AlbumTitle'
 ```
@@ -592,7 +592,7 @@ gcloud spanner databases execute-sql example-db --instance=test-instance \
 
 The result shows:
 
-```
+```sql
 SingerId AlbumId AlbumTitle
 1        1       Total Junk
 1        2       Go, Go, Go
@@ -702,7 +702,7 @@ Run the example with the following command:
 
 ### GoogleSQL
 
-```
+```googlesql
 go run getting_started_guide.go query projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
@@ -714,7 +714,7 @@ go run getting_started_guide.go querypg projects/PROJECT_ID/instances/test-insta
 
 The result shows:
 
-```
+```sql
 1 1 Total Junk
 1 2 Go, Go, Go
 2 1 Green
@@ -820,7 +820,7 @@ Run the example with the following command:
 
 ### GoogleSQL
 
-```
+```googlesql
 go run getting_started_guide.go querywithparameter projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
@@ -832,7 +832,7 @@ go run getting_started_guide.go querywithparameterpg projects/PROJECT_ID/instanc
 
 The result shows:
 
-```
+```sql
 12 Melissa Garcia
 ```
 
@@ -850,7 +850,7 @@ Use the following [`ALTER TABLE`](https://docs.cloud.google.com/spanner/docs/ref
 
 ### GoogleSQL
 
-```
+```googlesql
 gcloud spanner databases ddl update example-db --instance=test-instance \
     --ddl='ALTER TABLE Albums ADD COLUMN MarketingBudget INT64'
 ```
@@ -864,7 +864,7 @@ gcloud spanner databases ddl update example-db --instance=test-instance \
 
 You should see:
 
-```
+```sql
 Schema updating...done.
 ```
 
@@ -938,7 +938,7 @@ Run the example with the following command:
 
 ### GoogleSQL
 
-```
+```googlesql
 go run getting_started_guide.go addcolumn projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
@@ -950,7 +950,7 @@ go run getting_started_guide.go addcolumnpg projects/PROJECT_ID/instances/test-i
 
 The result shows:
 
-```
+```sql
 Added MarketingBudget column.
 ```
 
@@ -1084,7 +1084,7 @@ Run the example with the following command:
 
 ### GoogleSQL
 
-```
+```googlesql
 go run getting_started_guide.go ddlbatch projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
@@ -1096,7 +1096,7 @@ go run getting_started_guide.go ddlbatchpg projects/PROJECT_ID/instances/test-in
 
 The result shows:
 
-```
+```sql
 Added Venues and Concerts tables.
 ```
 
@@ -1208,7 +1208,7 @@ Run the example with the following command:
 
 ### GoogleSQL
 
-```
+```googlesql
 go run getting_started_guide.go update projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
@@ -1220,7 +1220,7 @@ go run getting_started_guide.go updatepg projects/PROJECT_ID/instances/test-inst
 
 The result shows:
 
-```
+```sql
 Updated 2 albums
 ```
 
@@ -1326,7 +1326,7 @@ To execute this query, run the following command:
 
 ### GoogleSQL
 
-```
+```googlesql
 go run getting_started_guide.go querymarketingbudget projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
@@ -1338,7 +1338,7 @@ go run getting_started_guide.go querymarketingbudgetpg projects/PROJECT_ID/insta
 
 You should see:
 
-```
+```sql
 1 1 100000
 1 2 null
 2 1 null
@@ -1554,7 +1554,7 @@ Run the example with the following command:
 
 ### GoogleSQL
 
-```
+```googlesql
 go run getting_started_guide.go writewithtransactionusingdml projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
@@ -1715,7 +1715,7 @@ Run the example with the following command:
 
 ### GoogleSQL
 
-```
+```googlesql
 go run getting_started_guide.go tags projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
@@ -1864,7 +1864,7 @@ Run the example with the following command:
 
 ### GoogleSQL
 
-```
+```googlesql
 go run getting_started_guide.go readonlytransaction projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
@@ -1876,7 +1876,7 @@ go run getting_started_guide.go readonlytransactionpg projects/PROJECT_ID/instan
 
 The result shows:
 
-```
+```sql
     1 1 Total Junk
     1 2 Go, Go, Go
     2 1 Green
@@ -2039,7 +2039,7 @@ Run the example with the following command:
 
 ### GoogleSQL
 
-```
+```googlesql
 go run getting_started_guide.go databoost projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
@@ -2158,7 +2158,7 @@ Run the example with the following command:
 
 ### GoogleSQL
 
-```
+```googlesql
 go run getting_started_guide.go pdml projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
@@ -2178,7 +2178,7 @@ If you delete an instance, all databases within it are automatically deleted. Th
 
 #### On the command line
 
-```
+```sql
 gcloud spanner databases delete example-db --instance=test-instance
 ```
 
@@ -2200,7 +2200,7 @@ Deleting an instance automatically drops all databases created in that instance.
 
 #### On the command line
 
-```
+```sql
 gcloud spanner instances delete test-instance
 ```
 

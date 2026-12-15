@@ -10,7 +10,7 @@ This document describes how to create and manage splits in your Spanner Omni dat
 
 - To *add* manual splits to your Spanner Omni database, use the following command:
 
-  ```
+  ```bash
   spanner databases splits add DATABASE_ID \
   --splits-file=FILE_PATH \
   [--split-expiration-time=DATE]
@@ -26,7 +26,7 @@ This document describes how to create and manage splits in your Spanner Omni dat
 
 - To *view* the manual split points in your Spanner Omni database, use the following command:
 
-  ```
+  ```bash
   spanner sql \
   --database DATABASE_ID --execute \
   "SELECT * \

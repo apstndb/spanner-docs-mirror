@@ -22,13 +22,13 @@ EXAMPLES
 
 To create a backup asynchronously, run:
 
-```
+```bash
 gcloud spanner backups create BACKUP_ID --instance=INSTANCE_NAME --database=DATABASE --expiration-date=2020-03-29T10:49:41Z --async
 ```
 
 To create a backup synchronously, run:
 
-```
+```bash
 gcloud spanner backups create BACKUP_ID --instance=INSTANCE_NAME --database=DATABASE --retention-period=2w
 ```
 
@@ -174,10 +174,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner backups create
 ```
 
-```
+```bash
 gcloud beta spanner backups create
 ```

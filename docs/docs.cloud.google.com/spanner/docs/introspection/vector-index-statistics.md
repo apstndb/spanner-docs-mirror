@@ -45,7 +45,7 @@ The following table describes the columns in the `SPANNER_SYS.VECTOR_INDEX_METRI
 
 The following query reports the 99th percentile cluster size divided by the median cluster size for a specific vector index, over time. If the 99th percentile cluster size is at least 8 times larger than the 50th percentile cluster size, consider rebuilding your index:
 
-```
+```sql
 SELECT VECTOR_INDEX_NAME,
        START_TIME,
        SUM(CASE WHEN percentile = 99 THEN value_at_percentile ELSE 0 END)
@@ -76,7 +76,7 @@ GROUP BY 1, 2;
 
 The following query reports the 99th percentile distance to centroid for each vector index, over time. This metric is an indirect indication of recall performance. The exact meaning of the values depends on your embeddings. Track each vector index individually, and as a time series. If the 99th percentile value doubles from its historical low for a given index, consider rebuilding the index:
 
-```
+```sql
 SELECT v.VECTOR_INDEX_NAME,
        v.START_TIME,
        d.value_at_percentile AS distance_to_centroid_99p

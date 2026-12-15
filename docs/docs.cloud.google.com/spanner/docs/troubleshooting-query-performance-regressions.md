@@ -81,7 +81,7 @@ Next, [find the secondary indexes](https://docs.cloud.google.com/spanner/docs/se
 
 - **If there are no applicable indexes** , use the [`gcloud spanner operations list`](https://docs.cloud.google.com/sdk/gcloud/reference/spanner/operations/list) command to check whether you recently dropped an applicable index:
 
-  ```
+  ```bash
   gcloud spanner operations list \
       --instance=INSTANCE \
       --database=DATABASE \
@@ -124,7 +124,7 @@ The [*table scan*](https://docs.cloud.google.com/spanner/docs/query-execution-op
 
 For example, suppose that the `Albums` table does not have any secondary indexes, and you run the following query:
 
-```
+```sql
 SELECT AlbumTitle FROM Albums WHERE STARTS_WITH(AlbumTitle, "Now");
 ```
 
@@ -138,13 +138,13 @@ The [*index scan*](https://docs.cloud.google.com/spanner/docs/query-execution-op
 
 For example, suppose you add an index to the `Albums` table:
 
-```
+```sql
 CREATE INDEX AlbumsByAlbumTitle ON Albums(AlbumTitle);
 ```
 
 Then you run the following query:
 
-```
+```sql
 SELECT AlbumTitle FROM Albums WHERE STARTS_WITH(AlbumTitle, "Now");
 ```
 
@@ -163,13 +163,13 @@ When this type of join occurs, the query plan includes a [*cross apply*](https:/
 
 For example, suppose you add an index to the `Albums` table:
 
-```
+```sql
 CREATE INDEX AlbumsByAlbumTitle ON Albums(AlbumTitle);
 ```
 
 Then you run the following query:
 
-```
+```sql
 SELECT * FROM Albums WHERE STARTS_WITH(AlbumTitle, "Now");
 ```
 

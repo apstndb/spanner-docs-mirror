@@ -29,7 +29,7 @@ The following example shows how to:
 - Define a `Singers` table that inherits the columnar policy from the database (omit the `columnar_policy = NULL` for the table option).
 - Define a `Concerts` table with the columnar policy explicitly disabled.
 
-```
+```googlesql
 CREATE DATABASE Music;
 
 ALTER DATABASE Music SET OPTIONS (columnar_policy = 'enabled');
@@ -55,7 +55,7 @@ CREATE TABLE Concerts(
 
 You can also use `ALTER TABLE` with the `SET OPTIONS` clause to enable or disable the `columnar_policy` on a table. The following example shows how to disable the policy in the `Singers` table:
 
-```
+```googlesql
 ALTER TABLE Singers SET OPTIONS (columnar_policy = 'disabled');
 ```
 
@@ -65,7 +65,7 @@ ALTER TABLE Singers SET OPTIONS (columnar_policy = 'disabled');
 
 You can enable the Spanner columnar engine for all tables and indexes by issuing this statement:
 
-```
+```sql
 ALTER DATABASE db_name SET spanner.columnar_policy TO enabled
 ```
 
@@ -84,7 +84,7 @@ The following example shows how to:
 - Define a `Singers` table that inherits the columnar policy from the database (omit the `columnar_policy = NULL` for the table option).
 - Define a `Concerts` table with the columnar policy explicitly disabled.
 
-```
+```sql
 CREATE DATABASE Music;
 
 ALTER DATABASE "Music" SET spanner.columnar_policy TO enabled;
@@ -110,13 +110,13 @@ CREATE TABLE Concerts(
 
 You can also use `ALTER TABLE` with the `SET COLUMNAR POLICY` clause to enable or disable the columnar policy on a table. The following example shows how to disable the policy in the `Singers` table:
 
-```
+```sql
 ALTER TABLE Singers SET COLUMNAR POLICY disabled;
 ```
 
 To remove the database-level columnar policy configuration, use `RESET` :
 
-```
+```sql
 ALTER DATABASE Music RESET spanner.columnar_policy;
 ```
 

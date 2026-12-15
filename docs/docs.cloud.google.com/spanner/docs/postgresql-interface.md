@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/spanner/docs/postgresql-interface
 uri: https://docs.cloud.google.com/spanner/docs/postgresql-interface
 title: PostgreSQL interface
-description: Use the Spanner PostgreSQL interface for Spanner to interact with your database using standard PostgreSQL tools and drivers.
+description: Use the Spanner PostgreSQL interface to interact with your database using standard PostgreSQL tools and drivers.
 data_source: docs.cloud.google.com
 ---
 
@@ -16,12 +16,12 @@ The PostgreSQL interface for Spanner lets you take advantage of Spanner's fully 
 
 ## Unsupported PostgreSQL features on Spanner
 
-It's important to understand that the PostgreSQL interface provides the capabilities of Spanner through schemas, types, queries, and clients that are compatible with PostgreSQL. It doesn't support all of the features of PostgreSQL. Migrating an existing PostgreSQL application to Spanner, even using the PostgreSQL interface for Spanner, likely requires some rework to accommodate unsupported PostgreSQL capabilities or differences in behavior, like query optimization or primary key design. However, once it's migrated, your workloads can take advantage of Spanner's reliability and unique multi-model capabilities.
+It's important to understand that the PostgreSQL interface provides the capabilities of Spanner through schemas, types, queries, and clients that are compatible with PostgreSQL. It doesn't support all of the features of PostgreSQL. Migrating an existing PostgreSQL application to Spanner, even using the PostgreSQL interface, likely requires some rework to accommodate unsupported PostgreSQL capabilities or differences in behavior, like query optimization or primary key design. However, once it's migrated, your workloads can take advantage of Spanner's reliability and unique multi-model capabilities.
 
 The following list provides more information on supported and unsupported PostgreSQL features:
 
 - **Supported PostgreSQL functionality** : the PostgreSQL interface supports many of the most commonly used features of PostgreSQL. This includes core parts of the schema and type system, many common query shapes, a variety of functions and operators, and the key aspects of PostgreSQL's system catalog. Applications can use many PostgreSQL clients by connecting over Spanner's implementation of the PostgreSQL wire protocol.
-- **Some PostgreSQL language features aren't supported** : extensions, user-defined data types, user-defined stored procedures, and other features aren't supported. For a complete list, see [The PostgreSQL language in Spanner](https://docs.cloud.google.com/spanner/docs/reference/postgresql/overview) . There are also some features in PostgreSQL that behave differently from open source PostgreSQL. For more information, see [Known issues in the PostgreSQL interface for Spanner](https://docs.cloud.google.com/spanner/docs/reference/postgresql/known-issues-postgresql-interface) .
+- **Some PostgreSQL language features aren't supported** : extensions, user-defined data types, user-defined stored procedures, and other features aren't supported. For a complete list, see [The PostgreSQL language in Spanner](https://docs.cloud.google.com/spanner/docs/reference/postgresql/overview) . There are also some features in PostgreSQL that behave differently from open source PostgreSQL. For more information, see [Known issues in the PostgreSQL interface](https://docs.cloud.google.com/spanner/docs/reference/postgresql/known-issues-postgresql-interface) .
 - **Spanner control plane** : databases with PostgreSQL interfaces use Spanner and Google Cloud tools to provision, secure, monitor, and optimize instances. Spanner doesn't support tools, such as pgAdmin for administrative activities.
 - **Client and wire protocol support** : Spanner supports the core query capabilities of the PostgreSQL wire protocol using PGAdapter, a lightweight proxy that runs alongside your application. This proxy lets many PostgreSQL clients work as is with a PostgreSQL-dialect database, while using the Spanner global endpoint, connection management, and Identity and Access Management (IAM) authentication. PGAdapter adds at most 0.2 ms of latency. For more information, see [PGAdapter overview](https://docs.cloud.google.com/spanner/docs/pgadapter) .
 

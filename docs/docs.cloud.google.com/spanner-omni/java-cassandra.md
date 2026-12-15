@@ -34,7 +34,7 @@ To use the client as an in-process dependency, do the following:
 
 1.  Add the Spanner Cassandra Java client as a dependency to your project:
 
-    ```
+    ```xml
     <dependency>
       <groupId>com.google.cloud</groupId>
       <artifactId>google-cloud-spanner-cassandra</artifactId>
@@ -48,7 +48,7 @@ To use the client as an in-process dependency, do the following:
 
     The following example shows how to establish a plain-text connection to Spanner Omni:
 
-    ```
+    ```java
     CqlSession session =
         SpannerCqlSession.builder() // `SpannerCqlSession` instead of `CqlSession`
             .setDatabaseUri("DATABASE_ID") // Required: Specify the Spanner database name
@@ -73,7 +73,7 @@ To use the client as an in-process dependency, do the following:
 
     To use a TLS connection, ensure the CA certificate is added to the truststore used by the application, as described in [Configure the Java truststore](https://docs.cloud.google.com/spanner-omni/java#configure-truststore) :
 
-    ```
+    ```java
     CqlSession session =
         SpannerCqlSession.builder() // `SpannerCqlSession` instead of `CqlSession`
             .setDatabaseUri("DATABASE_ID") // Required: Specify the Spanner database name
@@ -98,7 +98,7 @@ To use the client as an in-process dependency, do the following:
 
     To use an mTLS connection, ensure the CA certificate is added to the truststore used by the application and the client key is in PKCS#8 format. For more information, see the [Java SDK mTLS instructions](https://docs.cloud.google.com/spanner-omni/java#mtls) .
 
-    ```
+    ```java
     CqlSession session =
         SpannerCqlSession.builder() // `SpannerCqlSession` instead of `CqlSession`
             .setDatabaseUri("DATABASE_ID") // Required: Specify the Spanner database name
@@ -142,13 +142,13 @@ You can run the sidecar proxy using a YAML configuration file or by specifying s
 
 For production setups, we recommend that you use a YAML file to configure the adapter. This method supports multiple listeners and global settings:
 
-```
+```bash
 java -DconfigFilePath=PATH_TO_CONFIG_YAML -jar PATH_TO_ADAPTER_JAR
 ```
 
 Example `config.yaml` :
 
-```
+```yaml
 globalClientConfigs:
   enableBuiltInMetrics: false
   healthCheckEndpoint: "127.0.0.1:8080"
@@ -184,7 +184,7 @@ The following examples show how to run the sidecar proxy as a standalone process
 
 To run with plain-text communication, run the following command:
 
-```
+```bash
 java -DdatabaseUri=DATABASE_ID \
 -Dhost=127.0.0.1 \
 -Dport=9042 \
@@ -200,7 +200,7 @@ java -DdatabaseUri=DATABASE_ID \
 
 To run with a TLS connection, run the following command:
 
-```
+```bash
 java -DdatabaseUri=DATABASE_ID \
 -Dhost=127.0.0.1 \
 -Dport=9042 \
@@ -215,7 +215,7 @@ java -DdatabaseUri=DATABASE_ID \
 
 To run with an mTLS connection, run the following command:
 
-```
+```bash
 java -DdatabaseUri=DATABASE_ID \
 -Dhost=127.0.0.1 \
 -Dport=9042 \

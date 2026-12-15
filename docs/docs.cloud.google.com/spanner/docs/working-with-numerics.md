@@ -18,7 +18,7 @@ The PostgreSQL `NUMERIC` type is an arbitrary decimal precision numeric data typ
 
 Spanner DDL does not support specifying precision and scale for PostgreSQL `NUMERIC` columns. However, numeric values can be cast to fixed precision values in DML statements. For example:
 
-```
+```sql
 update t1 set numeric_column = (numeric_column*0.8)::numeric(5,2);
 ```
 
@@ -209,7 +209,7 @@ The following sample shows how to add a `NUMERIC` column to a table called `Venu
 
 ### C++
 
-```
+```c++
 void AddNumericColumn(google::cloud::spanner_admin::DatabaseAdminClient client,
                       std::string const& project_id,
                       std::string const& instance_id,
@@ -227,7 +227,7 @@ void AddNumericColumn(google::cloud::spanner_admin::DatabaseAdminClient client,
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Threading.Tasks;
@@ -249,7 +249,7 @@ public class AddNumericColumnAsyncSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -285,7 +285,7 @@ func addNumericColumn(ctx context.Context, w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 import com.google.cloud.spanner.Spanner;
 import com.google.cloud.spanner.SpannerOptions;
 import com.google.cloud.spanner.admin.database.v1.DatabaseAdminClient;
@@ -327,7 +327,7 @@ class AddNumericColumnSample {
 
 ### Node.js
 
-```
+```javascript
 /**
  * TODO(developer): Uncomment the following lines before running the sample.
  */
@@ -370,7 +370,7 @@ console.log(
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\Admin\Database\V1\Client\DatabaseAdminClient;
 use Google\Cloud\Spanner\Admin\Database\V1\UpdateDatabaseDdlRequest;
 
@@ -408,7 +408,7 @@ function add_numeric_column(string $projectId, string $instanceId, string $datab
 
 ### Python
 
-```
+```python
 def add_numeric_column(instance_id, database_id):
     """Adds a new NUMERIC column to the Venues table in the example database."""
 
@@ -440,7 +440,7 @@ def add_numeric_column(instance_id, database_id):
 
 ### Ruby
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"
@@ -472,7 +472,7 @@ The following sample shows how to update `NUMERIC` data using the Spanner client
 
 ### C++
 
-```
+```c++
 void UpdateDataWithNumeric(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
   auto insert_venues =
@@ -497,7 +497,7 @@ void UpdateDataWithNumeric(google::cloud::spanner::Client client) {
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using Google.Cloud.Spanner.V1;
 using System;
@@ -545,7 +545,7 @@ public class UpdateDataWithNumericAsyncSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "io"
@@ -574,7 +574,7 @@ func updateDataWithNumericColumn(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 import com.google.cloud.spanner.DatabaseClient;
 import com.google.cloud.spanner.DatabaseId;
 import com.google.cloud.spanner.Mutation;
@@ -627,7 +627,7 @@ class UpdateNumericDataSample {
 
 ### Node.js
 
-```
+```javascript
 // Imports the Google Cloud client library.
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -682,7 +682,7 @@ try {
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 
 /**
@@ -719,7 +719,7 @@ function update_data_with_numeric_column(string $instanceId, string $databaseId)
 
 ### Python
 
-```
+```python
 def update_data_with_numeric(instance_id, database_id):
     """Updates Venues tables in the database with the NUMERIC
     column.
@@ -752,7 +752,7 @@ def update_data_with_numeric(instance_id, database_id):
 
 ### Ruby
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"
@@ -779,7 +779,7 @@ The following sample shows how to query `NUMERIC` data using the Spanner client 
 
 ### C++
 
-```
+```c++
 void QueryWithNumericParameter(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
 
@@ -807,7 +807,7 @@ void QueryWithNumericParameter(google::cloud::spanner::Client client) {
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using Google.Cloud.Spanner.V1;
 using System.Collections.Generic;
@@ -850,7 +850,7 @@ public class QueryDataWithNumericParameterAsyncSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -897,7 +897,7 @@ func queryWithNumericParameter(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 import com.google.cloud.spanner.DatabaseClient;
 import com.google.cloud.spanner.DatabaseId;
 import com.google.cloud.spanner.ResultSet;
@@ -941,7 +941,7 @@ class QueryWithNumericParameterSample {
 
 ### Node.js
 
-```
+```javascript
 // Imports the Google Cloud client library.
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -996,7 +996,7 @@ try {
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 use Google\Cloud\Spanner\Database;
 
@@ -1037,7 +1037,7 @@ function query_data_with_numeric_parameter(string $instanceId, string $databaseI
 
 ### Python
 
-```
+```python
 # instance_id = "your-spanner-instance"
 # database_id = "your-spanner-db-id"
 spanner_client = spanner.Client()
@@ -1061,7 +1061,7 @@ with database.snapshot() as snapshot:
 
 ### Ruby
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"

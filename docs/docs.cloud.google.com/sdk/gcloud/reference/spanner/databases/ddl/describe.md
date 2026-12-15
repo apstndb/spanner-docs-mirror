@@ -22,7 +22,7 @@ EXAMPLES
 
 To describe the DDL for a given Cloud Spanner database, run:
 
-```
+```bash
 gcloud spanner databases ddl describe my-database-id --instance=my-instance-id
 ```
 
@@ -88,10 +88,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner databases ddl describe
 ```
 
-```
+```bash
 gcloud beta spanner databases ddl describe
 ```

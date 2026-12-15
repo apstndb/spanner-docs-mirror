@@ -139,7 +139,7 @@ To import a Cloud SQL for MySQL database to Spanner, do the following in the Goo
 
 10. Run the auto populated command to start the import:
 
-    ```
+    ```bash
     export SOURCE_PROJECT_NUMBER=$(gcloud projects describe \
         "SOURCE_PROJECT_ID" \
         --format="value(projectNumber)") && \

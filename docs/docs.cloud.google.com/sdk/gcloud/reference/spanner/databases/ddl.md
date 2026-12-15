@@ -38,10 +38,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner databases ddl
 ```
 
-```
+```bash
 gcloud beta spanner databases ddl
 ```

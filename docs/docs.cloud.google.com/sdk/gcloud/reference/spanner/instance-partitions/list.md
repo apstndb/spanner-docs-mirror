@@ -22,7 +22,7 @@ EXAMPLES
 
 To list all Spanner instances partitions in an instance, run:
 
-```
+```bash
 gcloud spanner instance-partitions list --instance=my-instance-id
 ```
 
@@ -70,10 +70,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner instance-partitions list
 ```
 
-```
+```bash
 gcloud beta spanner instance-partitions list
 ```

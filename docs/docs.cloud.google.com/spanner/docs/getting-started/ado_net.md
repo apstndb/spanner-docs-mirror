@@ -66,7 +66,7 @@ Take a look through the `SampleRunner.cs` file, which shows how to use Spanner. 
 
 ### GoogleSQL
 
-```
+```googlesql
 gcloud spanner databases create example-db --instance=test-instance
 ```
 
@@ -147,7 +147,7 @@ Run the sample with the following command:
 
 ### GoogleSQL
 
-```
+```googlesql
 dotnet run createtables projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
@@ -321,7 +321,7 @@ Run the sample with the following command:
 
 ### GoogleSQL
 
-```
+```googlesql
 dotnet run dmlwrite projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
@@ -475,7 +475,7 @@ Run the following example using the `write` argument:
 
 ### GoogleSQL
 
-```
+```googlesql
 dotnet run write projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
@@ -497,14 +497,14 @@ Execute the following SQL statement to read the values of all columns from the `
 
 ### GoogleSQL
 
-```
+```googlesql
 gcloud spanner databases execute-sql example-db --instance=test-instance \
     --sql='SELECT SingerId, AlbumId, AlbumTitle FROM Albums'
 ```
 
 ### GoogleSQL Pipe syntax
 
-```
+```sql
 gcloud spanner databases execute-sql example-db --instance=test-instance \
     --sql='FROM Albums |> SELECT SingerId, AlbumId, AlbumTitle'
 ```
@@ -584,7 +584,7 @@ Run the example with the following command:
 
 ### GoogleSQL
 
-```
+```googlesql
 dotnet run query projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
@@ -658,7 +658,7 @@ Run the example with the following command:
 
 ### GoogleSQL
 
-```
+```googlesql
 dotnet run querywithparameter projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
@@ -688,7 +688,7 @@ Use the following [`ALTER TABLE`](https://docs.cloud.google.com/spanner/docs/ref
 
 ### GoogleSQL
 
-```
+```googlesql
 gcloud spanner databases ddl update example-db --instance=test-instance \
     --ddl='ALTER TABLE Albums ADD COLUMN MarketingBudget INT64'
 ```
@@ -746,7 +746,7 @@ Run the example with the following command:
 
 ### GoogleSQL
 
-```
+```googlesql
 dotnet run addcolumn projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
@@ -840,7 +840,7 @@ Run the example with the following command:
 
 ### GoogleSQL
 
-```
+```googlesql
 dotnet run ddlbatch projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
@@ -920,7 +920,7 @@ Run the example with the following command:
 
 ### GoogleSQL
 
-```
+```googlesql
 dotnet run update projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
@@ -984,7 +984,7 @@ To execute this query, run the following command:
 
 ### GoogleSQL
 
-```
+```googlesql
 dotnet run querymarketingbudget projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
@@ -1182,7 +1182,7 @@ Run the example with the following command:
 
 ### GoogleSQL
 
-```
+```googlesql
 dotnet run writewithtransactionusingdml projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
@@ -1292,7 +1292,7 @@ Run the example with the following command:
 
 ### GoogleSQL
 
-```
+```googlesql
 dotnet run tags projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
@@ -1398,7 +1398,7 @@ Run the example with the following command:
 
 ### GoogleSQL
 
-```
+```googlesql
 dotnet run readonlytransaction projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
@@ -1486,7 +1486,7 @@ Run the example with the following command:
 
 ### GoogleSQL
 
-```
+```googlesql
 dotnet run pdml projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 

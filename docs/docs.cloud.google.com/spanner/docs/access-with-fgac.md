@@ -46,7 +46,7 @@ Use these methods to specify a database role when accessing a Spanner database:
 
 - Add the `--database-role` option to the [`gcloud spanner databases execute-sql`](https://docs.cloud.google.com/sdk/gcloud/reference/spanner/databases/execute-sql) command, as follows:
 
-  ```
+  ```bash
   gcloud spanner databases execute-sql DATABASE_NAME \
   --instance=INSTANCE_NAME \
   --sql="SELECT * from TABLE_NAME;" \

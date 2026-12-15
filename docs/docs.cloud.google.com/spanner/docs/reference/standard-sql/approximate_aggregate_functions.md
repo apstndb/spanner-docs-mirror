@@ -22,7 +22,7 @@ To specify precision with sketches, use [HyperLogLog++ functions](https://docs.c
 
 ## `APPROX_COUNT_DISTINCT`
 
-```
+```googlesql
 APPROX_COUNT_DISTINCT(
   expression
 )
@@ -49,7 +49,7 @@ Any data type **except** :
 
 **Examples**
 
-```
+```googlesql
 SELECT APPROX_COUNT_DISTINCT(x) as approx_distinct
 FROM UNNEST([0, 1, 1, 2, 3, 5]) as x;
 

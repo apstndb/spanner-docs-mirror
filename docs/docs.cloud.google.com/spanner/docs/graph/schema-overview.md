@@ -64,7 +64,7 @@ To define a node, add a node definition in the [NODE TABLES](https://docs.cloud.
 
 In the following example, you use the [NODE TABLES](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-schema-statements#property_graph_definition) clause to define the `Account` node in the `FinGraph` property graph. The node definition contains the input table `Account` .
 
-```
+```sql
 -- First, create an Account table.
 CREATE TABLE Account (
   id           INT64 NOT NULL,
@@ -100,7 +100,7 @@ The following example defines `Account` node and `Person` node.
 - The `Account` node uses the `Account` table's primary key as its element key by default.
 - The `Person` node, on the other hand, explicitly specifies the `id` as the element key with the `KEY` clause.
 
-```
+```sql
 CREATE TABLE Person (
   id           INT64 NOT NULL,
   name         STRING(MAX),
@@ -140,7 +140,7 @@ In the following example, you create a property graph `FinGraph` with the follow
 - `Person` and `Account` nodes
 - `PersonOwnAccount` edge
 
-```
+```sql
 CREATE TABLE Person (
   id            INT64 NOT NULL,
   name          STRING(MAX),
@@ -175,7 +175,7 @@ CREATE PROPERTY GRAPH FinGraph
 
 An edge definition defines the source and destination node reference by using the `SOURCE KEY` , `DESTINATION KEY` , and `REFERENCES` clauses. The following example uses the edge definition of `PersonOwnAccount` to illustrate this concept:
 
-```
+```sql
 EDGE TABLES (
   PersonOwnAccount
     SOURCE KEY (id) REFERENCES Person (id)
@@ -207,7 +207,7 @@ You can define a node and its incoming or outgoing edges in a single table if yo
 
 For example, if the following `Account` table has a composite primary key `(owner_id, account_id)` , the `owner_id` part can be a foreign key that references a `Person` table. This structure allows the `Account` table to represent both the `Account` node and the incoming edge from the `Person` node.
 
-```
+```sql
   CREATE TABLE Person (
     id INT64 NOT NULL,
   ) PRIMARY KEY (id);
@@ -222,7 +222,7 @@ For example, if the following `Account` table has a composite primary key `(owne
 
 You can use the `Account` table to define both the `Account` node and its incoming `Owns` edge. This is shown in the following `CREATE PROPERTY GRAPH` statement. In the `EDGE TABLES` clause, you give the `Account` table the alias `Owns` . This is because each element in the graph schema must have a unique name.
 
-```
+```sql
   CREATE PROPERTY GRAPH FinGraph
     NODE TABLES (
       Person,
@@ -247,7 +247,7 @@ The following example defines two nodes: `Person` and `Account` .
   - For `Person` , the `id` and `name` properties come from the input table columns.
   - For `Account` , the `name` property refers to the `nick_name` column of the input table.
 
-```
+```sql
 CREATE TABLE Person (
   id               INT64 NOT NULL,
   name             STRING(MAX),
@@ -290,7 +290,7 @@ The graph created by `CREATE PROPERTY GRAPH` depends on other schema objects, su
 
 The following statement makes `FinGraph` dependent on the `Account` table and the `id` and `create_time` columns.
 
-```
+```sql
 CREATE OR REPLACE PROPERTY GRAPH FinGraph
   NODE TABLES (
     Account PROPERTIES (id, create_time)

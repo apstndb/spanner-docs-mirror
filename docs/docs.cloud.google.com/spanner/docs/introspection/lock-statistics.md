@@ -167,7 +167,7 @@ The only exception is `ReaderShared` , which can be applied to non-existing rows
 
 The `ROW_RANGE_START_KEY` column identifies the composite primary key, or starting primary key of a row range, that has lock conflicts. The following schema is used to illustrate an example.
 
-```
+```sql
 CREATE TABLE Singers (
   SingerId   INT64 NOT NULL,
   FirstName  STRING(1024),
@@ -261,7 +261,7 @@ The following query returns the lock wait information for each row key with a lo
 
 The [`CAST()`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/conversion_rules#casting) function converts the row_range_start_key BYTES field to a STRING.
 
-```
+```sql
 SELECT CAST(s.row_range_start_key AS STRING) AS row_range_start_key,
        t.total_lock_wait_seconds,
        s.lock_wait_seconds,
@@ -316,7 +316,7 @@ Locks are acquired by transactions so, if lock conflicts cause long wait times, 
 
 Having selected a time period to start our investigation, we'll join the transaction statistics [`TXN_STATS_TOTAL_10MINUTE`](https://docs.cloud.google.com/spanner/docs/introspection/transaction-statistics#transaction-stats-total) with lock statistics `LOCK_STATS_TOTAL_10MINUTE` around that time to help us understand if the increase of the average commit latency is contributed to by the increase of the lock waiting time.
 
-```
+```sql
 SELECT t.interval_end, t.avg_commit_latency_seconds, l.total_lock_wait_seconds
 FROM spanner_sys.txn_stats_total_10minute t
 LEFT JOIN spanner_sys.lock_stats_total_10minute l
@@ -354,7 +354,7 @@ To find out which row keys and columns experienced the high lock wait times duri
 
 The [`CAST()`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/conversion_rules#casting) function in the following query converts the row_range_start_key BYTES field to a STRING.
 
-```
+```sql
 SELECT CAST(s.row_range_start_key AS STRING) AS row_range_start_key,
        t.total_lock_wait_seconds,
        s.lock_wait_seconds,
@@ -388,7 +388,7 @@ You need to filter for locked columns identified from the [`SPANNER_SYS.LOCK_STA
 
 - Transactions that write to any column that incurred a lock conflict when attempting to acquire a `WriterShared` lock.
 
-```
+```sql
 SELECT
   fprint,
   read_columns,

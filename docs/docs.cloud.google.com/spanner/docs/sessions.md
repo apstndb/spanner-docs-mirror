@@ -58,7 +58,7 @@ NumChannels: 4
 
 ### C#
 
-```
+```c#
 MinSessions: 100
 MaxSessions: 400
 NumChannels: 4
@@ -70,7 +70,7 @@ Multiplexed sessions are enabled by default and require no configuration.
 
 Dynamic channel pooling is an opt-in feature. If you don't enable it, the client uses four gRPC channels. To use a different fixed number of gRPC channels, use the `option.WithGRPCConnectionPool` option when you create the client:
 
-```
+```go
 // Use 16 gRPC channels instead of the default of four.
 client, err := spanner.NewClient(ctx,
     "projects/PROJECT_ID/instances/INSTANCE_ID/databases/DATABASE_ID",
@@ -82,7 +82,7 @@ This example requires the `google.golang.org/api/option` package.
 
 To enable dynamic channel pooling, set the `DCPEnabled` option to `true` in `DynamicChannelPoolConfig` :
 
-```
+```go
 client, err := spanner.NewClientWithConfig(ctx,
     "projects/PROJECT_ID/instances/INSTANCE_ID/databases/DATABASE_ID",
     spanner.ClientConfig{
@@ -111,7 +111,7 @@ Dynamic channel pooling is disabled by default for the Java client library and m
 
 To enable dynamic channel pooling, include `enableDynamicChannelPool` in `SpannerOptions` :
 
-```
+```java
 SpannerOptions options =
     SpannerOptions.newBuilder()
         .setProjectId("PROJECT_ID")
@@ -132,7 +132,7 @@ When you enable dynamic channel pooling without setting custom options through `
 
 To customize dynamic channel pooling, use `setGcpChannelPoolOptions` . For example:
 
-```
+```java
 SpannerOptions options =
     SpannerOptions.newBuilder()
         .setProjectId("PROJECT_ID")
@@ -166,7 +166,7 @@ Consider the following tradeoffs of dynamic channel pooling:
 
 Multiplexed sessions are enabled by default in version 8.3.0 or later and require no configuration. Earlier versions use regular sessions by default, with the following settings:
 
-```
+```javascript
 MinSessions: 25
 MaxSessions: 100
 ```
@@ -175,7 +175,7 @@ MaxSessions: 100
 
 Dynamic channel pooling is enabled by default with the following settings:
 
-```
+```javascript
 MaxChannels: 10
 ConcurrentRequestsPerChannel: 25
 ```
@@ -188,7 +188,7 @@ Copy the `channelPool` configuration from the [Spanner gRPC configuration](https
 
 For example:
 
-```
+```javascript
 const {Spanner} = require('@google-cloud/spanner');
     // Note: Ensure grpcGcp is initialized
 const customGcpApiConfig = {
@@ -210,7 +210,7 @@ Copy the full configuration (both `channelPool` and method affinities) from the 
 
 The PHP client does not support a configurable number of gRPC channels.
 
-```
+```php
 MinSessions: 1
 MaxSessions: 500
 ```
@@ -223,7 +223,7 @@ Python supports four different [session pool types](https://docs.cloud.google.co
 
 The Ruby client does not support multiple gRPC channels. It is therefore recommended to create multiple clients instead of increasing the size of the session pool beyond 100 sessions for a single client.
 
-```
+```ruby
 MinSessions: 10
 MaxSessions: 100
 ```
@@ -370,7 +370,7 @@ You can either enable client library to send warning logs and automatically reso
 
 To receive warning logs and remove inactive transactions, use `setWarnAndCloseIfInactiveTransactions` .
 
-```
+```java
  final SessionPoolOptions sessionPoolOptions = SessionPoolOptions.newBuilder().setWarnAndCloseIfInactiveTransactions().build()
 
  final Spanner spanner =
@@ -383,7 +383,7 @@ To receive warning logs and remove inactive transactions, use `setWarnAndCloseIf
 
 To only receive warning logs, use `setWarnIfInactiveTransactions` .
 
-```
+```java
  final SessionPoolOptions sessionPoolOptions = SessionPoolOptions.newBuilder().setWarnIfInactiveTransactions().build()
 
  final Spanner spanner =
@@ -398,7 +398,7 @@ To only receive warning logs, use `setWarnIfInactiveTransactions` .
 
 To receive warning logs and remove inactive transactions, use `SessionPoolConfig` with `InactiveTransactionRemovalOptions` .
 
-```
+```go
  client, err := spanner.NewClientWithConfig(
      ctx, database, spanner.ClientConfig{SessionPoolConfig: spanner.SessionPoolConfig{
          InactiveTransactionRemovalOptions: spanner.InactiveTransactionRemovalOptions{
@@ -414,7 +414,7 @@ To receive warning logs and remove inactive transactions, use `SessionPoolConfig
 
 To only receive warning logs, use `customLogger` .
 
-```
+```go
  customLogger := log.New(os.Stdout, "spanner-client: ", log.Lshortfile)
  // Create a logger instance using the golang log package
  cfg := spanner.ClientConfig{
@@ -466,19 +466,19 @@ To use multiplexed sessions in earlier versions of Node.js, Java and Go client l
 
 To enable multiplexed sessions, set the `GOOGLE_CLOUD_SPANNER_MULTIPLEXED_SESSIONS` environment variable to `TRUE` . This flag also enables the multiplexed sessions support for `ReadOnly` transactions.
 
-```
+```bash
 export GOOGLE_CLOUD_SPANNER_MULTIPLEXED_SESSIONS=TRUE
 ```
 
 To enable partitioned operations support for multiplexed sessions, set the `GOOGLE_CLOUD_SPANNER_MULTIPLEXED_SESSIONS_PARTITIONED_OPS` environment variable to `TRUE` .
 
-```
+```bash
 export GOOGLE_CLOUD_SPANNER_MULTIPLEXED_SESSIONS_PARTITIONED_OPS=TRUE
 ```
 
 To enable read-write transactions support for multiplexed sessions, set the `GOOGLE_CLOUD_SPANNER_MULTIPLEXED_SESSIONS_FOR_RW` environment variable to `TRUE` .
 
-```
+```bash
 export GOOGLE_CLOUD_SPANNER_MULTIPLEXED_SESSIONS_FOR_RW=True
 ```
 

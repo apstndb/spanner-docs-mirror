@@ -22,7 +22,7 @@ EXAMPLES
 
 To list the Cloud Spanner instance configs that are availble for this project, run:
 
-```
+```bash
 gcloud spanner instance-configs list
 ```
 
@@ -53,10 +53,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner instance-configs list
 ```
 
-```
+```bash
 gcloud beta spanner instance-configs list
 ```

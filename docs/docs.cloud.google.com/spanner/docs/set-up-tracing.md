@@ -30,7 +30,7 @@ To export traces using OpenTelemetry Protocol, configure the OpenTelemetry SDK a
 
     ### Java
 
-    ```
+    ```xml
     <dependency>
       <groupId>com.google.cloud</groupId>
       <artifactId>google-cloud-spanner</artifactId>
@@ -51,7 +51,7 @@ To export traces using OpenTelemetry Protocol, configure the OpenTelemetry SDK a
 
     ### Go
 
-    ```
+    ```go
     go.opentelemetry.io/otel v1.28.0
     go.opentelemetry.io/otel/sdk v1.28.0
     go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.28.0
@@ -59,7 +59,7 @@ To export traces using OpenTelemetry Protocol, configure the OpenTelemetry SDK a
 
     ### Node.js
 
-    ```
+    ```javascript
     "@opentelemetry/exporter-trace-otlp-grpc": "^0.57.0",
     "@opentelemetry/sdk-trace-base": "^1.26.0",
     "@opentelemetry/sdk-trace-node": "^1.26.0",
@@ -67,7 +67,7 @@ To export traces using OpenTelemetry Protocol, configure the OpenTelemetry SDK a
 
     ### Python
 
-    ```
+    ```python
     pip install opentelemetry-api opentelemetry-sdk
     pip install opentelemetry-exporter-otlp
     ```
@@ -76,7 +76,7 @@ To export traces using OpenTelemetry Protocol, configure the OpenTelemetry SDK a
 
     ### Java
 
-    ```
+    ```java
     Resource resource = Resource
         .getDefault().merge(Resource.builder().put("service.name", "My App").build());
 
@@ -116,7 +116,7 @@ To export traces using OpenTelemetry Protocol, configure the OpenTelemetry SDK a
 
     ### Go
 
-    ```
+    ```go
     // Ensure that your Go runtime version is supported by the OpenTelemetry-Go
     // compatibility policy before enabling OpenTelemetry instrumentation.
 
@@ -155,7 +155,7 @@ To export traces using OpenTelemetry Protocol, configure the OpenTelemetry SDK a
 
     ### Node.js
 
-    ```
+    ```javascript
     const {NodeTracerProvider} = require('@opentelemetry/sdk-trace-node');
     const {
       OTLPTraceExporter,
@@ -201,7 +201,7 @@ To export traces using OpenTelemetry Protocol, configure the OpenTelemetry SDK a
 
     ### Python
 
-    ```
+    ```python
     # Setup OpenTelemetry, trace and OTLP exporter.
     tracer_provider = TracerProvider(sampler=ALWAYS_ON)
     otlp_exporter = OTLPSpanExporter(endpoint="http://localhost:4317")
@@ -242,7 +242,7 @@ This section provides instructions for configuring end-to-end tracing on Spanner
 
     ### Java
 
-    ```
+    ```java
     SpannerOptions options = SpannerOptions.newBuilder()
       .setOpenTelemetry(openTelemetry)
       .setEnableEndToEndTracing(/* enableEndtoEndTracing= */ true)
@@ -253,7 +253,7 @@ This section provides instructions for configuring end-to-end tracing on Spanner
 
     Use the `EnableEndToEndTracing` option in the client configuration to opt in.
 
-    ```
+    ```go
     client, _ := spanner.NewClientWithConfig(ctx, "projects/test-project/instances/test-instance/databases/test-db", spanner.ClientConfig{
     SessionPoolConfig: spanner.DefaultSessionPoolConfig,
     EnableEndToEndTracing:      true,
@@ -262,7 +262,7 @@ This section provides instructions for configuring end-to-end tracing on Spanner
 
     ### Node.js
 
-    ```
+    ```javascript
     const spanner = new Spanner({
     projectId: projectId,
     observabilityOptions: {
@@ -274,7 +274,7 @@ This section provides instructions for configuring end-to-end tracing on Spanner
 
     ### Python
 
-    ```
+    ```python
     observability_options={
     "tracer_provider": tracer_provider,
     "enable_end_to_end_tracing": True,
@@ -286,7 +286,7 @@ This section provides instructions for configuring end-to-end tracing on Spanner
 
     ### Java
 
-    ```
+    ```java
     OpenTelemetry openTelemetry = OpenTelemetrySdk.builder()
       .setTracerProvider(sdkTracerProvider)
       .setPropagators(ContextPropagators.create(W3CTraceContextPropagator.getInstance()))
@@ -295,14 +295,14 @@ This section provides instructions for configuring end-to-end tracing on Spanner
 
     ### Go
 
-    ```
+    ```go
     // Register the TraceContext propagator globally.
     otel.SetTextMapPropagator(propagation.TraceContext{})
     ```
 
     ### Node.js
 
-    ```
+    ```javascript
     const {propagation} = require('@opentelemetry/api');
     const {W3CTraceContextPropagator} = require('@opentelemetry/core');
     propagation.setGlobalPropagator(new W3CTraceContextPropagator());
@@ -310,7 +310,7 @@ This section provides instructions for configuring end-to-end tracing on Spanner
 
     ### Python
 
-    ```
+    ```python
     from opentelemetry.propagate import set_global_textmap
     from opentelemetry.trace.propagation.tracecontext import TraceContextTextMapPropagator
     set_global_textmap(TraceContextTextMapPropagator())

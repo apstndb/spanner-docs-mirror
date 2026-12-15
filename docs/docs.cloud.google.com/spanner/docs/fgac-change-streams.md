@@ -14,7 +14,7 @@ For fine-grained access control users, you allow read access to change streams d
 
   ### GoogleSQL
 
-  ```
+  ```googlesql
   GRANT SELECT ON CHANGE STREAM CHANGE_STREAM_NAME TO ROLE ROLE_NAME;
   ```
 
@@ -28,7 +28,7 @@ For fine-grained access control users, you allow read access to change streams d
 
   ### GoogleSQL
 
-  ```
+  ```googlesql
   GRANT EXECUTE ON TABLE FUNCTION READ_FUNCTION_NAME TO ROLE ROLE_NAME;
   ```
 

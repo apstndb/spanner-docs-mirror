@@ -32,7 +32,7 @@ The following example tokenizes each word and uses [`TOKENLIST_CONCAT`](https://
 
 ### GoogleSQL
 
-```
+```sql
 CREATE TABLE Albums (
   AlbumId STRING(MAX) NOT NULL,
   Title STRING(MAX),
@@ -51,7 +51,7 @@ SELECT AlbumId FROM Albums WHERE SEARCH(Combined_Tokens, @p);
 
 PostgreSQL uses [`spanner.tokenlist_concat`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/functions-and-operators#search_functions) for concatenation. The query parameter `$1` is bound to 'Hatel Kaliphorn'.
 
-```
+```sql
 CREATE TABLE albums (
   albumid character varying NOT NULL,
   title character varying,
@@ -80,7 +80,7 @@ The following example concatenates strings and tokenizes the result:
 
 ### GoogleSQL
 
-```
+```sql
 CREATE TABLE Albums (
   AlbumId STRING(MAX) NOT NULL,
   Title STRING(MAX),
@@ -95,7 +95,7 @@ SELECT AlbumId FROM Albums WHERE SEARCH(Combined_Tokens, @p);
 
 ### PostgreSQL
 
-```
+```sql
 CREATE TABLE albums (
   albumid character varying NOT NULL,
   title character varying,
@@ -116,7 +116,7 @@ To concatenate multiple `TOKENLIST` s, use the [`TOKENLIST_CONCAT`](https://docs
 
 ### GoogleSQL
 
-```
+```sql
 CREATE TABLE Albums (
   AlbumId STRING(MAX) NOT NULL,
   Title STRING(MAX),
@@ -130,7 +130,7 @@ CREATE SEARCH INDEX AlbumsIndex ON Albums(Title_Tokens, Studio_Tokens);
 
 ### PostgreSQL
 
-```
+```sql
 CREATE TABLE albums (
   albumid character varying NOT NULL,
   title character varying,
@@ -146,7 +146,7 @@ The following query searches for rows that have the tokens "blue" and "note" any
 
 ### GoogleSQL
 
-```
+```sql
 SELECT AlbumId
 FROM Albums
 WHERE SEARCH(TOKENLIST_CONCAT([AlbumTitle_Tokens, Studio_Tokens]), 'blue note')
@@ -156,7 +156,7 @@ WHERE SEARCH(TOKENLIST_CONCAT([AlbumTitle_Tokens, Studio_Tokens]), 'blue note')
 
 This example uses [`spanner.search`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/functions-and-operators#search_functions) with [`spanner.tokenlist_concat`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/functions-and-operators#search_functions) .
 
-```
+```sql
 SELECT albumid
 FROM albums
 WHERE spanner.search(spanner.tokenlist_concat(ARRAY[albumtitle_tokens, studio_tokens]), 'blue note')
@@ -168,13 +168,13 @@ Alternatively, an application could search multiple `TOKENLIST` columns and use 
 
 ### GoogleSQL
 
-```
+```sql
 SEARCH(AlbumTitle_Tokens, 'Blue Note') OR SEARCH(Studio_Tokens, 'Blue Note')
 ```
 
 ### PostgreSQL
 
-```
+```sql
 spanner.search(albumtitle_tokens, 'Blue Note') OR spanner.search(studio_tokens, 'Blue Note')
 ```
 

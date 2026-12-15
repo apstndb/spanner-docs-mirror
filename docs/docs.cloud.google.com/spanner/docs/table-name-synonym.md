@@ -73,7 +73,7 @@ To rename a table or add a synonym to a table, you need the `spanner.databases.u
 
 Use [`ALTER TABLE RENAME TO ADD SYNONYM`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#alter_table) to rename a table and add a synonym.
 
-```
+```googlesql
   ALTER TABLE table_name RENAME TO new_table_name, ADD SYNONYM table_name;
 ```
 
@@ -89,7 +89,7 @@ The following example shows how to rename a table and add a synonym. For example
 
 ### GoogleSQL
 
-```
+```googlesql
   CREATE TABLE Singers (
       SingerId INT64 NOT NULL,
       SingerName STRING(1024)
@@ -109,7 +109,7 @@ You can make the following DDL request to rename the table and move the existing
 
 ### GoogleSQL
 
-```
+```googlesql
   ALTER TABLE Singers RENAME TO SingersNew, ADD SYNONYM Singers;
 ```
 
@@ -129,7 +129,7 @@ The following DDL statement changes the names of multiple tables atomically. Thi
 
 Use [`RENAME TABLE`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#rename_table) .
 
-```
+```googlesql
   RENAME TABLE old_name1 TO new_name1 [,old_name2 TO new_name2 ...];
 ```
 
@@ -150,7 +150,7 @@ If you have created two tables as shown in the following:
 
 ### GoogleSQL
 
-```
+```googlesql
   CREATE TABLE Singers (
         SingerId INT64 NOT NULL,
         SingerName STRING(1024)
@@ -186,7 +186,7 @@ You can use the following DDL request to swap the table names:
 
 ### GoogleSQL
 
-```
+```googlesql
   RENAME TABLE Singers TO Temp, SingersNew TO Singers, Temp TO SingersNew;
 ```
 
@@ -202,7 +202,7 @@ After the DDL statement is applied, the table names are swapped, as shown in the
 
 ### GoogleSQL
 
-```
+```googlesql
   CREATE TABLE Singers (
         SingerId INT64 NOT NULL,
         FirstName STRING(1024),
@@ -244,7 +244,7 @@ To rename a table, use the following syntax:
 
 Use either the [`ALTER NAME`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#alter_table) or [`RENAME TABLE`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#rename_table) statement.
 
-```
+```googlesql
   ALTER TABLE table_name RENAME TO new_table_name;
   RENAME TABLE table_name TO new_table_name;
 ```
@@ -262,7 +262,7 @@ The following example shows a DDL request that renames the table:
 
 ### GoogleSQL
 
-```
+```googlesql
   RENAME TABLE Singers TO SingersNew;
 ```
 
@@ -278,7 +278,7 @@ To add a synonym to a table:
 
 ### GoogleSQL
 
-```
+```googlesql
   ALTER TABLE table_name ADD SYNONYM synonym;
 ```
 
@@ -292,7 +292,7 @@ The following example shows a DDL request that adds a synonym to the table:
 
 ### GoogleSQL
 
-```
+```googlesql
   ALTER TABLE Singers ADD SYNONYM SingersTest;
 ```
 
@@ -310,7 +310,7 @@ To create a table with a synonym:
 
 Use [`CREATE TABLE SYNONYM synonym_name`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/data-definition-language) .
 
-```
+```googlesql
   CREATE TABLE table_name (
       ...
       SYNONYM (synonym)
@@ -332,7 +332,7 @@ The following example creates a table and adds a synonym.
 
 ### GoogleSQL
 
-```
+```googlesql
   # The table's name is Singers and the synonym is Artists.
   CREATE TABLE Singers (
       SingerId INT64 NOT NULL,
@@ -358,7 +358,7 @@ The following example creates a table and adds a synonym.
 
 Use [ALTER TABLE DROP SYNONYM](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#alter_table) to remove the synonym from the table.
 
-```
+```googlesql
   ALTER TABLE table_name DROP SYNONYM synonym;
 ```
 
@@ -374,7 +374,7 @@ The following example shows a DDL request that drops the synonym from the table:
 
 ### GoogleSQL
 
-```
+```googlesql
   ALTER TABLE Singers DROP SYNONYM SingersTest;
 ```
 

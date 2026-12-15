@@ -22,7 +22,7 @@ EXAMPLES
 
 To delete a Cloud Spanner instance, run:
 
-```
+```bash
 gcloud spanner instances delete my-instance-id
 ```
 
@@ -41,10 +41,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner instances delete
 ```
 
-```
+```bash
 gcloud beta spanner instances delete
 ```

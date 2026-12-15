@@ -34,7 +34,7 @@ There are two key differences:
 
 - If you use the `LOCK_SCANNED_RANGES` hint, the transaction acquires exclusive locks on the scanned ranges for the entire statement. You can't acquire exclusive locks on a subquery. Using the lock hint might result in acquiring more locks than necessary and contributing to lock contention in the workload. The following example shows how to use a lock hint:
 
-  ```
+  ```sql
   @{lock_scanned_ranges=exclusive}
   SELECT s.SingerId, s.FullName FROM Singers AS s
   JOIN (SELECT SingerId FROM Albums WHERE MarketingBudget > 100000)
@@ -43,7 +43,7 @@ There are two key differences:
 
   On the other hand, you can use the `FOR UPDATE` clause in a subquery as shown in the following example:
 
-  ```
+  ```sql
   SELECT s.SingerId, s.FullName FROM Singers AS s
   JOIN (SELECT SingerId FROM Albums WHERE MarketingBudget > 100000)
   FOR UPDATE AS a ON a.SingerId = s.SingerId;
@@ -57,7 +57,7 @@ To reduce simultaneous write requests and the cost of transactions being aborted
 
 In the following example, the `MarketingBudget` cell in the `SingerId = 1` and `AlbumId = 1` row is exclusively locked in the `Albums` table, preventing concurrent transactions from modifying that cell until this transaction is committed or rolled back. However, concurrent transactions can still update the `AlbumTitle` cell in that row.
 
-```
+```sql
 SELECT MarketingBudget
 FROM Albums
 WHERE SingerId = 1 and AlbumId = 1
@@ -70,7 +70,7 @@ When one transaction has acquired exclusive locks on a scanned range, concurrent
 
 In the following example, `Transaction 1` locks the `MarketingBudget` cells for `1 <= AlbumId < 5` .
 
-```
+```sql
 -- Transaction 1
 SELECT MarketingBudget
 FROM Albums
@@ -80,7 +80,7 @@ FOR UPDATE;
 
 `Transaction 2` , which is attempting to read the `MarketingBudget` for `AlbumId = 1` , is blocked until `Transaction 1` either commits or is rolled back.
 
-```
+```sql
 -- Transaction 2
 SELECT MarketingBudget
 FROM Albums
@@ -93,7 +93,7 @@ Similarly, a transaction attempting to lock a scanned range with `FOR UPDATE` is
 
 `Transaction 3` in the following example is also blocked since `Transaction 1` has locked the `MarketingBudget` cells for `3 <= AlbumId < 5` , which is the overlapping scanned range with `Transaction 3` .
 
-```
+```sql
 -- Transaction 3
 SELECT MarketingBudget
 FROM Albums
@@ -109,7 +109,7 @@ A concurrent read might not be blocked if the query that locked the scanned rang
 
 The following `Transaction 1` locks the `SingerId` and `SingerInfo` cells for `SingerId = 1` .
 
-```
+```sql
 -- Transaction 1
 SELECT SingerId, SingerInfo
 FROM Singers
@@ -119,7 +119,7 @@ FOR UPDATE;
 
 The read-only `Transaction 2` isn't blocked by the locks acquired in `Transaction 1` , because it queries an index table.
 
-```
+```sql
 -- Transaction 2
 SELECT SingerId FROM Singers;
 ```
@@ -130,7 +130,7 @@ When one transaction has acquired locks on a range of cells with an exclusive lo
 
 The following `Transaction 1` locks the `MarketingBudget` cells for `1 <= AlbumId < 5` .
 
-```
+```sql
 -- Transaction 1
 SELECT MarketingBudget
 FROM Albums
@@ -140,7 +140,7 @@ FOR UPDATE;
 
 If `Transaction 2` attempts to update the `Albums` table, it is blocked from doing so until `Transaction 1` commits or rolls back.
 
-```
+```sql
 -- Transaction 2
 UPDATE Albums
 SET MarketingBudget = 200000
@@ -159,7 +159,7 @@ When one transaction has acquired exclusive locks on a scanned range, concurrent
 
 The following `Transaction 1` locks the `MarketingBudget` cells for `1 <= AlbumId < 10` .
 
-```
+```sql
 -- Transaction 1
 SELECT MarketingBudget
 FROM Albums
@@ -169,7 +169,7 @@ FOR UPDATE;
 
 If `Transaction 2` attempts to insert a row for `AlbumId = 9` that doesn't exist yet, it is blocked from doing so until `Transaction 1` commits or rolls back.
 
-```
+```sql
 -- Transaction 2
 INSERT INTO Albums (SingerId, AlbumId, AlbumTitle, MarketingBudget)
 VALUES (1, 9, "Hello hello!", 10000);
@@ -191,7 +191,7 @@ This section provides guidance on query syntax when using the `FOR UPDATE` claus
 
 The most common usage is in a top-level `SELECT` statement. For example:
 
-```
+```sql
 SELECT SingerId, SingerInfo
 FROM Singers WHERE SingerID = 5
 FOR UPDATE;
@@ -205,7 +205,7 @@ The `FOR UPDATE` clause doesn't acquire locks for the `WITH` statement when you 
 
 In the following query, no locks are acquired by the `Singers` table, because the intent to lock isn't propagated to the common table expressions (CTE) query.
 
-```
+```sql
 WITH s AS (SELECT SingerId, SingerInfo FROM Singers WHERE SingerID > 5)
 SELECT * FROM s
 FOR UPDATE;
@@ -215,7 +215,7 @@ If the `FOR UPDATE` clause is specified in the CTE query, the scanned range of t
 
 In the following example, the `SingerId` and `SingerInfo` cells for the rows where `SingerId > 5` are locked.
 
-```
+```sql
 WITH s AS
   (SELECT SingerId, SingerInfo FROM Singers WHERE SingerId > 5 FOR UPDATE)
 SELECT * FROM s;
@@ -227,14 +227,14 @@ You can use the `FOR UPDATE` clause in an outer-level query that has one or more
 
 The following query locks the `SingerId` and `SingerInfo` cells for rows where `SingerId > 5.`
 
-```
+```sql
 (SELECT SingerId, SingerInfo FROM Singers WHERE SingerId > 5) AS t
 FOR UPDATE;
 ```
 
 The following query doesn't lock any cells in the `Albums` table because it is within an expression subquery. The `SingerId` and `SingerInfo` cells for the rows returned by the expression subquery are locked.
 
-```
+```sql
 SELECT SingerId, SingerInfo
 FROM Singers
 WHERE SingerId = (SELECT SingerId FROM Albums WHERE MarketingBudget > 100000)
@@ -245,7 +245,7 @@ FOR UPDATE;
 
 You can use the `FOR UPDATE` clause to query a view as shown in the following example:
 
-```
+```sql
 CREATE VIEW SingerBio AS SELECT SingerId, FullName, SingerInfo FROM Singers;
 
 SELECT * FROM SingerBio WHERE SingerId = 5 FOR UPDATE;

@@ -37,7 +37,7 @@ If the operation fails with an `UNAVAILABLE` error code, for example, if there i
 
 ### C++
 
-```
+```c++
 namespace spanner = ::google::cloud::spanner;
 using ::google::cloud::StatusOr;
 [](std::string const& project_id, std::string const& instance_id,
@@ -78,7 +78,7 @@ using ::google::cloud::StatusOr;
 
 ### C#
 
-```
+```c#
 using Google.Api.Gax;
 using Google.Api.Gax.Grpc;
 using Google.Cloud.Spanner.Common.V1;
@@ -133,7 +133,7 @@ public class CustomTimeoutsAndRetriesAsyncSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -190,7 +190,7 @@ func setCustomTimeoutAndRetry(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 import com.google.api.gax.retrying.RetrySettings;
 import com.google.api.gax.rpc.StatusCode.Code;
 import com.google.cloud.spanner.DatabaseClient;
@@ -266,7 +266,7 @@ class CustomTimeoutAndRetrySettingsExample {
 
 ### Node.js
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -330,7 +330,7 @@ console.log('record inserted.');
 
 ### Python
 
-```
+```python
 from google.api_core import exceptions as core_exceptions
 from google.api_core import retry
 
@@ -373,7 +373,7 @@ with database.snapshot() as snapshot:
 
 ### Ruby
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"

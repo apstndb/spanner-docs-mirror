@@ -30,7 +30,7 @@ For more information about backups, see [Backups overview](https://docs.cloud.go
 
   - You have configured gcloud CLI with your project. For example:
 
-    ```
+    ```bash
     gcloud config set core/project PROJECT_ID
     ```
 
@@ -80,7 +80,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backups create BACKUP_NAME \
 --instance=INSTANCE_ID \
 --database=DATABASE_ID \
@@ -93,7 +93,7 @@ gcloud spanner backups create BACKUP_NAME \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backups create BACKUP_NAME `
 --instance=INSTANCE_ID `
 --database=DATABASE_ID `
@@ -106,7 +106,7 @@ gcloud spanner backups create BACKUP_NAME `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backups create BACKUP_NAME ^
 --instance=INSTANCE_ID ^
 --database=DATABASE_ID ^

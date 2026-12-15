@@ -22,7 +22,7 @@ For example, when a worker finishes `step-1` of an onboarding workflow and sched
 
 ### GoogleSQL
 
-```
+```googlesql
 -- Inside the worker transaction after finishing step-1:
 -- 1. Acknowledge the current step
 DELETE FROM OnboardingQueue
@@ -58,7 +58,7 @@ First, interleave an ordered work table (using [commit timestamps](https://docs.
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE SEQUENCE CustomerIdSeq OPTIONS (sequence_kind = 'bit_reversed_positive');
 
 CREATE TABLE Customers (
@@ -140,7 +140,7 @@ The following statements insert two ordered tasks and a wake-up message in a sin
 
 ### GoogleSQL
 
-```
+```googlesql
 -- 1. Insert ordered tasks for the entity using a 0-based BatchIndex
 INSERT INTO CustomerWorkItems (CustomerId, CreatedAt, BatchIndex, WorkType, WorkPayload)
 VALUES
@@ -170,7 +170,7 @@ The following SQL statements show how a worker receives wake-up messages, claims
 
 ### GoogleSQL
 
-```
+```googlesql
 -- Stream wake-up messages from the queue:
 SELECT CustomerId, MessageId, Payload, DeliverTime, SpannerLeaseToken
 FROM RECEIVE_CustomerDirtyQueue(max_duration=>'20m', max_batch_size=>10);
@@ -335,7 +335,7 @@ For example, the following sender transaction coalesces wake-up messages into 5-
 
 ### GoogleSQL
 
-```
+```googlesql
 -- 1. Insert the ordered work item
 INSERT INTO CustomerWorkItems (CustomerId, CreatedAt, BatchIndex, WorkType, WorkPayload)
 VALUES (456, PENDING_COMMIT_TIMESTAMP(), 0, 'METRIC_RECORDED', JSON '{"v": 42}');
@@ -390,7 +390,7 @@ A single read checks the entity's claim status without acquiring read-write lock
 
 For example, the following Go function applies a random delay when an entity is already busy:
 
-```
+```go
 func maybeJitterBeforeClaim(ctx context.Context, client *spanner.Client, customerID int64) error {
     iter := client.Single().Query(ctx, spanner.Statement{
         SQL: `SELECT IsProcessing AND IFNULL(ProcessingExpiresAt > CURRENT_TIMESTAMP(), FALSE) AS IsBusy
@@ -431,7 +431,7 @@ For example, the following heartbeat transaction extends an active entity claim 
 
 ### GoogleSQL
 
-```
+```googlesql
 -- Run every 3 to 4 seconds on a 10-second claim window before starting Transaction 2:
 DELETE FROM CustomerDirtyQueue
 WHERE CustomerId = 456 AND MessageId = 'claim-uuid-2'

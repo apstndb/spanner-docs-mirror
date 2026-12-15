@@ -22,7 +22,7 @@ EXAMPLES
 
 To describe a backup, run:
 
-```
+```bash
 gcloud spanner backups describe BACKUP_ID --instance=INSTANCE_NAME
 ```
 
@@ -68,10 +68,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner backups describe
 ```
 
-```
+```bash
 gcloud beta spanner backups describe
 ```

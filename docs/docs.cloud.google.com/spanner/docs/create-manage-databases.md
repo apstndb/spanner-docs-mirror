@@ -923,7 +923,7 @@ If you choose to use a CSV file, you also need to upload a separate JSON file th
 
     - (Optional) If you choose to use a CSV file, you also need to upload a separate JSON file that contains the database schema. The JSON file must use the following structure to define the schema:
 
-      ```
+      ```json
       {
         "name": "COLUMN_NAME",
         "type": "TYPE",
@@ -993,7 +993,7 @@ For example, to add a column to a table, use the following DDL statement:
 
 ### GoogleSQL
 
-```
+```googlesql
 ALTER TABLE Songwriters ADD COLUMN Publisher STRING(10);
 ```
 
@@ -1007,7 +1007,7 @@ To update the query optimizer version, use the following DDL statement:
 
 ### GoogleSQL
 
-```
+```googlesql
 ALTER DATABASE Music SET OPTIONS(optimizer_version=null);
 ```
 
@@ -1039,7 +1039,7 @@ For information about schema updates, see [Make schema updates](https://docs.clo
 
 To alter a database with the `gcloud` command-line tool, use `gcloud spanner databases ddl update` .
 
-```
+```bash
 gcloud spanner databases ddl update \
 (DATABASE : --instance=INSTANCE) \
 [--async] \
@@ -1075,7 +1075,7 @@ Use [`gcloud spanner operations describe`](https://docs.cloud.google.com/sdk/gcl
 
 1.  Get the operation ID:
 
-    ```
+    ```bash
     gcloud spanner operations list --instance=INSTANCE-NAME \
     --database=DATABASE-NAME --type=DATABASE_UPDATE_DDL
     ```
@@ -1087,7 +1087,7 @@ Use [`gcloud spanner operations describe`](https://docs.cloud.google.com/sdk/gcl
 
 2.  Run `gcloud spanner operations describe` :
 
-    ```
+    ```bash
     gcloud spanner operations describe OPERATION_ID\
     --instance=INSTANCE-NAME \
     --database=DATABASE-NAME
@@ -1101,7 +1101,7 @@ Use [`gcloud spanner operations describe`](https://docs.cloud.google.com/sdk/gcl
 
     The `progress` section in the output shows the percentage of the operation that's complete. The output looks similar to the following:
 
-    ```
+    ```bash
     done: true
     metadata:
     ...
@@ -1119,7 +1119,7 @@ Use [`gcloud spanner operations describe`](https://docs.cloud.google.com/sdk/gcl
 
 1.  Get the operation ID:
 
-    ```
+    ```bash
     gcloud spanner operations list --instance=INSTANCE-NAME \
     --database=DATABASE-NAME --type=DATABASE_UPDATE_DDL
     ```
@@ -1225,7 +1225,7 @@ Existing backups are **not** deleted when a database is deleted. For more inform
 
 To delete a database with the `gcloud` command-line tool, use `gcloud spanner databases delete` .
 
-```
+```bash
 gcloud spanner databases delete \
   (DATABASE : --instance=INSTANCE)
 ```

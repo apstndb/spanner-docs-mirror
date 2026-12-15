@@ -37,7 +37,7 @@ Spanner supports the following tokenizer functions:
 
   ### GoogleSQL
 
-  ```
+  ```sql
   TOKENIZE_FULLTEXT("Yellow apple")
   TOKENIZE_FULLTEXT("Yellow <b>apple</b>", content_type=>"text/html")
   ```
@@ -46,7 +46,7 @@ Spanner supports the following tokenizer functions:
 
   This example uses [`spanner.tokenize_fulltext`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/functions-and-operators#search_functions) .
 
-  ```
+  ```sql
   spanner.tokenize_fulltext("Yellow apple")
   spanner.tokenize_fulltext('Yellow <b>apple</b>', context_type=>'text/html')
   ```
@@ -59,7 +59,7 @@ Spanner supports the following tokenizer functions:
 
   ### GoogleSQL
 
-  ```
+  ```sql
   TOKENIZE_SUBSTRING('hello world', ngram_size_min=>4, ngram_size_max=>6)
   ```
 
@@ -67,7 +67,7 @@ Spanner supports the following tokenizer functions:
 
   This example uses [`spanner.tokenize_substring`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/functions-and-operators#search_functions) .
 
-  ```
+  ```sql
   spanner.tokenize_substring('hello world', ngram_size_min=>4, ngram_size_max=>6)
   ```
 
@@ -81,7 +81,7 @@ Spanner supports the following tokenizer functions:
 
   ### GoogleSQL
 
-  ```
+  ```sql
   TOKENIZE_NGRAMS("Big Time", ngram_size_min=>4, ngram_size_max=>4)
   ```
 
@@ -89,7 +89,7 @@ Spanner supports the following tokenizer functions:
 
   This example uses [`spanner.tokenize_ngrams`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/functions-and-operators#search_functions) .
 
-  ```
+  ```sql
   spanner.tokenize_ngrams('big time', ngram_size_min=>4, ngram_size_max=>4)
   ```
 
@@ -103,7 +103,7 @@ Spanner supports the following tokenizer functions:
 
   ### GoogleSQL
 
-  ```
+  ```sql
   TOKEN("hello")
   TOKEN(["hello", "world"])
   ```
@@ -112,7 +112,7 @@ Spanner supports the following tokenizer functions:
 
   This example uses [`spanner.token`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/functions-and-operators#search_functions) .
 
-  ```
+  ```sql
   spanner.token('hello')
   ```
 
@@ -122,7 +122,7 @@ Spanner supports the following tokenizer functions:
 
   ### GoogleSQL
 
-  ```
+  ```sql
   TOKENIZE_BOOL(true)
   ```
 
@@ -130,7 +130,7 @@ Spanner supports the following tokenizer functions:
 
   This example uses [`spanner.tokenize_bool`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/functions-and-operators#search_functions) .
 
-  ```
+  ```sql
   spanner.tokenize_bool(true)
   ```
 
@@ -144,7 +144,7 @@ Spanner supports the following tokenizer functions:
 
   ### GoogleSQL
 
-  ```
+  ```sql
   TOKENIZE_NUMBER(42, comparison_type=>'equality')
   TOKENIZE_NUMBER(42, comparison_type=>'all', granularity=>10, min=>1, max=>100)
   ```
@@ -153,7 +153,7 @@ Spanner supports the following tokenizer functions:
 
   This example uses [`spanner.tokenize_number`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/functions-and-operators#search_functions) .
 
-  ```
+  ```sql
   spanner.tokenize_number(42, comparison_type=>'equality')
   spanner.tokenize_number(42, comparison_type=>'all', granularity=>10, min=>1, max=>100)
   ```
@@ -172,7 +172,7 @@ The following example uses a full-text tokenizer and a numeric tokenizer to crea
 
     ### GoogleSQL
 
-    ```
+    ```sql
     CREATE TABLE Albums (
       AlbumId STRING(MAX) NOT NULL,
       AlbumTitle STRING(MAX),
@@ -184,7 +184,7 @@ The following example uses a full-text tokenizer and a numeric tokenizer to crea
 
     ### PostgreSQL
 
-    ```
+    ```sql
     CREATE TABLE albums (
       albumid character varying NOT NULL,
       albumtitle character varying,
@@ -202,7 +202,7 @@ For example, the following `CREATE TABLE` DDL statement uses the `TOKENIZE_FULLT
 
 ### GoogleSQL
 
-```
+```sql
 CREATE TABLE Albums (
   AlbumId STRING(MAX) NOT NULL,
   AlbumTitle STRING(MAX),
@@ -214,7 +214,7 @@ CREATE SEARCH INDEX AlbumsIndex ON Albums(AlbumTitle_Tokens)
 
 ### PostgreSQL
 
-```
+```sql
 CREATE TABLE albums (
   albumid character varying NOT NULL,
   albumtitle character varying,
@@ -246,7 +246,7 @@ The following example shows how to tokenize text:
 
 ### GoogleSQL
 
-```
+```sql
 CREATE TABLE T (
   ...
   Text STRING(MAX),
@@ -260,7 +260,7 @@ CREATE TABLE T (
 
 ### PostgreSQL
 
-```
+```sql
 CREATE TABLE t (
   ...
   text character varying,
@@ -278,14 +278,14 @@ Tokenization detects the input language automatically, by default. When the inpu
 
 ### GoogleSQL
 
-```
+```sql
 AlbumTitle_Tokens TOKENLIST
   AS (TOKENIZE_FULLTEXT(AlbumTitle, language_tag=>"en-us")) HIDDEN
 ```
 
 ### PostgreSQL
 
-```
+```sql
 albumtitle_tokens spanner.tokenlist
       GENERATED ALWAYS AS (spanner.tokenize_fulltext(albumtitle, language_tag=>'en-us')) VIRTUAL HIDDEN
 ```

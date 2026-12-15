@@ -48,7 +48,7 @@ To index all `Singers` in the database by their first and last name:
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE INDEX SingersByFirstLastName ON Singers(FirstName, LastName);
 ```
 
@@ -62,7 +62,7 @@ To create an index of all `Songs` in the database by the value of `SongName` :
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE INDEX SongsBySongName ON Songs(SongName);
 ```
 
@@ -76,7 +76,7 @@ To index only the songs for a particular singer, use the [`INTERLEAVE IN`](https
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE INDEX SongsBySingerSongName ON Songs(SingerId, SongName),
     INTERLEAVE IN Singers;
 ```
@@ -92,7 +92,7 @@ To index only the songs on a particular album:
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE INDEX SongsBySingerAlbumSongName ON Songs(SingerId, AlbumId, SongName),
     INTERLEAVE IN Albums;
 ```
@@ -108,7 +108,7 @@ To index by descending order of `SongName` :
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE INDEX SongsBySingerAlbumSongNameDesc ON Songs(SingerId, AlbumId, SongName DESC),
     INTERLEAVE IN Albums;
 ```
@@ -132,7 +132,7 @@ Spanner indexes can be interleaved with other tables in order to colocate index 
 
 For example, consider the following schema:
 
-```
+```googlesql
 CREATE TABLE Singers (
   SingerId   INT64 NOT NULL,
   FirstName  STRING(1024),
@@ -165,20 +165,20 @@ CREATE TABLE Publishers (
 
 To index all `Singers` in the database by their first and last name, you must create an index. Here's how to define the index `SingersByFirstLastName` :
 
-```
+```googlesql
 CREATE INDEX SingersByFirstLastName ON Singers(FirstName, LastName);
 ```
 
 If you want to create an index of `Songs` on `(SingerId, AlbumId, SongName)` , you could do the following:
 
-```
+```googlesql
 CREATE INDEX SongsBySingerAlbumSongName
     ON Songs(SingerId, AlbumId, SongName);
 ```
 
 Or you could create an index that is interleaved with an ancestor of `Songs` , such as the following:
 
-```
+```googlesql
 CREATE INDEX SongsBySingerAlbumSongName
     ON Songs(SingerId, AlbumId, SongName),
     INTERLEAVE IN Albums;
@@ -186,7 +186,7 @@ CREATE INDEX SongsBySingerAlbumSongName
 
 Further, you could also create an index of `Songs` on `(PublisherId, SingerId, AlbumId, SongName)` that's interleaved with a table that isn't an ancestor of `Songs` , like `Publishers` . Note that the primary key for the `Publishers` table ( `id` ), is not a prefix of the indexed columns in the following example. This is still allowed because `Publishers.Id` and `Songs.PublisherId` share the same type, sort order, and nullability.
 
-```
+```googlesql
 CREATE INDEX SongsByPublisherSingerAlbumSongName
     ON Songs(PublisherId, SingerId, AlbumId, SongName),
     INTERLEAVE IN Publishers;
@@ -226,7 +226,7 @@ Use an interleaved index when one or more of the following are true:
 
 *Example:*
 
-```
+```sql
 -- Indexing albums by title for a specific singer
 CREATE INDEX AlbumsBySingerTitle ON Albums(SingerId, AlbumTitle),
   INTERLEAVE IN Singers;
@@ -241,7 +241,7 @@ Use a global index when one or more of the following are true:
 
 *Example:*
 
-```
+```sql
 -- Indexing all albums globally by title. For example, for a global search catalog.
 CREATE INDEX AlbumsByTitle ON Albums(AlbumTitle);
 ```
@@ -262,7 +262,7 @@ Use [`gcloud spanner operations describe`](https://docs.cloud.google.com/sdk/gcl
 
 1.  Get the operation ID:
 
-    ```
+    ```bash
     gcloud spanner operations list --instance=INSTANCE-NAME \
     --database=DATABASE-NAME --type=DATABASE_UPDATE_DDL
     ```
@@ -294,7 +294,7 @@ Use [`gcloud spanner operations describe`](https://docs.cloud.google.com/sdk/gcl
 
 2.  Run [`gcloud spanner operations describe`](https://docs.cloud.google.com/sdk/gcloud/reference/spanner/operations/describe) :
 
-    ```
+    ```bash
     gcloud spanner operations describe \
     --instance=INSTANCE-NAME \
     --database=DATABASE-NAME \
@@ -326,7 +326,7 @@ Use [`gcloud spanner operations describe`](https://docs.cloud.google.com/sdk/gcl
 
 Get the operation ID:
 
-```
+```bash
 gcloud spanner operations list --instance=INSTANCE-NAME 
 
   --database=DATABASE-NAME --type=DATABASE_UPDATE_DDL
@@ -421,7 +421,7 @@ The second scenario is when the index creation statement is not the first statem
 
 You can use the Google Cloud CLI to cancel index creation. To retrieve a list of schema-update operations for a Spanner database, use the [`gcloud spanner operations list`](https://docs.cloud.google.com/sdk/gcloud/reference/spanner/operations/list) command, and include the `--filter` option:
 
-```
+```bash
 gcloud spanner operations list \
     --instance=INSTANCE \
     --database=DATABASE \
@@ -430,7 +430,7 @@ gcloud spanner operations list \
 
 Find the `OPERATION_ID` for the operation you want to cancel, then use the [`gcloud spanner operations cancel`](https://docs.cloud.google.com/sdk/gcloud/reference/spanner/operations/cancel) command to cancel it:
 
-```
+```bash
 gcloud spanner operations cancel OPERATION_ID \
     --instance=INSTANCE \
     --database=DATABASE
@@ -458,14 +458,14 @@ To view information about existing indexes in a database, you can use the Google
 
 Use the `gcloud spanner databases ddl describe` command:
 
-```
+```bash
     gcloud spanner databases ddl describe DATABASE \
         --instance=INSTANCE
 ```
 
 The gcloud CLI prints the [Data Definition Language (DDL)](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language) statements to create the database's tables and indexes. The [`CREATE INDEX`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#create_index) statements describe the existing indexes. For example:
 
-```
+```sql
     --- |-
   CREATE TABLE Singers (
     SingerId INT64 NOT NULL,
@@ -483,7 +483,7 @@ The following sections explain how to specify an index in a SQL statement and wi
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE Albums (
   SingerId         INT64 NOT NULL,
   AlbumId          INT64 NOT NULL,
@@ -521,7 +521,7 @@ To specify an index in a SQL statement, use the [`FORCE_INDEX`](https://docs.clo
 
 ### GoogleSQL
 
-```
+```googlesql
 FROM MyTable@{FORCE_INDEX=MyTableIndex}
 ```
 
@@ -535,7 +535,7 @@ You can also use an index directive to tell Spanner to scan the base table inste
 
 ### GoogleSQL
 
-```
+```googlesql
 FROM MyTable@{FORCE_INDEX=_BASE_TABLE}
 ```
 
@@ -549,7 +549,7 @@ You can use an index directive to tell Spanner to scan an index in a table with 
 
 ### GoogleSQL
 
-```
+```googlesql
 FROM NAMED_SCHEMA_NAME.TABLE_NAME@{FORCE_INDEX="NAMED_SCHEMA_NAME.TABLE_INDEX_NAME"}
 ```
 
@@ -563,7 +563,7 @@ The following example shows a SQL query that specifies an index:
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT AlbumId, AlbumTitle, MarketingBudget
     FROM Albums@{FORCE_INDEX=AlbumsByAlbumTitle}
     WHERE AlbumTitle >= "Aardvark" AND AlbumTitle < "Goo";
@@ -591,7 +591,7 @@ The following examples show how to write and execute queries that fetch the valu
 
 ### C++
 
-```
+```c++
 void QueryUsingIndex(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
 
@@ -621,7 +621,7 @@ void QueryUsingIndex(google::cloud::spanner::Client client) {
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -669,7 +669,7 @@ public class QueryDataWithIndexAsyncSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -731,7 +731,7 @@ func queryUsingIndex(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 static void queryUsingIndex(DatabaseClient dbClient) {
   Statement statement =
       Statement
@@ -762,7 +762,7 @@ static void queryUsingIndex(DatabaseClient dbClient) {
 
 ### Node.js
 
-```
+```javascript
 /**
  * TODO(developer): Uncomment these variables before running the sample.
  */
@@ -820,7 +820,7 @@ queryDataWithIndex();
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 
 /**
@@ -873,7 +873,7 @@ function query_data_with_index(
 
 ### Python
 
-```
+```python
 def query_data_with_index(
     instance_id, database_id, start_title="Aardvark", end_title="Goo"
 ):
@@ -917,7 +917,7 @@ def query_data_with_index(
 
 ### Ruby
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"
@@ -954,7 +954,7 @@ Spanner returns values from the index in ascending sort order by index key. To r
 
 - Annotate the index key with `DESC` . For example:
 
-  ```
+  ```sql
   CREATE INDEX AlbumsByAlbumTitle ON Albums(AlbumTitle DESC);
   ```
 
@@ -966,7 +966,7 @@ The following example shows how to retrieve the values of `AlbumId` and `AlbumTi
 
 ### C++
 
-```
+```c++
 void ReadDataWithIndex(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
 
@@ -987,7 +987,7 @@ void ReadDataWithIndex(google::cloud::spanner::Client client) {
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -1035,7 +1035,7 @@ public class QueryDataWithIndexAsyncSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -1076,7 +1076,7 @@ func readUsingIndex(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 static void readUsingIndex(DatabaseClient dbClient) {
   try (ResultSet resultSet =
       dbClient
@@ -1095,7 +1095,7 @@ static void readUsingIndex(DatabaseClient dbClient) {
 
 ### Node.js
 
-```
+```javascript
 /**
  * TODO(developer): Uncomment these variables before running the sample.
  */
@@ -1146,7 +1146,7 @@ readDataWithIndex();
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 
 /**
@@ -1189,7 +1189,7 @@ function read_data_with_index(string $instanceId, string $databaseId): void
 
 ### Python
 
-```
+```python
 def read_data_with_index(instance_id, database_id):
     """Reads sample data from the database using an index.
 
@@ -1219,7 +1219,7 @@ def read_data_with_index(instance_id, database_id):
 
 ### Ruby
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"
@@ -1248,7 +1248,7 @@ For example, suppose you created an alternate version of `AlbumsByAlbumTitle` th
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE INDEX AlbumsByAlbumTitle2 ON Albums(AlbumTitle) STORING (MarketingBudget);
 ```
 
@@ -1264,7 +1264,7 @@ If you use the read interface instead of SQL, the new `AlbumsByAlbumTitle2` inde
 
 ### C++
 
-```
+```c++
 void ReadDataWithStoringIndex(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
 
@@ -1292,7 +1292,7 @@ void ReadDataWithStoringIndex(google::cloud::spanner::Client client) {
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -1333,7 +1333,7 @@ public class QueryDataWithStoringIndexAsyncSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -1380,7 +1380,7 @@ func readStoringIndex(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 static void readStoringIndex(DatabaseClient dbClient) {
   // We can read MarketingBudget also from the index since it stores a copy of MarketingBudget.
   try (ResultSet resultSet =
@@ -1404,7 +1404,7 @@ static void readStoringIndex(DatabaseClient dbClient) {
 
 ### Node.js
 
-```
+```javascript
 /**
  * TODO(developer): Uncomment these variables before running the sample.
  */
@@ -1464,7 +1464,7 @@ readDataWithStoringIndex();
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 
 /**
@@ -1509,7 +1509,7 @@ function read_data_with_storing_index(string $instanceId, string $databaseId): v
 
 ### Python
 
-```
+```python
 def read_data_with_storing_index(instance_id, database_id):
     """Reads sample data from the database using an index with a storing
     clause.
@@ -1541,7 +1541,7 @@ def read_data_with_storing_index(instance_id, database_id):
 
 ### Ruby
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"
@@ -1565,7 +1565,7 @@ You can use the `ALTER INDEX` statement to add additional columns into an existi
 
 ### GoogleSQL
 
-```
+```googlesql
 ALTER INDEX AlbumsByAlbumTitle ADD STORED COLUMN MarketingBudget
 ```
 
@@ -1585,7 +1585,7 @@ The following example shows how to drop a column from an index:
 
 ### GoogleSQL
 
-```
+```googlesql
 ALTER INDEX AlbumsByAlbumTitle DROP STORED COLUMN MarketingBudget
 ```
 
@@ -1599,7 +1599,7 @@ ALTER INDEX AlbumsByAlbumTitle DROP INCLUDE COLUMN MarketingBudget
 
 By default, Spanner indexes `NULL` values. For example, recall the definition of the index `SingersByFirstLastName` on the table `Singers` :
 
-```
+```sql
 CREATE INDEX SingersByFirstLastName ON Singers(FirstName, LastName);
 ```
 
@@ -1611,7 +1611,7 @@ When `NULL` values are indexed, you can perform efficient SQL queries and reads 
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT s.SingerId, s.FirstName, s.LastName
     FROM Singers@{FORCE_INDEX=SingersByFirstLastName} AS s
     WHERE s.FirstName IS NULL;
@@ -1637,7 +1637,7 @@ To disable the indexing of nulls, add the `NULL_FILTERED` keyword to the index d
 
 Here's an alternate definition of `SingersByFirstLastName` that does not index `NULL` values:
 
-```
+```googlesql
 CREATE NULL_FILTERED INDEX SingersByFirstLastNameNoNulls
     ON Singers(FirstName, LastName);
 ```
@@ -1661,7 +1661,7 @@ Filtering out `NULL` values prevents Spanner from using it for some queries. For
 
 ### GoogleSQL
 
-```
+```googlesql
 FROM Singers@{FORCE_INDEX=SingersByFirstLastNameNoNulls}
     WHERE FirstName = "John";
 ```
@@ -1677,7 +1677,7 @@ To enable Spanner to use the index, you must rewrite the query so it excludes th
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT FirstName, LastName
     FROM Singers@{FORCE_INDEX=SingersByFirstLastNameNoNulls}
     WHERE FirstName = 'John' AND LastName IS NOT NULL;
@@ -1695,7 +1695,7 @@ The query must also exclude `NULL` rows when you filter a nullable indexed colum
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT FirstName, LastName
     FROM Singers@{FORCE_INDEX=SingersByFirstLastNameNoNulls}
     WHERE FirstName IN UNNEST(@FirstNames)
@@ -1723,7 +1723,7 @@ The following is an example of the `Singers` table with a `SingerInfo` proto mes
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE PROTO BUNDLE (googlesql.example.SingerInfo, googlesql.example.SingerInfo.Residence);
 
 CREATE TABLE Singers (
@@ -1738,7 +1738,7 @@ It has the following definition of the `googlesql.example.SingerInfo` proto type
 
 ### GoogleSQL
 
-```
+```googlesql
 package googlesql.example;
 
 message SingerInfo {
@@ -1758,7 +1758,7 @@ Then define an index on the `nationality` field of the proto:
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE INDEX SingersByNationality ON Singers(SingerNationality);
 ```
 
@@ -1766,7 +1766,7 @@ The following SQL query reads data using the previous index:
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT s.SingerId, s.FirstName
 FROM Singers AS s
 WHERE s.SingerNationality = "English";
@@ -1795,7 +1795,7 @@ For example, suppose that you created the following table and index:
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE ExampleTable (
   Key1 INT64 NOT NULL,
   Key2 INT64,
@@ -1825,7 +1825,7 @@ CREATE UNIQUE INDEX ExampleIndex ON ExampleTable (Key1, Key2, Col1)
 
 The following two rows in `ExampleTable` have the same values for the secondary index keys `Key1` , `Key2` and `Col1` :
 
-```
+```sql
 1, NULL, 1, 1
 1, NULL, 2, 1
 ```
@@ -1844,7 +1844,7 @@ In this example, a generated column named `VenueCity` , which is based on the `c
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE Venues (
   Id INT64 NOT NULL,
   VenueData JSON,
@@ -1870,7 +1870,7 @@ To achieve this more efficiently, you can define the index directly, and Spanner
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE Venues (
   Id INT64 NOT NULL,
   VenueData JSON
@@ -1894,7 +1894,7 @@ In both cases, your query can use the `VenuesByCity` index for faster execution:
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT Id
 FROM Venues
 WHERE JSON_VALUE(VenueData.address.city) = 'Seattle';
@@ -1912,7 +1912,7 @@ Expression Indexes can have columns that are a mix of expressions and direct col
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE Venues (
   Id INT64 NOT NULL,
   VenueName STRING(MAX),
@@ -1948,7 +1948,7 @@ Use the `DROP INDEX` statement to drop a secondary index from your schema.
 
 To drop the index named `SingersByFirstLastName` :
 
-```
+```sql
 DROP INDEX SingersByFirstLastName;
 ```
 
@@ -1960,7 +1960,7 @@ In particular, if you need Spanner to frequently scan a table's primary key or o
 
 For example, the following query always returns a fast result, even though Spanner needs to scan `Songs` to find the lowest value of `SongId` :
 
-```
+```sql
 SELECT SongId FROM Songs LIMIT 1;
 ```
 
@@ -1968,7 +1968,7 @@ SELECT SongId FROM Songs LIMIT 1;
 
 However, without the help of a secondary index, the following query wouldn't return as quickly, especially if `Songs` holds a lot of data:
 
-```
+```sql
 SELECT SongId FROM Songs ORDER BY SongId DESC LIMIT 1;
 ```
 
@@ -1976,7 +1976,7 @@ Even though `SongId` is the table's primary key, Spanner has no way to fetch the
 
 Adding the following index would allow this query to return more quickly:
 
-```
+```sql
 CREATE INDEX SongIdDesc On Songs(SongId DESC);
 ```
 

@@ -78,7 +78,7 @@ Replace the following:
 
 For example, to create an instance partition `europe-partition` in `eur3` with 5 nodes, run the following:
 
-```
+```bash
   gcloud spanner instance-partitions create europe-partition --config=eur3 \
     --description="europe-partition" --instance=test-instance --nodes=5
 ```
@@ -474,7 +474,7 @@ Replace the following:
 
 For example, to describe the instance partition `europe-partition` , run the following:
 
-```
+```bash
   gcloud spanner instance-partitions describe europe-partition
     --instance=test-instance
 ```

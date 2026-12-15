@@ -75,7 +75,7 @@ mvn package -DskipTests
 
 ### GoogleSQL
 
-```
+```googlesql
 java -jar target/jdbc-snippets/jdbc-samples.jar \
 createdatabase test-instance example-db
 ```
@@ -431,7 +431,7 @@ Run the sample with this command:
 
 ### GoogleSQL
 
-```
+```googlesql
 java -jar target/jdbc-snippets/jdbc-samples.jar \
 writeusingdml test-instance example-db
 ```
@@ -549,7 +549,7 @@ Run the sample with this command:
 
 ### GoogleSQL
 
-```
+```googlesql
 java -jar target/jdbc-snippets/jdbc-samples.jar \
 writeusingdmlbatch test-instance example-db
 ```
@@ -719,7 +719,7 @@ Run the sample with this command:
 
 ### GoogleSQL
 
-```
+```googlesql
 java -jar target/jdbc-snippets/jdbc-samples.jar \
 write test-instance example-db
 ```
@@ -749,14 +749,14 @@ Execute the following SQL statement to read the values of all columns from the `
 
 ### GoogleSQL
 
-```
+```googlesql
 gcloud spanner databases execute-sql example-db --instance=test-instance \
     --sql='SELECT SingerId, AlbumId, AlbumTitle FROM Albums'
 ```
 
 ### GoogleSQL Pipe syntax
 
-```
+```sql
 gcloud spanner databases execute-sql example-db --instance=test-instance \
     --sql='FROM Albums |> SELECT SingerId, AlbumId, AlbumTitle'
 ```
@@ -862,7 +862,7 @@ Run the sample with this command:
 
 ### GoogleSQL
 
-```
+```googlesql
 java -jar target/jdbc-snippets/jdbc-samples.jar \
 query test-instance example-db
 ```
@@ -964,7 +964,7 @@ Run the sample with this command:
 
 ### GoogleSQL
 
-```
+```googlesql
 java -jar target/jdbc-snippets/jdbc-samples.jar \
 querywithparameter test-instance example-db
 ```
@@ -996,7 +996,7 @@ Use the following [`ALTER TABLE`](https://docs.cloud.google.com/spanner/docs/ref
 
 ### GoogleSQL
 
-```
+```googlesql
 gcloud spanner databases ddl update example-db --instance=test-instance \
     --ddl='ALTER TABLE Albums ADD COLUMN MarketingBudget INT64'
 ```
@@ -1066,7 +1066,7 @@ Run the sample with this command:
 
 ### GoogleSQL
 
-```
+```googlesql
 java -jar target/jdbc-snippets/jdbc-samples.jar \
 addmarketingbudget test-instance example-db
 ```
@@ -1176,7 +1176,7 @@ Run the sample with this command:
 
 ### GoogleSQL
 
-```
+```googlesql
 java -jar target/jdbc-snippets/jdbc-samples.jar \
 ddlbatch test-instance example-db
 ```
@@ -1298,7 +1298,7 @@ Run the sample with this command:
 
 ### GoogleSQL
 
-```
+```googlesql
 java -jar target/jdbc-snippets/jdbc-samples.jar \
 update test-instance example-db
 ```
@@ -1396,7 +1396,7 @@ To execute this query, run the following command:
 
 ### GoogleSQL
 
-```
+```googlesql
 java -jar target/jdbc-snippets/jdbc-samples.jar \
 querymarketingbudget test-instance example-db
 ```
@@ -1613,7 +1613,7 @@ Run the sample with this command:
 
 ### GoogleSQL
 
-```
+```googlesql
 java -jar target/jdbc-snippets/jdbc-samples.jar \
 writewithtransactionusingdml test-instance example-db
 ```
@@ -1769,7 +1769,7 @@ Run the sample with this command:
 
 ### GoogleSQL
 
-```
+```googlesql
 java -jar target/jdbc-snippets/jdbc-samples.jar \
 tags test-instance example-db
 ```
@@ -1907,7 +1907,7 @@ Run the sample with this command:
 
 ### GoogleSQL
 
-```
+```googlesql
 java -jar target/jdbc-snippets/jdbc-samples.jar \
 readonlytransaction test-instance example-db
 ```
@@ -2020,7 +2020,7 @@ Run the sample with this command:
 
 ### GoogleSQL
 
-```
+```googlesql
 java -jar target/jdbc-snippets/jdbc-samples.jar \
 databoost test-instance example-db
 ```
@@ -2108,7 +2108,7 @@ Run the sample with this command:
 
 ### GoogleSQL
 
-```
+```googlesql
 java -jar target/jdbc-snippets/jdbc-samples.jar \
 pdml test-instance example-db
 ```

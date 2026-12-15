@@ -39,7 +39,7 @@ In particular, make sure that you run [`gcloud auth application-default login`](
 
 2.  Clone the sample app repository to your local machine:
 
-    ```
+    ```ruby
     git clone https://github.com/GoogleCloudPlatform/ruby-docs-samples
     ```
 
@@ -47,19 +47,19 @@ In particular, make sure that you run [`gcloud auth application-default login`](
 
 3.  Change to the directory that contains the Spanner sample code:
 
-    ```
+    ```ruby
     cd ruby-docs-samples/spanner/
     ```
 
 4.  Install dependencies:
 
-    ```
+    ```ruby
     bundle install
     ```
 
 5.  Set the GOOGLE_CLOUD_PROJECT environment variable to your Google Cloud project ID:
 
-    ```
+    ```ruby
     export GOOGLE_CLOUD_PROJECT=[MY_PROJECT_ID]
     ```
 
@@ -83,7 +83,7 @@ Take a look through the `spanner_samples.rb` file, which shows how to use Spanne
 
 ### GoogleSQL
 
-```
+```googlesql
 bundle exec ruby spanner_samples.rb create_database test-instance example-db
 ```
 
@@ -95,7 +95,7 @@ bundle exec ruby spanner_postgresql_create_database.rb postgresql_create_databas
 
 You should see:
 
-```
+```ruby
 Created database example-db on instance test-instance
 ```
 
@@ -245,13 +245,13 @@ puts "#{row_count} records inserted."
 
 Run the sample using the `write_using_dml` argument.
 
-```
+```ruby
 bundle exec ruby spanner_samples.rb write_using_dml test-instance example-db
 ```
 
 You should see:
 
-```
+```ruby
  4 records inserted.
 ```
 
@@ -297,13 +297,13 @@ puts "Inserted data"
 
 Run the sample using the `insert_data` argument.
 
-```
+```ruby
 bundle exec ruby spanner_samples.rb insert_data test-instance example-db
 ```
 
 You should see:
 
-```
+```ruby
 Inserted data
 ```
 
@@ -319,14 +319,14 @@ Execute the following SQL statement to read the values of all columns from the `
 
 ### GoogleSQL
 
-```
+```googlesql
 gcloud spanner databases execute-sql example-db --instance=test-instance \
     --sql='SELECT SingerId, AlbumId, AlbumTitle FROM Albums'
 ```
 
 ### GoogleSQL Pipe syntax
 
-```
+```sql
 gcloud spanner databases execute-sql example-db --instance=test-instance \
     --sql='FROM Albums |> SELECT SingerId, AlbumId, AlbumTitle'
 ```
@@ -335,7 +335,7 @@ gcloud spanner databases execute-sql example-db --instance=test-instance \
 
 The result shows:
 
-```
+```ruby
 SingerId AlbumId AlbumTitle
 1        1       Total Junk
 1        2       Go, Go, Go
@@ -369,13 +369,13 @@ end
 
 Run the sample using the `query_data` argument.
 
-```
+```ruby
 bundle exec ruby spanner_samples.rb query_data test-instance example-db
 ```
 
 You should see the following result:
 
-```
+```ruby
 1 1 Total Junk
 1 2 Go, Go, Go
 2 1 Green
@@ -441,13 +441,13 @@ end
 
 Run the sample using the query_with_parameter argument.
 
-```
+```ruby
 bundle exec ruby spanner_samples.rb query_with_parameter test-instance example-db
 ```
 
 You should see the following result:
 
-```
+```ruby
 12 Melissa Garcia
 ```
 
@@ -476,13 +476,13 @@ end
 
 Run the sample using the `read_data` argument.
 
-```
+```ruby
 bundle exec ruby spanner_samples.rb read_data test-instance example-db
 ```
 
 You should see output similar to:
 
-```
+```ruby
 1 1 Total Junk
 1 2 Go, Go, Go
 2 1 Green
@@ -504,7 +504,7 @@ Use the following [`ALTER TABLE`](https://docs.cloud.google.com/spanner/docs/ref
 
 ### GoogleSQL
 
-```
+```googlesql
 gcloud spanner databases ddl update example-db --instance=test-instance \
     --ddl='ALTER TABLE Albums ADD COLUMN MarketingBudget INT64'
 ```
@@ -518,7 +518,7 @@ gcloud spanner databases ddl update example-db --instance=test-instance \
 
 You should see:
 
-```
+```ruby
 Schema updating...done.
 ```
 
@@ -589,13 +589,13 @@ end
 
 Run the sample using the `add_column` argument.
 
-```
+```ruby
 bundle exec ruby spanner_samples.rb add_column test-instance example-db
 ```
 
 You should see:
 
-```
+```ruby
 Added the MarketingBudget column
 ```
 
@@ -625,13 +625,13 @@ puts "Updated data"
 
 Run the sample using the `update_data` argument.
 
-```
+```ruby
 bundle exec ruby spanner_samples.rb update_data test-instance example-db
 ```
 
 You should see:
 
-```
+```ruby
 Updated data
 ```
 
@@ -656,13 +656,13 @@ end
 
 To execute this query, run the sample using the `query_data_with_new_column` argument.
 
-```
+```ruby
 bundle exec ruby spanner_samples.rb query_data_with_new_column test-instance example-db
 ```
 
 You should see:
 
-```
+```ruby
 1 1 100000
 1 2
 2 1
@@ -743,13 +743,13 @@ end
 
 Run the sample using the `write_with_transaction_using_dml` argument.
 
-```
+```ruby
 bundle exec ruby spanner_samples.rb write_with_transaction_using_dml test-instance example-db
 ```
 
 You should see:
 
-```
+```ruby
 Transaction complete
 ```
 
@@ -771,14 +771,14 @@ You can add an index on the command line using the gcloud CLI or programmaticall
 
 Use the following [`CREATE INDEX`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#create_index) command to add an index to the database:
 
-```
+```bash
 gcloud spanner databases ddl update example-db --instance=test-instance \
     --ddl='CREATE INDEX AlbumsByAlbumTitle ON Albums(AlbumTitle)'
 ```
 
 You should see:
 
-```
+```ruby
 Schema updating...done.
 ```
 
@@ -814,13 +814,13 @@ puts "Added the AlbumsByAlbumTitle index"
 
 Run the sample using the `create_index` argument.
 
-```
+```ruby
 bundle exec ruby spanner_samples.rb create_index test-instance example-db
 ```
 
 Adding an index can take a few minutes. After the index is added, you should see:
 
-```
+```ruby
 Added the AlbumsByAlbumTitle index
 ```
 
@@ -850,13 +850,13 @@ end
 
 Run the sample using the `read_data_with_index` argument.
 
-```
+```ruby
 bundle exec ruby spanner_samples.rb read_data_with_index test-instance example-db
 ```
 
 You should see:
 
-```
+```ruby
 2 Forever Hold Your Peace
 2 Go, Go, Go
 1 Green
@@ -874,7 +874,7 @@ Create an alternate definition of `AlbumsByAlbumTitle` that stores a copy of `Ma
 
 ### GoogleSQL
 
-```
+```googlesql
 gcloud spanner databases ddl update example-db --instance=test-instance \
     --ddl='CREATE INDEX AlbumsByAlbumTitle2 ON Albums(AlbumTitle) STORING (MarketingBudget)
 ```
@@ -888,7 +888,7 @@ gcloud spanner databases ddl update example-db --instance=test-instance \
 
 Adding an index can take a few minutes. After the index is added, you should see:
 
-```
+```ruby
 Schema updating...done.
 ```
 
@@ -925,13 +925,13 @@ puts "Added the AlbumsByAlbumTitle2 storing index"
 
 Run the sample using the `create_storing_index` argument.
 
-```
+```ruby
 bundle exec ruby spanner_samples.rb create_storing_index test-instance example-db
 ```
 
 You should see:
 
-```
+```ruby
 Added the AlbumsByAlbumTitle2 index
 ```
 
@@ -957,13 +957,13 @@ end
 
 Run the sample using the `read_data_with_storing_index` argument.
 
-```
+```ruby
 bundle exec ruby spanner_samples.rb read_data_with_storing_index test-instance example-db
 ```
 
 You should see output similar to:
 
-```
+```ruby
 2 Forever Hold Your Peace 300000
 2 Go, Go, Go
 1 Green
@@ -1002,13 +1002,13 @@ end
 
 Run the sample using the `read_only_transaction` argument.
 
-```
+```ruby
 bundle exec ruby spanner_samples.rb read_only_transaction test-instance example-db
 ```
 
 You should see output similar to:
 
-```
+```ruby
 2 Forever Hold Your Peace 2
 2 Go, Go, Go 1
 1 Green 2
@@ -1031,7 +1031,7 @@ If you delete an instance, all databases within it are automatically deleted. Th
 
 #### On the command line
 
-```
+```ruby
 gcloud spanner databases delete example-db --instance=test-instance
 ```
 
@@ -1053,7 +1053,7 @@ Deleting an instance automatically drops all databases created in that instance.
 
 #### On the command line
 
-```
+```ruby
 gcloud spanner instances delete test-instance
 ```
 

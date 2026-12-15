@@ -91,19 +91,19 @@ Alternatively, if you want to run the sample application used in this tutorial, 
 
 2.  Clone the sample app repository to your local machine:
 
-    ```
+    ```java
     git clone https://github.com/googleapis/google-cloud-java.git
     ```
 
 3.  Change to the directory that contains the Spanner sample code:
 
-    ```
+    ```java
     cd google-cloud-java/java-spanner/samples/snippets
     ```
 
 4.  Generate the sample JAR file:
 
-    ```
+    ```java
     mvn clean package
     ```
 
@@ -125,7 +125,7 @@ The samples repository contains a sample that shows how to use Spanner with Java
 
 ### GoogleSQL
 
-```
+```googlesql
 java -jar target/spanner-snippets/spanner-google-cloud-samples.jar \
 createdatabase test-instance example-db
 ```
@@ -139,7 +139,7 @@ createpgdatabase test-instance example-db
 
 You should see:
 
-```
+```java
 Created database [example-db]
 ```
 
@@ -298,14 +298,14 @@ static void writeUsingDml(DatabaseClient dbClient) {
 
 Run the sample using the `writeusingdml` argument.
 
-```
+```java
 java -jar target/spanner-snippets/spanner-google-cloud-samples.jar \
     writeusingdml test-instance example-db
 ```
 
 You should see:
 
-```
+```java
 4 records inserted.
 ```
 
@@ -369,7 +369,7 @@ static void writeExampleData(DatabaseClient dbClient) {
 
 Run the sample using the `write` argument.
 
-```
+```java
 java -jar target/spanner-snippets/spanner-google-cloud-samples.jar \
     write test-instance example-db
 ```
@@ -388,14 +388,14 @@ Execute the following SQL statement to read the values of all columns from the `
 
 ### GoogleSQL
 
-```
+```googlesql
 gcloud spanner databases execute-sql example-db --instance=test-instance \
     --sql='SELECT SingerId, AlbumId, AlbumTitle FROM Albums'
 ```
 
 ### GoogleSQL Pipe syntax
 
-```
+```sql
 gcloud spanner databases execute-sql example-db --instance=test-instance \
     --sql='FROM Albums |> SELECT SingerId, AlbumId, AlbumTitle'
 ```
@@ -404,7 +404,7 @@ gcloud spanner databases execute-sql example-db --instance=test-instance \
 
 The result shows:
 
-```
+```java
 SingerId AlbumId AlbumTitle
 1        1       Total Junk
 1        2       Go, Go, Go
@@ -442,14 +442,14 @@ static void query(DatabaseClient dbClient) {
 
 Run the sample using the `query` argument.
 
-```
+```java
 java -jar target/spanner-snippets/spanner-google-cloud-samples.jar \
     query test-instance example-db
 ```
 
 You should see the following result:
 
-```
+```java
 1 1 Total Junk
 1 2 Go, Go, Go
 2 1 Green
@@ -514,14 +514,14 @@ static void queryWithParameter(DatabaseClient dbClient) {
 
 Run the sample using the queryWithParameter argument.
 
-```
+```java
 java -jar target/spanner-snippets/spanner-google-cloud-samples.jar \
     querywithparameter test-instance example-db
 ```
 
 You should see the following result:
 
-```
+```java
 12 Melissa Garcia
 ```
 
@@ -552,14 +552,14 @@ static void read(DatabaseClient dbClient) {
 
 Run the sample using the `read` argument.
 
-```
+```java
 java -jar target/spanner-snippets/spanner-google-cloud-samples.jar \
     read test-instance example-db
 ```
 
 You should see output similar to:
 
-```
+```java
 1 1 Total Junk
 1 2 Go, Go, Go
 2 1 Green
@@ -581,7 +581,7 @@ Use the following [`ALTER TABLE`](https://docs.cloud.google.com/spanner/docs/ref
 
 ### GoogleSQL
 
-```
+```googlesql
 gcloud spanner databases ddl update example-db --instance=test-instance \
     --ddl='ALTER TABLE Albums ADD COLUMN MarketingBudget INT64'
 ```
@@ -595,7 +595,7 @@ gcloud spanner databases ddl update example-db --instance=test-instance \
 
 You should see:
 
-```
+```java
 Schema updating...done.
 ```
 
@@ -647,14 +647,14 @@ static void addMarketingBudget(DatabaseAdminClient adminClient, DatabaseName dat
 
 Run the sample using the `addmarketingbudget` argument.
 
-```
+```java
 java -jar target/spanner-snippets/spanner-google-cloud-samples.jar \
     addmarketingbudget test-instance example-db
 ```
 
 You should see:
 
-```
+```java
 Added MarketingBudget column.
 ```
 
@@ -691,7 +691,7 @@ static void update(DatabaseClient dbClient) {
 
 Run the sample using the `update` argument.
 
-```
+```java
 java -jar target/spanner-snippets/spanner-google-cloud-samples.jar \
     update test-instance example-db
 ```
@@ -753,14 +753,14 @@ static void queryMarketingBudget(DatabaseClient dbClient) {
 
 To execute this query, run the sample using the `querymarketingbudget` argument.
 
-```
+```java
 java -jar target/spanner-snippets/spanner-google-cloud-samples.jar \
     querymarketingbudget test-instance example-db
 ```
 
 You should see:
 
-```
+```java
 1 1 100000
 1 2 NULL
 2 1 NULL
@@ -886,7 +886,7 @@ static void writeWithTransactionUsingDml(DatabaseClient dbClient) {
 
 Run the sample using the `writewithtransactionusingdml` argument.
 
-```
+```java
 java -jar target/spanner-snippets/spanner-google-cloud-samples.jar \
     writewithtransactionusingdml test-instance example-db
 ```
@@ -909,14 +909,14 @@ You can add an index on the command line using the gcloud CLI or programmaticall
 
 Use the following [`CREATE INDEX`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#create_index) command to add an index to the database:
 
-```
+```bash
 gcloud spanner databases ddl update example-db --instance=test-instance \
     --ddl='CREATE INDEX AlbumsByAlbumTitle ON Albums(AlbumTitle)'
 ```
 
 You should see:
 
-```
+```java
 Schema updating...done.
 ```
 
@@ -945,14 +945,14 @@ static void addIndex(DatabaseAdminClient adminClient, DatabaseName databaseName)
 
 Run the sample using the `addindex` argument.
 
-```
+```java
 java -jar target/spanner-snippets/spanner-google-cloud-samples.jar \
     addindex test-instance example-db
 ```
 
 Adding an index can take a few minutes. After the index is added, you should see:
 
-```
+```java
 Added the AlbumsByAlbumTitle index.
 ```
 
@@ -983,14 +983,14 @@ static void readUsingIndex(DatabaseClient dbClient) {
 
 Run the sample using the `readindex` argument.
 
-```
+```java
 java -jar target/spanner-snippets/spanner-google-cloud-samples.jar \
     readindex test-instance example-db
 ```
 
 You should see:
 
-```
+```java
 2 Forever Hold Your Peace
 2 Go, Go, Go
 1 Green
@@ -1008,7 +1008,7 @@ Create an alternate definition of `AlbumsByAlbumTitle` that stores a copy of `Ma
 
 ### GoogleSQL
 
-```
+```googlesql
 gcloud spanner databases ddl update example-db --instance=test-instance \
     --ddl='CREATE INDEX AlbumsByAlbumTitle2 ON Albums(AlbumTitle) STORING (MarketingBudget)
 ```
@@ -1022,7 +1022,7 @@ gcloud spanner databases ddl update example-db --instance=test-instance \
 
 Adding an index can take a few minutes. After the index is added, you should see:
 
-```
+```java
 Schema updating...done.
 ```
 
@@ -1078,14 +1078,14 @@ static void addStoringIndex(DatabaseAdminClient adminClient, DatabaseName databa
 
 Run the sample using the `addstoringindex` argument.
 
-```
+```java
 java -jar target/spanner-snippets/spanner-google-cloud-samples.jar \
     addstoringindex test-instance example-db
 ```
 
 Adding an index can take a few minutes. After the index is added, you should see:
 
-```
+```java
 Added AlbumsByAlbumTitle2 index
 ```
 
@@ -1115,14 +1115,14 @@ static void readStoringIndex(DatabaseClient dbClient) {
 
 Run the sample using the `readstoringindex` argument.
 
-```
+```java
 java -jar target/spanner-snippets/spanner-google-cloud-samples.jar \
     readstoringindex test-instance example-db
 ```
 
 You should see output similar to:
 
-```
+```java
 2 Forever Hold Your Peace 300000
 2 Go, Go, Go NULL
 1 Green NULL
@@ -1165,14 +1165,14 @@ static void readOnlyTransaction(DatabaseClient dbClient) {
 
 Run the sample using the `readonlytransaction` argument.
 
-```
+```java
 java -jar target/spanner-snippets/spanner-google-cloud-samples.jar \
     readonlytransaction test-instance example-db
 ```
 
 You should see output similar to:
 
-```
+```java
 2 2 Forever Hold Your Peace
 1 2 Go, Go, Go
 2 1 Green
@@ -1195,7 +1195,7 @@ If you delete an instance, all databases within it are automatically deleted. Th
 
 #### On the command line
 
-```
+```java
 gcloud spanner databases delete example-db --instance=test-instance
 ```
 
@@ -1217,7 +1217,7 @@ Deleting an instance automatically drops all databases created in that instance.
 
 #### On the command line
 
-```
+```java
 gcloud spanner instances delete test-instance
 ```
 

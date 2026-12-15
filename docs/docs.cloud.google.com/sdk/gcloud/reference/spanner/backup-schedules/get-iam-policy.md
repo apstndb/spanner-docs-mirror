@@ -22,7 +22,7 @@ EXAMPLES
 
 To print the IAM policy for a given Cloud Spanner backup schedule, run:
 
-```
+```bash
 gcloud spanner backup-schedules get-iam-policy backup-schedule-id --instance=instance-id --database=database-id
 ```
 
@@ -88,10 +88,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner backup-schedules get-iam-policy
 ```
 
-```
+```bash
 gcloud beta spanner backup-schedules get-iam-policy
 ```

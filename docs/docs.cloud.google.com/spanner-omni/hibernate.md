@@ -18,7 +18,7 @@ To use Hibernate with Spanner Omni, include the following Maven dependencies in 
 
 - **Spanner Hibernate dialect** : Add the following to your `pom.xml` file. Use [version 4.3.0](https://github.com/GoogleCloudPlatform/google-cloud-spanner-hibernate/releases/tag/v4.3.0) or later.
 
-  ```
+  ```xml
   <dependency>
     <groupId>com.google.cloud</groupId>
     <artifactId>google-cloud-spanner-hibernate-dialect</artifactId>
@@ -28,7 +28,7 @@ To use Hibernate with Spanner Omni, include the following Maven dependencies in 
 
 - **Spanner JDBC driver** : Add the following to your `pom.xml` file. Use [version 2.41.0](https://github.com/googleapis/java-spanner-jdbc/releases/tag/v2.41.0) or later.
 
-  ```
+  ```xml
   <dependency>
     <groupId>com.google.cloud</groupId>
     <artifactId>google-cloud-spanner-jdbc</artifactId>
@@ -42,7 +42,7 @@ To use Hibernate with Spanner Omni, include the following Maven dependencies in 
 
 Configure the `SpannerDialect` and Spanner driver class in the `hibernate.properties` file using standard Hibernate dialect conventions:
 
-```
+```properties
 hibernate.dialect=com.google.cloud.spanner.hibernate.SpannerDialect
 hibernate.connection.driver_class=com.google.cloud.spanner.jdbc.JdbcDriver
 hibernate.connection.url=jdbc:spanner://ENDPOINT/databases/DATABASE_ID?type=omni

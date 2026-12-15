@@ -41,7 +41,7 @@ With the `GRAPH_TABLE` operator, you can use the [GQL syntax](https://docs.cloud
 
 You can use the `RETURN` statement to return specific node and edge properties. For example:
 
-```
+```googlesql
 SELECT name, id
 FROM GRAPH_TABLE(
   FinGraph
@@ -60,7 +60,7 @@ FROM GRAPH_TABLE(
 
 You can use the `RETURN` statement to produce output with graph pattern variables. These variables can be referenced outside `GRAPH_TABLE` . For example,
 
-```
+```googlesql
 SELECT n.name, n.id
 FROM GRAPH_TABLE(
   FinGraph
@@ -79,7 +79,7 @@ FROM GRAPH_TABLE(
 
 The following query produces an error because `id` isn't included in the `RETURN` statement, even though this property exists for element `n` :
 
-```
+```googlesql
 SELECT name, id
 FROM GRAPH_TABLE(
   FinGraph
@@ -90,7 +90,7 @@ FROM GRAPH_TABLE(
 
 The following query produces an error because directly outputting the graph element `n` is not supported. Convert `n` to its JSON representation using the `SAFE_TO_JSON` function for successful output.
 
-```
+```googlesql
 -- Error
 SELECT n
 FROM GRAPH_TABLE(
@@ -100,7 +100,7 @@ FROM GRAPH_TABLE(
 );
 ```
 
-```
+```googlesql
 SELECT SAFE_TO_JSON(n) as json_node
 FROM GRAPH_TABLE(
   FinGraph

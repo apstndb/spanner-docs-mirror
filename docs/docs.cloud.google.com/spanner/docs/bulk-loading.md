@@ -94,7 +94,7 @@ However, for `INTERLEAVE IN PARENT` tables it is recommended that you create all
 
 Once all tables are loaded, you can then migrate the interleaved tables to start enforcing the parent-child relationship using the `ALTER TABLE t1 SET INTERLEAVE IN PARENT t2` statement. This validates referential integrity, failing if there are any orphaned child rows. If validation fails, identify missing parent rows using the following query.
 
-```
+```sql
       SELECT pk1, pk2 FROM child
       EXCEPT DISTINCT
       SELECT pk1, pk2 FROM parent;

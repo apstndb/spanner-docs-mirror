@@ -35,7 +35,7 @@ This section describes the query cancellation stored system procedure.
 
 The `cancel_query` stored system procedure cancels a query. You specify the query to cancel using its `query_id` .
 
-```
+```sql
 CALL spanner.cancel_query(query_id)
 ```
 
@@ -60,7 +60,7 @@ This section describes the major compaction stored system procedure.
 
 #### Syntax
 
-```
+```sql
 CALL spanner.compact_all()
 ```
 

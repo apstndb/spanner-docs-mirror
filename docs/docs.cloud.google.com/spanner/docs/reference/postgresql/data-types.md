@@ -255,7 +255,7 @@ CREATE TABLE rectangle_grid (
 
 The PostgreSQL interface supports using the array slice syntax, as shown in the following:
 
-```
+```sql
 SELECT (array[10, 20, 30, 40])[2:3] → {20, 30}
 ```
 
@@ -267,7 +267,7 @@ The PostgreSQL interface does not support arrays with indexes that are different
 
 Spanner extends the array data type with the `VECTOR LENGTH` parameter. This optional parameter sets an array to a fixed size for use in a vector search. The length must be a non-negative number and zero is allowed. You can only apply this parameter on an array that uses the `float8` or `double precision` data types. The following example shows how to use `VECTOR LENGTH` in a DDL statement for `CREATE TABLE` :
 
-```
+```sql
 CREATE TABLE Singers (
   id int8 NOT NULL PRIMARY KEY,
   singer_vector float[] NOT NULL VECTOR LENGTH 4
@@ -278,7 +278,7 @@ CREATE TABLE Singers (
 
 Spanner maps serial types to identity columns with the data type `bigint` . Serial types are aliases but not true types so you won't see them when you serialize your schema. The following example shows how to use `serial` in a DDL statement for `CREATE TABLE` :
 
-```
+```sql
 ALTER DATABASE db SET spanner.default_sequence_kind = 'bit_reversed_positive';
 
 CREATE TABLE Singers (
@@ -289,7 +289,7 @@ CREATE TABLE Singers (
 
 The sample output of the `GetDatabaseDDL` command for this schema looks like the following:
 
-```
+```sql
 ALTER DATABASE db SET "spanner.default_sequence_kind" = 'bit_reversed_positive';
 
 CREATE TABLE singers (
@@ -303,7 +303,7 @@ CREATE TABLE singers (
 
 Spanner maps the `spanner.commit_timestamp` type to the data type `timestamptz` with commit timestamp functionality enabled. The following example shows how to use `spanner.commit_timestamp` in a DDL statement for `CREATE TABLE` :
 
-```
+```sql
 CREATE TABLE Singers (
   "id" uuid DEFAULT gen_random_uuid() PRIMARY KEY,
   name varchar(50) NOT NULL,

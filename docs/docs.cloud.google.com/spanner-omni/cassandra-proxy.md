@@ -40,7 +40,7 @@ To use the Cassandra proxy, you must enable multiplexed sessions by setting the 
 
 Set the following environment variables:
 
-```
+```bash
 GOOGLE_CLOUD_SPANNER_MULTIPLEXED_SESSIONS_FOR_RW=true
 GOOGLE_CLOUD_SPANNER_MULTIPLEXED_SESSIONS_PARTITIONED_OPS=true
 GOOGLE_CLOUD_SPANNER_MULTIPLEXED_SESSIONS=true
@@ -50,7 +50,7 @@ GOOGLE_CLOUD_SPANNER_MULTIPLEXED_SESSIONS=true
 
 Clone the repository supporting the proxy and ensure that Go is installed on your machine:
 
-```
+```bash
 git clone https://github.com/cloudspannerecosystem/cassandra-to-spanner-proxy.git
 
 // Ensure all Go modules are installed
@@ -67,7 +67,7 @@ Create all Cassandra tables in advance. The `schema_converter/cql_to_spanner_sch
 
 - `--endpoint `` ENDPOINT` : Specify the Spanner Omni endpoint address. Replace `ENDPOINT` with your Spanner Omni endpoint.
 
-  ```
+  ```bash
   go run schema_converter/cql_to_spanner_schema_converter.go --database DATABASE_ID --cql PATH_TO_CQL_FILE --endpoint ENDPOINT
   ```
 
@@ -75,25 +75,25 @@ Create all Cassandra tables in advance. The `schema_converter/cql_to_spanner_sch
 
 - For the plain-text mode, use the `--usePlainText` flag:
 
-  ```
+  ```bash
   go run schema_converter/cql_to_spanner_schema_converter.go --database DATABASE_ID --cql PATH_TO_CQL_FILE --endpoint ENDPOINT --usePlainText
   ```
 
 - For the TLS mode, use the `--caCertificate` flag with the path to the CA certificate file:
 
-  ```
+  ```bash
   go run schema_converter/cql_to_spanner_schema_converter.go --database DATABASE_ID --cql PATH_TO_CQL_FILE --endpoint ENDPOINT --caCertificate PATH_TO_CA_CRT
   ```
 
 - For the mTLS mode, use the `--caCertificate` , `--clientCertificate` , and `--clientKey` flags with the corresponding paths:
 
-  ```
+  ```bash
   go run schema_converter/cql_to_spanner_schema_converter.go --database DATABASE_ID --cql PATH_TO_CQL_FILE --endpoint ENDPOINT --caCertificate PATH_TO_CA_CRT --clientCertificate PATH_TO_CLIENT_CERT --clientKey PATH_TO_CLIENT_KEY
   ```
 
   The script also creates a `TableConfigurations` table if it isn't already present. This table tracks the schema metadata of your Cassandra tables and columns:
 
-  ```
+  ```sql
   CREATE TABLE IF NOT EXISTS TableConfigurations (
       `KeySpaceName` STRING(MAX),
       `TableName` STRING(MAX),
@@ -110,7 +110,7 @@ After you create Cassandra tables using the schema converter script, configure t
 
 Update the `config.yaml` file in the root directory of the repository with the available configuration options. The adapter configuration file requires that you define the Spanner Omni endpoint, along with the relevant security mode options.
 
-```
+```yaml
 # [Optional] endpoint configuration for spanner
 endpoint: ENDPOINT
 
@@ -129,7 +129,7 @@ clientKey: PATH_TO_CLIENT_KEY
 
 The following configuration setup provides the minimum configuration to run the adapter:
 
-```
+```yaml
 cassandra_to_spanner_configs:
   # [Optional] endpoint configuration for spanner
   endpoint: ENDPOINT
@@ -155,13 +155,13 @@ listeners:
 
 After you configure the proxy adapter, build and run the proxy using the following commands:
 
-```
+```bash
 CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o cassandra-to-spanner-proxy .
 ./cassandra-to-spanner-proxy
 ```
 
 Connect to the proxy using the shell with the following command:
 
-```
+```bash
 ./cqlsh localhost 9042
 ```

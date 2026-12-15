@@ -101,7 +101,7 @@ A node pattern matches nodes in your graph. This pattern contains matching paren
 
 The following query returns all nodes in the graph. The variable `n` , a graph pattern variable, binds to the matching nodes. In this case, the node pattern matches all nodes in the graph.
 
-```
+```sql
 GRAPH FinGraph
 MATCH (n)
 RETURN LABELS(n) AS label, n.id;
@@ -122,7 +122,7 @@ This query returns `label` and `id` :
 
 The following query matches all nodes in the graph that have the `Person` [label](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-patterns#label_expression_definition) . The query returns the `label` and the `id` , `name` properties of the matched nodes.
 
-```
+```sql
 GRAPH FinGraph
 MATCH (p:Person)
 RETURN LABELS(p) AS label, p.id, p.name;
@@ -140,7 +140,7 @@ This query returns the following properties of the matched nodes:
 
 You can create a [label expression](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-patterns#label_expression_definition) with one or more logical operators. For example, the following query matches all nodes in the graph that have either the `Person` or `Account` label. The graph pattern variable `n` exposes all [properties](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-schema-statements#element_table_property_definition) from nodes with the `Person` or `Account` label.
 
-```
+```sql
 GRAPH FinGraph
 MATCH (n:Person|Account)
 RETURN LABELS(n) AS label, n.id, n.birthday, n.create_time;
@@ -167,7 +167,7 @@ In the following results of this query:
 
 This query matches all nodes in the graph that have the `Person` label and where the property `id` is equal to `1` .
 
-```
+```sql
 GRAPH FinGraph
 MATCH (p:Person {id: 1})
 RETURN LABELS(p) AS label, p.id, p.name, p.birthday;
@@ -183,7 +183,7 @@ You can use the `WHERE` clause to form more complex filtering conditions on labe
 
 The following query uses the `WHERE` clause to form a more complex filtering condition on properties. It matches all nodes in the graph that have the `Person` label, and the property `birthday` is before `1990-01-10` .
 
-```
+```sql
 GRAPH FinGraph
 MATCH (p:Person WHERE p.birthday < '1990-01-10')
 RETURN LABELS(p) AS label, p.name, p.birthday;
@@ -204,7 +204,7 @@ An edge pattern matches edges or relationships between nodes. Edge patterns are 
 
 This query returns all edges in the graph with the `Transfers` label. The query binds the graph pattern variable `e` to the matching edges.
 
-```
+```sql
 GRAPH FinGraph
 MATCH -[e:Transfers]->
 RETURN e.Id as src_account, e.order_number
@@ -224,7 +224,7 @@ Here are the query results:
 
 This query's edge pattern uses a label expression and a property filter to find all edges labeled with `Transfers` that match a specified `order_number` .
 
-```
+```sql
 GRAPH FinGraph
 MATCH -[e:Transfers {order_number: "304120005529714"}]->
 RETURN e.Id AS src_account, e.order_number
@@ -241,7 +241,7 @@ Here are the query results:
 
 You can use the `any direction` edge pattern ( `-[]-` ) in a query to match edges in either direction. The following query finds all transfers with a blocked account.
 
-```
+```sql
 GRAPH FinGraph
 MATCH (account:Account)-[transfer:Transfers]-(:Account {is_blocked:true})
 RETURN transfer.order_number, transfer.amount;
@@ -266,7 +266,7 @@ The following query finds all transfers to an account initiated from an account 
 
 Each matched result represents a path from `Person` `{id: 2}` through a connected `Account` using the `Owns` edge, into another `Account` using the `Transfers` edge.
 
-```
+```sql
 GRAPH FinGraph
 MATCH
   (p:Person {id: 2})-[:Owns]->(account:Account)-[t:Transfers]->
@@ -292,7 +292,7 @@ To find paths of a variable length, you can apply a quantifier to an edge patter
 
 The query applies the quantifier `{1, 3}` to the edge pattern `-[e:Transfers]->` . This instructs the query to match paths that repeat the `Transfers` edge pattern one, two, or three times. The `WHERE` clause is used to exclude the source account from the results. The `ARRAY_LENGTH` function is used to access the [`group variable`](https://docs.cloud.google.com/spanner/docs/graph/queries-overview#group-variables) `e` . For more information, see [access group variable](https://docs.cloud.google.com/spanner/docs/graph/queries-overview#access-group-variable) .
 
-```
+```sql
 GRAPH FinGraph
 MATCH (src:Account {id: 7})-[e:Transfers]->{1, 3}(dst:Account)
 WHERE src != dst
@@ -318,7 +318,7 @@ The following query finds paths between `Account` nodes with one to two `Transfe
 
 The parenthesized path pattern is quantified, and its `WHERE` clause specifies conditions for the repeated pattern.
 
-```
+```sql
 GRAPH FinGraph
 MATCH
   (src:Account)
@@ -349,7 +349,7 @@ In the following example, the variable `e` is accessed as follows:
 - A group variable bound to an array of edge elements in `ARRAY_LENGTH(e)` in the `RETURN` statement when it's outside the quantified pattern.
 - A group variable bound to an array of edge elements, which is aggregated by `SUM(e.amount)` outside the quantified pattern. This is an example of [horizontal aggregation](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-gql-functions#gql-horiz-agg-func-calls) .
 
-```
+```sql
 GRAPH FinGraph
 MATCH
   (src:Account {id: 7})-[e:Transfers WHERE e.amount > 100]->{0,2}
@@ -378,7 +378,7 @@ The following query finds all reachable unique accounts that are one or two `Tra
 
 The `ANY` path search prefix ensures that the query returns only one path between a unique pair of `src` and `dst` `Account` nodes. In the following example, although you can reach the `Account` node with `{id: 16}` in two different paths from the source `Account` node, the query returns only one path.
 
-```
+```sql
 GRAPH FinGraph
 MATCH ANY (src:Account {id: 7})-[e:Transfers]->{1,2}(dst:Account)
 LET ids_in_path = ARRAY_CONCAT(ARRAY_AGG(e.Id), [dst.Id])
@@ -398,7 +398,7 @@ The `ANY SHORTEST` path search prefix returns a single path for each pair of sou
 
 For example, the following query finds one of the shortest paths between an `Account` node with `id` `7` and an `Account` node with an `id` of `20` . The query considers paths with one to three `Transfers` edges.
 
-```
+```sql
 GRAPH FinGraph
 MATCH ANY SHORTEST (src:Account {id: 7})-[e:Transfers]->{1, 3}(dst:Account {id: 20})
 RETURN src.id AS src_account_id, dst.id AS dst_account_id, ARRAY_LENGTH(e) AS path_length;
@@ -416,7 +416,7 @@ The `ANY CHEAPEST` path search prefix ensures that for each pair of source and d
 
 The following query finds a path with the minimum total compute cost between `Account` nodes. This cost is based on the sum of the `amount` property of the `Transfers` edges. The search considers paths with one to three `Transfers` edges.
 
-```
+```sql
 GRAPH FinGraph
 MATCH ANY CHEAPEST (src:Account)-[e:Transfers COST e.amount]->{1,3}(dst:Account)
 LET total_cost = sum(e.amount)
@@ -454,7 +454,7 @@ The variable `interm` acts as a common link between the two path patterns, which
 
 > **Note:** If there is no shared variable among the path patterns, a [cross join](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#cross_join) is performed between the collection of matches for each path pattern.
 
-```
+```sql
 GRAPH FinGraph
 MATCH
   (src:Account)-[t1:Transfers]->(interm:Account)-[t2:Transfers]->(dst:Account),
@@ -481,7 +481,7 @@ You can chain multiple graph statements together to form a linear query statemen
 
 For example, you can use linear query statements to find the maximum transfer to a blocked account. The following query finds the account and its owner with the largest outgoing transfer to a blocked account.
 
-```
+```sql
 GRAPH FinGraph
 MATCH (src_account:Account)-[transfer:Transfers]->(dst_account:Account {is_blocked:true})
 ORDER BY transfer.amount DESC
@@ -647,7 +647,7 @@ Spanner Graph doesn't support returning graph elements as query results. To retu
 
 #### Return graph elements as JSON
 
-```
+```sql
 GRAPH FinGraph
 MATCH (n:Account {id: 7})
 -- Returning a graph element in the final results is NOT allowed. Instead, use
@@ -655,7 +655,7 @@ MATCH (n:Account {id: 7})
 RETURN TO_JSON(n) AS n;
 ```
 
-```
+```sql
 GRAPH FinGraph
 MATCH (n:Account {id: 7})
 -- Certain fields in the graph elements, such as TOKENLIST, can't be returned
@@ -675,7 +675,7 @@ You can chain multiple graph linear query statements using the `NEXT` keyword. T
 
 The following example finds the owner of the account with the most incoming transfers by chaining multiple graph linear statements. You can use the same variable, for example, `account` , to refer to the same graph element across multiple linear statements.
 
-```
+```sql
 GRAPH FinGraph
 MATCH (:Account)-[:Transfers]->(account:Account)
 RETURN account, COUNT(*) AS num_incoming_transfers
@@ -710,7 +710,7 @@ The following [functions](https://docs.cloud.google.com/spanner/docs/reference/s
 
 the `PROPERTY_EXISTS` predicate, `LABELS` function, and `TO_JSON` function, as well as other built-in functions like `ARRAY_AGG` and `CONCAT` .
 
-```
+```sql
 GRAPH FinGraph
 MATCH (person:Person)-[:Owns]->(account:Account)
 RETURN person, ARRAY_AGG(account.nick_name) AS accounts
@@ -749,7 +749,7 @@ A *subquery* is a query nested in another query. The following lists Spanner Gra
 
 The following query illustrates the use of the `VALUE` subquery. The subquery is enclosed in braces `{}` prefixed by the `VALUE` keyword. The query returns the total number of transfers initiated from an account.
 
-```
+```sql
 GRAPH FinGraph
 MATCH (p:Person)-[:Owns]->(account:Account)
 RETURN p.name, account.id AS account_id, VALUE {
@@ -775,7 +775,7 @@ The following query uses the `CALL` statement with an inline subquery. The `MATC
 
 The example declares the outer-scoped node variable `p` from the `MATCH (p:Person)` clause. The `CALL (p)` statement references this variable. This declaration lets you redeclare or *multiply-declare* the node variable in a path pattern of the subquery. This ensures that the inner and outer `p` node variables bind to the same `Person` node in the graph. If the `CALL` statement doesn't declare the node variable `p` , the subquery treats the redeclared variable `p` as a new variable. This new variable is independent of the outer-scoped variable, and the subquery doesn't *multiply-declare* it because it returns different results. For more information, see [`CALL`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-query-statements#gql_call) statement.
 
-```
+```sql
 GRAPH FinGraph
 MATCH (p:Person)
 CALL (p) {
@@ -801,7 +801,7 @@ You can query Spanner Graph with parameters. For more information, see the [synt
 
 The following query illustrates the use of query parameters.
 
-```
+```sql
 GRAPH FinGraph
 MATCH (person:Person {id: @id})
 RETURN person.name;
@@ -815,7 +815,7 @@ The `GRAPH_TABLE` operator takes a linear graph query and returns its result in 
 
 For example, you can create a `CreditReports` table and insert a few credit reports, as shown in the following example:
 
-```
+```sql
 CREATE TABLE CreditReports (
   person_id     INT64 NOT NULL,
   create_time   TIMESTAMP NOT NULL,
@@ -823,7 +823,7 @@ CREATE TABLE CreditReports (
 ) PRIMARY KEY (person_id, create_time);
 ```
 
-```
+```sql
 INSERT INTO CreditReports (person_id, create_time, score)
 VALUES
   (1,"2020-01-10 06:22:20.222", 700),
@@ -833,7 +833,7 @@ VALUES
 
 Next, you can identify specific persons through graph pattern matching in `GRAPH_TABLE` and join the graph query results with the `CreditReports` table to retrieve credit scores.
 
-```
+```sql
 SELECT
   gt.person.id,
   credit.score AS latest_credit_score

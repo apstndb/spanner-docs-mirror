@@ -93,7 +93,7 @@ For Cloud Storage, Amazon S3, and Azure Blob Storage URLs, specify a non-empty s
 
 To start the import, run the following command:
 
-```
+```bash
 spanner databases import DATABASE_ID --url="URL" --format=avro [--avro-skip-wait-for-index-creation]
 ```
 
@@ -166,7 +166,7 @@ message ImportManifest {
 
 The following is an example manifest:
 
-```
+```json
 {
   "tables": [
     {
@@ -193,7 +193,7 @@ The following is an example manifest:
 
 The URL in the following import command must point to the folder containing a manifest file in JSON format, as described in the [example manifest](https://docs.cloud.google.com/spanner-omni/import-export-data#example-manifest) . This file can be located in Cloud Storage, Amazon S3, Azure Blob Storage, or a local file folder, using the same URL format described in [Avro import instructions](https://docs.cloud.google.com/spanner-omni/import-export-data#avro-instructions) . To start the import, run the following command:
 
-```
+```bash
 spanner databases import DATABASE_ID --url="URL" --format=csv
 ```
 
@@ -225,7 +225,7 @@ The system exports all tables and entities in the database. Ensure you provide a
 
 To start the export, run the following command:
 
-```
+```bash
 spanner databases export DATABASE_ID --url="URL" --format=avro
 ```
 
@@ -235,7 +235,7 @@ CSV exports support tables only and don't export the database schema.
 
 CSV exports don't export the database schema and support tables only. To export data to CSV files, run the following command:
 
-```
+```bash
 spanner databases export DATABASE_ID --url="URL" --format=csv
 ```
 

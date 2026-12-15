@@ -316,7 +316,7 @@ After you define the token ranges, you can launch multiple parallel processes or
 
 A sample query for a given token range would look like the following:
 
-```
+```sql
 SELECT *
 FROM your_keyspace.your_table
 WHERE token(pk) >= partition_min_token AND token(pk) <= partition_max_token;
@@ -352,7 +352,7 @@ This section describes how to enable and disable time to live (TTL) on Cassandra
 
 For examples in this section, assume you have a table with the following schema:
 
-```
+```googlesql
 CREATE TABLE Singers (
   SingerId INT64 OPTIONS (cassandra_type = 'bigint'),
   AlbumId INT64 OPTIONS (cassandra_type = 'int'),
@@ -363,25 +363,25 @@ To enable row-level TTL on an existing table, do the following:
 
 1.  Add the timestamp column for storing the expiration timestamp for each row. In this example, the column is named `ExpiredAt` , but you can use any name.
 
-    ```
+    ```googlesql
     ALTER TABLE Singers ADD COLUMN ExpiredAt TIMESTAMP;
     ```
 
 2.  Add the row deletion policy to automatically delete rows older than the expiration time. `INTERVAL 0 DAY` means rows are deleted immediately upon reaching the expiration time.
 
-    ```
+    ```googlesql
     ALTER TABLE Singers ADD ROW DELETION POLICY (OLDER_THAN(ExpiredAt, INTERVAL 0 DAY));
     ```
 
 3.  Set `cassandra_ttl_mode` to `row` to enable the row-level TTL.
 
-    ```
+    ```googlesql
     ALTER TABLE Singers SET OPTIONS (cassandra_ttl_mode = 'row');
     ```
 
 4.  Optionally, set `cassandra_default_ttl` to configure the default TTL value. The value is in seconds.
 
-    ```
+    ```googlesql
     ALTER TABLE Singers SET OPTIONS (cassandra_default_ttl = 10000);
     ```
 
@@ -389,7 +389,7 @@ To enable row-level TTL on an existing table, do the following:
 
 For examples in this section, assume you have a table with the following schema:
 
-```
+```googlesql
 CREATE TABLE Singers (
 SingerId INT64 OPTIONS ( cassandra_type = 'bigint' ),
 AlbumId INT64 OPTIONS ( cassandra_type = 'int' ),
@@ -402,25 +402,25 @@ To disable row-level TTL on an existing table, do the following:
 
 1.  Optionally, set `cassandra_default_ttl` to zero to clean up the default TTL value.
 
-    ```
+    ```googlesql
     ALTER TABLE Singers SET OPTIONS (cassandra_default_ttl = 0);
     ```
 
 2.  Set `cassandra_ttl_mode` to `none` to disable the row-level TTL.
 
-    ```
+    ```googlesql
     ALTER TABLE Singers SET OPTIONS (cassandra_ttl_mode = 'none');
     ```
 
 3.  Remove the row deletion policy.
 
-    ```
+    ```googlesql
     ALTER TABLE Singers DROP ROW DELETION POLICY;
     ```
 
 4.  Remove the expiration timestamp column.
 
-    ```
+    ```googlesql
     ALTER TABLE Singers DROP COLUMN ExpiredAt;
     ```
 

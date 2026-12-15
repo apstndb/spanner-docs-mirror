@@ -16,7 +16,7 @@ The following sample demonstrate how to use `curl` to invoke the `update_instanc
 
 **Curl Request**
 
-```
+```bash
 curl --location 'https://spanner.googleapis.com/mcp' \
 --header 'content-type: application/json' \
 --header 'accept: application/json, text/event-stream' \

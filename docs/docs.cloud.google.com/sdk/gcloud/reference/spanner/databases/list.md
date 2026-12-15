@@ -22,7 +22,7 @@ EXAMPLES
 
 To list the Cloud Spanner databases in an instance, run:
 
-```
+```bash
 gcloud spanner databases list --instance=my-instance-id
 ```
 
@@ -73,10 +73,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner databases list
 ```
 
-```
+```bash
 gcloud beta spanner databases list
 ```

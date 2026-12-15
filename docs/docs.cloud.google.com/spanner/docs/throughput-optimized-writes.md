@@ -40,7 +40,7 @@ The max commit delay parameter is part of the `CommitRequest` method. You can ac
 
 ### C++
 
-```
+```c++
 void SetMaxCommitDelay(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
 
@@ -61,7 +61,7 @@ void SetMaxCommitDelay(google::cloud::spanner::Client client) {
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Threading.Tasks;
@@ -107,7 +107,7 @@ public class CommitDelayAsyncSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -149,7 +149,7 @@ func setMaxCommitDelay(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 import com.google.cloud.spanner.CommitResponse;
 import com.google.cloud.spanner.DatabaseClient;
 import com.google.cloud.spanner.DatabaseId;
@@ -204,7 +204,7 @@ public class SetMaxCommitDelaySample {
 
 ### Node.js
 
-```
+```javascript
 const {Spanner, protos} = require('@google-cloud/spanner');
 
 /**
@@ -260,7 +260,7 @@ setMaxCommitDelay();
 
 ### Python
 
-```
+```python
 # instance_id = "your-spanner-instance"
 # database_id = "your-spanner-db-id"
 spanner_client = spanner.Client()
@@ -282,7 +282,7 @@ database.run_in_transaction(
 
 ### Ruby
 
-```
+```ruby
 require "google/cloud/spanner"
 
 ##

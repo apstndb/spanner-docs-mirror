@@ -44,7 +44,7 @@ Spanner supports the following MySQL date and time functions. You need to implem
 
 ## `mysql.DATE_FORMAT`
 
-```
+```googlesql
 mysql.DATE_FORMAT(timestamp_expression, format_string)
 ```
 
@@ -74,7 +74,7 @@ This function accepts only `TIMESTAMP` values, while the MySQL version also acce
 
 The following example formats a `TIMESTAMP` value:
 
-```
+```googlesql
 SELECT mysql.DATE_FORMAT(TIMESTAMP '2023-10-27', '%Y-%d-%m') as formatted_date;
 
 /*
@@ -88,7 +88,7 @@ SELECT mysql.DATE_FORMAT(TIMESTAMP '2023-10-27', '%Y-%d-%m') as formatted_date;
 
 ## `mysql.DAY`
 
-```
+```googlesql
 mysql.DAY(timestamp_expression)
 ```
 
@@ -117,7 +117,7 @@ This function only accepts `TIMESTAMP` values. The MySQL version also accepts `D
 
 The following example gets the day of the month from a `TIMESTAMP` value:
 
-```
+```googlesql
 SELECT mysql.DAY(TIMESTAMP '2025-05-30') AS day_of_month;
 
 /*
@@ -131,7 +131,7 @@ SELECT mysql.DAY(TIMESTAMP '2025-05-30') AS day_of_month;
 
 ## `mysql.DAYNAME`
 
-```
+```googlesql
 mysql.DAYNAME(timestamp_expression)
 ```
 
@@ -159,7 +159,7 @@ This function has no direct limitations. However, if you provide the timestamp a
 
 The following example returns the name of the weekday from a `TIMESTAMP` value:
 
-```
+```googlesql
 SELECT mysql.DAYNAME(TIMESTAMP '2025-05-30') as day_name;
 
 /*
@@ -173,7 +173,7 @@ SELECT mysql.DAYNAME(TIMESTAMP '2025-05-30') as day_name;
 
 ## `mysql.DAYOFMONTH`
 
-```
+```googlesql
 mysql.DAYOFMONTH(timestamp_expression)
 ```
 
@@ -201,7 +201,7 @@ If you provide an invalid timestamp, this function returns an error. In contrast
 
 The following example returns the day of the month from a `TIMESTAMP` value:
 
-```
+```googlesql
 SELECT mysql.DAYOFMONTH(TIMESTAMP '2025-05-30') as dayofmonth;
 
 /*
@@ -215,7 +215,7 @@ SELECT mysql.DAYOFMONTH(TIMESTAMP '2025-05-30') as dayofmonth;
 
 ## `mysql.DAYOFWEEK`
 
-```
+```googlesql
 mysql.DAYOFWEEK(timestamp_expression)
 ```
 
@@ -243,7 +243,7 @@ This function has no direct limitations. However, if you provide the timestamp a
 
 The following example returns the weekday index for a given timestamp:
 
-```
+```googlesql
 SELECT mysql.DAYOFWEEK(TIMESTAMP '2025-05-30') AS day_of_week;
 
 /*
@@ -257,7 +257,7 @@ SELECT mysql.DAYOFWEEK(TIMESTAMP '2025-05-30') AS day_of_week;
 
 ## `mysql.DAYOFYEAR`
 
-```
+```googlesql
 mysql.DAYOFYEAR(timestamp_expression)
 ```
 
@@ -285,7 +285,7 @@ This function has no direct limitations. However, if you provide the timestamp a
 
 The following example returns the day of the year from a `TIMESTAMP` value:
 
-```
+```googlesql
 SELECT mysql.DAYOFYEAR(TIMESTAMP '2025-05-30') AS day_of_year;
 
 /*
@@ -299,7 +299,7 @@ SELECT mysql.DAYOFYEAR(TIMESTAMP '2025-05-30') AS day_of_year;
 
 ## `mysql.FROM_DAYS`
 
-```
+```googlesql
 mysql.FROM_DAYS(day_number)
 ```
 
@@ -325,7 +325,7 @@ This function supports the following argument:
 
 The following example converts a day number to a `DATE` value:
 
-```
+```googlesql
 SELECT mysql.FROM_DAYS(739765) AS date_from_days;
 
 /*
@@ -339,7 +339,7 @@ SELECT mysql.FROM_DAYS(739765) AS date_from_days;
 
 ## `mysql.FROM_UNIXTIME`
 
-```
+```googlesql
 mysql.FROM_UNIXTIME(unix_timestamp)
 ```
 
@@ -367,7 +367,7 @@ This function only supports the single-argument version of `FROM_UNIXTIME` .
 
 The following example converts a Unix timestamp to a `TIMESTAMP` value:
 
-```
+```googlesql
 SELECT mysql.FROM_UNIXTIME(1748601000) AS timestamp_from_unix;
 
 /*
@@ -381,7 +381,7 @@ SELECT mysql.FROM_UNIXTIME(1748601000) AS timestamp_from_unix;
 
 ## `mysql.HOUR`
 
-```
+```googlesql
 mysql.HOUR(timestamp_expression)
 ```
 
@@ -409,7 +409,7 @@ If you provide an invalid timestamp, this function returns an error. In contrast
 
 The following example gets the hour from a `TIMESTAMP` value:
 
-```
+```googlesql
 SELECT mysql.HOUR(TIMESTAMP '2025-05-30 14:30:45.123456') as hour;
 
 /*
@@ -423,7 +423,7 @@ SELECT mysql.HOUR(TIMESTAMP '2025-05-30 14:30:45.123456') as hour;
 
 ## `mysql.MAKEDATE`
 
-```
+```googlesql
 mysql.MAKEDATE(year, day_of_year)
 ```
 
@@ -444,7 +444,7 @@ This function supports the following argument:
 
 The following example creates a `DATE` value from the input parameters provided:
 
-```
+```googlesql
 SELECT mysql.MAKEDATE(2025, 150) AS date_from_year_day;
 
 /*
@@ -458,7 +458,7 @@ SELECT mysql.MAKEDATE(2025, 150) AS date_from_year_day;
 
 ## `mysql.MICROSECOND`
 
-```
+```googlesql
 mysql.MICROSECOND(timestamp_expression)
 ```
 
@@ -486,7 +486,7 @@ If you provide an invalid timestamp, this function returns an error. In contrast
 
 The following example returns the microsecond from a `TIMESTAMP` value:
 
-```
+```googlesql
 SELECT mysql.MICROSECOND(TIMESTAMP '2025-05-30 14:30:45.123456') as microsecond;
 
 /*
@@ -500,7 +500,7 @@ SELECT mysql.MICROSECOND(TIMESTAMP '2025-05-30 14:30:45.123456') as microsecond;
 
 ## `mysql.MINUTE`
 
-```
+```googlesql
 mysql.MINUTE(timestamp_expression)
 ```
 
@@ -528,7 +528,7 @@ If you provide an invalid timestamp, this function returns an error. In contrast
 
 The following example returns the minute from a `TIMESTAMP` value:
 
-```
+```googlesql
 SELECT mysql.MINUTE(TIMESTAMP '2025-05-30 14:30:45.123456') as minute;
 
 /*
@@ -542,7 +542,7 @@ SELECT mysql.MINUTE(TIMESTAMP '2025-05-30 14:30:45.123456') as minute;
 
 ## `mysql.MONTH`
 
-```
+```googlesql
 mysql.MONTH(timestamp_expression)
 ```
 
@@ -570,7 +570,7 @@ If you provide an invalid timestamp, this function returns an error. In contrast
 
 The following example returns the month from a `TIMESTAMP` value:
 
-```
+```googlesql
 SELECT mysql.MONTH(TIMESTAMP '2025-05-30') as month_num;
 
 /*
@@ -584,7 +584,7 @@ SELECT mysql.MONTH(TIMESTAMP '2025-05-30') as month_num;
 
 ## `mysql.MONTHNAME`
 
-```
+```googlesql
 mysql.MONTHNAME(timestamp_expression)
 ```
 
@@ -612,7 +612,7 @@ This function has no direct limitations. However, if you provide the timestamp a
 
 The following example returns the month name from a `TIMESTAMP` value:
 
-```
+```googlesql
 SELECT mysql.MONTHNAME(TIMESTAMP '2025-05-30') AS month_name;
 
 /*
@@ -626,7 +626,7 @@ SELECT mysql.MONTHNAME(TIMESTAMP '2025-05-30') AS month_name;
 
 ## `mysql.PERIOD_ADD`
 
-```
+```googlesql
 mysql.PERIOD_ADD(period, months_to_add)
 ```
 
@@ -647,7 +647,7 @@ This function supports the following arguments:
 
 The following example adds 3 months to the period `202505` :
 
-```
+```googlesql
 SELECT mysql.PERIOD_ADD(202505, 3) AS period_plus_3_months;
 
 /*
@@ -661,7 +661,7 @@ SELECT mysql.PERIOD_ADD(202505, 3) AS period_plus_3_months;
 
 ## `mysql.PERIOD_DIFF`
 
-```
+```googlesql
 mysql.PERIOD_DIFF(period1, period2)
 ```
 
@@ -682,7 +682,7 @@ This function supports the following arguments:
 
 The following example returns the difference in months between two periods:
 
-```
+```googlesql
 SELECT mysql.PERIOD_DIFF(202508, 202505) as months_diff;
 
 /*
@@ -696,7 +696,7 @@ SELECT mysql.PERIOD_DIFF(202508, 202505) as months_diff;
 
 ## `mysql.QUARTER`
 
-```
+```googlesql
 mysql.QUARTER(timestamp_expression)
 ```
 
@@ -724,7 +724,7 @@ If you provide an invalid timestamp, this function returns an error. In contrast
 
 The following example returns the quarter of the year from a `TIMESTAMP` value:
 
-```
+```googlesql
 SELECT mysql.QUARTER(TIMESTAMP '2025-05-30') as quarter_of_year;
 
 /*
@@ -738,7 +738,7 @@ SELECT mysql.QUARTER(TIMESTAMP '2025-05-30') as quarter_of_year;
 
 ## `mysql.SECOND`
 
-```
+```googlesql
 mysql.SECOND(timestamp_expression)
 ```
 
@@ -766,7 +766,7 @@ If you provide an invalid timestamp, this function returns an error. In contrast
 
 The following example returns the second from a `TIMESTAMP` value:
 
-```
+```googlesql
 SELECT mysql.SECOND(TIMESTAMP '2025-05-30 14:30:45.123456') as second;
 
 /*
@@ -780,7 +780,7 @@ SELECT mysql.SECOND(TIMESTAMP '2025-05-30 14:30:45.123456') as second;
 
 ## `mysql.STR_TO_DATE`
 
-```
+```googlesql
 mysql.STR_TO_DATE(string_expression, format_string)
 ```
 
@@ -810,7 +810,7 @@ This function supports a wider range of timestamps than the MySQL version.
 
 The following example converts a string to a `TIMESTAMP` value:
 
-```
+```googlesql
 SELECT mysql.STR_TO_DATE('May 30, 2025', '%M %e, %Y') as date_from_string;
 
 /*
@@ -824,7 +824,7 @@ SELECT mysql.STR_TO_DATE('May 30, 2025', '%M %e, %Y') as date_from_string;
 
 ## `mysql.SYSDATE`
 
-```
+```googlesql
 mysql.SYSDATE()
 ```
 
@@ -846,7 +846,7 @@ This function is not an exact match for MySQL's `SYSDATE()` . This function retu
 
 The following example returns the current query's start timestamp:
 
-```
+```googlesql
 SELECT mysql.SYSDATE() AS start_time;
 
 /*
@@ -860,7 +860,7 @@ SELECT mysql.SYSDATE() AS start_time;
 
 ## `mysql.TIME`
 
-```
+```googlesql
 mysql.TIME(timestamp_expression)
 ```
 
@@ -884,7 +884,7 @@ This function only accepts `TIMESTAMP` values.
 
 The following example extracts the time from a `TIMESTAMP` value:
 
-```
+```googlesql
 SELECT mysql.TIME(TIMESTAMP '2025-05-30 14:30:45.123') AS time_part;
 
 /*
@@ -898,7 +898,7 @@ SELECT mysql.TIME(TIMESTAMP '2025-05-30 14:30:45.123') AS time_part;
 
 ## `mysql.TO_DAYS`
 
-```
+```googlesql
 mysql.TO_DAYS(date_expression)
 ```
 
@@ -926,7 +926,7 @@ Use this function with caution for dates that precede 1970-01-01, as behavior ma
 
 The following example converts a `DATE` value to a number of days:
 
-```
+```googlesql
 SELECT mysql.TO_DAYS(DATE '2025-05-30') as days_since_year_0;
 
 /*
@@ -940,7 +940,7 @@ SELECT mysql.TO_DAYS(DATE '2025-05-30') as days_since_year_0;
 
 ## `mysql.TO_SECONDS`
 
-```
+```googlesql
 mysql.TO_SECONDS(timestamp_expression)
 ```
 
@@ -964,7 +964,7 @@ Use this function with caution on dates before the year 1901.
 
 The following example converts a `TIMESTAMP` to a number of seconds:
 
-```
+```googlesql
 SELECT mysql.TO_SECONDS(TIMESTAMP '2025-05-30 00:00:00') AS seconds_since_day_0;
 
 /*
@@ -978,7 +978,7 @@ SELECT mysql.TO_SECONDS(TIMESTAMP '2025-05-30 00:00:00') AS seconds_since_day_0;
 
 ## `mysql.UNIX_TIMESTAMP`
 
-```
+```googlesql
 mysql.UNIX_TIMESTAMP(timestamp_expression)
 ```
 
@@ -1006,7 +1006,7 @@ The zero-argument version of `UNIX_TIMESTAMP()` is not supported.
 
 The following example returns a Unix timestamp:
 
-```
+```googlesql
 SELECT mysql.UNIX_TIMESTAMP(TIMESTAMP '2025-05-30 14:30:00') AS unix_ts;
 
 /*
@@ -1020,7 +1020,7 @@ SELECT mysql.UNIX_TIMESTAMP(TIMESTAMP '2025-05-30 14:30:00') AS unix_ts;
 
 ## `mysql.UTC_DATE`
 
-```
+```googlesql
 mysql.UTC_DATE()
 ```
 
@@ -1038,7 +1038,7 @@ This function doesn't support any arguments.
 
 The following example returns the current UTC date:
 
-```
+```googlesql
 SELECT mysql.UTC_DATE() AS current_utc_date;
 
 /*
@@ -1052,7 +1052,7 @@ SELECT mysql.UTC_DATE() AS current_utc_date;
 
 ## `mysql.WEEK`
 
-```
+```googlesql
 mysql.WEEK(timestamp_expression)
 ```
 
@@ -1080,7 +1080,7 @@ If you provide an invalid timestamp, this function returns an error. In contrast
 
 The following example returns the week number from a `TIMESTAMP` value:
 
-```
+```googlesql
 SELECT mysql.WEEK(TIMESTAMP '2025-05-30') as week_num;
 
 /*
@@ -1094,7 +1094,7 @@ SELECT mysql.WEEK(TIMESTAMP '2025-05-30') as week_num;
 
 ## `mysql.WEEKDAY`
 
-```
+```googlesql
 mysql.WEEKDAY(timestamp_expression)
 ```
 
@@ -1118,7 +1118,7 @@ This function only accepts `TIMESTAMP` values. The MySQL version also accepts `D
 
 The following example returns the weekday index for a given timestamp:
 
-```
+```googlesql
 SELECT mysql.WEEKDAY(TIMESTAMP '2025-05-30') as weekday_index;
 
 /*
@@ -1132,7 +1132,7 @@ SELECT mysql.WEEKDAY(TIMESTAMP '2025-05-30') as weekday_index;
 
 ## `mysql.WEEKOFYEAR`
 
-```
+```googlesql
 mysql.WEEKOFYEAR(timestamp_expression)
 ```
 
@@ -1160,7 +1160,7 @@ If you provide an invalid timestamp, this function returns an error. In contrast
 
 The following example returns the week of the year from a `TIMESTAMP` value:
 
-```
+```googlesql
 SELECT mysql.WEEKOFYEAR(TIMESTAMP '2025-05-30') as weekofyear_iso;
 
 /*
@@ -1174,7 +1174,7 @@ SELECT mysql.WEEKOFYEAR(TIMESTAMP '2025-05-30') as weekofyear_iso;
 
 ## `mysql.YEAR`
 
-```
+```googlesql
 mysql.YEAR(timestamp_expression)
 ```
 
@@ -1202,7 +1202,7 @@ If you provide an invalid timestamp, this function returns an error. In contrast
 
 The following example returns the year from a `TIMESTAMP` value:
 
-```
+```googlesql
 SELECT mysql.YEAR(TIMESTAMP '2025-05-30') as year_value;
 
 /*

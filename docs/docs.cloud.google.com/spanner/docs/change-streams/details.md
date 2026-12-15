@@ -43,7 +43,7 @@ To query change streams, use the [`ExecuteStreamingSql`](https://docs.cloud.goog
 
 Assuming a change stream `SingersNameStream` exists in the database, the query syntax for GoogleSQL is the following:
 
-```
+```googlesql
 SELECT ChangeRecord
 FROM READ_SingersNameStream (
     start_timestamp,
@@ -68,7 +68,7 @@ We recommend making a helper method for building the text of the read function q
 
 ### Java
 
-```
+```java
 private static final String SINGERS_NAME_STREAM_QUERY_TEMPLATE =
     "SELECT ChangeRecord FROM READ_SingersNameStream"
         + "("
@@ -129,7 +129,7 @@ We recommend making a helper method for building the text of the read function a
 
 ### Java
 
-```
+```java
 private static final String SINGERS_NAME_STREAM_QUERY_TEMPLATE =
         "SELECT * FROM \"spanner\".\"read_json_SingersNameStream\""
             + "($1, $2, $3, $4, null)";
@@ -179,7 +179,7 @@ The following sections examine each of these three record types.
 
 The change streams read function returns a single `ChangeRecord` column of type `JSON` with the following structure:
 
-```
+```json
 {
   "data_change_record" : {},
   "heartbeat_record" : {},
@@ -435,7 +435,7 @@ The fields of a data change record include the following:
 
 A pair of example data change records follow. They describe a single transaction where there is a transfer between two accounts. The two accounts are in separate change stream partitions.
 
-```
+```json
 "data_change_record": {
   "commit_timestamp": "2022-09-27T12:30:00.123456Z",
   // record_sequence is unique and monotonically increasing within a
@@ -487,7 +487,7 @@ A pair of example data change records follow. They describe a single transaction
 }
 ```
 
-```
+```json
 "data_change_record": {
   "commit_timestamp": "2022-09-27T12:30:00.123456Z",
   "record_sequence": "00000001",
@@ -540,7 +540,7 @@ A pair of example data change records follow. They describe a single transaction
 
 The following data change record is an example of a record with the value capture type `NEW_VALUES` . Note that only new values are populated. Only the `LastUpdate` column was modified, so only that column was returned.
 
-```
+```json
 "data_change_record": {
   "commit_timestamp": "2022-09-27T12:30:00.123456Z",
   // record_sequence is unique and monotonically increasing within a
@@ -583,7 +583,7 @@ The following data change record is an example of a record with the value captur
 
 The following data change record is an example of a record with the value capture type `NEW_ROW` . Only the `LastUpdate` column was modified, but all tracked columns are returned.
 
-```
+```json
 "data_change_record": {
   "commit_timestamp": "2022-09-27T12:30:00.123456Z",
   // record_sequence is unique and monotonically increasing within a
@@ -634,7 +634,7 @@ The following data change record is an example of a record with the value captur
 
 The following data change record is an example of a record with the value capture type `NEW_ROW_AND_OLD_VALUES` . Only the `LastUpdate` column was modified, but all tracked columns are returned. This value capture type captures the new value and old value of `LastUpdate` .
 
-```
+```json
 "data_change_record": {
   "commit_timestamp": "2022-09-27T12:30:00.123456Z",
   // record_sequence is unique and monotonically increasing within a
@@ -709,7 +709,7 @@ A heartbeat record contains only one field:
 
 An example heartbeat record, communicating that all records with timestamps less or equal than this record's timestamp have been returned:
 
-```
+```json
 heartbeat_record: {
   "timestamp": "2022-09-27T12:35:00.312486Z"
 }
@@ -803,7 +803,7 @@ The fields of a child partition record includes the following:
 
 The following is an example of a child partition record:
 
-```
+```json
 child_partitions_record: {
   "start_timestamp": "2022-09-27T12:40:00.562986Z",
   "record_sequence": "00000001",
@@ -835,7 +835,7 @@ The streaming query workflow begins with issuing the very first change stream qu
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT ChangeRecord FROM READ_SingersNameStream (
   start_timestamp => "2022-05-01T09:00:00Z",
   end_timestamp => NULL,
@@ -859,7 +859,7 @@ FROM "spanner"."read_json_SingersNameStream" (
 
 Process data records from this query until all child partition records are returned. In the following example, two child partition records and three partition tokens are returned, then the query terminates. Child partition records from a specific query always shares the same `start_timestamp` .
 
-```
+```json
 child_partitions_record: {
   "record_type": "child_partitions",
   "start_timestamp": "2022-05-01T09:00:01Z",
@@ -879,7 +879,7 @@ child_partitions_record: {
 }
 ```
 
-```
+```json
 child_partitions_record: {
   "record_type": "child_partitions",
   "start_timestamp": "2022-05-01T09:00:01Z",
@@ -897,7 +897,7 @@ To process changes after `2022-05-01T09:00:01Z` , create three new queries and r
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT ChangeRecord FROM READ_SingersNameStream (
   start_timestamp => "2022-05-01T09:00:01Z",
   end_timestamp => NULL,
@@ -906,7 +906,7 @@ SELECT ChangeRecord FROM READ_SingersNameStream (
 );
 ```
 
-```
+```googlesql
 SELECT ChangeRecord FROM READ_SingersNameStream (
   start_timestamp => "2022-05-01T09:00:01Z",
   end_timestamp => NULL,
@@ -915,7 +915,7 @@ SELECT ChangeRecord FROM READ_SingersNameStream (
 );
 ```
 
-```
+```googlesql
 SELECT ChangeRecord FROM READ_SingersNameStream (
   start_timestamp => "2022-05-01T09:00:01Z",
   end_timestamp => NULL,
@@ -961,7 +961,7 @@ FROM "spanner"."read_json_SingersNameStream" (
 
 The query on `child_token_2` finishes after returning another child partition record. This record indicates that a new partition is covering changes for both `child_token_2` and `child_token_3` starting at `2022-05-01T09:30:15Z` . The exact same record is returned by the query on `child_token_3` , because both are the parent partitions of the new `child_token_4` . To ensure a strict ordered processing of data records for a particular key, the query on `child_token_4` must start after all the parents have finished. In this case, the parents are `child_token_2` and `child_token_3` . Only create one query for each child partition token. The query workflow design should appoint one parent to wait and schedule the query on `child_token_4` .
 
-```
+```json
 child_partitions_record: {
   "record_type": "child_partitions",
   "start_timestamp": "2022-05-01T09:30:15Z",
@@ -977,7 +977,7 @@ child_partitions_record: {
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT ChangeRecord FROM READ_SingersNameStream(
   start_timestamp => "2022-05-01T09:30:15Z",
   end_timestamp => NULL,

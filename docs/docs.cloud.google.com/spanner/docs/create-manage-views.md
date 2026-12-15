@@ -22,7 +22,7 @@ To create a view, use the DDL statement [`CREATE VIEW`](https://docs.cloud.googl
 
 The syntax for the CREATE VIEW statement is:
 
-```
+```sql
 {CREATE | CREATE OR REPLACE } VIEW  view_name
 SQL SECURITY { INVOKER | DEFINER }
 AS query
@@ -38,7 +38,7 @@ For example, assume the `Singers` table is defined as shown in the following:
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE Singers (
   SingerId   INT64 NOT NULL,
   FirstName  STRING(1024),
@@ -60,7 +60,7 @@ CREATE TABLE Singers (
 
 You can define the `SingerNames` view with invoker's rights as shown in the following:
 
-```
+```sql
 CREATE VIEW SingerNames
 SQL SECURITY INVOKER
 AS SELECT
@@ -79,7 +79,7 @@ To create [parameterized views](https://docs.cloud.google.com/spanner/docs/param
 
 In the following example, the parameterized view grants the application user access to the `SingerId` , `FirstName` , and `LastName` columns from the `Singers` table. The view limits the results to rows where `UserID` matches a required parameter, `app_end_userid` .
 
-```
+```sql
 CREATE VIEW SingerNames
   SQL SECURITY DEFINER
   AS SELECT
@@ -97,7 +97,7 @@ To minimize the need to update a view's definition, explicitly cast the data typ
 
 For example, the following definition of the `SingerNames` view might become invalid as the result of changing a column's data type in the `Singers` table.
 
-```
+```sql
 CREATE VIEW SingerNames
 SQL SECURITY INVOKER
 AS SELECT
@@ -110,7 +110,7 @@ You can avoid the view becoming invalid by explicitly casting the columns to the
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE OR REPLACE VIEW SingerNames
 SQL SECURITY INVOKER
 AS SELECT
@@ -138,7 +138,7 @@ As a fine-grained access control user, you must have the `SELECT` privilege on a
 
 ### GoogleSQL
 
-```
+```googlesql
 GRANT SELECT ON VIEW SingerNames TO ROLE Analyst;
 ```
 
@@ -152,7 +152,7 @@ To revoke `SELECT` privilege on a view from a database role:
 
 ### GoogleSQL
 
-```
+```googlesql
 REVOKE SELECT ON VIEW SingerNames FROM ROLE Analyst;
 ```
 
@@ -172,7 +172,7 @@ If a view has invoker's rights, the user must have privileges on all underlying 
 
 For example, if a database role has access to all objects referenced by the `SingerNames` view, they can query the `SingerNames` view:
 
-```
+```sql
 SELECT COUNT(SingerID) as SingerCount
 FROM SingerNames;
 ```
@@ -183,7 +183,7 @@ If a view has definer's rights, a user can query the view without needing privil
 
 In the following example, a user with the Analyst database role wants to query the `SingerNames` view. However, the user is denied access because `SingerNames` is an invoker's rights view and the Analyst role does not have access to all the underlying objects. In this case, if you decide to provide the Analyst with access to the view, but don't want to provide them access to the `Singers` table, you can [replace the security type of the view](https://docs.cloud.google.com/spanner/docs/create-manage-views#replace-view) to definer's rights. After you replace the security type of the view, grant the Analyst role access to the view. The user can now query the `SingerNames` view even though they don't have access to the `Singers` table.
 
-```
+```sql
 SELECT COUNT(SingerID) as SingerCount
 FROM SingerNames;
 ```
@@ -200,7 +200,7 @@ Replacing a view is similar to dropping and recreating the view. Any access gran
 
 To replace an invoker's rights view with a definer's rights view:
 
-```
+```sql
 CREATE OR REPLACE VIEW SingerNames
 SQL SECURITY DEFINER
 AS SELECT
@@ -213,7 +213,7 @@ FROM Singers;
 
 After a view is dropped, database roles with privileges on it no longer have access. To delete a view, use the `DROP VIEW` statement.
 
-```
+```sql
 DROP VIEW SingerNames;
 ```
 
@@ -245,7 +245,7 @@ You can get information about views in a database by querying tables in its `INF
 
 To check the view definition and security type of a view called `ProductSoldLastWeek` :
 
-```
+```sql
 SELECT *
   FROM INFORMATION_SCHEMA.VIEWS
   WHERE TABLE_NAME = 'ProductSoldLastWeek';

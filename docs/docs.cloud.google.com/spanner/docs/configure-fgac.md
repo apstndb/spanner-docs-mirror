@@ -66,7 +66,7 @@ To create a database role and grant fine-grained access privileges to it, follow
 
         ### GoogleSQL
 
-        ```
+        ```googlesql
         GRANT SELECT, INSERT, UPDATE ON TABLE employees, contractors TO ROLE hr_manager;
         ```
 
@@ -94,14 +94,14 @@ For example, use the following command to create a database role and grant privi
 
 ### GoogleSQL
 
-```
+```bash
 gcloud spanner databases ddl update DATABASE_NAME --instance=INSTANCE_NAME \
 --ddl='CREATE ROLE ROLE_NAME; GRANT PRIVILEGES ON TABLE TABLES TO ROLE ROLE_NAME;'
 ```
 
 ### PostgreSQL
 
-```
+```bash
 gcloud spanner databases ddl update DATABASE_NAME --instance=INSTANCE_NAME \
 --ddl='CREATE ROLE ROLE_NAME; GRANT PRIVILEGES ON TABLE TABLES TO ROLE_NAME;'
 ```
@@ -116,14 +116,14 @@ For example, to grant `SELECT` , `INSERT` , and `UPDATE` on the `employees` and 
 
 ### GoogleSQL
 
-```
+```bash
 gcloud spanner databases ddl update hrdb1 --instance=hr \
 --ddl='CREATE ROLE hr_analyst; GRANT SELECT, INSERT, UPDATE ON TABLE employees, contractors TO ROLE hr_analyst;'
 ```
 
 ### PostgreSQL
 
-```
+```bash
 gcloud spanner databases ddl update hrdb1 --instance=hr \
 --ddl='CREATE ROLE hr_analyst; GRANT SELECT, INSERT, UPDATE ON TABLE employees, contractors TO hr_analyst;'
 ```
@@ -556,7 +556,7 @@ To grant a database role to another database role, use the following statement:
 
 ### GoogleSQL
 
-```
+```googlesql
 GRANT ROLE role1 TO ROLE role2;
 ```
 
@@ -604,7 +604,7 @@ To access Spanner resources, a principal must be granted the necessary database 
 
     4.  In the **Expression** field, enter the following code:
 
-        ```
+        ```bash
         resource.type == "spanner.googleapis.com/DatabaseRole" &&
         resource.name.endsWith("/ROLE")
         ```
@@ -613,7 +613,7 @@ To access Spanner resources, a principal must be granted the necessary database 
 
         To grant more than one role to the principal, add more conditions with the **or** ( `||` ) operator, as shown in the following example:
 
-        ```
+        ```bash
         resource.type == "spanner.googleapis.com/DatabaseRole" &&
         (resource.name.endsWith("/ROLE1") || resource.name.endsWith("/ROLE2"))
         ```
@@ -648,7 +648,7 @@ To access Spanner resources, a principal must be granted the necessary database 
 
 1.  Enable fine-grained access control for the principal by using the [`gcloud spanner databases add-iam-policy-binding`](https://docs.cloud.google.com/sdk/gcloud/reference/spanner/databases/add-iam-policy-binding) command as follows:
 
-    ```
+    ```bash
     gcloud spanner databases add-iam-policy-binding DATABASE_NAME \
     --instance=INSTANCE_NAME \
     --role=roles/spanner.fineGrainedAccessUser \
@@ -664,7 +664,7 @@ To access Spanner resources, a principal must be granted the necessary database 
 
 2.  Grant permission to use one or more database roles by using the [`gcloud spanner databases add-iam-policy-binding`](https://docs.cloud.google.com/sdk/gcloud/reference/spanner/databases/add-iam-policy-binding) command as follows:
 
-    ```
+    ```bash
     gcloud spanner databases add-iam-policy-binding DATABASE_NAME \
     --instance=INSTANCE_NAME \
     --role=roles/spanner.databaseRoleUser \
@@ -678,13 +678,13 @@ To access Spanner resources, a principal must be granted the necessary database 
 
       `CONDITION` has the following form:
 
-      ```
+      ```bash
       --condition='expression=(resource.type == "spanner.googleapis.com/DatabaseRole" && resource.name.endsWith("/ROLE1")),title=TITLE,description=DESCRIPTION'
       ```
 
       Or, to grant access to the principal to more than one role, add more conditions with the **or** ( `||` ) operator, as shown in the following example:
 
-      ```
+      ```bash
       --condition='expression=(resource.type == "spanner.googleapis.com/DatabaseRole" && (resource.name.endsWith("/ROLE1") || resource.name.endsWith("/ROLE2"))),title=TITLE,description=DESCRIPTION'
       ```
 
@@ -1231,7 +1231,7 @@ To list database roles, enter the following query on the Spanner Studio page for
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT * FROM INFORMATION_SCHEMA.ROLES;
 ```
 
@@ -1247,7 +1247,7 @@ The response includes the current role and roles whose privileges the current ro
 
 To obtain an unfiltered list of database roles, enter the following command. It requires the `spanner.databaseRoles.list` permission.
 
-```
+```bash
 gcloud spanner databases roles list --database=DATABASE_NAME --instance=INSTANCE_NAME
 ```
 
@@ -1512,7 +1512,7 @@ To view the privileges granted to a role, run the following queries:
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT * FROM INFORMATION_SCHEMA.TABLE_PRIVILEGES WHERE grantee = 'ROLE_NAME';
 SELECT * FROM INFORMATION_SCHEMA.COLUMN_PRIVILEGES WHERE grantee = 'ROLE_NAME';
 SELECT * FROM INFORMATION_SCHEMA.CHANGE_STREAM_PRIVILEGES WHERE grantee = 'ROLE_NAME';
@@ -1538,7 +1538,7 @@ SELECT * FROM information_schema.change_stream_privileges WHERE grantee = 'ROLE_
 
 To view a list of principals that are fine-grained access control users, run the following command. To run the command, you must have the Cloud Asset API enabled on your project, and you must have the [`cloudasset.assets.searchAllIamPolicies`](https://docs.cloud.google.com/asset-inventory/docs/access-control#required_permissions) IAM permission.
 
-```
+```bash
 gcloud asset search-all-iam-policies \
 --scope=projects/PROJECT_NAME \
 --query='roles=roles/spanner.fineGrainedAccessUser AND resource=//spanner.googleapis.com/projects/PROJECT_NAME/instances/INSTANCE_NAME/databases/DATABASE_NAME' \
@@ -1562,7 +1562,7 @@ For more information, see [Enabling an API in your Google Cloud project](https:/
 
 To view a list of principals who have been granted access to a particular database, run the following commands. To run these commands, you must have the Cloud Asset API enabled on your project, and you must have the [`cloudasset.assets.searchAllIamPolicies`](https://docs.cloud.google.com/asset-inventory/docs/access-control#required_permissions) IAM permission.
 
-```
+```bash
 gcloud asset search-all-iam-policies \
 --scope=projects/PROJECT_NAME \
 --query='roles=roles/spanner.databaseRoleUser AND policy:"resource.name" AND policy:/ROLE_NAME AND resource=//spanner.googleapis.com/projects/PROJECT_NAME/instances/INSTANCE_NAME/databases/DATABASE_NAME' \
@@ -1581,7 +1581,7 @@ MEMBERS
 
 To view a list of IAM conditions that were specified when granting the role **Cloud Spanner Database Role User** to a principal, run the following command:
 
-```
+```bash
 gcloud asset search-all-iam-policies \
 --scope=projects/PROJECT_NAME \
 --query='roles=roles/spanner.databaseRoleUser AND policy:resource.name AND policy:"PRINCIPAL_IDENTIFIER" AND resource=//spanner.googleapis.com/projects/PROJECT_NAME/instances/INSTANCE_NAME/databases/DATABASE_NAME' \
@@ -1618,7 +1618,7 @@ After you have granted access to database roles to principals, we recommend that
 
 To perform this check, run the following command:
 
-```
+```bash
 gcloud asset search-all-iam-policies \
 --scope=projects/PROJECT_NAME \
 --query='roles:roles/spanner.databaseRoleUser AND resource=//spanner.googleapis.com/projects/PROJECT_NAME/instances/INSTANCE_NAME/databases/DATABASE_NAME'
@@ -1658,7 +1658,7 @@ To drop a database role, follow these steps:
 
     For example, to revoke `SELECT` , `INSERT` , and `UPDATE` permissions on tables `employees` and `contractors` from the database role `hr_manager` , enter the following statement:
 
-    ```
+    ```googlesql
     REVOKE SELECT, INSERT, UPDATE ON TABLE employees, contractors FROM ROLE hr_manager;
     ```
 
@@ -1688,7 +1688,7 @@ To drop a database role, follow these steps:
 
 4.  To drop the role, go to the **Spanner Studio** page and enter the following statement:
 
-    ```
+    ```sql
     DROP ROLE ROLE_NAME;
     ```
 
@@ -1700,7 +1700,7 @@ To drop a database role, follow these steps:
 
     ### GoogleSQL
 
-    ```
+    ```bash
     gcloud spanner databases ddl update DATABASE_NAME \
     --instance=INSTANCE_NAME \
     --ddl='REVOKE PERMISSIONS ON TABLE TABLE_NAME FROM ROLE ROLE_NAME; DROP ROLE ROLE_NAME;'
@@ -1708,7 +1708,7 @@ To drop a database role, follow these steps:
 
     ### PostgreSQL
 
-    ```
+    ```bash
     gcloud spanner databases ddl update DATABASE_NAME \
     --instance=INSTANCE_NAME \
     --ddl='REVOKE PERMISSIONS ON TABLE TABLE_NAME FROM ROLE_NAME; DROP ROLE ROLE_NAME;'
@@ -1718,7 +1718,7 @@ To drop a database role, follow these steps:
 
 2.  To delete any related IAM conditions, use the [`gcloud spanner databases remove-iam-policy-binding`](https://docs.cloud.google.com/sdk/gcloud/reference/spanner/databases/remove-iam-policy-binding) command as follows:
 
-    ```
+    ```bash
     gcloud spanner databases remove-iam-policy-binding DATABASE_NAME \
     --instance=INSTANCE_NAME \
     --role=ROLE_NAME \
@@ -1732,7 +1732,7 @@ To drop a database role, follow these steps:
 
       `CONDITION` has the following form:
 
-      ```
+      ```bash
       --condition='expression=(resource.type == "spanner.googleapis.com/DatabaseRole" && (resource.name.endsWith("/ROLE1") || resource.name.endsWith("/ROLE2"))),title=TITLE,description=DESCRIPTION'
       ```
 

@@ -24,7 +24,7 @@ To create a Helm chart configuration, do the following:
 
 1.  Use the `helm show values` command to review the configuration options available for creating a deployment:
 
-    ```
+    ```bash
     helm show values oci://us-docker.pkg.dev/spanner-omni/charts/spanner-omni --version 2.0.0
     ```
 

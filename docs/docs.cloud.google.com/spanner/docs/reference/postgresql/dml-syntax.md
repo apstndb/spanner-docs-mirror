@@ -59,7 +59,7 @@ Use the `DEFAULT` keyword to insert the default value of a column. If a column i
 
 The use of default values is subject to current Spanner limits, including the mutation limit. If a column has a default value and it is used in an insert or update, the column is counted as one mutation. For example, assuming that table `T` has three columns and that `col_a` has a default value, the following inserts each result in three mutations:
 
-```
+```sql
 INSERT INTO T (id, col_a, col_b) VALUES (1, DEFAULT, 1);
 INSERT INTO T (id, col_a, col_b) VALUES (2, 200, 2);
 INSERT INTO T (id, col_b) VALUES (3, 3);
@@ -100,7 +100,7 @@ This clause has a few differences from PostgreSQL, resulting in the following re
 
 For the following table:
 
-```
+```sql
 CREATE TABLE Singers (
   SingerId int primary key,
   FirstName varchar(64),
@@ -115,7 +115,7 @@ CREATE TABLE Singers (
 
 You can use the following query without a columns list:
 
-```
+```sql
 INSERT INTO Singers
 VALUES (5, 'Zak', 'Sterling', '1996-03-12', 'active', 'nationality:"U.S.A."'),
        (7, 'Edie', 'Silver', '1998-01-23', 'active', 'nationality:"U.S.A."')
@@ -130,7 +130,7 @@ DO UPDATE SET SingerId=excluded.SingerId,
 
 Or you can use the following query with a columns list:
 
-```
+```sql
 INSERT INTO Singers
     (SingerId, LastName)
 VALUES (5, 'Sterling'),
@@ -153,7 +153,7 @@ The `RETURNING` clause can capture expressions based on newly inserted rows that
 
 For example, the following query inserts two rows into the `Singers` table, uses `RETURNING` to fetch the SingerId column from these rows, and computes a new column called `FullName` .
 
-```
+```sql
 INSERT INTO singers (SingerId, FirstName, LastName)
 VALUES
     (7, 'Melissa', 'Garcia'),
@@ -163,7 +163,7 @@ RETURNING SingerId, FirstName || ' ' || LastName AS FullName;
 
 In the following query, we use `ON CONFLICT DO UPDATE SET` is used to update existing rows if there is a conflict for `SingerId` .
 
-```
+```sql
 INSERT INTO singers (SingerId, FirstName, LastName)
 VALUES
     (7, 'Melissa', 'Garcia'),
@@ -204,7 +204,7 @@ and table_hint_expr is:
 
 With the optional `RETURNING` clause, you can obtain data from rows that are being deleted in a table. For example, the following query deletes all rows in the `Singers` table that contains a singer called `Melissa` and returns the deleted rows.
 
-```
+```sql
 DELETE FROM Singers WHERE Firstname = 'Melissa'
 RETURNING *;
 ```
@@ -274,7 +274,7 @@ The `DEFAULT` keyword sets the value of a column to its default value. If the co
 
 The use of default values is subject to current Spanner limits, including the mutation limit. If a column has a default value and it is used in an insert or update, the column is counted as one mutation. For example, assume that in table `T` , `col_a` has a default value. The following updates each result in two mutations. One comes from the primary key, and another comes from either the explicit value (1000) or the default value.
 
-```
+```sql
 UPDATE T SET col_a = 1000 WHERE id=1;
 UPDATE T SET col_a = DEFAULT WHERE id=3;
 ```
@@ -289,13 +289,13 @@ If the target table includes an `ON UPDATE` expression for a column, that column
 
 The following example automatically sets the `LastUpdated` column in the `Singers` table to the commit timestamp, whether or not the value of `Status` changed.
 
-```
+```sql
 UPDATE Singers SET Status = 'inactive' WHERE SingerId = 10;
 ```
 
 The following example doesn't trigger `ON UPDATE` for the `LastUpdated` column because an explicit value has been provided.
 
-```
+```sql
 UPDATE Singers
 SET Status = 'active', LastUpdated = TIMESTAMP ("2025-07-15 15:30:00+00")
 WHERE SingerId = 10;
@@ -313,7 +313,7 @@ The `WHERE` clause can contain any valid SQL boolean expression, including a sub
 
 The `WHERE` clause has an implicit alias to `target_name` . This alias lets you reference columns in `target_name` without qualifying them with `target_name` . For example, if your statement starts with `UPDATE Singers` , then you can access any columns of `Singers` in the `WHERE` clause. In this example, `FirstName` and `LastName` are columns in the `Singers` table:
 
-```
+```sql
 UPDATE singers
 SET birthdate = '1990-10-10'
 WHERE firstname = 'Marc' AND lastname = 'Richards';
@@ -325,7 +325,7 @@ You can also create an explicit alias using the optional `AS` keyword.
 
 With the optional `RETURNING` clause, you can obtain data from rows that are being updated in a table. For example, the following query updates all rows where the singer first name is equal to `Russell` and returns the updated rows.
 
-```
+```sql
 UPDATE Singers
 SET BirthDate = '1990-10-10'
 WHERE FirstName = 'Russell'

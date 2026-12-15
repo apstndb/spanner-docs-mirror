@@ -19,7 +19,7 @@ GoogleSQL for Spanner supports statistical aggregate functions. To learn about t
 
 ## `STDDEV`
 
-```
+```googlesql
 STDDEV(
   [ DISTINCT ]
   expression
@@ -33,7 +33,7 @@ An alias of [STDDEV_SAMP](https://docs.cloud.google.com/spanner/docs/reference/s
 
 ## `STDDEV_SAMP`
 
-```
+```googlesql
 STDDEV_SAMP(
   [ DISTINCT ]
   expression
@@ -62,7 +62,7 @@ To learn more about the optional aggregate clauses that you can pass into this f
 
 **Examples**
 
-```
+```googlesql
 SELECT STDDEV_SAMP(x) AS results FROM UNNEST([10, 14, 18]) AS x
 
 /*---------+
@@ -72,7 +72,7 @@ SELECT STDDEV_SAMP(x) AS results FROM UNNEST([10, 14, 18]) AS x
  +---------*/
 ```
 
-```
+```googlesql
 SELECT STDDEV_SAMP(x) AS results FROM UNNEST([10, 14, NULL]) AS x
 
 /*--------------------+
@@ -82,7 +82,7 @@ SELECT STDDEV_SAMP(x) AS results FROM UNNEST([10, 14, NULL]) AS x
  +--------------------*/
 ```
 
-```
+```googlesql
 SELECT STDDEV_SAMP(x) AS results FROM UNNEST([10, NULL]) AS x
 
 /*---------+
@@ -92,7 +92,7 @@ SELECT STDDEV_SAMP(x) AS results FROM UNNEST([10, NULL]) AS x
  +---------*/
 ```
 
-```
+```googlesql
 SELECT STDDEV_SAMP(x) AS results FROM UNNEST([NULL]) AS x
 
 /*---------+
@@ -102,7 +102,7 @@ SELECT STDDEV_SAMP(x) AS results FROM UNNEST([NULL]) AS x
  +---------*/
 ```
 
-```
+```googlesql
 SELECT STDDEV_SAMP(x) AS results FROM UNNEST([10, 14, CAST('Infinity' as FLOAT64)]) AS x
 
 /*---------+
@@ -114,7 +114,7 @@ SELECT STDDEV_SAMP(x) AS results FROM UNNEST([10, 14, CAST('Infinity' as FLOAT64
 
 ## `VAR_SAMP`
 
-```
+```googlesql
 VAR_SAMP(
   [ DISTINCT ]
   expression
@@ -143,7 +143,7 @@ To learn more about the optional aggregate clauses that you can pass into this f
 
 **Examples**
 
-```
+```googlesql
 SELECT VAR_SAMP(x) AS results FROM UNNEST([10, 14, 18]) AS x
 
 /*---------+
@@ -153,7 +153,7 @@ SELECT VAR_SAMP(x) AS results FROM UNNEST([10, 14, 18]) AS x
  +---------*/
 ```
 
-```
+```googlesql
 SELECT VAR_SAMP(x) AS results FROM UNNEST([10, 14, NULL]) AS x
 
 /*---------+
@@ -163,7 +163,7 @@ SELECT VAR_SAMP(x) AS results FROM UNNEST([10, 14, NULL]) AS x
  +---------*/
 ```
 
-```
+```googlesql
 SELECT VAR_SAMP(x) AS results FROM UNNEST([10, NULL]) AS x
 
 /*---------+
@@ -173,7 +173,7 @@ SELECT VAR_SAMP(x) AS results FROM UNNEST([10, NULL]) AS x
  +---------*/
 ```
 
-```
+```googlesql
 SELECT VAR_SAMP(x) AS results FROM UNNEST([NULL]) AS x
 
 /*---------+
@@ -183,7 +183,7 @@ SELECT VAR_SAMP(x) AS results FROM UNNEST([NULL]) AS x
  +---------*/
 ```
 
-```
+```googlesql
 SELECT VAR_SAMP(x) AS results FROM UNNEST([10, 14, CAST('Infinity' as FLOAT64)]) AS x
 
 /*---------+
@@ -195,7 +195,7 @@ SELECT VAR_SAMP(x) AS results FROM UNNEST([10, 14, CAST('Infinity' as FLOAT64)])
 
 ## `VARIANCE`
 
-```
+```googlesql
 VARIANCE(
   [ DISTINCT ]
   expression

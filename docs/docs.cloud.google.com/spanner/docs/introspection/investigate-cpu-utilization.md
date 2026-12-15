@@ -91,7 +91,7 @@ In this scenario, the **executesql_select_readonly** operation seems to be the r
 
 To find out the queries with the highest CPU usage in the previous hour, you can run the following query on the `query_stats_top_hour` statistics table.
 
-```
+```sql
 SELECT text,
        execution_count AS count,
        avg_latency_seconds AS latency,

@@ -44,7 +44,7 @@ Applying the `SpannerIO.read` transform returns a consistent view of data by per
 
 To read a specific set of data from Spanner, configure the transform using the [`SpannerIO.Read.withQuery`](https://beam.apache.org/documentation/sdks/javadoc/current/org/apache/beam/sdk/io/gcp/spanner/SpannerIO.Read.html#withQuery-java.lang.String-) method to specify a SQL query. For example:
 
-```
+```java
 // Query for all the columns and rows in the specified Spanner table
 PCollection<Struct> records = pipeline.apply(
     SpannerIO.read()
@@ -59,7 +59,7 @@ To read from a database without using a query, you can specify a table name usin
 
 ### GoogleSQL
 
-```
+```java
 // Query for all the columns and rows in the specified Spanner table
 PCollection<Struct> records = pipeline.apply(
     SpannerIO.read()
@@ -71,7 +71,7 @@ PCollection<Struct> records = pipeline.apply(
 
 ### PostgreSQL
 
-```
+```java
 // Query for all the columns and rows in the specified Spanner table
 PCollection<Struct> records = pipeline.apply(
     SpannerIO.read()
@@ -89,7 +89,7 @@ To do so, specify the table as shown in the previous example, and specify the [i
 
 ### GoogleSQL
 
-```
+```java
 // Read the indexed columns from all rows in the specified index.
 PCollection<Struct> records =
     pipeline.apply(
@@ -105,7 +105,7 @@ PCollection<Struct> records =
 
 ### PostgreSQL
 
-```
+```java
 // // Read the indexed columns from all rows in the specified index.
 PCollection<Struct> records =
     pipeline.apply(
@@ -131,7 +131,7 @@ If you want to read data from multiple tables at the same point in time to ensur
 
 ### GoogleSQL
 
-```
+```java
 SpannerConfig spannerConfig =
     SpannerConfig.create().withInstanceId(instanceId).withDatabaseId(databaseId);
 PCollectionView<Transaction> tx =
@@ -155,7 +155,7 @@ PCollection<Struct> albums =
 
 ### PostgreSQL
 
-```
+```java
 SpannerConfig spannerConfig =
     SpannerConfig.create().withInstanceId(instanceId).withDatabaseId(databaseId);
 PCollectionView<Transaction> tx =
@@ -183,7 +183,7 @@ You can read data from all available tables in a Spanner database.
 
 ### GoogleSQL
 
-```
+```java
 PCollection<Struct> allRecords =
     pipeline
         .apply(
@@ -206,7 +206,7 @@ PCollection<Struct> allRecords =
 
 ### PostgreSQL
 
-```
+```java
 PCollection<Struct> allRecords =
     pipeline
         .apply(
@@ -252,7 +252,7 @@ The following example shows how to apply a write transform to a `PCollection` of
 
 ### GoogleSQL
 
-```
+```java
 albums
     // Spanner expects a Mutation object, so create it using the Album's data
     .apply("CreateAlbumMutation", ParDo.of(new DoFn<Album, Mutation>() {
@@ -274,7 +274,7 @@ albums
 
 ### PostgreSQL
 
-```
+```java
 PCollectionView<Dialect> dialectView =
     pipeline.apply(Create.of(Dialect.POSTGRESQL)).apply(View.asSingleton());
 albums
@@ -315,7 +315,7 @@ For example, imagine that your application monitors behavior and flags problemat
 
 ### GoogleSQL
 
-```
+```java
 PCollection<MutationGroup> mutations =
     suspiciousUserIds.apply(
         MapElements.via(
@@ -365,7 +365,7 @@ mutations.apply(SpannerIO.write()
 
 ### PostgreSQL
 
-```
+```java
 PCollectionView<Dialect> dialectView =
     pipeline.apply(Create.of(Dialect.POSTGRESQL)).apply(View.asSingleton());
 PCollection<MutationGroup> mutations = suspiciousUserIds

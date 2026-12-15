@@ -28,7 +28,7 @@ Configure your applications to authenticate to Google Cloud by using Workload Id
 
 2.  Create an IAM allow policy that grants the necessary Spanner IAM roles to the Kubernetes `ServiceAccount` object. The following example grants the Spanner Database User ( `roles/spanner.databaseUser` ) role:
 
-    ```
+    ```bash
       gcloud projects add-iam-policy-binding PROJECT_ID \
           --member="principal://iam.googleapis.com/projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/PROJECT_ID.svc.id.goog/subject/ns/NAMESPACE/sa/KSA_NAME \
           --role=roles/spanner.databaseUser \

@@ -38,7 +38,7 @@ To replace a root server in a Kubernetes deployment, perform the following steps
 
 1.  Delete the server that you want to replace:
 
-    ```
+    ```bash
     spanner deployment servers delete SERVER_ENDPOINT --zone=ZONE
     ```
 
@@ -51,7 +51,7 @@ To replace a root server in a Kubernetes deployment, perform the following steps
 
     To track deletion progress, check the status of the server:
 
-    ```
+    ```bash
     spanner deployment servers describe SERVER_ENDPOINT --zone=ZONE
     ```
 
@@ -59,7 +59,7 @@ To replace a root server in a Kubernetes deployment, perform the following steps
 
 2.  Delete the persistent volume claim (PVC) for the pod hosting the server:
 
-    ```
+    ```bash
     kubectl delete pvc DATA_VOLUME_NAME -n NAMESPACE
     ```
 
@@ -70,7 +70,7 @@ To replace a root server in a Kubernetes deployment, perform the following steps
 
 3.  Delete the pod:
 
-    ```
+    ```bash
     kubectl delete pod POD_NAME -n NAMESPACE
     ```
 
@@ -80,7 +80,7 @@ To replace a root server in a Kubernetes deployment, perform the following steps
 
 4.  Add the new server to the deployment:
 
-    ```
+    ```bash
     spanner deployment servers create SERVER_ENDPOINT --zone=ZONE
     ```
 
@@ -92,7 +92,7 @@ To replace a root server in a VM deployment, perform the following steps:
 
 1.  Delete the server that you want to replace:
 
-    ```
+    ```bash
     spanner deployment servers delete SERVER_ENDPOINT --zone=ZONE
     ```
 
@@ -105,7 +105,7 @@ To replace a root server in a VM deployment, perform the following steps:
 
     To track deletion progress, check the status of the server:
 
-    ```
+    ```bash
     spanner deployment servers describe SERVER_ENDPOINT --zone=ZONE
     ```
 
@@ -113,7 +113,7 @@ To replace a root server in a VM deployment, perform the following steps:
 
 2.  Reprovision the server with clean storage as explained in [Create a deployment for Spanner Omni on VMs](https://docs.cloud.google.com/spanner-omni/deploy-on-vms) :
 
-    ```
+    ```bash
     spanner start \
       --root \
       --server-address=HOSTNAME \
@@ -129,7 +129,7 @@ To replace a root server in a VM deployment, perform the following steps:
 
 3.  Add the new server to the deployment:
 
-    ```
+    ```bash
     spanner deployment servers create SERVER_ENDPOINT --zone=ZONE
     ```
 
@@ -145,7 +145,7 @@ To replace a non-root server in a Kubernetes deployment, perform the following s
 
 1.  Delete the server that you want to replace:
 
-    ```
+    ```bash
     spanner deployment servers delete SERVER_ENDPOINT --zone=ZONE
     ```
 
@@ -158,7 +158,7 @@ To replace a non-root server in a Kubernetes deployment, perform the following s
 
     To track deletion progress, check the status of the server:
 
-    ```
+    ```bash
     spanner deployment servers describe SERVER_ENDPOINT --zone=ZONE
     ```
 
@@ -166,7 +166,7 @@ To replace a non-root server in a Kubernetes deployment, perform the following s
 
 2.  Delete the persistent volume claim (PVC) for the pod hosting the server:
 
-    ```
+    ```bash
     kubectl delete pvc DATA_VOLUME_NAME -n NAMESPACE
     ```
 
@@ -177,7 +177,7 @@ To replace a non-root server in a Kubernetes deployment, perform the following s
 
 3.  Delete the pod:
 
-    ```
+    ```bash
     kubectl delete pod POD_NAME -n NAMESPACE
     ```
 
@@ -191,7 +191,7 @@ To replace a non-root server in a VM deployment, perform the following steps:
 
 1.  Delete the server that you want to replace:
 
-    ```
+    ```bash
     spanner deployment servers delete SERVER_ENDPOINT --zone=ZONE
     ```
 
@@ -204,7 +204,7 @@ To replace a non-root server in a VM deployment, perform the following steps:
 
     To track deletion progress, check the status of the server:
 
-    ```
+    ```bash
     spanner deployment servers describe SERVER_ENDPOINT --zone=ZONE
     ```
 

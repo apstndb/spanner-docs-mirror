@@ -14,7 +14,7 @@ A stored system procedure contains SQL code that you can reuse. Spanner provides
 
 To execute a stored system procedure, you use the [`CALL`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/procedural-language#call) statement:
 
-```
+```sql
 CALL procedure_name(parameters);
 ```
 
@@ -33,7 +33,7 @@ This section describes the query cancellation stored system procedure.
 
 Cancels a query with the specified ***query_id*** .
 
-```
+```sql
 CALL cancel_query(query_id)
 ```
 
@@ -58,7 +58,7 @@ This section describes the major compaction stored system procedure.
 
 #### Syntax
 
-```
+```sql
 CALL compact_all()
 ```
 

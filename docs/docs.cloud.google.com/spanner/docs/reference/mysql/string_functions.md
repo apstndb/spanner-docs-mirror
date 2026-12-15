@@ -32,7 +32,7 @@ Spanner supports the following MySQL string functions. You need to implement the
 
 ## `mysql.BIT_LENGTH`
 
-```
+```googlesql
 mysql.BIT_LENGTH(string_expression)
 ```
 
@@ -52,7 +52,7 @@ This function supports the following argument:
 
 The following example returns the bit length of the string 'google':
 
-```
+```googlesql
 SELECT mysql.BIT_LENGTH('google') as bit_len;
 
 /*
@@ -66,7 +66,7 @@ SELECT mysql.BIT_LENGTH('google') as bit_len;
 
 ## `mysql.CHAR`
 
-```
+```googlesql
 mysql.CHAR(numeric_expression)
 ```
 
@@ -94,7 +94,7 @@ This function only handles a single integer argument and does not support the `U
 
 The following example returns the byte string for the character code 65:
 
-```
+```googlesql
 SELECT mysql.CHAR(65) AS char_from_code;
 
 /*
@@ -108,7 +108,7 @@ SELECT mysql.CHAR(65) AS char_from_code;
 
 ## `mysql.CONCAT_WS`
 
-```
+```googlesql
 mysql.CONCAT_WS(separator, value1, value2)
 ```
 
@@ -138,7 +138,7 @@ This function only supports concatenating two strings with a separator. MySQL's 
 
 The following example concatenates two strings using a hyphen as a separator:
 
-```
+```googlesql
 SELECT mysql.CONCAT_WS('-', 'google', 'cloud') as concatenated_string;
 
 /*
@@ -152,7 +152,7 @@ SELECT mysql.CONCAT_WS('-', 'google', 'cloud') as concatenated_string;
 
 ## `mysql.HEX`
 
-```
+```googlesql
 mysql.HEX(string_expression)
 ```
 
@@ -180,7 +180,7 @@ This function only handles `STRING` input and does not support numeric input.
 
 The following example returns the hexadecimal representation of the string "SQL":
 
-```
+```googlesql
 SELECT mysql.HEX('SQL') AS hex_string;
 
 /*
@@ -194,7 +194,7 @@ SELECT mysql.HEX('SQL') AS hex_string;
 
 ## `mysql.INSERT`
 
-```
+```googlesql
 mysql.INSERT(original_value, position, length, new_value)
 ```
 
@@ -221,7 +221,7 @@ This function supports the following arguments:
 
 The following example inserts "Google" into "Hello World" at position 7, replacing 0 characters:
 
-```
+```googlesql
 SELECT mysql.`INSERT`('Hello World', 7, 0, 'Google ') as inserted_string;
 
 /*
@@ -235,7 +235,7 @@ SELECT mysql.`INSERT`('Hello World', 7, 0, 'Google ') as inserted_string;
 
 ## `mysql.LOCATE`
 
-```
+```googlesql
 mysql.LOCATE(substring, string)
 ```
 
@@ -264,7 +264,7 @@ This function does not support the three-argument version of MySQL's `LOCATE()` 
 
 The following example finds the position of "Cloud" in "Google Cloud":
 
-```
+```googlesql
 SELECT mysql.LOCATE('Cloud', 'Google Cloud') as position_val;
 
 /*
@@ -278,7 +278,7 @@ SELECT mysql.LOCATE('Cloud', 'Google Cloud') as position_val;
 
 ## `mysql.MID`
 
-```
+```googlesql
 mysql.MID(value, position, length)
 ```
 
@@ -288,7 +288,7 @@ Alias for [`SUBSTRING`](https://docs.cloud.google.com/spanner/docs/reference/sta
 
 ## `mysql.OCT`
 
-```
+```googlesql
 mysql.OCT(numeric_expression)
 ```
 
@@ -308,7 +308,7 @@ This function supports the following argument:
 
 The following example returns the octal representation of the number 10:
 
-```
+```googlesql
 SELECT mysql.OCT(10) as octal_value;
 
 /*
@@ -322,7 +322,7 @@ SELECT mysql.OCT(10) as octal_value;
 
 ## `mysql.ORD`
 
-```
+```googlesql
 mysql.ORD(string_expression)
 ```
 
@@ -342,7 +342,7 @@ This function supports the following argument:
 
 The following example returns the character code for 'G':
 
-```
+```googlesql
 SELECT mysql.ORD('Google') as char_code;
 
 /*
@@ -356,7 +356,7 @@ SELECT mysql.ORD('Google') as char_code;
 
 ## `mysql.POSITION`
 
-```
+```googlesql
 mysql.POSITION(substring, string)
 ```
 
@@ -366,7 +366,7 @@ Alias for [`LOCATE`](https://docs.cloud.google.com/spanner/docs/reference/mysql/
 
 ## `mysql.QUOTE`
 
-```
+```googlesql
 mysql.QUOTE(string_expression)
 ```
 
@@ -390,7 +390,7 @@ This function encloses the string in double quotes ( `"` ), while MySQL typicall
 
 The following example quotes a string containing a single quote and backslash:
 
-```
+```googlesql
 SELECT mysql.QUOTE("Don't \do it!") as quoted_string;
 
 /*
@@ -404,7 +404,7 @@ SELECT mysql.QUOTE("Don't \do it!") as quoted_string;
 
 ## `mysql.REGEXP_LIKE`
 
-```
+```googlesql
 mysql.REGEXP_LIKE(string_expression, regular_expression[, match_type])
 ```
 
@@ -435,7 +435,7 @@ This function supports the following arguments:
 
 The following example checks if the string "New day" starts with "new" case-insensitively:
 
-```
+```googlesql
 SELECT mysql.REGEXP_LIKE('New day', '^new', 'i') as is_match;
 
 /*
@@ -449,7 +449,7 @@ SELECT mysql.REGEXP_LIKE('New day', '^new', 'i') as is_match;
 
 ## `mysql.REGEXP_SUBSTR`
 
-```
+```googlesql
 mysql.REGEXP_SUBSTR(string_expression, regular_expression)
 ```
 
@@ -478,7 +478,7 @@ This function does not support the optional `pos` (position), `occurrence` , and
 
 The following example extracts the first word starting with 'C' from a string:
 
-```
+```googlesql
 SELECT mysql.REGEXP_SUBSTR('Google Cloud Platform', 'C\\w*') as substring_match;
 
 /*
@@ -492,7 +492,7 @@ SELECT mysql.REGEXP_SUBSTR('Google Cloud Platform', 'C\\w*') as substring_match;
 
 ## `mysql.SPACE`
 
-```
+```googlesql
 mysql.SPACE(numeric_expression)
 ```
 
@@ -516,7 +516,7 @@ This function can produce a string of spaces up to approximately 1MB in size. Re
 
 The following example returns a string of 5 spaces:
 
-```
+```googlesql
 SELECT CONCAT('Hello', mysql.SPACE(3), 'World') as three_spaces;
 
 /*
@@ -530,7 +530,7 @@ SELECT CONCAT('Hello', mysql.SPACE(3), 'World') as three_spaces;
 
 ## `mysql.STRCMP`
 
-```
+```googlesql
 mysql.STRCMP(string_expression1, string_expression2)
 ```
 
@@ -559,7 +559,7 @@ This function only supports `STRING` type inputs.
 
 The following example compares "apple" and "banana":
 
-```
+```googlesql
 SELECT mysql.STRCMP('apple', 'banana') as comparison_result;
 
 /*
@@ -573,7 +573,7 @@ SELECT mysql.STRCMP('apple', 'banana') as comparison_result;
 
 ## `mysql.SUBSTRING_INDEX`
 
-```
+```googlesql
 mysql.SUBSTRING_INDEX(string_expression, delimiter, count)
 ```
 
@@ -595,7 +595,7 @@ This function supports the following arguments:
 
 The following example extracts parts of a string using different counts:
 
-```
+```googlesql
 SELECT
   mysql.SUBSTRING_INDEX('[www.google.com](https://www.google.com)', '.', 2) as part1,
   mysql.SUBSTRING_INDEX('[www.google.com](https://www.google.com)', '.', -2) as part2;
@@ -611,7 +611,7 @@ SELECT
 
 ## `mysql.UNHEX`
 
-```
+```googlesql
 mysql.UNHEX(string_expression)
 ```
 
@@ -635,7 +635,7 @@ If the input string contains any non-hexadecimal characters, the behavior might 
 
 The following example converts the hexadecimal string "53514C" back to characters:
 
-```
+```googlesql
 SELECT mysql.UNHEX('53514C') as original_bytes;
 
 /*

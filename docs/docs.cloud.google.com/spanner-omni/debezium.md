@@ -41,7 +41,7 @@ The following examples show how to configure the Debezium connector for each sup
 
 To establish a plain-text connection, set `spanner.type` to `OMNI` , specify the endpoint with `http://` , and set `spanner.omni.use.plaintext` to `true` :
 
-```
+```json
 {
   "name": "CONNECTOR_NAME",
   "config": {
@@ -70,7 +70,7 @@ Replace the following:
 
 To establish a TLS connection, add the Spanner Omni CA certificate to the Java truststore as described in [Configure the Java truststore](https://docs.cloud.google.com/spanner-omni/java#configure-truststore) . Set `spanner.type` to `OMNI` and specify the endpoint using `https://` :
 
-```
+```json
 {
   "name": "CONNECTOR_NAME",
   "config": {
@@ -98,7 +98,7 @@ Replace the following:
 
 To establish an mTLS connection, add the Spanner Omni CA certificate to the Java truststore as described in [Configure the Java truststore](https://docs.cloud.google.com/spanner-omni/java#configure-truststore) . Set `spanner.type` to `OMNI` , specify the endpoint using `https://` , and specify the paths to your client certificate and client private key. The client private key must be in a Java-compliant PKCS#8 format, as described in the [Java SDK mTLS instructions](https://docs.cloud.google.com/spanner-omni/java#mtls) :
 
-```
+```json
 {
   "name": "CONNECTOR_NAME",
   "config": {

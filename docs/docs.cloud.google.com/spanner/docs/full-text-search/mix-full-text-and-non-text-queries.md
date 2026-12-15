@@ -18,7 +18,7 @@ Consider the following example:
 
 ### GoogleSQL
 
-```
+```sql
 CREATE TABLE Albums (
   AlbumId STRING(MAX) NOT NULL,
   Title STRING(MAX),
@@ -43,7 +43,7 @@ Spanner PostgreSQL support has the following limitations:
 - `spanner.tokenize_number` function only supports the `bigint` type.
 - `spanner.token` doesn't support tokenizing arrays.
 
-```
+```sql
 CREATE TABLE albums (
   albumid character varying NOT NULL,
   title character varying,
@@ -65,7 +65,7 @@ The behavior of queries on this table include the following:
 
 - `Rating` and `Genres` are included in the search index. Spanner accelerates conditions using search index posting lists. `ARRAY_INCLUDES_ANY` , `ARRAY_INCLUDES_ALL` are GoogleSQL functions and are not supported for PostgreSQL dialect.
 
-  ```
+  ```sql
   SELECT Album
   FROM Albums
   WHERE Rating > 4
@@ -74,7 +74,7 @@ The behavior of queries on this table include the following:
 
 - The query can combine conjunctions, disjunctions, and negations in any way, including mixing full-text and non-text predicates. This query is fully accelerated by the search index.
 
-  ```
+  ```sql
   SELECT Album
   FROM Albums
   WHERE (SEARCH(Title_Tokens, 'car')
@@ -86,7 +86,7 @@ The behavior of queries on this table include the following:
 
   ### GoogleSQL
 
-  ```
+  ```sql
   SELECT Album
   FROM Albums
   WHERE SEARCH(Title_Tokens, 'car')
@@ -96,7 +96,7 @@ The behavior of queries on this table include the following:
 
   ### PostgreSQL
 
-  ```
+  ```sql
   SELECT album
   FROM albums
   WHERE spanner.search(title_tokens, 'car')
@@ -108,7 +108,7 @@ The behavior of queries on this table include the following:
 
   ### GoogleSQL
 
-  ```
+  ```sql
   SELECT AlbumId, Cover
   FROM Albums
   WHERE SEARCH(Title_Tokens, 'car')
@@ -117,7 +117,7 @@ The behavior of queries on this table include the following:
 
   ### PostgreSQL
 
-  ```
+  ```sql
   SELECT albumid, cover
   FROM albums
   WHERE spanner.search(title_tokens, 'car')

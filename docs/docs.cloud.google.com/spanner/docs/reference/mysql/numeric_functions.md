@@ -20,7 +20,7 @@ Spanner supports the following MySQL numeric functions. You need to implement th
 
 ## `mysql.DEGREES`
 
-```
+```googlesql
 mysql.DEGREES(numeric_expression)
 ```
 
@@ -44,7 +44,7 @@ If you provide a very large input value (greater than approximately 1e300), the 
 
 The following example converts π radians to degrees:
 
-```
+```googlesql
 SELECT mysql.DEGREES(ACOS(-1)) as pi_in_degrees;
 
 /*
@@ -58,7 +58,7 @@ SELECT mysql.DEGREES(ACOS(-1)) as pi_in_degrees;
 
 ## `mysql.LOG2`
 
-```
+```googlesql
 mysql.LOG2(numeric_expression)
 ```
 
@@ -82,7 +82,7 @@ The input value `numeric_expression` must be greater than zero. If `numeric_expr
 
 The following example calculates the base-2 logarithm of 8:
 
-```
+```googlesql
 SELECT mysql.LOG2(8) AS log2_of_8;
 
 /*
@@ -96,7 +96,7 @@ SELECT mysql.LOG2(8) AS log2_of_8;
 
 ## `mysql.PI`
 
-```
+```googlesql
 mysql.PI()
 ```
 
@@ -114,7 +114,7 @@ This function doesn't support any arguments.
 
 The following example returns the value of π:
 
-```
+```googlesql
 SELECT mysql.PI() as pi_value;
 
 /*
@@ -128,7 +128,7 @@ SELECT mysql.PI() as pi_value;
 
 ## `mysql.RADIANS`
 
-```
+```googlesql
 mysql.RADIANS(numeric_expression)
 ```
 
@@ -148,7 +148,7 @@ This function supports the following argument:
 
 The following example converts 180 degrees to radians:
 
-```
+```googlesql
 SELECT mysql.RADIANS(180) as radians_value;
 
 /*
@@ -162,7 +162,7 @@ SELECT mysql.RADIANS(180) as radians_value;
 
 ## `mysql.TRUNCATE`
 
-```
+```googlesql
 mysql.TRUNCATE(numeric_expression, precision)
 ```
 
@@ -191,7 +191,7 @@ This function's behavior with two arguments, `numeric_expression` (the number) a
 
 The following example demonstrates various uses of the `TRUNCATE` function:
 
-```
+```googlesql
 SELECT
   mysql.TRUNCATE(123.4567, 2) as truncate_2_decimals,
   mysql.TRUNCATE(123.987, 0) as truncate_to_integer,

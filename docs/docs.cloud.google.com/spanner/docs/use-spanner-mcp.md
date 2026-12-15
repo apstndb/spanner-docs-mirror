@@ -120,7 +120,7 @@ To add a Spanner remote MCP server to your Gemini CLI, configure it as an extens
 
 2.  Add the following content to your extension file:
 
-    ```
+    ```json
     {
               "name": "EXT_NAME",
               "version": "1.0.0",
@@ -144,7 +144,7 @@ To add a Spanner remote MCP server to your Gemini CLI, configure it as an extens
 
 4.  Start Gemini CLI:
 
-    ```
+    ```bash
     gemini
     ```
 
@@ -420,7 +420,7 @@ Before you begin, follow these steps using the Google Cloud CLI with the Model A
 
 2.  Run the following command to set the API endpoint for the Model Armor service.
 
-    ```
+    ```bash
     gcloud config set api_endpoint_overrides/modelarmor "https://modelarmor.LOCATION.rep.googleapis.com/"
     ```
 
@@ -438,7 +438,7 @@ Set up a Model Armor floor setting with MCP sanitization enabled. For more infor
 
 See the following example command:
 
-```
+```bash
 gcloud model-armor floorsettings update \
 --full-uri='projects/PROJECT_ID/locations/global/floorSetting' \
 --enable-floor-setting-enforcement=TRUE \
@@ -461,7 +461,7 @@ Note the following settings:
 
 To stop Model Armor from automatically scanning traffic to and from Google MCP servers based on the project's floor settings, run the following command:
 
-```
+```bash
 gcloud model-armor floorsettings update \
   --full-uri='projects/PROJECT_ID/locations/global/floorSetting' \
   --remove-integrated-services=GOOGLE_MCP_SERVER

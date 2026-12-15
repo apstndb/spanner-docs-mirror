@@ -50,7 +50,7 @@ Using change streams for cross-cloud replication provides these benefits:
 
 Create a change stream on your source Spanner database to track changes on your target tables. For example, run this DDL statement in your Spanner database:
 
-```
+```sql
 CREATE CHANGE STREAM CHANGE_STREAM_NAME
 FOR TABLE_NAMES
 OPTIONS (
@@ -79,7 +79,7 @@ A production replication pipeline performs these tasks:
 
 If you use Dataflow or Apache Beam, you must use the Apache Beam Java SDK because the Python SDK doesn't include a change streams connector. For custom worker pods, this Python example shows how to configure a Spanner Omni client using TLS encryption and apply a batch of change stream mutations to a destination database. For high-volume workloads, queue and batch non-overlapping mutations in commit-timestamp order across parallel worker processes rather than committing one record at a time:
 
-```
+```python
 from google.cloud import spanner
 from google.cloud.spanner_v1 import InstanceType
 
@@ -149,7 +149,7 @@ To set up Cross-Cloud Interconnect for your replication pipeline, complete these
 
 1.  **Order Cross-Cloud Interconnect connections** : Order primary and redundant Cross-Cloud Interconnect ports in a colocation facility that pairs with your remote cloud provider location. For example, run the [`gcloud compute interconnects create`](https://docs.cloud.google.com/sdk/gcloud/reference/compute/interconnects/create) command:
 
-    ```
+    ```bash
     gcloud compute interconnects create CONNECTION_NAME \
       --interconnect-type=DEDICATED \
       --link-type=CAPACITY \

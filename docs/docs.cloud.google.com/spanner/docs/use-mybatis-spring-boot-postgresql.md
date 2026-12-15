@@ -18,7 +18,7 @@ You don't need to use [PGAdapter](https://docs.cloud.google.com/spanner/docs/pga
 
 In your project, add Apache Maven dependencies for [MyBatis](https://mybatis.org/mybatis-3/) , [Spring Boot](https://spring.io/projects/spring-boot) , and the [Spanner JDBC driver](https://github.com/googleapis/java-spanner-jdbc) .
 
-```
+```xml
 <dependencies>
   <!-- MyBatis and Spring Boot -->
   <dependency>

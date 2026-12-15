@@ -27,7 +27,7 @@ The following query uses the `SEARCH` function to return all albums that have ei
 
 ### GoogleSQL
 
-```
+```sql
 SELECT AlbumId
 FROM Albums
 WHERE SEARCH(AlbumTitle_Tokens, 'friday OR monday')
@@ -37,7 +37,7 @@ WHERE SEARCH(AlbumTitle_Tokens, 'friday OR monday')
 
 This example uses [spanner.search](https://docs.cloud.google.com/spanner/docs/reference/postgresql/functions-and-operators#spannersearch) .
 
-```
+```sql
 SELECT albumid
 FROM albums
 WHERE spanner.search(albumtitle_tokens, 'friday OR monday')
@@ -98,7 +98,7 @@ Queries must meet the following conditions:
 
   ### GoogleSQL
 
-  ```
+  ```sql
   CREATE TABLE Albums (
       AlbumId STRING(MAX) NOT NULL,
       AlbumTitle STRING(MAX),
@@ -113,7 +113,7 @@ Queries must meet the following conditions:
 
   ### PostgreSQL
 
-  ```
+  ```sql
   CREATE TABLE albums (
       albumid character varying NOT NULL,
       albumtitle character varying,
@@ -130,7 +130,7 @@ Queries must meet the following conditions:
 
   ### GoogleSQL
 
-  ```
+  ```sql
   SELECT AlbumId
   FROM Albums
   WHERE SEARCH(AlbumTitle_Tokens, @p1)
@@ -141,7 +141,7 @@ Queries must meet the following conditions:
 
   This example uses query parameters `$1` and `$2` which are bound to 'fast car' and 'blue note', respectively.
 
-  ```
+  ```sql
   SELECT albumid
   FROM albums
   WHERE spanner.search(albumtitle_tokens, $1)
@@ -152,7 +152,7 @@ Queries must meet the following conditions:
 
   ### GoogleSQL
 
-  ```
+  ```sql
   SELECT AlbumId
   FROM Albums
   WHERE SEARCH(AlbumTitle_Tokens, @p1)
@@ -161,7 +161,7 @@ Queries must meet the following conditions:
 
   ### PostgreSQL
 
-  ```
+  ```sql
   SELECT albumid
   FROM albums
   WHERE spanner.search(albumtitle_tokens, $1)
@@ -190,7 +190,7 @@ Spanner typically selects the most efficient index for a query using cost-based 
 
 ### GoogleSQL
 
-```
+```sql
 SELECT AlbumId
 FROM Albums @{FORCE_INDEX=AlbumsIndex}
 WHERE SEARCH(AlbumTitle_Tokens, "fifth symphony")
@@ -198,7 +198,7 @@ WHERE SEARCH(AlbumTitle_Tokens, "fifth symphony")
 
 ### PostgreSQL
 
-```
+```sql
 SELECT albumid
 FROM albums/*@force_index=albumsindex*/
 WHERE spanner.search(albumtitle_tokens, 'fifth symphony')
@@ -225,7 +225,7 @@ For example, the following uses `SNIPPET` to retrieve text from `AlbumTitle` :
 
 ### GoogleSQL
 
-```
+```sql
 SELECT AlbumId, SNIPPET(AlbumTitle, "Fast Car")
 FROM Albums
 WHERE SEARCH(AlbumTitle_Tokens, "Fast Car")
@@ -235,7 +235,7 @@ WHERE SEARCH(AlbumTitle_Tokens, "Fast Car")
 
 This example uses [spanner.snippet](https://docs.cloud.google.com/spanner/docs/reference/postgresql/functions-and-operators#spannersnippet) .
 
-```
+```sql
 SELECT albumid, spanner.snippet(albumtitle, 'Fast Car')
 FROM albums
 WHERE spanner.search(albumtitle_tokens, 'Fast Car')

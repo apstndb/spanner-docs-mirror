@@ -28,7 +28,7 @@ When you create a property graph schema, be sure to consider the [best practices
 
 The following creates two node input tables, `Person` and `Account` , which serve as input for the node definitions in the example property graph:
 
-```
+```googlesql
   CREATE TABLE Person (
     id               INT64 NOT NULL,
     name             STRING(MAX),
@@ -49,7 +49,7 @@ The following creates two node input tables, `Person` and `Account` , which serv
 
 The following code creates two edge input tables, `PersonOwnAccount` and `AccountTransferAccount` , as input for the edge definitions in the example property graph:
 
-```
+```googlesql
   CREATE TABLE PersonOwnAccount (
     id               INT64 NOT NULL,
     account_id       INT64 NOT NULL,
@@ -73,7 +73,7 @@ The following code creates two edge input tables, `PersonOwnAccount` and `Accoun
 
 The following code uses tables and the `CREATE PROPERTY GRAPH` statement to define a property graph. This statement defines a property graph named `FinGraph` with `Account` and `Person` nodes, and `PersonOwnAccount` and `AccountTransferAccount` edges:
 
-```
+```googlesql
   CREATE PROPERTY GRAPH FinGraph
     NODE TABLES (
       Account,
@@ -109,7 +109,7 @@ To add a new node and a new edge definition, follow these steps:
 
 1.  Add a new node definition input table, `Company` , and a new edge definition input table, `PersonInvestCompany` .
 
-    ```
+    ```googlesql
     CREATE TABLE Company (
       id               INT64 NOT NULL,
       name             STRING(MAX),
@@ -125,7 +125,7 @@ To add a new node and a new edge definition, follow these steps:
 
 2.  Update the `FinGraph` schema by adding the new `Company` node definition and the new `PersonInvestCompany` edge definition.
 
-    ```
+    ```googlesql
     CREATE OR REPLACE PROPERTY GRAPH FinGraph
       NODE TABLES (
         Person,
@@ -156,14 +156,14 @@ The following steps show how to update the underlying table of a schema, then ap
 
 1.  Add the `mailing_address` column to the `Person` underlying input table.
 
-    ```
+    ```googlesql
     ALTER TABLE Person
     ADD COLUMN mailing_address STRING(MAX);
     ```
 
 2.  Apply the changes to the `Person` table to the schema. Use the `CREATE OR REPLACE PROPERTY GRAPH` statement. The `Person` node definition reflects the updated `Person` table definition because the input table schema changed.
 
-    ```
+    ```googlesql
     CREATE OR REPLACE PROPERTY GRAPH FinGraph
       NODE TABLES (
         Person,
@@ -187,7 +187,7 @@ To remove existing node or edge definitions, recreate the property graph without
 
 The following removes the `Person` node definition and the `PersonOwnAccount` edge definition by omitting them in the `CREATE OR REPLACE PROPERTY GRAPH` statement.
 
-```
+```googlesql
   CREATE OR REPLACE PROPERTY GRAPH FinGraph
     NODE TABLES (
       Account
@@ -206,7 +206,7 @@ To drop a graph schema from the underlying input tables, use the `DROP PROPERTY 
 
 The following code drops the `FinGraph` property graph schema:
 
-```
+```googlesql
 DROP PROPERTY GRAPH FinGraph;
 ```
 
@@ -216,7 +216,7 @@ Spanner Graph supports creating property graphs within a [named schema](https://
 
 The following example creates two named schemas `sch1` and `sch2` , a node and edge table in the `sch1` schema, and a node and property graph in the `sch2` schema:
 
-```
+```googlesql
 CREATE SCHEMA sch1;
 CREATE SCHEMA sch2;
 

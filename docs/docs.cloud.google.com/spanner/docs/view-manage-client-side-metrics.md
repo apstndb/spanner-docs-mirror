@@ -57,7 +57,7 @@ If you are already using OpenTelemetry to capture custom client metrics, you can
 
 ### Go
 
-```
+```go
     client, err := spanner.NewClientWithConfig(ctx, database, spanner.ClientConfig{
     DisableNativeMetrics: true,
     })
@@ -65,7 +65,7 @@ If you are already using OpenTelemetry to capture custom client metrics, you can
 
 ### Java
 
-```
+```java
 Spanner spanner =
   SpannerOptions.newBuilder()
     .setProjectId("test-project")
@@ -76,7 +76,7 @@ Spanner spanner =
 
 ### Node.js
 
-```
+```javascript
   const spanner = new Spanner({
       disableBuiltInMetrics: true
   });
@@ -84,7 +84,7 @@ Spanner spanner =
 
 ### Python
 
-```
+```python
 spanner_client = spanner.Client(
     disable_builtin_metrics=True
 )

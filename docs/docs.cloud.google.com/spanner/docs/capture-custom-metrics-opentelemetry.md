@@ -24,7 +24,7 @@ To set up custom client-side metrics using OpenTelemetry, you need to configure 
 
     ### Java
 
-    ```
+    ```xml
     <dependencyManagement>
       <dependencies>
         <dependency>
@@ -70,7 +70,7 @@ To set up custom client-side metrics using OpenTelemetry, you need to configure 
 
     ### Go
 
-    ```
+    ```go
     go.opentelemetry.io/otel v1.45.0
     go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc v1.43.0
     go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.45.0
@@ -83,7 +83,7 @@ To set up custom client-side metrics using OpenTelemetry, you need to configure 
 
     ### Java
 
-    ```
+    ```java
     // Enable OpenTelemetry metrics and traces before Injecting OpenTelemetry
     SpannerOptions.enableOpenTelemetryMetrics();
     SpannerOptions.enableOpenTelemetryTraces();
@@ -127,7 +127,7 @@ To set up custom client-side metrics using OpenTelemetry, you need to configure 
 
     ### Go
 
-    ```
+    ```go
     // Ensure that your Go runtime version is supported by the OpenTelemetry-Go compatibility policy before enabling OpenTelemetry instrumentation.
     // Refer to compatibility here https://github.com/googleapis/google-cloud-go/blob/main/debug.md#opentelemetry
 
@@ -231,7 +231,7 @@ You can capture the GFE latency using the following code:
 
 ### Java
 
-```
+```java
 static void captureGfeMetric(DatabaseClient dbClient) {
   // GFE_latency and other Spanner metrics are automatically collected
   // when OpenTelemetry metrics are enabled.
@@ -250,7 +250,7 @@ static void captureGfeMetric(DatabaseClient dbClient) {
 
 ### Go
 
-```
+```go
 // GFE_Latency and other Spanner metrics are automatically collected
 // when OpenTelemetry metrics are enabled.
 func captureGFELatencyMetric(ctx context.Context, client spanner.Client) error {
@@ -298,7 +298,7 @@ You can capture query latency using the following code:
 
 ### Java
 
-```
+```java
 static void captureQueryStatsMetric(OpenTelemetry openTelemetry, DatabaseClient dbClient) {
   // Register query stats metric.
   // This should be done once before start recording the data.
@@ -333,7 +333,7 @@ static void captureQueryStatsMetric(OpenTelemetry openTelemetry, DatabaseClient 
 
 ### Go
 
-```
+```go
 func captureQueryStatsMetric(ctx context.Context, mp metric.MeterProvider, client spanner.Client) error {
     meter := mp.Meter(spanner.OtInstrumentationScope)
     // Register query stats metric with OpenTelemetry to record the data.

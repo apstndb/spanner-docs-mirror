@@ -32,7 +32,7 @@ Scaling in Kubernetes has the following limitations:
 
 To adjust the CPU or memory resources for your servers, update your configuration using a Helm upgrade:
 
-```
+```bash
 helm upgrade spanner-omni HELM_CHART_PATH \
   --version VERSION \
   --reuse-values \
@@ -61,7 +61,7 @@ To add non-root servers, increase the replica count in the Helm chart configurat
 
 To scale each zone in the deployment to 15 servers, run the following command:
 
-```
+```bash
 helm upgrade spanner-omni HELM_CHART_PATH \
   --version VERSION \
   --reuse-values \
@@ -80,7 +80,7 @@ Replace the following:
 
 If your initial deployment configured different server counts for individual zones, you can target a single zone. For example, to increase the replicas of the first zone inside the first location to 15, run the following command:
 
-```
+```bash
 helm upgrade spanner-omni HELM_CHART_PATH \
   --version VERSION \
   --reuse-values \
@@ -92,7 +92,7 @@ Replace `REPLICAS` with your target zone replica count—for example, `15` .
 
 To verify that the new servers successfully joined the deployment, query the Spanner Omni CLI to list deployment servers or view your [Grafana dashboard](https://docs.cloud.google.com/spanner-omni/grafana-dashboards) .
 
-```
+```bash
 spanner deployment servers list \
   --zone=ZONE \
   --deployment-endpoint=ENDPOINT
@@ -111,7 +111,7 @@ To scale down the number of servers, perform the following steps:
 
 1.  List the servers in your zone to identify candidates for removal:
 
-    ```
+    ```bash
     spanner deployment servers list \
       --zone=ZONE \
       --deployment-endpoint=ENDPOINT
@@ -127,7 +127,7 @@ To scale down the number of servers, perform the following steps:
 
     Delete the decommissioned non-root server with the highest index (for example, `spanner-a-1.pod.spanner-ns:15000` ):
 
-    ```
+    ```bash
     spanner deployment servers delete SERVER_NAME \
       --zone=ZONE \
       --deployment-endpoint=ENDPOINT
@@ -139,7 +139,7 @@ To scale down the number of servers, perform the following steps:
 
 2.  Scale down the Helm deployment by running a Helm upgrade command to match your target replica count. For example, to decrease the replicas per zone to `1` pod, run the following command:
 
-    ```
+    ```bash
     helm upgrade spanner-omni HELM_CHART_PATH \
       --version VERSION \
       --reuse-values \
@@ -151,13 +151,13 @@ To scale down the number of servers, perform the following steps:
 
 3.  Delete the Kubernetes persistent volume claims (PVCs) associated with the removed pods. To prevent accidental data loss, Helm and Kubernetes don't automatically delete PVCs when scaling down a StatefulSet. Manually delete the PVCs to completely reclaim the storage:
 
-    ```
+    ```bash
     kubectl delete pvc LOGS_PVC DATA_PVC -n NAMESPACE
     ```
 
     For example, to delete the logs and data volumes for `spanner-a-1` in the namespace `spanner-ns` :
 
-    ```
+    ```bash
     kubectl delete pvc logs-volume-spanner-a-1 data-volume-spanner-a-1 -n spanner-ns
     ```
 
@@ -169,7 +169,7 @@ Adding a new zone to your deployment increases availability and safeguards your 
 
 For example, the following command initializes a running, single-zone deployment on Google Kubernetes Engine (GKE) in the `us-east1-b` zone of the `us` region:
 
-```
+```bash
 helm upgrade --install spanner-omni HELM_CHART_PATH \
   --version VERSION \
   --set resources.cpu=2 \
@@ -185,7 +185,7 @@ Add the zone `us-east1-c` to this configuration by performing the following step
 
 1.  Launch the pods in the new zone by running the `helm upgrade` command and passing an updated JSON block that includes the new location zone:
 
-    ```
+    ```bash
     helm upgrade spanner-omni HELM_CHART_PATH \
       --version VERSION \
       --reuse-values \
@@ -195,7 +195,7 @@ Add the zone `us-east1-c` to this configuration by performing the following step
 
 2.  Add the new zone using the Spanner Omni CLI. Wait for the root server pods in the newly created zone to enter the `Running` and ready state. Then, execute the zone creation command:
 
-    ```
+    ```bash
     spanner deployment zones create NEW_ZONE \
       --location=LOCATION \
       --root-servers=ROOT_SERVERS_LIST \
@@ -211,7 +211,7 @@ Add the zone `us-east1-c` to this configuration by performing the following step
 
 3.  Wait for the zone creation to complete. Replication of existing database schemas and tables to a new zone takes time. Monitor the progress of the zone synchronization by listing the deployment zones:
 
-    ```
+    ```bash
     spanner deployment zones list --deployment-endpoint=ENDPOINT
     ```
 
@@ -223,7 +223,7 @@ Remove the zone `us-east1-c` created in the previous section by performing the f
 
 1.  Delete the zone and initiate the zone tear-down inside Spanner Omni:
 
-    ```
+    ```bash
     spanner deployment zones delete ZONE --deployment-endpoint=ENDPOINT
     ```
 
@@ -231,13 +231,13 @@ Remove the zone `us-east1-c` created in the previous section by performing the f
 
 2.  Verify that the zone was removed. Run a list command and wait until the zone no longer appears in the output:
 
-    ```
+    ```bash
     spanner deployment zones list --deployment-endpoint=ENDPOINT
     ```
 
 3.  Remove the servers from the Kubernetes cluster by running a helm upgrade command and passing an updated locations JSON block that excludes the removed zone:
 
-    ```
+    ```bash
     helm upgrade spanner-omni HELM_CHART_PATH \
       --version VERSION \
       --reuse-values \
@@ -253,7 +253,7 @@ To expand your disk storage, perform the following steps:
 
 1.  Define the parameters for the volume expansion as environment variables in your terminal:
 
-    ```
+    ```bash
     NEW_SIZE="NEW_SIZE"
     NAMESPACE="NAMESPACE"
     RELEASE_NAME="spanner-omni"
@@ -272,7 +272,7 @@ To expand your disk storage, perform the following steps:
 
 2.  Run the commands to patch the PVCs, delete the StatefulSets (leaving the backend pods intact), and upgrade the Helm deployment:
 
-    ```
+    ```bash
     # Patch all associated PVCs directly.
     for pvc in $(kubectl get pvc -n $NAMESPACE \
       -l app.kubernetes.io/instance=$RELEASE_NAME \

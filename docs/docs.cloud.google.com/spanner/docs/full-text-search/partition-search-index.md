@@ -20,7 +20,7 @@ For example, suppose there are 1,000,000 `SingerIds` in a database and the follo
 
 ### GoogleSQL
 
-```
+```sql
 CREATE TABLE Albums (
   AlbumId STRING(MAX) NOT NULL,
   SingerId STRING(MAX) NOT NULL,
@@ -40,7 +40,7 @@ PARTITION BY SingerId;
 
 ### PostgreSQL
 
-```
+```sql
 CREATE TABLE albums (
   albumid character varying NOT NULL,
   singerid character varying NOT NULL,
@@ -62,7 +62,7 @@ To use a partitioned search index, a search query must specify `WHERE` condition
 
 ### GoogleSQL
 
-```
+```sql
 SELECT AlbumId
 FROM Albums
 WHERE SingerId = "singer1"
@@ -71,7 +71,7 @@ AND SEARCH(AlbumTitle_Tokens, 'happy')
 
 ### PostgreSQL
 
-```
+```sql
 SELECT albumid
 FROM albums
 WHERE singerid = 'singer1'
@@ -84,7 +84,7 @@ However, there are times when the application needs to search through all of the
 
 ### GoogleSQL
 
-```
+```sql
 SELECT AlbumId
 FROM Albums
 WHERE SEARCH(AlbumTitle_Tokens, 'piano concerto 1')
@@ -92,7 +92,7 @@ WHERE SEARCH(AlbumTitle_Tokens, 'piano concerto 1')
 
 ### PostgreSQL
 
-```
+```sql
 SELECT albumid
 FROM albums
 WHERE spanner.search(albumtitle_tokens, 'piano concerto 1')
@@ -108,7 +108,7 @@ You can partition a search index by column values in the base table. In the [Ove
 
 ### GoogleSQL
 
-```
+```sql
 CREATE SEARCH INDEX AlbumsIndexBySingerAndRelease
 ON Albums(AlbumTitle_Tokens)
 PARTITION BY SingerId, ReleaseTimestamp;
@@ -116,7 +116,7 @@ PARTITION BY SingerId, ReleaseTimestamp;
 
 ### PostgreSQL
 
-```
+```sql
 CREATE SEARCH INDEX albumsindexbysingerandrelease
 ON albums(albumtitle_tokens)
 PARTITION BY singerid, releasetimestamp;
@@ -138,7 +138,7 @@ Using the GoogleSQL [`ARRAY_INCLUDES_ANY`](https://docs.cloud.google.com/spanner
 
 You can partition a search index by an array column. For example, consider the following `Albums` table schema with the `Tracks` array column:
 
-```
+```sql
   CREATE TABLE Albums (
     AlbumId STRING(MAX) NOT NULL,
     SingerId STRING(MAX) NOT NULL,
@@ -151,7 +151,7 @@ You can partition a search index by an array column. For example, consider the f
 
 You can create a search index on `AlbumTitle_Tokens` partitioned by the `Tracks` column:
 
-```
+```sql
   CREATE SEARCH INDEX AlbumsByTracks
   ON Albums(AlbumTitle_Tokens)
   UNNEST (Tracks) AS Track
@@ -160,7 +160,7 @@ You can create a search index on `AlbumTitle_Tokens` partitioned by the `Tracks`
 
 The following query uses the `AlbumsByTracks` search index:
 
-```
+```sql
   SELECT AlbumId
   FROM Albums
   WHERE ARRAY_INCLUDES(Tracks, 'first')
@@ -191,7 +191,7 @@ message SingerInfo {
 
 To partition a search index on a `Singers` table by the `city` field of the repeated `residence` field in `SingerInfo` , first create a `STORED` generated column `ResidenceCities` using `ARRAY_TRANSFORM` :
 
-```
+```sql
 CREATE PROTO BUNDLE (googlesql.example.SingerInfo, googlesql.example.SingerInfo.Residence);
 
 CREATE TABLE Singers (
@@ -205,7 +205,7 @@ CREATE TABLE Singers (
 
 Then create a search index partitioned by `ResidenceCities` :
 
-```
+```sql
 CREATE SEARCH INDEX SingersByResidenceCity
 ON Singers(FirstName_Tokens)
 UNNEST(ResidenceCities) AS City
@@ -214,7 +214,7 @@ PARTITION BY City;
 
 The following query uses the `SingersByResidenceCity` search index:
 
-```
+```sql
 SELECT SingerId, FirstName
 FROM Singers
 WHERE ARRAY_INCLUDES(ResidenceCities, 'Seattle')

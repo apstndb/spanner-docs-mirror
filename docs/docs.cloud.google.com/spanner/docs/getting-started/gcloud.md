@@ -34,13 +34,13 @@ In particular, ensure that you run [`gcloud auth application-default login`](htt
 
 If you haven't already done so, set the ID of a Google Cloud project as the default project for the Google Cloud CLI:
 
-```
+```bash
 gcloud config set project PROJECT_ID
 ```
 
 If you don't set the default project, you must pass `--project PROJECT_ID` to each of the commands below as the first argument to `gcloud` . For example:
 
-```
+```bash
 gcloud --project=PROJECT_ID spanner instance-configs list
 ```
 
@@ -64,7 +64,7 @@ For more information, see the [Instances overview](https://docs.cloud.google.com
 
 To see the set of instance configurations that are available for your project:
 
-```
+```bash
 gcloud spanner instance-configs list
 ```
 
@@ -74,7 +74,7 @@ You should see a list of regional, dual-region, and multi-region configurations.
 
 To create an instance named `test-instance` with the display name `My Instance` using the regional instance configuration `regional-us-central1` with 1 nodes:
 
-```
+```bash
 gcloud spanner instances create test-instance --config=regional-us-central1 \
     --description="My Instance" --nodes=1
 ```
@@ -87,7 +87,7 @@ In the command above, the instance name is set to `test-instance` and `--descrip
 
 You can set the default instance that Spanner uses when you have not specified an instance in your command. To set the default instance:
 
-```
+```bash
 gcloud config set spanner/instance test-instance
 ```
 
@@ -97,13 +97,13 @@ Create a database named `example-db` . The database dialect defaults to GoogleSQ
 
 ### GoogleSQL
 
-```
+```bash
 gcloud spanner databases create example-db
 ```
 
 ### PostgreSQL
 
-```
+```bash
 gcloud spanner databases create example-db --database-dialect=POSTGRESQL
 ```
 
@@ -115,7 +115,7 @@ Let's create two tables:
 
 ### GoogleSQL
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
 --ddl='CREATE TABLE Singers ( SingerId INT64 NOT NULL, FirstName STRING(1024), LastName STRING(1024), SingerInfo BYTES(MAX) ) PRIMARY KEY (SingerId)'
 
@@ -125,7 +125,7 @@ gcloud spanner databases ddl update example-db \
 
 ### PostgreSQL
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
 --ddl='CREATE TABLE Singers ( SingerId bigint NOT NULL, FirstName varchar(1024), LastName varchar(1024), SingerInfo bytea, PRIMARY KEY (SingerId) )'
 
@@ -137,7 +137,7 @@ To check the progress of the operation, use [`gcloud spanner operations describe
 
 Get the operation ID:
 
-```
+```bash
 gcloud spanner operations list --instance="test-instance" \
 --database=DATABASE-NAME --type=DATABASE_UPDATE_DDL
 ```
@@ -146,7 +146,7 @@ Replace ` DATABASE-NAME ` with the name of the database.
 
 Run `gcloud spanner operations describe` :
 
-```
+```bash
 gcloud spanner operations describe \
   --instance="test-instance" \
   --database="example-db" \
@@ -160,7 +160,7 @@ Replace the following:
 
 The output looks similar to the following:
 
-```
+```bash
 done: true
 metadata:
 ...
@@ -180,7 +180,7 @@ Let's add some sample data to our database
 
 ### GoogleSQL
 
-```
+```bash
 gcloud spanner rows insert --database=example-db \
   --table=Singers \
   --data=SingerId=1,FirstName=Marc,LastName=Richards
@@ -212,7 +212,7 @@ By default, a comma is used to delimit items in lists. In the last insert comman
 
 > **Note:** There is a known issue where the gcloud CLI can't look up table names when using mutations to write data to a PostgreSQL database. Therefore, you must use DML to insert data.
 
-```
+```bash
 gcloud spanner databases execute-sql example-db \
   --sql="INSERT INTO Singers (SingerId, FirstName, LastName) VALUES (1, 'Marc', 'Richards')"
 
@@ -236,7 +236,7 @@ gcloud spanner databases execute-sql example-db   \
 
 Execute a query on the command line:
 
-```
+```bash
 gcloud spanner databases execute-sql example-db \
     --sql='SELECT SingerId, AlbumId, AlbumTitle FROM Albums'
 ```
@@ -253,7 +253,7 @@ To avoid incurring additional charges to your Google Cloud account, delete the d
 
 To delete an existing instance:
 
-```
+```bash
 gcloud spanner databases delete example-db
 ```
 
@@ -261,7 +261,7 @@ gcloud spanner databases delete example-db
 
 To delete an existing instance:
 
-```
+```bash
 gcloud spanner instances delete test-instance
 ```
 

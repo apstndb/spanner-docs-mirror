@@ -17,7 +17,7 @@ GoogleSQL for Spanner supports the following utility functions.
 
 ## `GENERATE_UUID`
 
-```
+```googlesql
 GENERATE_UUID()
 ```
 
@@ -33,7 +33,7 @@ STRING
 
 The following query generates a random UUID.
 
-```
+```googlesql
 SELECT GENERATE_UUID() AS uuid;
 
 /*--------------------------------------+
@@ -45,7 +45,7 @@ SELECT GENERATE_UUID() AS uuid;
 
 ## `NEW_UUID`
 
-```
+```googlesql
 NEW_UUID()
 ```
 
@@ -66,7 +66,7 @@ UUID
 
 The following query generates a random UUID.
 
-```
+```googlesql
 SELECT NEW_UUID() AS uuid;
 
 /*--------------------------------------+

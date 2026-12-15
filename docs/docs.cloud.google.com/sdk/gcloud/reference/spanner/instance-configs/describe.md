@@ -22,13 +22,13 @@ EXAMPLES
 
 To describe an instance config named regional-us-central1, run:
 
-```
+```bash
 gcloud spanner instance-configs describe regional-us-central1
 ```
 
 To describe an instance config named nam-eur-asia1, run:
 
-```
+```bash
 gcloud spanner instance-configs describe nam-eur-asia1
 ```
 
@@ -47,10 +47,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner instance-configs describe
 ```
 
-```
+```bash
 gcloud beta spanner instance-configs describe
 ```

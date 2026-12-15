@@ -18,11 +18,11 @@ EXAMPLES
 
 To update a row with SingerId=1,SingName=abc in table Singers under my-database and my-instance, run:
 
-```
+```bash
 gcloud spanner rows update --table=Singers --database=my-database --instance=my-instance --data=SingerId=1,SingerName=abc
 ```
 
-```
+```bash
 gcloud spanner rows update --table=Singers --database=my-database --instance=my-instance --flags-file=path/to/file.yaml
 ```
 
@@ -74,10 +74,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner rows update
 ```
 
-```
+```bash
 gcloud beta spanner rows update
 ```

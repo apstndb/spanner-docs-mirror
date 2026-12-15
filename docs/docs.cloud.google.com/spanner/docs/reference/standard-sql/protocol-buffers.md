@@ -24,7 +24,7 @@ You can construct a protocol buffer with the [`NEW`](https://docs.cloud.google.c
 
 You can use the [`CAST AS PROTO`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/conversion_functions#cast-as-proto) function to cast `PROTO` to or from `BYTES` , `STRING` , or `PROTO` .
 
-```
+```googlesql
 SELECT CAST('first_name: "Alana", last_name: "Yah", customer_no: 1234'
   AS example.CustomerInfo);
 ```
@@ -77,7 +77,7 @@ message OrderHistory {
 
 Next, compile the protocol buffer. Use the [`protoc` compiler](https://github.com/protocolbuffers/protobuf#protobuf-compiler-installation) to generate the proto descriptor file along with the corresponding language-specific classes from your `.proto` file. To generate the `order_descriptors.pb` proto descriptor:
 
-```
+```googlesql
 protoc --include_imports --descriptor_set_out=order_descriptors.pb order_protos.proto
 ```
 
@@ -85,7 +85,7 @@ Use the `CREATE PROTO BUNDLE` DDL statement to load types available from proto f
 
 For example:
 
-```
+```googlesql
 CREATE PROTO BUNDLE (
   examples.shipping.Order,
   examples.shipping.Order.Address,
@@ -95,7 +95,7 @@ CREATE PROTO BUNDLE (
 
 Then, upload the proto descriptor using the `gcloud spanner databases ddl update` command:
 
-```
+```googlesql
 gcloud spanner databases ddl update DATABASE_NAME --instance=INSTANCE_NAME
   --ddl='CREATE PROTO BUNDLE (`examples.shipping.Order`, `examples.shipping.Order.Address`, `examples.shipping.Order.Item`);'
   --proto-descriptors-file=order_descriptors.pb
@@ -105,7 +105,7 @@ If you include nested message types within a protocol message in your DML statem
 
 Finally, create an `Orders` table with the `Order` message:
 
-```
+```googlesql
 CREATE TABLE Orders (
   Id INT64,
   OrderInfo `examples.shipping.Order`,
@@ -116,7 +116,7 @@ CREATE TABLE Orders (
 
 You can add messages to your protocol buffer with the [`ALTER PROTO BUNDLE`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#alter-proto-bundle) statement. For example:
 
-```
+```googlesql
 ALTER PROTO BUNDLE INSERT (
   examples.shipping.OrderHistory
 )
@@ -124,7 +124,7 @@ ALTER PROTO BUNDLE INSERT (
 
 Update the proto bundle with the added message using the `gcloud spanner databases ddl update` command:
 
-```
+```googlesql
 gcloud spanner databases ddl update DATABASE_NAME --instance=INSTANCE_NAME
   --ddl='ALTER PROTO BUNDLE INSERT (`examples.shipping.OrderHistory`);'
   --proto-descriptors-file=order_descriptors.pb
@@ -134,7 +134,7 @@ gcloud spanner databases ddl update DATABASE_NAME --instance=INSTANCE_NAME
 
 You can include a protocol buffer message when creating new tables by declaring a column's type as a protocol message. For example:
 
-```
+```googlesql
 CREATE TABLE OrderHistory (
   Id INT64,
   OrderHistoryInfo examples.shipping.OrderHistory,
@@ -145,7 +145,7 @@ CREATE TABLE OrderHistory (
 
 You can update and replace existing proto messages with the [`ALTER PROTO BUNDLE`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#alter-proto-bundle) statement. For example:
 
-```
+```googlesql
 ALTER PROTO BUNDLE UPDATE (
   examples.shipping.Order,
 )
@@ -153,7 +153,7 @@ ALTER PROTO BUNDLE UPDATE (
 
 Update the proto bundle using the `gcloud spanner databases ddl update` command:
 
-```
+```googlesql
 gcloud spanner databases ddl update DATABASE_NAME --instance=INSTANCE_NAME
   --ddl='ALTER PROTO BUNDLE UPDATE(`examples.shipping.Order`);'
   --proto-descriptors-file=order_descriptors.pb
@@ -163,7 +163,7 @@ gcloud spanner databases ddl update DATABASE_NAME --instance=INSTANCE_NAME
 
 If you're no longer using a message, you can delete it from the protocol buffer with the [`ALTER PROTO BUNDLE`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#alter-proto-bundle) statement. For example:
 
-```
+```googlesql
 ALTER PROTO BUNDLE DELETE (
   examples.shipping.OrderHistory,
 )
@@ -171,7 +171,7 @@ ALTER PROTO BUNDLE DELETE (
 
 Update the proto bundle using the `gcloud spanner databases ddl update` command:
 
-```
+```googlesql
 gcloud spanner databases ddl update DATABASE_NAME --instance=INSTANCE_NAME
   --ddl='ALTER PROTO BUNDLE DELETE(`examples.shipping.OrderHistory`);'
   --proto-descriptors-file=order_descriptors.pb
@@ -185,7 +185,7 @@ Use the dot operator to access the fields contained within a protocol buffer. Yo
 
 The following example queries for a table called `Customers` . This table contains a column `Orders` of type `PROTO` .
 
-```
+```googlesql
 CREATE TABLE Customers (
   Id INT64,
   Orders examples.shipping.Order,
@@ -225,7 +225,7 @@ message Order {
 
 An instance of this message might be:
 
-```
+```googlesql
 {
   order_number: 1234567
   date: 16242
@@ -254,7 +254,7 @@ You can write a query to return an entire protocol buffer message, or to return 
 
 Using our example protocol buffer message, the following query returns all protocol buffer values from the `Orders` column:
 
-```
+```googlesql
 SELECT
   c.Orders
 FROM
@@ -263,7 +263,7 @@ FROM
 
 This query returns the top-level field `order_number` from all protocol buffer messages in the `Orders` column using the [dot operator](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/operators#field_access_operator) :
 
-```
+```googlesql
 SELECT
   c.Orders.order_number
 FROM
@@ -276,7 +276,7 @@ You can write a query to return a nested field of a protocol buffer message.
 
 In the previous example, the `Order` protocol buffer contains another protocol buffer message, `Address` , in the `shipping_address` field. You can create a query that returns all orders that have a shipping address in the United States:
 
-```
+```googlesql
 SELECT
   c.Orders.order_number,
   c.Orders.shipping_address
@@ -292,7 +292,7 @@ A protocol buffer message can contain repeated fields. When referenced in a SQL 
 
 The following query returns a set of `ARRAY` s containing the line items, each holding all the line items for one order:
 
-```
+```googlesql
 SELECT
   c.Orders.line_item
 FROM
@@ -307,7 +307,7 @@ For more information about default field values, see [Default values and `NULL` 
 
 You can return the number of values in a repeated fields in a protocol buffer using the `ARRAY_LENGTH` function.
 
-```
+```googlesql
 SELECT
   c.Orders.order_number,
   ARRAY_LENGTH(c.Orders.line_item)
@@ -406,7 +406,7 @@ message ShippingAddress {
 }
 ```
 
-```
+```googlesql
 SELECT
   c.Orders.shipping_address.has_country
 FROM
@@ -423,7 +423,7 @@ For more information about default field values, see [Default values and `NULL` 
 
 You can use an `EXISTS` subquery to scan inside a repeated field and check if any value exists with some desired property. For example, the following query returns the name of every customer who has placed an order for the product "Foo".
 
-```
+```googlesql
 SELECT
   C.Id
 FROM
@@ -461,7 +461,7 @@ message OuterMessage {
 
 Running the following query returns a `5` for `value` because it is explicitly defined.
 
-```
+```googlesql
 SELECT
   proto_field.nested.value
 FROM
@@ -471,7 +471,7 @@ FROM
 
 If `value` isn't explicitly defined but `nested` is, you get a `0` because the annotation on the protocol buffer definition says to use default values.
 
-```
+```googlesql
 SELECT
   proto_field.nested.value
 FROM
@@ -481,7 +481,7 @@ FROM
 
 However, if `nested` isn't explicitly defined, you get a `NULL` even though the annotation says to use default values for the `value` field. This is because the containing message is `NULL` . This behavior applies to both repeated and non-repeated fields within a nested message.
 
-```
+```googlesql
 SELECT
   proto_field.nested.value
 FROM
@@ -497,7 +497,7 @@ If you define a primary key on a protocol message field, you can't modify or rem
 
 The following is an example of a `Singers` table with a `SingerInfo` proto message column. You can define a primary key on the `id` field of the `PROTO` column by creating a stored generated column:
 
-```
+```googlesql
 CREATE PROTO BUNDLE (example.music.SingerInfo, example.music.SingerInfo.Residence);
 CREATE TABLE Singers (
   SingerId INT64 NOT NULL AS (SingerInfo.id) STORED,
@@ -527,7 +527,7 @@ message SingerInfo {
 
 The following SQL query reads data using the previous example:
 
-```
+```googlesql
 SELECT s.SingerId, s.SingerInfo.name
 FROM Singers AS s
 WHERE s.SingerId = 34;

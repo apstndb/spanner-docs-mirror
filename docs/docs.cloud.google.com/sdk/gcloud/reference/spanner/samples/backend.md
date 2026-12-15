@@ -18,19 +18,19 @@ DESCRIPTION
 
 This command starts the backend gRPC service for the given sample application. Before starting the service, create the database and load any initial data with:
 
-```
+```bash
 gcloud spanner samples init APPNAME --instance-id=INSTANCE_ID
 ```
 
 After starting the service, generate traffic with:
 
-```
+```bash
 gcloud spanner samples workload APPNAME
 ```
 
 To run all three steps together, use:
 
-```
+```bash
 gcloud spanner samples run APPNAME --instance-id=INSTANCE_ID
 ```
 
@@ -38,7 +38,7 @@ EXAMPLES
 
 To run the backend gRPC service for the 'finance' sample app using instance 'my-instance', run:
 
-```
+```bash
 gcloud spanner samples backend finance --instance-id=my-instance
 ```
 
@@ -73,10 +73,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner samples backend
 ```
 
-```
+```bash
 gcloud beta spanner samples backend
 ```

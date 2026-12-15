@@ -20,7 +20,7 @@ Conceptually, an execution plan is a tree of relational operators. Each operator
 
 As an example, consider the following query:
 
-```
+```sql
 SELECT s.SongName FROM Songs AS s;
 ```
 
@@ -81,7 +81,7 @@ CREATE TABLE Concerts (
 
 You can use the following Data Manipulation Language (DML) statements to add data to these tables:
 
-```
+```sql
 INSERT INTO Singers (SingerId, FirstName, LastName, BirthDate)
 VALUES (1, "Marc", "Richards", "1970-09-03"),
        (2, "Catalina", "Smith", "1990-08-17"),
@@ -171,7 +171,7 @@ An aggregate query implements `GROUP BY` logic.
 
 For example, the following query calculates song counts by singer:
 
-```
+```sql
 SELECT s.SingerId, COUNT(*) AS SongCount
 FROM Songs AS s
 WHERE s.SingerId < 100
@@ -205,7 +205,7 @@ In [interleaved](https://docs.cloud.google.com/spanner/docs/schema-and-data-mode
 
 For example, consider the following query:
 
-```
+```sql
 SELECT al.AlbumTitle, so.SongName
 FROM Albums AS al, Songs AS so
 WHERE al.SingerId = so.SingerId AND
@@ -246,7 +246,7 @@ The previous example uses a join on two tables, where one table is interleaved i
 
 Consider an index created with the following command:
 
-```
+```sql
 CREATE INDEX SongsBySongName ON Songs(SongName);
 ```
 
@@ -254,7 +254,7 @@ To use this index in a query, select one of the following database dialect optio
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT s.SongName, s.Duration
 FROM Songs@{force_index=SongsBySongName} AS s
 WHERE STARTS_WITH(s.SongName, "B");
@@ -292,7 +292,7 @@ Consider a slightly different query that doesn't select the `s.Duration` column:
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT s.SongName
 FROM Songs@{force_index=SongsBySongName} AS s
 WHERE STARTS_WITH(s.SongName, "B");
@@ -329,7 +329,7 @@ In the query execution plan, this is represented by an `index scan` that feeds i
 
 ### Understanding query distribution
 
-The **Remote calls** statistic, found in the **Query** summary on the **Explanation** tab in the Console, reflects the number of calls made to other Spanner servers during query execution. While not a direct 1:1 count of unique data splits accessed, a higher number of remote calls often indicates that the query execution is more distributed, potentially spanning more servers and splits. This metric excludes calls within the same server. Monitoring this can help gauge the extent of query fanout.
+The **Remote calls** statistic, found in the **Query** summary on the **Explanation** tab in the Google Cloud console, reflects the number of calls made to other Spanner servers during query execution. While not a direct 1:1 count of unique data splits accessed, a higher number of remote calls often indicates that the query execution is more distributed, potentially spanning more servers and splits. This metric excludes calls within the same server. Monitoring this can help gauge the extent of query fanout.
 
 ### Sequential scan versus scattered seeks
 
@@ -337,7 +337,7 @@ Reading a contiguous range of rows is significantly faster than reading the same
 
 For example, the following query sums the duration of songs from a specified set of singers. This query performs seeks for each specified singer ID. To see how many seeks the query performed, see the [Seek count](https://docs.cloud.google.com/spanner/docs/query-execution-operators#scan) statistic.
 
-```
+```sql
 SELECT SUM(Duration)
 FROM Songs
 WHERE SingerId IN (1, 3, 9, 10, 15);
@@ -345,7 +345,7 @@ WHERE SingerId IN (1, 3, 9, 10, 15);
 
 However, if you structure the query to read a contiguous sequence of singer IDs, then you can improve performance by performing a sequential read of the `Songs` table. The `Songs` table contains `SingerId` as part of its primary key.
 
-```
+```sql
 SELECT SUM(Duration)
 FROM Songs
 WHERE SingerId BETWEEN 1 AND 5;

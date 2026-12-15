@@ -25,7 +25,7 @@ GoogleSQL for Spanner supports the following Net functions.
 
 ## `NET.HOST`
 
-```
+```googlesql
 NET.HOST(url)
 ```
 
@@ -41,7 +41,7 @@ Takes a URL as a `STRING` value and returns the host. For best results, URL valu
 
 **Example**
 
-```
+```googlesql
 SELECT
   FORMAT("%T", input) AS input,
   description,
@@ -73,7 +73,7 @@ FROM (
 
 ## `NET.IP_FROM_STRING`
 
-```
+```googlesql
 NET.IP_FROM_STRING(addr_str)
 ```
 
@@ -96,7 +96,7 @@ BYTES
 
 **Example**
 
-```
+```googlesql
 SELECT
   addr_str, FORMAT("%T", NET.IP_FROM_STRING(addr_str)) AS ip_from_string
 FROM UNNEST([
@@ -118,7 +118,7 @@ FROM UNNEST([
 
 ## `NET.IP_NET_MASK`
 
-```
+```googlesql
 NET.IP_NET_MASK(num_output_bytes, prefix_length)
 ```
 
@@ -132,7 +132,7 @@ BYTES
 
 **Example**
 
-```
+```googlesql
 SELECT x, y, FORMAT("%T", NET.IP_NET_MASK(x, y)) AS ip_net_mask
 FROM UNNEST([
   STRUCT(4 as x, 0 as y),
@@ -157,7 +157,7 @@ FROM UNNEST([
 
 ## `NET.IP_TO_STRING`
 
-```
+```googlesql
 NET.IP_TO_STRING(addr_bin)
 ```
 
@@ -173,7 +173,7 @@ STRING
 
 **Example**
 
-```
+```googlesql
 SELECT FORMAT("%T", x) AS addr_bin, NET.IP_TO_STRING(x) AS ip_to_string
 FROM UNNEST([
   b"0123",
@@ -194,7 +194,7 @@ FROM UNNEST([
 
 ## `NET.IP_TRUNC`
 
-```
+```googlesql
 NET.IP_TRUNC(addr_bin, prefix_length)
 ```
 
@@ -208,7 +208,7 @@ BYTES
 
 **Example**
 
-```
+```googlesql
 SELECT
   FORMAT("%T", x) as addr_bin, prefix_length,
   FORMAT("%T", NET.IP_TRUNC(x, prefix_length)) AS ip_trunc
@@ -233,7 +233,7 @@ FROM UNNEST([
 
 ## `NET.IPV4_FROM_INT64`
 
-```
+```googlesql
 NET.IPV4_FROM_INT64(integer_value)
 ```
 
@@ -251,7 +251,7 @@ BYTES
 
 **Example**
 
-```
+```googlesql
 SELECT x, x_hex, FORMAT("%T", NET.IPV4_FROM_INT64(x)) AS ipv4_from_int64
 FROM (
   SELECT CAST(x_hex AS INT64) x, x_hex
@@ -271,7 +271,7 @@ FROM (
 
 ## `NET.IPV4_TO_INT64`
 
-```
+```googlesql
 NET.IPV4_TO_INT64(addr_bin)
 ```
 
@@ -289,7 +289,7 @@ INT64
 
 **Example**
 
-```
+```googlesql
 SELECT
   FORMAT("%T", x) AS addr_bin,
   FORMAT("0x%X", NET.IPV4_TO_INT64(x)) AS ipv4_to_int64
@@ -307,7 +307,7 @@ UNNEST([b"\x00\x00\x00\x00", b"\x00\xab\xcd\xef", b"\xff\xff\xff\xff"]) AS x;
 
 ## `NET.PUBLIC_SUFFIX`
 
-```
+```googlesql
 NET.PUBLIC_SUFFIX(url)
 ```
 
@@ -335,7 +335,7 @@ Before looking up the public suffix, this function temporarily normalizes the ho
 
 **Example**
 
-```
+```googlesql
 SELECT
   FORMAT("%T", input) AS input,
   description,
@@ -367,7 +367,7 @@ FROM (
 
 ## `NET.REG_DOMAIN`
 
-```
+```googlesql
 NET.REG_DOMAIN(url)
 ```
 
@@ -396,7 +396,7 @@ Before looking up the public suffix, this function temporarily normalizes the ho
 
 **Example**
 
-```
+```googlesql
 SELECT
   FORMAT("%T", input) AS input,
   description,
@@ -428,7 +428,7 @@ FROM (
 
 ## `NET.SAFE_IP_FROM_STRING`
 
-```
+```googlesql
 NET.SAFE_IP_FROM_STRING(addr_str)
 ```
 
@@ -442,7 +442,7 @@ BYTES
 
 **Example**
 
-```
+```googlesql
 SELECT
   addr_str,
   FORMAT("%T", NET.SAFE_IP_FROM_STRING(addr_str)) AS safe_ip_from_string

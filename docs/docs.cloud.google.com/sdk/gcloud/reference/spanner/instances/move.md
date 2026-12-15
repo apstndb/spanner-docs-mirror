@@ -22,7 +22,7 @@ EXAMPLES
 
 To move the Cloud Spanner instance, which has two CMEK-enabled databases db1 and db2 and a database db3 with Google-managed encryption keys, to the target instance configuration nam3 (us-east4, us-east1, us-central1), run:
 
-```
+```bash
 gcloud spanner instances move my-instance-id --target-config=nam3 --target-database-move-configs=^:^database-id=db1:kms-key-names=projects/myproject/locations/us-east4/keyRings/mykeyring/cryptoKeys/cmek-key,projects/myproject/locations/us-east1/keyRings/mykeyring/cryptoKeys/cmek-key,projects/myproject/locations/us-central1/keyRings/mykeyring/cryptoKeys/cmek-key --target-database-move-configs=^:^database-id=db2:kms-key-names=projects/myproject/locations/us-east4/keyRings/mykeyring/cryptoKeys/cmek-key,projects/myproject/locations/us-east1/keyRings/mykeyring/cryptoKeys/cmek-key,projects/myproject/locations/us-central1/keyRings/mykeyring/cryptoKeys/cmek-key
 ```
 
@@ -49,19 +49,19 @@ Sets `kms-key-names` value.
 
 `Shorthand Example:`
 
-```
+```bash
 --target-database-move-configs=database-id=string,kms-key-names=string --target-database-move-configs=database-id=string,kms-key-names=string
 ```
 
 `JSON Example:`
 
-```
+```bash
 --target-database-move-configs='[{"database-id": "string", "kms-key-names": "string"}]'
 ```
 
 `File Example:`
 
-```
+```bash
 --target-database-move-configs=path_to_file.(yaml|json)
 ```
 
@@ -75,10 +75,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner instances move
 ```
 
-```
+```bash
 gcloud beta spanner instances move
 ```

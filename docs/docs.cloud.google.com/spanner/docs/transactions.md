@@ -99,7 +99,7 @@ The following client library examples show how to execute a read-write transacti
 
 ### C++
 
-```
+```c++
 void ReadWriteTransaction(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
   using ::google::cloud::Status;
@@ -150,7 +150,7 @@ void ReadWriteTransaction(google::cloud::spanner::Client client) {
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Threading.Tasks;
@@ -231,7 +231,7 @@ public class ReadWriteWithTransactionAsyncSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -287,7 +287,7 @@ func writeWithTransaction(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 static void writeWithTransaction(DatabaseClient dbClient) {
   dbClient
       .readWriteTransaction()
@@ -334,7 +334,7 @@ static void writeWithTransaction(DatabaseClient dbClient) {
 
 ### Node.js
 
-```
+```javascript
 // This sample transfers 200,000 from the MarketingBudget field
 // of the second Album to the first Album, as long as the second
 // Album has enough money in its budget. Make sure to run the
@@ -450,7 +450,7 @@ database.runTransaction(async (err, transaction) => {
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 use Google\Cloud\Spanner\Transaction;
 use UnexpectedValueException;
@@ -536,7 +536,7 @@ function read_write_transaction(string $instanceId, string $databaseId): void
 
 ### Python
 
-```
+```python
 def read_write_transaction(instance_id, database_id):
     """Performs a read-write transaction to update two sample records in the
     database.
@@ -604,7 +604,7 @@ def read_write_transaction(instance_id, database_id):
 
 ### Ruby
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"
@@ -832,7 +832,7 @@ The following example shows how to use a read-only transaction to get consistent
 
 ### C++
 
-```
+```c++
 void ReadOnlyTransaction(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
   auto read_only = spanner::MakeReadOnlyTransaction();
@@ -865,7 +865,7 @@ void ReadOnlyTransaction(google::cloud::spanner::Client client) {
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Collections.Generic;
@@ -929,7 +929,7 @@ public class QueryDataWithTransactionAsyncSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -992,7 +992,7 @@ func readOnlyTransaction(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 static void readOnlyTransaction(DatabaseClient dbClient) {
   // ReadOnlyTransaction must be closed by calling close() on it to release resources held by it.
   // We use a try-with-resource block to automatically do so.
@@ -1021,7 +1021,7 @@ static void readOnlyTransaction(DatabaseClient dbClient) {
 
 ### Node.js
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -1090,7 +1090,7 @@ database.getSnapshot(async (err, transaction) => {
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 
 /**
@@ -1142,7 +1142,7 @@ function read_only_transaction(string $instanceId, string $databaseId): void
 
 ### Python
 
-```
+```python
 def read_only_transaction(instance_id, database_id):
     """Reads data inside of a read-only transaction.
 
@@ -1178,7 +1178,7 @@ def read_only_transaction(instance_id, database_id):
 
 ### Ruby
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"
@@ -1241,7 +1241,7 @@ The following code example updates the `MarketingBudget` column of the `Albums` 
 
 You use the `ExecutePartitionedDml()` function to execute a partitioned DML statement.
 
-```
+```c++
 void DmlPartitionedUpdate(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
   auto result = client.ExecutePartitionedDml(
@@ -1257,7 +1257,7 @@ void DmlPartitionedUpdate(google::cloud::spanner::Client client) {
 
 You use the `ExecutePartitionedUpdateAsync()` method to execute a partitioned DML statement.
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Threading.Tasks;
@@ -1284,7 +1284,7 @@ public class UpdateUsingPartitionedDmlCoreAsyncSample
 
 You use the `PartitionedUpdate()` method to execute a partitioned DML statement.
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -1315,7 +1315,7 @@ func updateUsingPartitionedDML(w io.Writer, db string) error {
 
 You use the `executePartitionedUpdate()` method to execute a partitioned DML statement.
 
-```
+```java
 static void updateUsingPartitionedDml(DatabaseClient dbClient) {
   String sql = "UPDATE Albums SET MarketingBudget = 100000 WHERE SingerId > 1";
   long rowCount = dbClient.executePartitionedUpdate(Statement.of(sql));
@@ -1327,7 +1327,7 @@ static void updateUsingPartitionedDml(DatabaseClient dbClient) {
 
 You use the `runPartitionedUpdate()` method to execute a partitioned DML statement.
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -1364,7 +1364,7 @@ try {
 
 You use the `executePartitionedUpdate()` method to execute a partitioned DML statement.
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 
 /**
@@ -1402,7 +1402,7 @@ function update_data_with_partitioned_dml(string $instanceId, string $databaseId
 
 You use the `execute_partitioned_dml()` method to execute a partitioned DML statement.
 
-```
+```python
 # instance_id = "your-spanner-instance"
 # database_id = "your-spanner-db-id"
 
@@ -1421,7 +1421,7 @@ print("{} records updated.".format(row_ct))
 
 You use the `execute_partitioned_update()` method to execute a partitioned DML statement.
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"
@@ -1442,7 +1442,7 @@ The following code example deletes rows from the `Singers` table, based on the `
 
 ### C++
 
-```
+```c++
 void DmlPartitionedDelete(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
   auto result = client.ExecutePartitionedDml(
@@ -1455,7 +1455,7 @@ void DmlPartitionedDelete(google::cloud::spanner::Client client) {
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Threading.Tasks;
@@ -1480,7 +1480,7 @@ public class DeleteUsingPartitionedDmlCoreAsyncSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -1510,7 +1510,7 @@ func deleteUsingPartitionedDML(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 static void deleteUsingPartitionedDml(DatabaseClient dbClient) {
   String sql = "DELETE FROM Singers WHERE SingerId > 10";
   long rowCount = dbClient.executePartitionedUpdate(Statement.of(sql));
@@ -1520,7 +1520,7 @@ static void deleteUsingPartitionedDml(DatabaseClient dbClient) {
 
 ### Node.js
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -1555,7 +1555,7 @@ try {
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 
 /**
@@ -1591,7 +1591,7 @@ function delete_data_with_partitioned_dml(string $instanceId, string $databaseId
 
 ### Python
 
-```
+```python
 # instance_id = "your-spanner-instance"
 # database_id = "your-spanner-db-id"
 spanner_client = spanner.Client()
@@ -1605,7 +1605,7 @@ print("{} record(s) deleted.".format(row_ct))
 
 ### Ruby
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"

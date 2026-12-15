@@ -20,7 +20,7 @@ Spanner query engine analyzes queries and automatically selects the columnar for
 - `SELECT COUNT(*) FROM Singers @{scan_method=columnar};`
 - `@{scan_method=columnar} SELECT MsgBlob FROM Messages WHERE id='1234';`
 
-### Postgres
+### PostgreSQL
 
 - `/*@ scan_method=columnar */ SELECT COUNT(*) FROM "Singers";`
 - `SELECT COUNT(*) FROM "Singers" /*@ scan_method=columnar*/;`
@@ -44,7 +44,7 @@ In the following example for using the query hint:
 - The outer `SELECT` statement calculates the sum of the `MarketingBudget` values returned by the external query.
 - The `AS total_marketing_spend` clause assigns an alias to the calculated sum.
 
-```
+```googlesql
 SELECT SUM(MarketingBudget) AS total_marketing_spend
 FROM
   EXTERNAL_QUERY(

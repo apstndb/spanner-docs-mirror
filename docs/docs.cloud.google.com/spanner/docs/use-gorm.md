@@ -14,7 +14,7 @@ You can integrate GoogleSQL-dialect databases with GORM using the open source [S
 
 To use the GoogleSQL GORM dialect in your application, add the following code to the file where GORM is initialized:
 
-```
+```go
 import (
   "fmt"
 

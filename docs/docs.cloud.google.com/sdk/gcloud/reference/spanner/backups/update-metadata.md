@@ -22,13 +22,13 @@ EXAMPLES
 
 To update the backup metadata with an exact expiration date, run:
 
-```
+```bash
 gcloud spanner backups update-metadata BACKUP_ID --instance=INSTANCE_NAME --expiration-date=2020-03-29T10:49:41Z
 ```
 
 To update the backup metadata with a retention period, run:
 
-```
+```bash
 gcloud spanner backups update-metadata BACKUP_ID --instance=INSTANCE_NAME --retention-period=2w
 ```
 
@@ -84,10 +84,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner backups update-metadata
 ```
 
-```
+```bash
 gcloud beta spanner backups update-metadata
 ```

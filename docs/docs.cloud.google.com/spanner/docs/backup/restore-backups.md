@@ -24,7 +24,7 @@ You can restore a Spanner database by using the following:
   - You have already set up [gcloud CLI](https://docs.cloud.google.com/sdk/docs) for use with Spanner. If you are new to using gcloud CLI with Spanner, see [Getting started with Spanner using gcloud CLI](https://docs.cloud.google.com/spanner/docs/getting-started/gcloud) .
   - You have configured gcloud CLI with your project. For example:
 
-  ```
+  ```bash
   gcloud config set core/project PROJECT_ID
   ```
 
@@ -71,7 +71,7 @@ If the operation takes too long, you can cancel it. For more information, see [C
 
 To restore a database, use [`gcloud spanner databases restore`](https://docs.cloud.google.com/sdk/gcloud/reference/spanner/databases/restore) :
 
-```
+```bash
 gcloud spanner databases restore --async \
   --destination-instance=test-instance --destination-database=example-db-restored \
   --source-instance=test-instance --source-backup=example-db-backup-6 \

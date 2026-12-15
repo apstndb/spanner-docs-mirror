@@ -10,7 +10,7 @@ data_source: docs.cloud.google.com
 
 Spanner supports [SQL queries](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax) . Here's a sample query:
 
-```
+```sql
 SELECT s.SingerId, s.FirstName, s.LastName, s.SingerInfo
 FROM Singers AS s
 WHERE s.FirstName = @firstName;
@@ -20,7 +20,7 @@ The construct `@firstName` is a reference to a query parameter. You can use a qu
 
 Query parameters must be bound to a value when the query is executed. For example:
 
-```
+```sql
 Statement statement =
     Statement.newBuilder("SELECT s.SingerId...").bind("firstName").to("Jimi").build();
 try (ResultSet resultSet = dbClient.singleUse().executeQuery(statement)) {

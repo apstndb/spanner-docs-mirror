@@ -18,7 +18,7 @@ To see an example, refer to the full [working sample application](https://github
 
 In your project, add Apache Maven dependencies for [Spring Data JPA](https://spring.io/projects/spring-data-jpa) , [Spanner Hibernate Dialect](https://github.com/GoogleCloudPlatform/google-cloud-spanner-hibernate) , and the Spanner officially supported [Open Source JDBC driver](https://docs.cloud.google.com/spanner/docs/use-oss-jdbc) .
 
-```
+```xml
   <dependencies>
     <!-- Spring Data JPA -->
     <dependency>

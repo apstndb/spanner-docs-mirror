@@ -23,7 +23,7 @@ This page offers information about Spanner backup operations. For more informati
 
   - You have configured gcloud CLI with your project. For example:
 
-    ```
+    ```bash
     gcloud config set core/project PROJECT_ID
     ```
 
@@ -76,7 +76,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backups copy \
 --source-instance=SOURCE_INSTANCE_ID \
 --source-backup=SOURCE_BACKUP_NAME \
@@ -90,7 +90,7 @@ gcloud spanner backups copy \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backups copy `
 --source-instance=SOURCE_INSTANCE_ID `
 --source-backup=SOURCE_BACKUP_NAME `
@@ -104,7 +104,7 @@ gcloud spanner backups copy `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backups copy ^
 --source-instance=SOURCE_INSTANCE_ID ^
 --source-backup=SOURCE_BACKUP_NAME ^
@@ -152,7 +152,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backups copy \
 --source-backup=projects/SOURCE_PROJECT_ID/instances/SOURCE_INSTANCE_ID/backups/SOURCE_BACKUP_NAME \
 --destination-backup=projects/DESTINATION_PROJECT_ID/instances/DESTINATION_INSTANCE_ID/backups/DESTINATION_BACKUP_NAME \
@@ -164,7 +164,7 @@ gcloud spanner backups copy \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backups copy `
 --source-backup=projects/SOURCE_PROJECT_ID/instances/SOURCE_INSTANCE_ID/backups/SOURCE_BACKUP_NAME `
 --destination-backup=projects/DESTINATION_PROJECT_ID/instances/DESTINATION_INSTANCE_ID/backups/DESTINATION_BACKUP_NAME `
@@ -176,7 +176,7 @@ gcloud spanner backups copy `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backups copy ^
 --source-backup=projects/SOURCE_PROJECT_ID/instances/SOURCE_INSTANCE_ID/backups/SOURCE_BACKUP_NAME ^
 --destination-backup=projects/DESTINATION_PROJECT_ID/instances/DESTINATION_INSTANCE_ID/backups/DESTINATION_BACKUP_NAME ^
@@ -683,7 +683,7 @@ Use [`gcloud spanner operations describe`](https://docs.cloud.google.com/sdk/gcl
 
     > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-    ```
+    ```bash
     gcloud spanner operations list --instance=INSTANCE_NAME \
     --database=DATABASE_NAME --type=backup
     ```
@@ -692,7 +692,7 @@ Use [`gcloud spanner operations describe`](https://docs.cloud.google.com/sdk/gcl
 
     > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-    ```
+    ```bash
     gcloud spanner operations list --instance=INSTANCE_NAME `
     --database=DATABASE_NAME --type=backup
     ```
@@ -701,7 +701,7 @@ Use [`gcloud spanner operations describe`](https://docs.cloud.google.com/sdk/gcl
 
     > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-    ```
+    ```bash
     gcloud spanner operations list --instance=INSTANCE_NAME ^
     --database=DATABASE_NAME --type=backup
     ```
@@ -739,7 +739,7 @@ Use [`gcloud spanner operations describe`](https://docs.cloud.google.com/sdk/gcl
 
     > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-    ```
+    ```bash
     gcloud spanner operations describe OPERATION_ID \
     --instance=INSTANCE_NAME \
     --backup=BACKUP_NAME \
@@ -749,7 +749,7 @@ Use [`gcloud spanner operations describe`](https://docs.cloud.google.com/sdk/gcl
 
     > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-    ```
+    ```bash
     gcloud spanner operations describe OPERATION_ID `
     --instance=INSTANCE_NAME `
     --backup=BACKUP_NAME `
@@ -759,7 +759,7 @@ Use [`gcloud spanner operations describe`](https://docs.cloud.google.com/sdk/gcl
 
     > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-    ```
+    ```bash
     gcloud spanner operations describe OPERATION_ID ^
     --instance=INSTANCE_NAME ^
     --backup=BACKUP_NAME ^
@@ -1335,7 +1335,7 @@ The Google Cloud console doesn't support canceling a backup operation. However, 
 
     > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-    ```
+    ```bash
     gcloud spanner operations list --instance=INSTANCE_NAME \
     --database=DATABASE_NAME --type=backup
     ```
@@ -1344,7 +1344,7 @@ The Google Cloud console doesn't support canceling a backup operation. However, 
 
     > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-    ```
+    ```bash
     gcloud spanner operations list --instance=INSTANCE_NAME `
     --database=DATABASE_NAME --type=backup
     ```
@@ -1353,7 +1353,7 @@ The Google Cloud console doesn't support canceling a backup operation. However, 
 
     > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-    ```
+    ```bash
     gcloud spanner operations list --instance=INSTANCE_NAME ^
     --database=DATABASE_NAME --type=backup
     ```
@@ -1392,7 +1392,7 @@ The Google Cloud console doesn't support canceling a backup operation. However, 
 
     > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-    ```
+    ```bash
     gcloud spanner operations cancel OPERATION_ID --instance=INSTANCE_NAME \
      --database=DATABASE_NAME --backup=BACKUP_NAME
     ```
@@ -1401,7 +1401,7 @@ The Google Cloud console doesn't support canceling a backup operation. However, 
 
     > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-    ```
+    ```bash
     gcloud spanner operations cancel OPERATION_ID --instance=INSTANCE_NAME `
      --database=DATABASE_NAME --backup=BACKUP_NAME
     ```
@@ -1410,7 +1410,7 @@ The Google Cloud console doesn't support canceling a backup operation. However, 
 
     > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-    ```
+    ```bash
     gcloud spanner operations cancel OPERATION_ID --instance=INSTANCE_NAME ^
      --database=DATABASE_NAME --backup=BACKUP_NAME
     ```
@@ -1886,7 +1886,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backups describe BACKUP_NAME --instance=INSTANCE_ID
 ```
 
@@ -1894,7 +1894,7 @@ gcloud spanner backups describe BACKUP_NAME --instance=INSTANCE_ID
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backups describe BACKUP_NAME --instance=INSTANCE_ID
 ```
 
@@ -1902,7 +1902,7 @@ gcloud spanner backups describe BACKUP_NAME --instance=INSTANCE_ID
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backups describe BACKUP_NAME --instance=INSTANCE_ID
 ```
 
@@ -1945,7 +1945,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backups list --instance=INSTANCE_ID
 ```
 
@@ -1953,7 +1953,7 @@ gcloud spanner backups list --instance=INSTANCE_ID
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backups list --instance=INSTANCE_ID
 ```
 
@@ -1961,7 +1961,7 @@ gcloud spanner backups list --instance=INSTANCE_ID
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backups list --instance=INSTANCE_ID
 ```
 
@@ -2756,7 +2756,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backups update-metadata BACKUP_ID \
 --instance=INSTANCE_ID \
 --expiration-date=EXPIRATION_DATE
@@ -2766,7 +2766,7 @@ gcloud spanner backups update-metadata BACKUP_ID \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backups update-metadata BACKUP_ID `
 --instance=INSTANCE_ID `
 --expiration-date=EXPIRATION_DATE
@@ -2776,7 +2776,7 @@ gcloud spanner backups update-metadata BACKUP_ID `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backups update-metadata BACKUP_ID ^
 --instance=INSTANCE_ID ^
 --expiration-date=EXPIRATION_DATE
@@ -3190,7 +3190,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backups delete BACKUP_NAME --instance=INSTANCE_ID
 ```
 
@@ -3198,7 +3198,7 @@ gcloud spanner backups delete BACKUP_NAME --instance=INSTANCE_ID
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backups delete BACKUP_NAME --instance=INSTANCE_ID
 ```
 
@@ -3206,7 +3206,7 @@ gcloud spanner backups delete BACKUP_NAME --instance=INSTANCE_ID
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backups delete BACKUP_NAME --instance=INSTANCE_ID
 ```
 

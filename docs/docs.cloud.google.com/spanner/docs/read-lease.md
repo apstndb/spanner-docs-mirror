@@ -50,7 +50,7 @@ You must [enable read leases](https://docs.cloud.google.com/spanner/docs/read-le
 
 ### Access control with IAM
 
-To set read lease regions, a user needs the `spanner.databases.create` or `spanner.databases.updateDdl` IAM permission. The predefined [Database Admin role ( `roles/spanner.databaseAdmin` )](https://docs.cloud.google.com/spanner/docs/iam#roles) includes these permissions. For more information, see [IAM overview for Spanner](https://docs.cloud.google.com/spanner/docs/iam) .
+To set read lease regions, a user needs the `spanner.databases.create` or `spanner.databases.updateDdl` Identity and Access Management (IAM) permission. The predefined [Database Admin role ( `roles/spanner.databaseAdmin` )](https://docs.cloud.google.com/spanner/docs/iam#roles) includes these permissions. For more information, see [IAM overview for Spanner](https://docs.cloud.google.com/spanner/docs/iam) .
 
 For information on how to grant permissions, see [Apply IAM permissions](https://docs.cloud.google.com/spanner/docs/grant-permissions) .
 
@@ -112,7 +112,7 @@ To enable read leases when you create a new database, set the `read_lease_region
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
     ALTER DATABASE DATABASE_ID
     SET OPTIONS (read_lease_regions = 'READ_LEASE_REGION');
     ```
@@ -144,7 +144,7 @@ To set the `read_lease_regions` database option when creating your database, use
 
 ### GoogleSQL
 
-```
+```bash
 gcloud spanner databases create DATABASE_ID \
   --instance=INSTANCE_ID \
   --ddl="ALTER DATABASE DATABASE_ID SET OPTIONS (read_lease_regions = 'READ_LEASE_REGION');"
@@ -158,7 +158,7 @@ Replace the following:
 
 ### PostgreSQL
 
-```
+```bash
 gcloud spanner databases create DATABASE_ID \
   --instance=INSTANCE_ID \
   --ddl="ALTER DATABASE DATABASE_ID \
@@ -189,7 +189,7 @@ To enable read lease when you update an existing database, set the `read_lease_r
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
     ALTER DATABASE DATABASE_ID \
     SET OPTIONS (read_lease_regions = 'READ_LEASE_REGION');
     ```
@@ -221,7 +221,7 @@ To set the `read_lease_regions` database option, use [`gcloud spanner databases 
 
 ### GoogleSQL
 
-```
+```bash
 gcloud spanner databases ddl update DATABASE_ID \
   --instance=INSTANCE_ID \
   --ddl="ALTER DATABASE DATABASE_ID \
@@ -236,7 +236,7 @@ Replace the following:
 
 ### PostgreSQL
 
-```
+```bash
 gcloud spanner databases ddl update DATABASE_ID \
   --instance=INSTANCE_ID \
   --ddl="ALTER DATABASE DATABASE_ID \
@@ -271,7 +271,7 @@ To enable read lease when you create a new placement, use the `read_lease_region
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
     CREATE PLACEMENT PLACEMENT_NAME
     OPTIONS (instance_partition="PARTITION_ID",
     read_lease_regions = 'READ_LEASE_REGION');
@@ -305,7 +305,7 @@ To set the `read_lease_regions` database option for a placement, use [`gcloud sp
 
 ### GoogleSQL
 
-```
+```bash
 gcloud spanner databases ddl update DATABASE_ID \
   --instance=INSTANCE_ID \
   --ddl="CREATE PLACEMENT PLACEMENT_NAME OPTIONS (instance_partition=\"PARTITION_ID\", read_lease_regions = 'READ_LEASE_REGION');"`
@@ -321,7 +321,7 @@ Replace the following:
 
 ### PostgreSQL
 
-```
+```bash
 gcloud spanner databases ddl update DATABASE_ID \
   --instance=INSTANCE_ID \
   --ddl="CREATE PLACEMENT PLACEMENT_NAME WITH (instance_partition='PARTITION_ID', read_lease_regions = 'READ_LEASE_REGION';"
@@ -359,7 +359,7 @@ To update and disable the feature on an existing database, set the `read_lease_r
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
     ALTER DATABASE DATABASE_ID SET OPTIONS (read_lease_regions = NULL);
     ```
 
@@ -381,7 +381,7 @@ To set the `read_lease_regions` database option, use [`gcloud spanner databases 
 
 ### GoogleSQL
 
-```
+```bash
 gcloud spanner databases ddl update DATABASE_ID \
   --instance=INSTANCE_ID \
   --ddl="ALTER DATABASE DATABASE_ID SET OPTIONS (read_lease_regions = NULL);"
@@ -394,7 +394,7 @@ Replace the following:
 
 ### PostgreSQL
 
-```
+```bash
 gcloud spanner databases ddl update DATABASE_ID \
   --instance=INSTANCE_ID \
   --ddl="ALTER DATABASE DATABASE_ID SET "spanner.read_lease_regions" = NULL;"

@@ -19,7 +19,7 @@ Spanner supports the following MySQL timestamp functions. You need to implement 
 
 ## `mysql.DATEDIFF`
 
-```
+```googlesql
 mysql.DATEDIFF(timestamp_expression1, timestamp_expression2)
 ```
 
@@ -44,7 +44,7 @@ This function only accepts `TIMESTAMP` values. The MySQL version also accepts `D
 
 The following example calculates the difference in days between two timestamps:
 
-```
+```googlesql
 SELECT mysql.DATEDIFF(TIMESTAMP '2025-01-10 10:00:00', TIMESTAMP '2025-01-01 05:00:00')
 as days_difference;
 
@@ -59,7 +59,7 @@ as days_difference;
 
 ## `mysql.LOCALTIME`
 
-```
+```googlesql
 mysql.LOCALTIME()
 ```
 
@@ -77,7 +77,7 @@ This function doesn't support any arguments.
 
 The following example returns the start time of the current query:
 
-```
+```googlesql
 SELECT mysql.LOCALTIME() as current_query_time;
 
 /*
@@ -91,7 +91,7 @@ SELECT mysql.LOCALTIME() as current_query_time;
 
 ## `mysql.LOCALTIMESTAMP`
 
-```
+```googlesql
 mysql.LOCALTIMESTAMP()
 ```
 
@@ -101,7 +101,7 @@ Alias for [`NOW`](https://docs.cloud.google.com/spanner/docs/reference/mysql/tim
 
 ## `mysql.NOW`
 
-```
+```googlesql
 mysql.NOW()
 ```
 
@@ -119,7 +119,7 @@ This function doesn't support any arguments.
 
 The following example returns the start time of the current query:
 
-```
+```googlesql
 SELECT mysql.NOW() as current_query_time;
 
 /*
@@ -133,7 +133,7 @@ SELECT mysql.NOW() as current_query_time;
 
 ## `mysql.UTC_TIMESTAMP`
 
-```
+```googlesql
 mysql.UTC_TIMESTAMP()
 ```
 
@@ -155,7 +155,7 @@ While MySQL's `UTC_TIMESTAMP()` always returns a UTC timestamp regardless of the
 
 The following example returns the current UTC timestamp at the start of the query:
 
-```
+```googlesql
 SELECT mysql.UTC_TIMESTAMP() as current_utc_ts;
 
 /*

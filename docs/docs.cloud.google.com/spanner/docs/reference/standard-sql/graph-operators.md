@@ -24,7 +24,7 @@ Graph Query Language (GQL) supports all GoogleSQL [operators](https://docs.cloud
 
 ## Graph concatenation operator
 
-```
+```googlesql
 graph_path || graph_path [ || ... ]
 ```
 
@@ -40,7 +40,7 @@ Arguments:
 
 This operator produces an error if the last node in the first path isn't the same as the first node in the second path.
 
-```
+```googlesql
 -- This successfully produces the concatenated path called `full_path`.
 MATCH
   p=(src:Account)-[t1:Transfers]->(mid:Account),
@@ -48,7 +48,7 @@ MATCH
 LET full_path = p || q
 ```
 
-```
+```googlesql
 -- This produces an error because the first node of the path to be concatenated
 -- (mid2) isn't equal to the last node of the previous path (mid1).
 MATCH
@@ -59,7 +59,7 @@ LET full_path = p || q
 
 The first node in each subsequent path is removed from the concatenated path.
 
-```
+```googlesql
 -- The concatenated path called `full_path` contains these elements:
 -- src, t1, mid, t2, dst.
 MATCH
@@ -74,7 +74,7 @@ If any `graph_path` is `NULL` , produces `NULL` .
 
 In the following query, a path called `p` and `q` are concatenated. Notice that `mid` is used at the end of the first path and at the beginning of the second path. Also notice that the duplicate `mid` is removed from the concatenated path called `full_path` :
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH
   p=(src:Account)-[t1:Transfers]->(mid:Account),
@@ -98,7 +98,7 @@ RETURN
 
 The following query produces an error because the last node for `p` must be the first node for `q` :
 
-```
+```googlesql
 -- Error: `mid1` and `mid2` aren't equal.
 GRAPH FinGraph
 MATCH
@@ -110,7 +110,7 @@ RETURN TO_JSON(full_path) AS results
 
 The following query produces an error because the path called `p` is `NULL` :
 
-```
+```googlesql
 -- Error: a graph path is NULL.
 GRAPH FinGraph
 MATCH
@@ -143,7 +143,7 @@ GoogleSQL supports the following graph-specific predicates in graph expressions.
 
 ## `ALL_DIFFERENT` predicate
 
-```
+```googlesql
 ALL_DIFFERENT(element, element[, ...])
 ```
 
@@ -165,7 +165,7 @@ Produces an error if `element` is `NULL` .
 
 **Examples**
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH
   (a1:Account)-[t1:Transfers]->(a2:Account)-[t2:Transfers]->
@@ -185,7 +185,7 @@ RETURN
 
 ## `IS DESTINATION` predicate
 
-```
+```googlesql
 node IS [ NOT ] DESTINATION [ OF ] edge
 ```
 
@@ -200,7 +200,7 @@ Arguments:
 
 **Examples**
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (a:Account)-[transfer:Transfers]-(b:Account)
 WHERE a IS DESTINATION of transfer
@@ -217,7 +217,7 @@ RETURN a.id AS a_id, b.id AS b_id
  +-------------*/
 ```
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (a:Account)-[transfer:Transfers]-(b:Account)
 WHERE b IS DESTINATION of transfer
@@ -236,7 +236,7 @@ RETURN a.id AS a_id, b.id AS b_id
 
 ## `IS LABELED` predicate
 
-```
+```googlesql
 element IS [ NOT ] LABELED label_expression
 ```
 
@@ -251,7 +251,7 @@ Arguments:
 
 **Examples**
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (a)
 WHERE a IS LABELED Account | Person
@@ -269,7 +269,7 @@ RETURN a.id AS a_id, LABELS(a) AS labels
  +----------------*/
 ```
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (a)-[e]-(b:Account)
 WHERE e IS LABELED Transfers | Owns
@@ -295,7 +295,7 @@ ORDER BY a_id, b_id
  +------+-----------------------+------*/
 ```
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (a:Account {Id: 7})
 OPTIONAL MATCH (a)-[:OWNS]->(b)
@@ -310,7 +310,7 @@ RETURN a.Id AS a_id, b.Id AS b_id, b IS LABELED Account AS b_is_account
 
 ## `IS SOURCE` predicate
 
-```
+```googlesql
 node IS [ NOT ] SOURCE [ OF ] edge
 ```
 
@@ -325,7 +325,7 @@ Arguments:
 
 **Examples**
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (a:Account)-[transfer:Transfers]-(b:Account)
 WHERE a IS SOURCE of transfer
@@ -342,7 +342,7 @@ RETURN a.id AS a_id, b.id AS b_id
  +-------------*/
 ```
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (a:Account)-[transfer:Transfers]-(b:Account)
 WHERE b IS SOURCE of transfer
@@ -361,7 +361,7 @@ RETURN a.id AS a_id, b.id AS b_id
 
 ## `PROPERTY_EXISTS` predicate
 
-```
+```googlesql
 PROPERTY_EXISTS(element, element_property)
 ```
 
@@ -376,7 +376,7 @@ Arguments:
 
 **Example**
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (n:Person|Account WHERE PROPERTY_EXISTS(n, name))
 RETURN n.name
@@ -392,7 +392,7 @@ RETURN n.name
 
 ## `SAME` predicate
 
-```
+```googlesql
 SAME (element, element[, ...])
 ```
 
@@ -412,7 +412,7 @@ Produces an error if `element` is `NULL` .
 
 The following query returns the source and destination IDs for transfers between different accounts:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (src:Account)<-[transfer:Transfers]-(dest:Account)
 WHERE NOT SAME(src, dest)

@@ -990,7 +990,7 @@ Search indexes are useful when you query against JSONB documents that are dynami
 
 In the following example, you create a `VenuesByVenueDetails` search index that the database uses to find the venues with specific details such as size and operating schedule. Instead of checking every row, Spanner uses the index to locate the relevant rows, which improves query performance, especially for large tables.
 
-```
+```googlesql
 ALTER TABLE Venues
 ADD COLUMN VenueDetails_Tokens spanner.tokenlist
   GENERATED ALWAYS AS (spanner.tokenize_jsonb(VenueDetails)) VIRTUAL HIDDEN;

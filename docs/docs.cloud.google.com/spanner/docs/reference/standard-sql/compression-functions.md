@@ -20,7 +20,7 @@ Compression functions compress or decompress bytes or string values using the Zs
 
 ## `ZSTD_COMPRESS`
 
-```
+```googlesql
 ZSTD_COMPRESS(string_or_bytes_value [, [ level => ] 3])
 ```
 
@@ -39,7 +39,7 @@ Arguments:
 
 **Example**
 
-```
+```googlesql
 SELECT ZSTD_COMPRESS('string_value') AS result;
 
 /*------------------------------+
@@ -49,7 +49,7 @@ SELECT ZSTD_COMPRESS('string_value') AS result;
  +------------------------------*/
 ```
 
-```
+```googlesql
 SELECT ZSTD_COMPRESS(b'bytes_value', level => 1);
 
 /*------------------------------+
@@ -61,7 +61,7 @@ SELECT ZSTD_COMPRESS(b'bytes_value', level => 1);
 
 This function returns `NULL` if the input is `NULL` :
 
-```
+```googlesql
 SELECT ZSTD_COMPRESS(NULL) AS result;
 
 /*------------+
@@ -73,7 +73,7 @@ SELECT ZSTD_COMPRESS(NULL) AS result;
 
 ## `ZSTD_DECOMPRESS_TO_BYTES`
 
-```
+```googlesql
 ZSTD_DECOMPRESS_TO_BYTES(bytes_value [, size_limit => 1024 * 1024 * 1024])
 ```
 
@@ -92,7 +92,7 @@ Arguments:
 
 **Example**
 
-```
+```googlesql
 SELECT ZSTD_DECOMPRESS_TO_BYTES(ZSTD_COMPRESS(b'bytes')) AS result;
 
 /*------------+
@@ -104,7 +104,7 @@ SELECT ZSTD_DECOMPRESS_TO_BYTES(ZSTD_COMPRESS(b'bytes')) AS result;
 
 If compressed bytes exceed the `size_limit` value, `ZSTD_DECOMPRESS_TO_BYTES` returns an error:
 
-```
+```googlesql
 SELECT ZSTD_DECOMPRESS_TO_BYTES(ZSTD_COMPRESS(b'bytes'), size_limit => 1) AS result;
 
 Statement failed: ZSTD output is too large: (5 bytes) > limit (1 bytes)
@@ -112,7 +112,7 @@ Statement failed: ZSTD output is too large: (5 bytes) > limit (1 bytes)
 
 This function returns `NULL` if the input is `NULL` :
 
-```
+```googlesql
 SELECT ZSTD_DECOMPRESS_TO_BYTES(NULL) AS result;
 
 /*------------+
@@ -124,7 +124,7 @@ SELECT ZSTD_DECOMPRESS_TO_BYTES(NULL) AS result;
 
 ## `ZSTD_DECOMPRESS_TO_STRING`
 
-```
+```googlesql
 ZSTD_DECOMPRESS_TO_STRING(bytes_value [, size_limit => 1024 * 1024 * 1024])
 ```
 
@@ -143,7 +143,7 @@ Arguments:
 
 **Example**
 
-```
+```googlesql
 SELECT ZSTD_DECOMPRESS_TO_STRING(ZSTD_COMPRESS('zstd')) AS result;
 
 /*----------+
@@ -155,7 +155,7 @@ SELECT ZSTD_DECOMPRESS_TO_STRING(ZSTD_COMPRESS('zstd')) AS result;
 
 If compressed bytes exceed the `size_limit` value, `ZSTD_DECOMPRESS_TO_STRING` returns an error:
 
-```
+```googlesql
 SELECT ZSTD_DECOMPRESS_TO_STRING(ZSTD_COMPRESS('zstd'), size_limit => 1) AS result;
 
 Statement failed: ZSTD output is too large: (4 bytes) > limit (1 bytes)
@@ -163,7 +163,7 @@ Statement failed: ZSTD output is too large: (4 bytes) > limit (1 bytes)
 
 This function returns `NULL` if the input is `NULL` :
 
-```
+```googlesql
 SELECT ZSTD_DECOMPRESS_TO_STRING(NULL) AS result;
 
 /*------------+

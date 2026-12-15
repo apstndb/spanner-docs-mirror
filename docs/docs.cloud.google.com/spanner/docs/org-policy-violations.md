@@ -38,7 +38,7 @@ To move a database, follow these steps:
 
 1.  Make sure you have an available instance in an allowed region. To see a list of available instance configurations, run the following Google Cloud CLI command:
 
-    ```
+    ```bash
     gcloud spanner instance-configs list
     ```
 

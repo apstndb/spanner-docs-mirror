@@ -14,7 +14,7 @@ To create a queue, use the `CREATE QUEUE` statement.
 
 ### GoogleSQL
 
-```
+```googlesql
 -- Example table for interleaving
 CREATE TABLE Users (
   UserId   INT64 NOT NULL,
@@ -65,7 +65,7 @@ To send a message to a queue, use the [`INSERT` DML](https://docs.cloud.google.c
 
 ### GoogleSQL
 
-```
+```googlesql
 -- Send message immediately
 INSERT INTO Users (UserId) VALUES (123);
 INSERT INTO UserTasks (UserId, MessageId, Payload, DeliverTime)
@@ -93,14 +93,14 @@ Alternatively use the client library `Send` mutations for inserting a message:
 
 ### Go
 
-```
+```go
 m := spanner.Send("UserTasks", spanner.Key{int64(123), "some-unique-id-1"}, []byte("Your task payload here"), spanner.WithDeliveryTime(futureTime))
 _, err := client.Apply(ctx, []*spanner.Mutation{m})
 ```
 
 ### Java
 
-```
+```java
 dbClient.write(
         Collections.singletonList(
             Mutation.newSendBuilder("UserTasks")
@@ -116,7 +116,7 @@ Use the `RECEIVE_ `` QUEUE_NAME `` ()` table-valued function (TVF) with `Execute
 
 ### GoogleSQL
 
-```
+```googlesql
 -- SQL query to stream messages
 SELECT
   UserId,
@@ -151,7 +151,7 @@ To increase throughput by processing multiple messages together, you can receive
 
 ### GoogleSQL
 
-```
+```googlesql
 -- SQL query to stream messages
 SELECT
   UserId,
@@ -184,7 +184,7 @@ FROM spanner.receive_usertasks(
 
 Alternatively, use the client library. This Go example demonstrates how to stream messages from a queue, verify lease expiration, and acknowledge messages asynchronously:
 
-```
+```go
 // import "cloud.google.com/go/spanner"
 // import "google.golang.org/api/iterator"
 
@@ -244,7 +244,7 @@ If processing a message takes longer than the initial lease (10 seconds), use th
 
 ### GoogleSQL
 
-```
+```googlesql
 -- Extends the lease and returns new expiration time lease_token.
 -- The lease will be extended by 10s (not configurable).
 SELECT * FROM RENEWLEASE_UserTasks(lease_tokens => ['token1', ..., 'tokenN'])
@@ -280,7 +280,7 @@ Lease tokens are returned according to the following logic:
 
 Alternatively, use the client library. This Go example demonstrates how to extend a message lease:
 
-```
+```go
 // Inside message processing loop...
 
 // Before leaseExpiration, for example, in a separate goroutine or timed check
@@ -308,7 +308,7 @@ Use the [`DELETE` DML](https://docs.cloud.google.com/spanner/docs/reference/stan
 
 ### GoogleSQL
 
-```
+```googlesql
 -- DML for acknowledging
 DELETE FROM UserTasks WHERE UserId = @userId AND MessageId = @messageId ASSERT_ROWS_MODIFIED 1;
 ```
@@ -324,7 +324,7 @@ Alternatively, use the client library `Ack` mutation for acknowledging a message
 
 ### Go
 
-```
+```go
 _, err := client.Apply(ctx, []*spanner.Mutation{
     spanner.Ack("UserTasks", spanner.Key{1}),
 })
@@ -332,7 +332,7 @@ _, err := client.Apply(ctx, []*spanner.Mutation{
 
 ### Java
 
-```
+```java
 dbClient.write(
     Collections.singletonList(
         Mutation.newAckBuilder("UserTasks")
@@ -404,7 +404,7 @@ To resolve this issue, do the following:
 
   ### GoogleSQL
 
-  ```
+  ```googlesql
   SELECT *
   FROM UserTasks
   ORDER BY DeliverTime ASC

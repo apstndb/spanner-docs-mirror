@@ -18,14 +18,14 @@ DESCRIPTION
 
 Before sending traffic to the backend service, create the database and start the service with:
 
-```
+```bash
 gcloud spanner samples init APPNAME --instance-id=INSTANCE_ID
 gcloud spanner samples backend APPNAME --instance-id=INSTANCE_ID
 ```
 
 To run all three steps together, use:
 
-```
+```bash
 gcloud spanner samples run APPNAME --instance-id=INSTANCE_ID
 ```
 
@@ -33,7 +33,7 @@ EXAMPLES
 
 To generate traffic for the 'finance' sample app, run:
 
-```
+```bash
 gcloud spanner samples workload finance
 ```
 
@@ -63,10 +63,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner samples workload
 ```
 
-```
+```bash
 gcloud beta spanner samples workload
 ```

@@ -62,7 +62,7 @@ The JSON functions are grouped into the following categories based on their beha
 
 ## `BOOL`
 
-```
+```googlesql
 BOOL(json_expr)
 ```
 
@@ -74,7 +74,7 @@ Arguments:
 
 - `json_expr` : JSON. For example:
 
-  ```
+  ```googlesql
   JSON 'true'
   ```
 
@@ -86,7 +86,7 @@ Arguments:
 
 **Examples**
 
-```
+```googlesql
 SELECT BOOL(JSON 'true') AS vacancy;
 
 /*---------+
@@ -96,7 +96,7 @@ SELECT BOOL(JSON 'true') AS vacancy;
  +---------*/
 ```
 
-```
+```googlesql
 SELECT BOOL(JSON_QUERY(JSON '{"hotel class": "5-star", "vacancy": true}', "$.vacancy")) AS vacancy;
 
 /*---------+
@@ -108,7 +108,7 @@ SELECT BOOL(JSON_QUERY(JSON '{"hotel class": "5-star", "vacancy": true}', "$.vac
 
 The following examples show how invalid requests are handled:
 
-```
+```googlesql
 -- An error is thrown if JSON isn't of type bool.
 SELECT BOOL(JSON '123') AS result; -- Throws an error
 SELECT BOOL(JSON 'null') AS result; -- Throws an error
@@ -117,7 +117,7 @@ SELECT SAFE.BOOL(JSON '123') AS result; -- Returns a SQL NULL
 
 ## `BOOL_ARRAY`
 
-```
+```googlesql
 BOOL_ARRAY(json_expr)
 ```
 
@@ -129,7 +129,7 @@ Arguments:
 
 - `json_expr` : JSON. For example:
 
-  ```
+  ```googlesql
   JSON '[true]'
   ```
 
@@ -141,7 +141,7 @@ Arguments:
 
 **Examples**
 
-```
+```googlesql
 SELECT BOOL_ARRAY(JSON '[true, false]') AS vacancies;
 
 /*---------------+
@@ -153,7 +153,7 @@ SELECT BOOL_ARRAY(JSON '[true, false]') AS vacancies;
 
 The following examples show how invalid requests are handled:
 
-```
+```googlesql
 -- An error is thrown if the JSON isn't an array of booleans.
 SELECT BOOL_ARRAY(JSON '[123]') AS result; -- Throws an error
 SELECT BOOL_ARRAY(JSON '[null]') AS result; -- Throws an error
@@ -162,7 +162,7 @@ SELECT BOOL_ARRAY(JSON 'null') AS result; -- Throws an error
 
 ## `FLOAT64`
 
-```
+```googlesql
 FLOAT64(
   json_expr
   [, wide_number_mode => { 'exact' | 'round' } ]
@@ -177,7 +177,7 @@ Arguments:
 
 - `json_expr` : JSON. For example:
 
-  ```
+  ```googlesql
   JSON '9.8'
   ```
 
@@ -194,7 +194,7 @@ Arguments:
 
 **Examples**
 
-```
+```googlesql
 SELECT FLOAT64(JSON '9.8') AS velocity;
 
 /*----------+
@@ -204,7 +204,7 @@ SELECT FLOAT64(JSON '9.8') AS velocity;
  +----------*/
 ```
 
-```
+```googlesql
 SELECT FLOAT64(JSON_QUERY(JSON '{"vo2_max": 39.1, "age": 18}', "$.vo2_max")) AS vo2_max;
 
 /*---------+
@@ -214,7 +214,7 @@ SELECT FLOAT64(JSON_QUERY(JSON '{"vo2_max": 39.1, "age": 18}', "$.vo2_max")) AS 
  +---------*/
 ```
 
-```
+```googlesql
 SELECT FLOAT64(JSON '18446744073709551615', wide_number_mode=>'round') as result;
 
 /*------------------------+
@@ -224,7 +224,7 @@ SELECT FLOAT64(JSON '18446744073709551615', wide_number_mode=>'round') as result
  +------------------------*/
 ```
 
-```
+```googlesql
 SELECT FLOAT64(JSON '18446744073709551615') as result;
 
 /*------------------------+
@@ -236,7 +236,7 @@ SELECT FLOAT64(JSON '18446744073709551615') as result;
 
 The following examples show how invalid requests are handled:
 
-```
+```googlesql
 -- An error is thrown if JSON isn't of type FLOAT64.
 SELECT FLOAT64(JSON '"strawberry"') AS result;
 SELECT FLOAT64(JSON 'null') AS result;
@@ -254,7 +254,7 @@ SELECT SAFE.FLOAT64(JSON '"strawberry"') AS result;
 
 ## `FLOAT64_ARRAY`
 
-```
+```googlesql
 FLOAT64_ARRAY(
   json_expr
   [, wide_number_mode => { 'exact' | 'round' } ]
@@ -269,7 +269,7 @@ Arguments:
 
 - `json_expr` : JSON. For example:
 
-  ```
+  ```googlesql
   JSON '[9.8]'
   ```
 
@@ -286,7 +286,7 @@ Arguments:
 
 **Examples**
 
-```
+```googlesql
 SELECT FLOAT64_ARRAY(JSON '[9, 9.8]') AS velocities;
 
 /*-------------+
@@ -296,7 +296,7 @@ SELECT FLOAT64_ARRAY(JSON '[9, 9.8]') AS velocities;
  +-------------*/
 ```
 
-```
+```googlesql
 SELECT FLOAT64_ARRAY(JSON '[18446744073709551615]', wide_number_mode=>'round') as result;
 
 /*--------------------------+
@@ -306,7 +306,7 @@ SELECT FLOAT64_ARRAY(JSON '[18446744073709551615]', wide_number_mode=>'round') a
  +--------------------------*/
 ```
 
-```
+```googlesql
 SELECT FLOAT64_ARRAY(JSON '[18446744073709551615]') as result;
 
 /*--------------------------+
@@ -318,7 +318,7 @@ SELECT FLOAT64_ARRAY(JSON '[18446744073709551615]') as result;
 
 The following examples show how invalid requests are handled:
 
-```
+```googlesql
 -- An error is thrown if the JSON isn't an array of numbers.
 SELECT FLOAT64_ARRAY(JSON '["strawberry"]') AS result;
 SELECT FLOAT64_ARRAY(JSON '[null]') AS result;
@@ -334,7 +334,7 @@ SELECT FLOAT64_ARRAY(JSON '[18446744073709551615]', wide_number_mode=>'exact') a
 
 ## `FLOAT32`
 
-```
+```googlesql
 FLOAT32(
   json_expr
   [, [ wide_number_mode => ] { 'exact' | 'round' } ]
@@ -349,7 +349,7 @@ Arguments:
 
 - `json_expr` : JSON. For example:
 
-  ```
+  ```googlesql
   JSON '9.8'
   ```
 
@@ -366,7 +366,7 @@ Arguments:
 
 **Examples**
 
-```
+```googlesql
 SELECT FLOAT32(JSON '9.8') AS velocity;
 
 /*----------+
@@ -376,7 +376,7 @@ SELECT FLOAT32(JSON '9.8') AS velocity;
  +----------*/
 ```
 
-```
+```googlesql
 SELECT FLOAT32(JSON_QUERY(JSON '{"vo2_max": 39.1, "age": 18}', "$.vo2_max")) AS vo2_max;
 
 /*---------+
@@ -386,7 +386,7 @@ SELECT FLOAT32(JSON_QUERY(JSON '{"vo2_max": 39.1, "age": 18}', "$.vo2_max")) AS 
  +---------*/
 ```
 
-```
+```googlesql
 SELECT FLOAT32(JSON '16777217', wide_number_mode=>'round') as result;
 
 /*------------+
@@ -396,7 +396,7 @@ SELECT FLOAT32(JSON '16777217', wide_number_mode=>'round') as result;
  +------------*/
 ```
 
-```
+```googlesql
 SELECT FLOAT32(JSON '16777216') as result;
 
 /*------------+
@@ -408,7 +408,7 @@ SELECT FLOAT32(JSON '16777216') as result;
 
 The following examples show how invalid requests are handled:
 
-```
+```googlesql
 -- An error is thrown if JSON isn't of type FLOAT32.
 SELECT FLOAT32(JSON '"strawberry"') AS result;
 SELECT FLOAT32(JSON 'null') AS result;
@@ -426,7 +426,7 @@ SELECT SAFE.FLOAT32(JSON '"strawberry"') AS result;
 
 ## `FLOAT32_ARRAY`
 
-```
+```googlesql
 FLOAT32_ARRAY(
   json_expr
   [, wide_number_mode => { 'exact' | 'round' } ]
@@ -441,7 +441,7 @@ Arguments:
 
 - `json_expr` : JSON. For example:
 
-  ```
+  ```googlesql
   JSON '[9.8]'
   ```
 
@@ -458,7 +458,7 @@ Arguments:
 
 **Examples**
 
-```
+```googlesql
 SELECT FLOAT32_ARRAY(JSON '[9, 9.8]') AS velocities;
 
 /*-------------+
@@ -468,7 +468,7 @@ SELECT FLOAT32_ARRAY(JSON '[9, 9.8]') AS velocities;
  +-------------*/
 ```
 
-```
+```googlesql
 SELECT FLOAT32_ARRAY(JSON '[16777217]', wide_number_mode=>'round') as result;
 
 /*--------------+
@@ -478,7 +478,7 @@ SELECT FLOAT32_ARRAY(JSON '[16777217]', wide_number_mode=>'round') as result;
  +--------------*/
 ```
 
-```
+```googlesql
 SELECT FLOAT32_ARRAY(JSON '[16777216]') as result;
 
 /*--------------+
@@ -490,7 +490,7 @@ SELECT FLOAT32_ARRAY(JSON '[16777216]') as result;
 
 The following examples show how invalid requests are handled:
 
-```
+```googlesql
 -- An error is thrown if the JSON isn't an array of numbers in FLOAT32 domain.
 SELECT FLOAT32_ARRAY(JSON '["strawberry"]') AS result;
 SELECT FLOAT32_ARRAY(JSON '[null]') AS result;
@@ -506,7 +506,7 @@ SELECT FLOAT32_ARRAY(JSON '[16777217]', wide_number_mode=>'exact') as result;
 
 ## `INT64`
 
-```
+```googlesql
 INT64(json_expr)
 ```
 
@@ -518,7 +518,7 @@ Arguments:
 
 - `json_expr` : JSON. For example:
 
-  ```
+  ```googlesql
   JSON '999'
   ```
 
@@ -530,7 +530,7 @@ Arguments:
 
 **Examples**
 
-```
+```googlesql
 SELECT INT64(JSON '2005') AS flight_number;
 
 /*---------------+
@@ -540,7 +540,7 @@ SELECT INT64(JSON '2005') AS flight_number;
  +---------------*/
 ```
 
-```
+```googlesql
 SELECT INT64(JSON_QUERY(JSON '{"gate": "A4", "flight_number": 2005}', "$.flight_number")) AS flight_number;
 
 /*---------------+
@@ -550,7 +550,7 @@ SELECT INT64(JSON_QUERY(JSON '{"gate": "A4", "flight_number": 2005}', "$.flight_
  +---------------*/
 ```
 
-```
+```googlesql
 SELECT INT64(JSON '10.0') AS score;
 
 /*-------+
@@ -562,7 +562,7 @@ SELECT INT64(JSON '10.0') AS score;
 
 The following examples show how invalid requests are handled:
 
-```
+```googlesql
 -- An error is thrown if JSON isn't a number or can't be converted to a 64-bit integer.
 SELECT INT64(JSON '10.1') AS result;  -- Throws an error
 SELECT INT64(JSON '"strawberry"') AS result; -- Throws an error
@@ -572,7 +572,7 @@ SELECT SAFE.INT64(JSON '"strawberry"') AS result;  -- Returns a SQL NULL
 
 ## `INT64_ARRAY`
 
-```
+```googlesql
 INT64_ARRAY(json_expr)
 ```
 
@@ -584,7 +584,7 @@ Arguments:
 
 - `json_expr` : JSON. For example:
 
-  ```
+  ```googlesql
   JSON '[999]'
   ```
 
@@ -596,7 +596,7 @@ Arguments:
 
 **Examples**
 
-```
+```googlesql
 SELECT INT64_ARRAY(JSON '[2005, 2003]') AS flight_numbers;
 
 /*----------------+
@@ -606,7 +606,7 @@ SELECT INT64_ARRAY(JSON '[2005, 2003]') AS flight_numbers;
  +----------------*/
 ```
 
-```
+```googlesql
 SELECT INT64_ARRAY(JSON '[10.0]') AS scores;
 
 /*--------+
@@ -618,7 +618,7 @@ SELECT INT64_ARRAY(JSON '[10.0]') AS scores;
 
 The following examples show how invalid requests are handled:
 
-```
+```googlesql
 -- An error is thrown if the JSON isn't an array of numbers in INT64 domain.
 SELECT INT64_ARRAY(JSON '[10.1]') AS result;  -- Throws an error
 SELECT INT64_ARRAY(JSON '["strawberry"]') AS result; -- Throws an error
@@ -628,7 +628,7 @@ SELECT INT64_ARRAY(JSON 'null') AS result; -- Throws an error
 
 ## `JSON_ARRAY`
 
-```
+```googlesql
 JSON_ARRAY([value][, ...])
 ```
 
@@ -648,7 +648,7 @@ Arguments:
 
 The following query creates a JSON array with one value in it:
 
-```
+```googlesql
 SELECT JSON_ARRAY(10) AS json_data
 
 /*-----------+
@@ -660,7 +660,7 @@ SELECT JSON_ARRAY(10) AS json_data
 
 You can create a JSON array with an empty JSON array in it. For example:
 
-```
+```googlesql
 SELECT JSON_ARRAY([]) AS json_data
 
 /*-----------+
@@ -670,7 +670,7 @@ SELECT JSON_ARRAY([]) AS json_data
  +-----------*/
 ```
 
-```
+```googlesql
 SELECT JSON_ARRAY(10, 'foo', NULL) AS json_data
 
 /*-----------------+
@@ -680,7 +680,7 @@ SELECT JSON_ARRAY(10, 'foo', NULL) AS json_data
  +-----------------*/
 ```
 
-```
+```googlesql
 SELECT JSON_ARRAY(STRUCT(10 AS a, 'foo' AS b)) AS json_data
 
 /*----------------------+
@@ -690,7 +690,7 @@ SELECT JSON_ARRAY(STRUCT(10 AS a, 'foo' AS b)) AS json_data
  +----------------------*/
 ```
 
-```
+```googlesql
 SELECT JSON_ARRAY(10, ['foo', 'bar'], [20, 30]) AS json_data
 
 /*----------------------------+
@@ -700,7 +700,7 @@ SELECT JSON_ARRAY(10, ['foo', 'bar'], [20, 30]) AS json_data
  +----------------------------*/
 ```
 
-```
+```googlesql
 SELECT JSON_ARRAY(10, [JSON '20', JSON '"foo"']) AS json_data
 
 /*-----------------+
@@ -712,7 +712,7 @@ SELECT JSON_ARRAY(10, [JSON '20', JSON '"foo"']) AS json_data
 
 You can create an empty JSON array. For example:
 
-```
+```googlesql
 SELECT JSON_ARRAY() AS json_data
 
 /*-----------+
@@ -724,7 +724,7 @@ SELECT JSON_ARRAY() AS json_data
 
 ## `JSON_ARRAY_APPEND`
 
-```
+```googlesql
 JSON_ARRAY_APPEND(
   json_expr,
   json_path_value_pair[, ...]
@@ -741,7 +741,7 @@ Arguments:
 
 - `json_expr` : JSON. For example:
 
-  ```
+  ```googlesql
   JSON '["a", "b", "c"]'
   ```
 
@@ -777,7 +777,7 @@ Details:
 
 In the following example, path `$` is matched and appends `1` .
 
-```
+```googlesql
 SELECT JSON_ARRAY_APPEND(JSON '["a", "b", "c"]', '$', 1) AS json_data
 
 /*-----------------+
@@ -789,7 +789,7 @@ SELECT JSON_ARRAY_APPEND(JSON '["a", "b", "c"]', '$', 1) AS json_data
 
 In the following example, `append_each_element` defaults to `TRUE` , so `[1, 2]` is appended as individual elements.
 
-```
+```googlesql
 SELECT JSON_ARRAY_APPEND(JSON '["a", "b", "c"]', '$', [1, 2]) AS json_data
 
 /*-------------------+
@@ -801,7 +801,7 @@ SELECT JSON_ARRAY_APPEND(JSON '["a", "b", "c"]', '$', [1, 2]) AS json_data
 
 In the following example, `append_each_element` is `FALSE` , so `[1, 2]` is appended as one element.
 
-```
+```googlesql
 SELECT JSON_ARRAY_APPEND(
   JSON '["a", "b", "c"]',
   '$', [1, 2],
@@ -816,7 +816,7 @@ SELECT JSON_ARRAY_APPEND(
 
 In the following example, `append_each_element` is `FALSE` , so `[1, 2]` and `[3, 4]` are each appended as one element.
 
-```
+```googlesql
 SELECT JSON_ARRAY_APPEND(
   JSON '["a", ["b"], "c"]',
   '$[1]', [1, 2],
@@ -832,7 +832,7 @@ SELECT JSON_ARRAY_APPEND(
 
 In the following example, the first path `$[1]` appends `[1, 2]` as single elements, and then the second path `$[1][1]` isn't a valid path to an array, so the second operation is ignored.
 
-```
+```googlesql
 SELECT JSON_ARRAY_APPEND(
   JSON '["a", ["b"], "c"]',
   '$[1]', [1, 2],
@@ -847,7 +847,7 @@ SELECT JSON_ARRAY_APPEND(
 
 In the following example, path `$.a` is matched and appends `2` .
 
-```
+```googlesql
 SELECT JSON_ARRAY_APPEND(JSON '{"a": [1]}', '$.a', 2) AS json_data
 
 /*-------------+
@@ -859,7 +859,7 @@ SELECT JSON_ARRAY_APPEND(JSON '{"a": [1]}', '$.a', 2) AS json_data
 
 In the following example, a value is appended into a JSON null.
 
-```
+```googlesql
 SELECT JSON_ARRAY_APPEND(JSON '{"a": null}', '$.a', 10)
 
 /*------------+
@@ -871,7 +871,7 @@ SELECT JSON_ARRAY_APPEND(JSON '{"a": null}', '$.a', 10)
 
 In the following example, path `$.a` isn't an array, so the operation is ignored.
 
-```
+```googlesql
 SELECT JSON_ARRAY_APPEND(JSON '{"a": 1}', '$.a', 2) AS json_data
 
 /*-----------+
@@ -883,7 +883,7 @@ SELECT JSON_ARRAY_APPEND(JSON '{"a": 1}', '$.a', 2) AS json_data
 
 In the following example, path `$.b` doesn't exist, so the operation is ignored.
 
-```
+```googlesql
 SELECT JSON_ARRAY_APPEND(JSON '{"a": 1}', '$.b', 2) AS json_data
 
 /*-----------+
@@ -895,7 +895,7 @@ SELECT JSON_ARRAY_APPEND(JSON '{"a": 1}', '$.b', 2) AS json_data
 
 ## `JSON_ARRAY_INSERT`
 
-```
+```googlesql
 JSON_ARRAY_INSERT(
   json_expr,
   json_path_value_pair[, ...]
@@ -912,7 +912,7 @@ Arguments:
 
 - `json_expr` : JSON. For example:
 
-  ```
+  ```googlesql
   JSON '["a", "b", "c"]'
   ```
 
@@ -949,7 +949,7 @@ Details:
 
 In the following example, path `$[1]` is matched and inserts `1` .
 
-```
+```googlesql
 SELECT JSON_ARRAY_INSERT(JSON '["a", ["b", "c"], "d"]', '$[1]', 1) AS json_data
 
 /*-----------------------+
@@ -961,7 +961,7 @@ SELECT JSON_ARRAY_INSERT(JSON '["a", ["b", "c"], "d"]', '$[1]', 1) AS json_data
 
 In the following example, path `$[1][0]` is matched and inserts `1` .
 
-```
+```googlesql
 SELECT JSON_ARRAY_INSERT(JSON '["a", ["b", "c"], "d"]', '$[1][0]', 1) AS json_data
 
 /*-----------------------+
@@ -973,7 +973,7 @@ SELECT JSON_ARRAY_INSERT(JSON '["a", ["b", "c"], "d"]', '$[1][0]', 1) AS json_da
 
 In the following example, `insert_each_element` defaults to `TRUE` , so `[1, 2]` is inserted as individual elements.
 
-```
+```googlesql
 SELECT JSON_ARRAY_INSERT(JSON '["a", "b", "c"]', '$[1]', [1, 2]) AS json_data
 
 /*-------------------+
@@ -985,7 +985,7 @@ SELECT JSON_ARRAY_INSERT(JSON '["a", "b", "c"]', '$[1]', [1, 2]) AS json_data
 
 In the following example, `insert_each_element` is `FALSE` , so `[1, 2]` is inserted as one element.
 
-```
+```googlesql
 SELECT JSON_ARRAY_INSERT(
   JSON '["a", "b", "c"]',
   '$[1]', [1, 2],
@@ -1000,7 +1000,7 @@ SELECT JSON_ARRAY_INSERT(
 
 In the following example, path `$[7]` is larger than the length of the matched array, so the array is extended with JSON nulls and `"e"` is inserted at the end of the array.
 
-```
+```googlesql
 SELECT JSON_ARRAY_INSERT(JSON '["a", "b", "c", "d"]', '$[7]', "e") AS json_data
 
 /*--------------------------------------+
@@ -1012,7 +1012,7 @@ SELECT JSON_ARRAY_INSERT(JSON '["a", "b", "c", "d"]', '$[7]', "e") AS json_data
 
 In the following example, path `$.a` is an object, so the operation is ignored.
 
-```
+```googlesql
 SELECT JSON_ARRAY_INSERT(JSON '{"a": {}}', '$.a[0]', 2) AS json_data
 
 /*-----------+
@@ -1024,7 +1024,7 @@ SELECT JSON_ARRAY_INSERT(JSON '{"a": {}}', '$.a[0]', 2) AS json_data
 
 In the following example, path `$` doesn't specify a valid array position, so the operation is ignored.
 
-```
+```googlesql
 SELECT JSON_ARRAY_INSERT(JSON '[1, 2]', '$', 3) AS json_data
 
 /*-----------+
@@ -1036,7 +1036,7 @@ SELECT JSON_ARRAY_INSERT(JSON '[1, 2]', '$', 3) AS json_data
 
 In the following example, a value is inserted into a JSON null.
 
-```
+```googlesql
 SELECT JSON_ARRAY_INSERT(JSON '{"a": null}', '$.a[2]', 10) AS json_data
 
 /*----------------------+
@@ -1048,7 +1048,7 @@ SELECT JSON_ARRAY_INSERT(JSON '{"a": null}', '$.a[2]', 10) AS json_data
 
 In the following example, the operation is ignored because you can't insert data into a JSON number.
 
-```
+```googlesql
 SELECT JSON_ARRAY_INSERT(JSON '1', '$[0]', 'r1') AS json_data
 
 /*-----------+
@@ -1060,7 +1060,7 @@ SELECT JSON_ARRAY_INSERT(JSON '1', '$[0]', 'r1') AS json_data
 
 ## `JSON_CONTAINS`
 
-```
+```googlesql
 JSON_CONTAINS(json_expr, json_expr)
 ```
 
@@ -1072,7 +1072,7 @@ Arguments:
 
 - `json_expr` : JSON. For example:
 
-  ```
+  ```googlesql
   JSON '{"class": {"students": [{"name": "Jane"}]}}'
   ```
 
@@ -1104,7 +1104,7 @@ Details:
 
 In the following example, a JSON scalar value (a string) contains only itself:
 
-```
+```googlesql
 SELECT JSON_CONTAINS(JSON '"a"', JSON '"a"') AS result;
 
 /*----------+
@@ -1116,7 +1116,7 @@ SELECT JSON_CONTAINS(JSON '"a"', JSON '"a"') AS result;
 
 The following examples check if a JSON object contains another JSON object:
 
-```
+```googlesql
 SELECT
     JSON_CONTAINS(JSON '{"a": {"b": 1}, "c": 2}', JSON '{"b": 1}') AS result1,
     JSON_CONTAINS(JSON '{"a": {"b": 1}, "c": 2}', JSON '{"a": {"b": 1}}') AS result2,
@@ -1133,7 +1133,7 @@ The following examples check if a JSON array contains another JSON array. An arr
 
 Also, if the array is a top-level array, it can contain a scalar value.
 
-```
+```googlesql
 SELECT
     JSON_CONTAINS(JSON '[1, 2, 3]', JSON '[2]') AS result1,
     JSON_CONTAINS(JSON '[1, 2, 3]', JSON '2') AS result2;
@@ -1145,7 +1145,7 @@ SELECT
  +----------*----------*/
 ```
 
-```
+```googlesql
 SELECT
     JSON_CONTAINS(JSON '[[1, 2, 3]]', JSON '2') AS result1,
     JSON_CONTAINS(JSON '[[1, 2, 3]]', JSON '[2]') AS result2,
@@ -1160,7 +1160,7 @@ SELECT
 
 The following examples check if a JSON array contains a JSON object:
 
-```
+```googlesql
 SELECT
     JSON_CONTAINS(JSON '[{"a":0}, {"b":1, "c":2}]', JSON '[{"b":1}]') AS result1,
     JSON_CONTAINS(JSON '[{"a":0}, {"b":1, "c":2}]', JSON '{"b":1}') AS results2,
@@ -1175,7 +1175,7 @@ SELECT
 
 ## `JSON_KEYS`
 
-```
+```googlesql
 JSON_KEYS(
   json_expr
   [, max_depth ]
@@ -1191,7 +1191,7 @@ Arguments:
 
 - `json_expr` : `JSON` . For example:
 
-  ```
+  ```googlesql
   JSON '{"class": {"students": [{"name": "Jane"}]}}'
   ```
 
@@ -1221,7 +1221,7 @@ Details:
 
 In the following example, there are no arrays, so all keys are returned.
 
-```
+```googlesql
 SELECT JSON_KEYS(JSON '{"a": {"b":1}}') AS json_keys
 
 /*-----------+
@@ -1233,7 +1233,7 @@ SELECT JSON_KEYS(JSON '{"a": {"b":1}}') AS json_keys
 
 In the following example, `max_depth` is set to 1 so "a.b" isn't included.
 
-```
+```googlesql
 SELECT JSON_KEYS(JSON '{"a": {"b":1}}', 1) AS json_keys
 
 /*-----------+
@@ -1245,7 +1245,7 @@ SELECT JSON_KEYS(JSON '{"a": {"b":1}}', 1) AS json_keys
 
 In the following example, the `json_expr` argument contains an array. Because the mode is `strict` , keys inside the array are excluded.
 
-```
+```googlesql
 SELECT JSON_KEYS(JSON '{"a":[{"b":1}, {"c":2}], "d":3}') AS json_keys
 
 /*-----------+
@@ -1257,7 +1257,7 @@ SELECT JSON_KEYS(JSON '{"a":[{"b":1}, {"c":2}], "d":3}') AS json_keys
 
 In the following example, the `json_expr` argument contains an array. Because the mode is `lax` , keys inside the array are included.
 
-```
+```googlesql
 SELECT JSON_KEYS(
   JSON '{"a":[{"b":1}, {"c":2}], "d":3}',
   mode => "lax") as json_keys
@@ -1271,7 +1271,7 @@ SELECT JSON_KEYS(
 
 In the following example, the `json_expr` argument contains consecutively nested arrays. Because the mode is `lax` , keys inside the consecutively nested arrays aren't included.
 
-```
+```googlesql
 SELECT JSON_KEYS(JSON '{"a":[[{"b":1}]]}', mode => "lax") as json_keys
 
 /*-----------+
@@ -1283,7 +1283,7 @@ SELECT JSON_KEYS(JSON '{"a":[[{"b":1}]]}', mode => "lax") as json_keys
 
 In the following example, the `json_expr` argument contains consecutively nested arrays. Because the mode is `lax recursive` , every key is returned.
 
-```
+```googlesql
 SELECT JSON_KEYS(JSON '{"a":[[{"b":1}]]}', mode => "lax recursive") as json_keys
 
 /*-----------+
@@ -1295,7 +1295,7 @@ SELECT JSON_KEYS(JSON '{"a":[[{"b":1}]]}', mode => "lax recursive") as json_keys
 
 In the following example, the `json_expr` argument contains multiple arrays. Because the arrays aren't consecutively nested and the mode is `lax` , keys inside the arrays are included.
 
-```
+```googlesql
 SELECT JSON_KEYS(JSON '{"a":[{"b":[{"c":1}]}]}', mode => "lax") as json_keys
 
 /*-----------------+
@@ -1307,7 +1307,7 @@ SELECT JSON_KEYS(JSON '{"a":[{"b":[{"c":1}]}]}', mode => "lax") as json_keys
 
 In the following example, the `json_expr` argument contains both consecutively nested and single arrays. Because the mode is `lax` , keys inside the consecutively nested arrays are excluded.
 
-```
+```googlesql
 SELECT JSON_KEYS(JSON '{"a":[{"b":[[{"c":1}]]}]}', mode => "lax") as json_keys
 
 /*-----------+
@@ -1319,7 +1319,7 @@ SELECT JSON_KEYS(JSON '{"a":[{"b":[[{"c":1}]]}]}', mode => "lax") as json_keys
 
 In the following example, the `json_expr` argument contains both consecutively nested and single arrays. Because the mode is `lax recursive` , all keys are included.
 
-```
+```googlesql
 SELECT JSON_KEYS(
   JSON '{"a":[{"b":[[{"c":1}]]}]}', mode => "lax recursive") as json_keys
 
@@ -1337,7 +1337,7 @@ SELECT JSON_KEYS(
 
 #### Signature 1
 
-```
+```googlesql
 JSON_OBJECT([json_key, json_value][, ...])
 ```
 
@@ -1364,7 +1364,7 @@ Details:
 
 You can create an empty JSON object by passing in no JSON keys and values. For example:
 
-```
+```googlesql
 SELECT JSON_OBJECT() AS json_data
 
 /*-----------+
@@ -1376,7 +1376,7 @@ SELECT JSON_OBJECT() AS json_data
 
 You can create a JSON object by passing in key-value pairs. For example:
 
-```
+```googlesql
 SELECT JSON_OBJECT('foo', 10, 'bar', TRUE) AS json_data
 
 /*-----------------------+
@@ -1386,7 +1386,7 @@ SELECT JSON_OBJECT('foo', 10, 'bar', TRUE) AS json_data
  +-----------------------*/
 ```
 
-```
+```googlesql
 SELECT JSON_OBJECT('foo', 10, 'bar', ['a', 'b']) AS json_data
 
 /*----------------------------+
@@ -1396,7 +1396,7 @@ SELECT JSON_OBJECT('foo', 10, 'bar', ['a', 'b']) AS json_data
  +----------------------------*/
 ```
 
-```
+```googlesql
 SELECT JSON_OBJECT('a', NULL, 'b', JSON 'null') AS json_data
 
 /*---------------------+
@@ -1406,7 +1406,7 @@ SELECT JSON_OBJECT('a', NULL, 'b', JSON 'null') AS json_data
  +---------------------*/
 ```
 
-```
+```googlesql
 SELECT JSON_OBJECT('a', 10, 'a', 'foo') AS json_data
 
 /*-----------+
@@ -1416,7 +1416,7 @@ SELECT JSON_OBJECT('a', 10, 'a', 'foo') AS json_data
  +-----------*/
 ```
 
-```
+```googlesql
 WITH Items AS (SELECT 'hello' AS key, 'world' AS value)
 SELECT JSON_OBJECT(key, value) AS json_data FROM Items
 
@@ -1429,14 +1429,14 @@ SELECT JSON_OBJECT(key, value) AS json_data FROM Items
 
 An error is produced if a SQL `NULL` is passed in for a JSON key.
 
-```
+```googlesql
 -- Error: A key can't be NULL.
 SELECT JSON_OBJECT(NULL, 1) AS json_data
 ```
 
 An error is produced if the number of JSON keys and JSON values don't match:
 
-```
+```googlesql
 -- Error: No matching signature for function JSON_OBJECT for argument types:
 -- STRING, INT64, STRING
 SELECT JSON_OBJECT('a', 1, 'b') AS json_data
@@ -1444,7 +1444,7 @@ SELECT JSON_OBJECT('a', 1, 'b') AS json_data
 
 #### Signature 2
 
-```
+```googlesql
 JSON_OBJECT(json_key_array, json_value_array)
 ```
 
@@ -1471,7 +1471,7 @@ Details:
 
 You can create an empty JSON object by passing in an empty array of keys and values. For example:
 
-```
+```googlesql
 SELECT JSON_OBJECT(CAST([] AS ARRAY<STRING>), []) AS json_data
 
 /*-----------+
@@ -1483,7 +1483,7 @@ SELECT JSON_OBJECT(CAST([] AS ARRAY<STRING>), []) AS json_data
 
 You can create a JSON object by passing in an array of keys and an array of values. For example:
 
-```
+```googlesql
 SELECT JSON_OBJECT(['a', 'b'], [10, NULL]) AS json_data
 
 /*-------------------+
@@ -1493,7 +1493,7 @@ SELECT JSON_OBJECT(['a', 'b'], [10, NULL]) AS json_data
  +-------------------*/
 ```
 
-```
+```googlesql
 SELECT JSON_OBJECT(['a', 'b'], [JSON '10', JSON '"foo"']) AS json_data
 
 /*--------------------+
@@ -1503,7 +1503,7 @@ SELECT JSON_OBJECT(['a', 'b'], [JSON '10', JSON '"foo"']) AS json_data
  +--------------------*/
 ```
 
-```
+```googlesql
 SELECT
   JSON_OBJECT(
     ['a', 'b'],
@@ -1517,7 +1517,7 @@ SELECT
  +------------------------------------------------------------*/
 ```
 
-```
+```googlesql
 SELECT
   JSON_OBJECT(
     ['a', 'b'],
@@ -1533,7 +1533,7 @@ SELECT
 
 The following query groups by `id` and then creates an array of keys and values from the rows with the same `id` :
 
-```
+```googlesql
 WITH
   Fruits AS (
     SELECT 0 AS id, 'color' AS json_key, 'red' AS json_value UNION ALL
@@ -1555,30 +1555,30 @@ GROUP BY id
 
 An error is produced if the size of the JSON keys and values arrays don't match:
 
-```
+```googlesql
 -- Error: The number of keys and values must match.
 SELECT JSON_OBJECT(['a', 'b'], [10]) AS json_data
 ```
 
 An error is produced if the array of JSON keys or JSON values is a SQL `NULL` .
 
-```
+```googlesql
 -- Error: The keys array can't be NULL.
 SELECT JSON_OBJECT(CAST(NULL AS ARRAY<STRING>), [10, 20]) AS json_data
 ```
 
-```
+```googlesql
 -- Error: The values array can't be NULL.
 SELECT JSON_OBJECT(['a', 'b'], CAST(NULL AS ARRAY<INT64>)) AS json_data
 ```
 
 ## `JSON_QUERY`
 
-```
+```googlesql
 JSON_QUERY(json_string_expr, json_path)
 ```
 
-```
+```googlesql
 JSON_QUERY(json_expr, json_path)
 ```
 
@@ -1590,25 +1590,25 @@ Arguments:
 
 - `json_string_expr` : A JSON-formatted string. For example:
 
-  ```
+  ```googlesql
   '{"class": {"students": [{"name": "Jane"}]}}'
   ```
 
   Extracts a SQL `NULL` when a JSON-formatted string `null` is encountered. For example:
 
-  ```
+  ```googlesql
   SELECT JSON_QUERY("null", "$") -- Returns a SQL NULL
   ```
 
 - `json_expr` : JSON. For example:
 
-  ```
+  ```googlesql
   JSON '{"class": {"students": [{"name": "Jane"}]}}'
   ```
 
   Extracts a JSON `null` when a JSON `null` is encountered.
 
-  ```
+  ```googlesql
   SELECT JSON_QUERY(JSON 'null', "$") -- Returns a JSON 'null'
   ```
 
@@ -1625,7 +1625,7 @@ There are differences between the JSON-formatted string and JSON input types. Fo
 
 In the following example, JSON data is extracted and returned as JSON.
 
-```
+```googlesql
 SELECT
   JSON_QUERY(
     JSON '{"class": {"students": [{"id": 5}, {"id": 12}]}}',
@@ -1640,7 +1640,7 @@ SELECT
 
 In the following examples, JSON data is extracted and returned as JSON-formatted strings.
 
-```
+```googlesql
 SELECT
   JSON_QUERY('{"class": {"students": [{"name": "Jane"}]}}', '$') AS json_text_string;
 
@@ -1651,7 +1651,7 @@ SELECT
  +-----------------------------------------------------------*/
 ```
 
-```
+```googlesql
 SELECT JSON_QUERY('{"class": {"students": []}}', '$') AS json_text_string;
 
 /*-----------------------------------------------------------+
@@ -1661,7 +1661,7 @@ SELECT JSON_QUERY('{"class": {"students": []}}', '$') AS json_text_string;
  +-----------------------------------------------------------*/
 ```
 
-```
+```googlesql
 SELECT
   JSON_QUERY(
     '{"class": {"students": [{"name": "John"},{"name": "Jamie"}]}}',
@@ -1674,7 +1674,7 @@ SELECT
  +-----------------------------------------------------------*/
 ```
 
-```
+```googlesql
 SELECT
   JSON_QUERY(
     '{"class": {"students": [{"name": "Jane"}]}}',
@@ -1687,7 +1687,7 @@ SELECT
  +-----------------*/
 ```
 
-```
+```googlesql
 SELECT
   JSON_QUERY('{"class": {"students": []}}', '$.class.students[0]') AS first_student;
 
@@ -1698,7 +1698,7 @@ SELECT
  +-----------------*/
 ```
 
-```
+```googlesql
 SELECT
   JSON_QUERY(
     '{"class": {"students": [{"name": "John"}, {"name": "Jamie"}]}}',
@@ -1711,7 +1711,7 @@ SELECT
  +-----------------*/
 ```
 
-```
+```googlesql
 SELECT
   JSON_QUERY(
     '{"class": {"students": [{"name": "Jane"}]}}',
@@ -1724,7 +1724,7 @@ SELECT
  +----------------*/
 ```
 
-```
+```googlesql
 SELECT
   JSON_QUERY(
     '{"class": {"students": []}}',
@@ -1737,7 +1737,7 @@ SELECT
  +----------------*/
 ```
 
-```
+```googlesql
 SELECT
   JSON_QUERY(
     '{"class": {"students": [{"name": "John"}, {"name": null}]}}',
@@ -1750,7 +1750,7 @@ SELECT
  +----------------*/
 ```
 
-```
+```googlesql
 SELECT
   JSON_QUERY(
     '{"class": {"students": [{"name": "John"}, {"name": "Jamie"}]}}',
@@ -1763,7 +1763,7 @@ SELECT
  +----------------*/
 ```
 
-```
+```googlesql
 SELECT
   JSON_QUERY(
     '{"class": {"students": [{"name": "Jane"}]}}',
@@ -1776,7 +1776,7 @@ SELECT
  +------------------------------------*/
 ```
 
-```
+```googlesql
 SELECT
   JSON_QUERY(
     '{"class": {"students": []}}',
@@ -1789,7 +1789,7 @@ SELECT
  +------------------------------------*/
 ```
 
-```
+```googlesql
 SELECT
   JSON_QUERY(
     '{"class": {"students": [{"name": "John"}, {"name": "Jamie"}]}}',
@@ -1802,23 +1802,23 @@ SELECT
  +------------------------------------*/
 ```
 
-```
+```googlesql
 SELECT JSON_QUERY('{"a": null}', "$.a"); -- Returns a SQL NULL
 SELECT JSON_QUERY('{"a": null}', "$.b"); -- Returns a SQL NULL
 ```
 
-```
+```googlesql
 SELECT JSON_QUERY(JSON '{"a": null}', "$.a"); -- Returns a JSON 'null'
 SELECT JSON_QUERY(JSON '{"a": null}', "$.b"); -- Returns a SQL NULL
 ```
 
 ## `JSON_QUERY_ARRAY`
 
-```
+```googlesql
 JSON_QUERY_ARRAY(json_string_expr[, json_path])
 ```
 
-```
+```googlesql
 JSON_QUERY_ARRAY(json_expr[, json_path])
 ```
 
@@ -1830,13 +1830,13 @@ Arguments:
 
 - `json_string_expr` : A JSON-formatted string. For example:
 
-  ```
+  ```googlesql
   '["a", "b", {"key": "c"}]'
   ```
 
 - `json_expr` : JSON. For example:
 
-  ```
+  ```googlesql
   JSON '["a", "b", {"key": "c"}]'
   ```
 
@@ -1853,7 +1853,7 @@ There are differences between the JSON-formatted string and JSON input types. Fo
 
 This extracts items in JSON to an array of `JSON` values:
 
-```
+```googlesql
 SELECT JSON_QUERY_ARRAY(
   JSON '{"fruits": ["apples", "oranges", "grapes"]}', '$.fruits'
   ) AS json_array;
@@ -1867,7 +1867,7 @@ SELECT JSON_QUERY_ARRAY(
 
 This extracts the items in a JSON-formatted string to a string array:
 
-```
+```googlesql
 SELECT JSON_QUERY_ARRAY('[1, 2, 3]') AS string_array;
 
 /*--------------+
@@ -1879,7 +1879,7 @@ SELECT JSON_QUERY_ARRAY('[1, 2, 3]') AS string_array;
 
 This extracts a string array and converts it to an integer array:
 
-```
+```googlesql
 SELECT ARRAY(
   SELECT CAST(integer_element AS INT64)
   FROM UNNEST(
@@ -1896,7 +1896,7 @@ SELECT ARRAY(
 
 This extracts string values in a JSON-formatted string to an array:
 
-```
+```googlesql
 -- Doesn't strip the double quotes
 SELECT JSON_QUERY_ARRAY('["apples", "oranges", "grapes"]', '$') AS string_array;
 
@@ -1907,7 +1907,7 @@ SELECT JSON_QUERY_ARRAY('["apples", "oranges", "grapes"]', '$') AS string_array;
  +---------------------------------*/
 ```
 
-```
+```googlesql
 -- Strips the double quotes
 SELECT ARRAY(
   SELECT JSON_VALUE(string_element, '$')
@@ -1923,7 +1923,7 @@ SELECT ARRAY(
 
 This extracts only the items in the `fruit` property to an array:
 
-```
+```googlesql
 SELECT JSON_QUERY_ARRAY(
   '{"fruit": [{"apples": 5, "oranges": 10}, {"apples": 2, "oranges": 4}], "vegetables": [{"lettuce": 7, "kale": 8}]}',
   '$.fruit'
@@ -1938,7 +1938,7 @@ SELECT JSON_QUERY_ARRAY(
 
 These are equivalent:
 
-```
+```googlesql
 SELECT JSON_QUERY_ARRAY('{"fruits": ["apples", "oranges", "grapes"]}', '$.fruits') AS string_array;
 
 SELECT JSON_QUERY_ARRAY('{"fruits": ["apples", "oranges", "grapes"]}', '$."fruits"') AS string_array;
@@ -1953,7 +1953,7 @@ SELECT JSON_QUERY_ARRAY('{"fruits": ["apples", "oranges", "grapes"]}', '$."fruit
 
 In cases where a JSON key uses invalid JSONPath characters, you can escape those characters using double quotes: `" "` . For example:
 
-```
+```googlesql
 SELECT JSON_QUERY_ARRAY('{"a.b": {"c": ["world"]}}', '$."a.b".c') AS hello;
 
 /*-----------+
@@ -1965,7 +1965,7 @@ SELECT JSON_QUERY_ARRAY('{"a.b": {"c": ["world"]}}', '$."a.b".c') AS hello;
 
 The following examples show how invalid requests and empty arrays are handled:
 
-```
+```googlesql
 -- An error is returned if you provide an invalid JSONPath.
 SELECT JSON_QUERY_ARRAY('["foo", "bar", "baz"]', 'INVALID_JSONPath') AS result;
 
@@ -1999,7 +1999,7 @@ SELECT JSON_QUERY_ARRAY('{"a": "foo", "b": []}', '$.b') AS result;
 
 ## `JSON_REMOVE`
 
-```
+```googlesql
 JSON_REMOVE(json_expr, json_path[, ...])
 ```
 
@@ -2009,7 +2009,7 @@ Arguments:
 
 - `json_expr` : JSON. For example:
 
-  ```
+  ```googlesql
   JSON '{"class": {"students": [{"name": "Jane"}]}}'
   ```
 
@@ -2034,7 +2034,7 @@ Details:
 
 In the following example, the path `$[1]` is matched and removes `["b", "c"]` .
 
-```
+```googlesql
 SELECT JSON_REMOVE(JSON '["a", ["b", "c"], "d"]', '$[1]') AS json_data
 
 /*-----------+
@@ -2046,7 +2046,7 @@ SELECT JSON_REMOVE(JSON '["a", ["b", "c"], "d"]', '$[1]') AS json_data
 
 You can use the field access operator to pass JSON data into this function. For example:
 
-```
+```googlesql
 WITH T AS (SELECT JSON '{"a": {"b": 10, "c": 20}}' AS data)
 SELECT JSON_REMOVE(data.a, '$.b') AS json_data FROM T
 
@@ -2059,7 +2059,7 @@ SELECT JSON_REMOVE(data.a, '$.b') AS json_data FROM T
 
 In the following example, the first path `$[1]` is matched and removes `["b", "c"]` . Then, the second path `$[1]` is matched and removes `"d"` .
 
-```
+```googlesql
 SELECT JSON_REMOVE(JSON '["a", ["b", "c"], "d"]', '$[1]', '$[1]') AS json_data
 
 /*-----------+
@@ -2071,7 +2071,7 @@ SELECT JSON_REMOVE(JSON '["a", ["b", "c"], "d"]', '$[1]', '$[1]') AS json_data
 
 The structure of an empty array is preserved when all elements are deleted from it. For example:
 
-```
+```googlesql
 SELECT JSON_REMOVE(JSON '["a", ["b", "c"], "d"]', '$[1]', '$[1]', '$[0]') AS json_data
 
 /*-----------+
@@ -2083,7 +2083,7 @@ SELECT JSON_REMOVE(JSON '["a", ["b", "c"], "d"]', '$[1]', '$[1]', '$[0]') AS jso
 
 In the following example, the path `$.a.b.c` is matched and removes the `"c":"d"` key-value pair from the JSON object.
 
-```
+```googlesql
 SELECT JSON_REMOVE(JSON '{"a": {"b": {"c": "d"}}}', '$.a.b.c') AS json_data
 
 /*----------------+
@@ -2095,7 +2095,7 @@ SELECT JSON_REMOVE(JSON '{"a": {"b": {"c": "d"}}}', '$.a.b.c') AS json_data
 
 In the following example, the path `$.a.b` is matched and removes the `"b": {"c":"d"}` key-value pair from the JSON object.
 
-```
+```googlesql
 SELECT JSON_REMOVE(JSON '{"a": {"b": {"c": "d"}}}', '$.a.b') AS json_data
 
 /*-----------+
@@ -2107,7 +2107,7 @@ SELECT JSON_REMOVE(JSON '{"a": {"b": {"c": "d"}}}', '$.a.b') AS json_data
 
 In the following example, the path `$.b` isn't valid, so the operation makes no changes.
 
-```
+```googlesql
 SELECT JSON_REMOVE(JSON '{"a": 1}', '$.b') AS json_data
 
 /*-----------+
@@ -2119,7 +2119,7 @@ SELECT JSON_REMOVE(JSON '{"a": 1}', '$.b') AS json_data
 
 In the following example, path `$.a.b` and `$.b` don't exist, so those operations are ignored, but the others are processed.
 
-```
+```googlesql
 SELECT JSON_REMOVE(JSON '{"a": [1, 2, 3]}', '$.a[0]', '$.a.b', '$.b', '$.a[0]') AS json_data
 
 /*-----------+
@@ -2131,14 +2131,14 @@ SELECT JSON_REMOVE(JSON '{"a": [1, 2, 3]}', '$.a[0]', '$.a.b', '$.b', '$.a[0]') 
 
 If you pass in `$` as the path, an error is produced. For example:
 
-```
+```googlesql
 -- Error: The JSONPath can't be '$'
 SELECT JSON_REMOVE(JSON '{}', '$') AS json_data
 ```
 
 In the following example, the operation is ignored because you can't remove data from a JSON null.
 
-```
+```googlesql
 SELECT JSON_REMOVE(JSON 'null', '$.a.b') AS json_data
 
 /*-----------+
@@ -2150,7 +2150,7 @@ SELECT JSON_REMOVE(JSON 'null', '$.a.b') AS json_data
 
 ## `JSON_SET`
 
-```
+```googlesql
 JSON_SET(
   json_expr,
   json_path_value_pair[, ...]
@@ -2167,7 +2167,7 @@ Arguments:
 
 - `json_expr` : JSON. For example:
 
-  ```
+  ```googlesql
   JSON '{"class": {"students": [{"name": "Jane"}]}}'
   ```
 
@@ -2215,7 +2215,7 @@ Details:
 
 In the following example, the path `$` matches the entire `JSON` value and replaces it with `{"b": 2, "c": 3}` .
 
-```
+```googlesql
 SELECT JSON_SET(JSON '{"a": 1}', '$', JSON '{"b": 2, "c": 3}') AS json_data
 
 /*---------------+
@@ -2227,7 +2227,7 @@ SELECT JSON_SET(JSON '{"a": 1}', '$', JSON '{"b": 2, "c": 3}') AS json_data
 
 In the following example, `create_if_missing` is `FALSE` and the path `$.b` doesn't exist, so the set operation is ignored.
 
-```
+```googlesql
 SELECT JSON_SET(
   JSON '{"a": 1}',
   "$.b", 999,
@@ -2242,7 +2242,7 @@ SELECT JSON_SET(
 
 In the following example, `create_if_missing` is `TRUE` and the path `$.a` exists, so the value is replaced.
 
-```
+```googlesql
 SELECT JSON_SET(
   JSON '{"a": 1}',
   "$.a", 999,
@@ -2257,7 +2257,7 @@ SELECT JSON_SET(
 
 In the following example, the path `$.a` is matched, but `$.a.b` doesn't exist, so the new path and the value are inserted.
 
-```
+```googlesql
 SELECT JSON_SET(JSON '{"a": {}}', '$.a.b', 100) AS json_data
 
 /*-----------------+
@@ -2269,7 +2269,7 @@ SELECT JSON_SET(JSON '{"a": {}}', '$.a.b', 100) AS json_data
 
 In the following example, the path prefix `$` points to a JSON null, so the remainder of the path is created for the value `100` .
 
-```
+```googlesql
 SELECT JSON_SET(JSON 'null', '$.a.b', 100) AS json_data
 
 /*-----------------+
@@ -2281,7 +2281,7 @@ SELECT JSON_SET(JSON 'null', '$.a.b', 100) AS json_data
 
 In the following example, the path `$.a.c` implies that the value at `$.a` is a JSON object but it's not. This part of the operation is ignored, but the other parts of the operation are completed successfully.
 
-```
+```googlesql
 SELECT JSON_SET(
   JSON '{"a": 1}',
   '$.b', 2,
@@ -2297,7 +2297,7 @@ SELECT JSON_SET(
 
 In the following example, the path `$.a[2]` implies that the value for `$.a` is an array, but it's not, so the operation is ignored for that value.
 
-```
+```googlesql
 SELECT JSON_SET(
   JSON '{"a": 1}',
   '$.a[2]', 100,
@@ -2312,7 +2312,7 @@ SELECT JSON_SET(
 
 In the following example, the path `$[1]` is matched and replaces the array element value with `foo` .
 
-```
+```googlesql
 SELECT JSON_SET(JSON '["a", ["b", "c"], "d"]', '$[1]', "foo") AS json_data
 
 /*-----------------+
@@ -2324,7 +2324,7 @@ SELECT JSON_SET(JSON '["a", ["b", "c"], "d"]', '$[1]', "foo") AS json_data
 
 In the following example, the path `$[1][0]` is matched and replaces the array element value with `foo` .
 
-```
+```googlesql
 SELECT JSON_SET(JSON '["a", ["b", "c"], "d"]', '$[1][0]', "foo") AS json_data
 
 /*-----------------------+
@@ -2336,7 +2336,7 @@ SELECT JSON_SET(JSON '["a", ["b", "c"], "d"]', '$[1][0]', "foo") AS json_data
 
 In the following example, the path prefix `$` points to a JSON null, so the remainder of the path is created. The resulting array is padded with JSON nulls and appended with `foo` .
 
-```
+```googlesql
 SELECT JSON_SET(JSON 'null', '$[0][3]', "foo")
 
 /*--------------------------+
@@ -2348,7 +2348,7 @@ SELECT JSON_SET(JSON 'null', '$[0][3]', "foo")
 
 In the following example, the path `$[1]` is matched, the matched array is extended since `$[1][4]` is larger than the existing array, and then `foo` is inserted in the array.
 
-```
+```googlesql
 SELECT JSON_SET(JSON '["a", ["b", "c"], "d"]', '$[1][4]', "foo") AS json_data
 
 /*-------------------------------------+
@@ -2360,7 +2360,7 @@ SELECT JSON_SET(JSON '["a", ["b", "c"], "d"]', '$[1][4]', "foo") AS json_data
 
 In the following example, the path `$[1][0][0]` implies that the value of `$[1][0]` is an array, but it isn't, so the operation is ignored.
 
-```
+```googlesql
 SELECT JSON_SET(JSON '["a", ["b", "c"], "d"]', '$[1][0][0]', "foo") AS json_data
 
 /*---------------------+
@@ -2372,7 +2372,7 @@ SELECT JSON_SET(JSON '["a", ["b", "c"], "d"]', '$[1][0][0]', "foo") AS json_data
 
 In the following example, the path `$[1][2]` is larger than the length of the matched array. The array length is extended and the remainder of the path is recursively created. The operation continues to the path `$[1][2][1]` and inserts `foo` .
 
-```
+```googlesql
 SELECT JSON_SET(JSON '["a", ["b", "c"], "d"]', '$[1][2][1]', "foo") AS json_data
 
 /*----------------------------------+
@@ -2384,7 +2384,7 @@ SELECT JSON_SET(JSON '["a", ["b", "c"], "d"]', '$[1][2][1]', "foo") AS json_data
 
 In the following example, because the `JSON` object is empty, key `b` is inserted, and the remainder of the path is recursively created.
 
-```
+```googlesql
 SELECT JSON_SET(JSON '{}', '$.b[2].d', 100) AS json_data
 
 /*-----------------------------+
@@ -2396,7 +2396,7 @@ SELECT JSON_SET(JSON '{}', '$.b[2].d', 100) AS json_data
 
 In the following example, multiple values are set.
 
-```
+```googlesql
 SELECT JSON_SET(
   JSON '{"a": 1, "b": {"c":3}, "d": [4]}',
   '$.a', 'v1',
@@ -2412,7 +2412,7 @@ SELECT JSON_SET(
 
 ## `JSON_STRIP_NULLS`
 
-```
+```googlesql
 JSON_STRIP_NULLS(
   json_expr
   [, json_path ]
@@ -2427,7 +2427,7 @@ Arguments:
 
 - `json_expr` : JSON. For example:
 
-  ```
+  ```googlesql
   JSON '{"a": null, "b": "c"}'
   ```
 
@@ -2456,7 +2456,7 @@ Details:
 
 In the following example, all JSON nulls are removed.
 
-```
+```googlesql
 SELECT JSON_STRIP_NULLS(JSON '{"a": null, "b": "c"}') AS json_data
 
 /*-----------+
@@ -2468,7 +2468,7 @@ SELECT JSON_STRIP_NULLS(JSON '{"a": null, "b": "c"}') AS json_data
 
 In the following example, all JSON nulls are removed from a JSON array.
 
-```
+```googlesql
 SELECT JSON_STRIP_NULLS(JSON '[1, null, 2, null]') AS json_data
 
 /*-----------+
@@ -2480,7 +2480,7 @@ SELECT JSON_STRIP_NULLS(JSON '[1, null, 2, null]') AS json_data
 
 In the following example, `include_arrays` is set as `FALSE` so that JSON nulls aren't removed from JSON arrays.
 
-```
+```googlesql
 SELECT JSON_STRIP_NULLS(JSON '[1, null, 2, null]', include_arrays=>FALSE) AS json_data
 
 /*-----------------+
@@ -2492,7 +2492,7 @@ SELECT JSON_STRIP_NULLS(JSON '[1, null, 2, null]', include_arrays=>FALSE) AS jso
 
 In the following example, `remove_empty` is omitted and defaults to `FALSE` , and the empty structures are retained.
 
-```
+```googlesql
 SELECT JSON_STRIP_NULLS(JSON '[1, null, 2, null, [null]]') AS json_data
 
 /*-----------+
@@ -2504,7 +2504,7 @@ SELECT JSON_STRIP_NULLS(JSON '[1, null, 2, null, [null]]') AS json_data
 
 In the following example, `remove_empty` is set as `TRUE` , and the empty structures are removed.
 
-```
+```googlesql
 SELECT JSON_STRIP_NULLS(
   JSON '[1, null, 2, null, [null]]',
   remove_empty=>TRUE) AS json_data
@@ -2518,7 +2518,7 @@ SELECT JSON_STRIP_NULLS(
 
 In the following examples, `remove_empty` is set as `TRUE` , and the empty structures are removed. Because no JSON data is left the function returns JSON null.
 
-```
+```googlesql
 SELECT JSON_STRIP_NULLS(JSON '{"a": null}', remove_empty=>TRUE) AS json_data
 
 /*-----------+
@@ -2528,7 +2528,7 @@ SELECT JSON_STRIP_NULLS(JSON '{"a": null}', remove_empty=>TRUE) AS json_data
  +-----------*/
 ```
 
-```
+```googlesql
 SELECT JSON_STRIP_NULLS(JSON '{"a": [null]}', remove_empty=>TRUE) AS json_data
 
 /*-----------+
@@ -2540,7 +2540,7 @@ SELECT JSON_STRIP_NULLS(JSON '{"a": [null]}', remove_empty=>TRUE) AS json_data
 
 In the following example, empty structures are removed for JSON objects, but not JSON arrays.
 
-```
+```googlesql
 SELECT JSON_STRIP_NULLS(
   JSON '{"a": {"b": {"c": null}}, "d": [null], "e": [], "f": 1}',
   include_arrays=>FALSE,
@@ -2555,7 +2555,7 @@ SELECT JSON_STRIP_NULLS(
 
 In the following example, empty structures are removed for both JSON objects, and JSON arrays.
 
-```
+```googlesql
 SELECT JSON_STRIP_NULLS(
   JSON '{"a": {"b": {"c": null}}, "d": [null], "e": [], "f": 1}',
   remove_empty=>TRUE) AS json_data
@@ -2569,7 +2569,7 @@ SELECT JSON_STRIP_NULLS(
 
 In the following example, because no JSON data is left, the function returns a JSON null.
 
-```
+```googlesql
 SELECT JSON_STRIP_NULLS(JSON 'null') AS json_data
 
 /*-----------+
@@ -2581,7 +2581,7 @@ SELECT JSON_STRIP_NULLS(JSON 'null') AS json_data
 
 ## `JSON_TYPE`
 
-```
+```googlesql
 JSON_TYPE(json_expr)
 ```
 
@@ -2593,7 +2593,7 @@ Arguments:
 
 - `json_expr` : JSON. For example:
 
-  ```
+  ```googlesql
   JSON '{"name": "sky", "color": "blue"}'
   ```
 
@@ -2605,7 +2605,7 @@ Arguments:
 
 **Examples**
 
-```
+```googlesql
 SELECT json_val, JSON_TYPE(json_val) AS type
 FROM
   UNNEST(
@@ -2635,11 +2635,11 @@ FROM
 
 ## `JSON_VALUE`
 
-```
+```googlesql
 JSON_VALUE(json_string_expr[, json_path])
 ```
 
-```
+```googlesql
 JSON_VALUE(json_expr[, json_path])
 ```
 
@@ -2655,13 +2655,13 @@ Arguments:
 
 - `json_string_expr` : A JSON-formatted string. For example:
 
-  ```
+  ```googlesql
   '{"name": "Jakob", "age": "6"}'
   ```
 
 - `json_expr` : JSON. For example:
 
-  ```
+  ```googlesql
   JSON '{"name": "Jane", "age": "6"}'
   ```
 
@@ -2679,7 +2679,7 @@ There are differences between the JSON-formatted string and JSON input types. Fo
 
 In the following example, JSON data is extracted and returned as a scalar value.
 
-```
+```googlesql
 SELECT JSON_VALUE(JSON '{"name": "Jakob", "age": "6" }', '$.age') AS scalar_age;
 
 /*------------+
@@ -2691,7 +2691,7 @@ SELECT JSON_VALUE(JSON '{"name": "Jakob", "age": "6" }', '$.age') AS scalar_age;
 
 The following example compares how results are returned for the `JSON_QUERY` and `JSON_VALUE` functions.
 
-```
+```googlesql
 SELECT JSON_QUERY('{"name": "Jakob", "age": "6"}', '$.name') AS json_name,
   JSON_VALUE('{"name": "Jakob", "age": "6"}', '$.name') AS scalar_name,
   JSON_QUERY('{"name": "Jakob", "age": "6"}', '$.age') AS json_age,
@@ -2704,7 +2704,7 @@ SELECT JSON_QUERY('{"name": "Jakob", "age": "6"}', '$.name') AS json_name,
  +-----------+-------------+----------+------------*/
 ```
 
-```
+```googlesql
 SELECT JSON_QUERY('{"fruits": ["apple", "banana"]}', '$.fruits') AS json_query,
   JSON_VALUE('{"fruits": ["apple", "banana"]}', '$.fruits') AS json_value;
 
@@ -2717,7 +2717,7 @@ SELECT JSON_QUERY('{"fruits": ["apple", "banana"]}', '$.fruits') AS json_query,
 
 In cases where a JSON key uses invalid JSONPath characters, you can escape those characters using double quotes. For example:
 
-```
+```googlesql
 SELECT JSON_VALUE('{"a.b": {"c": "world"}}', '$."a.b".c') AS hello;
 
 /*-------+
@@ -2729,11 +2729,11 @@ SELECT JSON_VALUE('{"a.b": {"c": "world"}}', '$."a.b".c') AS hello;
 
 ## `JSON_VALUE_ARRAY`
 
-```
+```googlesql
 JSON_VALUE_ARRAY(json_string_expr[, json_path])
 ```
 
-```
+```googlesql
 JSON_VALUE_ARRAY(json_expr[, json_path])
 ```
 
@@ -2749,13 +2749,13 @@ Arguments:
 
 - `json_string_expr` : A JSON-formatted string. For example:
 
-  ```
+  ```googlesql
   '["apples", "oranges", "grapes"]'
   ```
 
 - `json_expr` : JSON. For example:
 
-  ```
+  ```googlesql
   JSON '["apples", "oranges", "grapes"]'
   ```
 
@@ -2776,7 +2776,7 @@ Caveats:
 
 This extracts items in JSON to a string array:
 
-```
+```googlesql
 SELECT JSON_VALUE_ARRAY(
   JSON '{"fruits": ["apples", "oranges", "grapes"]}', '$.fruits'
   ) AS string_array;
@@ -2790,7 +2790,7 @@ SELECT JSON_VALUE_ARRAY(
 
 The following example compares how results are returned for the `JSON_QUERY_ARRAY` and `JSON_VALUE_ARRAY` functions.
 
-```
+```googlesql
 SELECT JSON_QUERY_ARRAY('["apples", "oranges"]') AS json_array,
        JSON_VALUE_ARRAY('["apples", "oranges"]') AS string_array;
 
@@ -2803,7 +2803,7 @@ SELECT JSON_QUERY_ARRAY('["apples", "oranges"]') AS json_array,
 
 This extracts the items in a JSON-formatted string to a string array:
 
-```
+```googlesql
 -- Strips the double quotes
 SELECT JSON_VALUE_ARRAY('["foo", "bar", "baz"]', '$') AS string_array;
 
@@ -2816,7 +2816,7 @@ SELECT JSON_VALUE_ARRAY('["foo", "bar", "baz"]', '$') AS string_array;
 
 This extracts a string array and converts it to an integer array:
 
-```
+```googlesql
 SELECT ARRAY(
   SELECT CAST(integer_element AS INT64)
   FROM UNNEST(
@@ -2833,7 +2833,7 @@ SELECT ARRAY(
 
 These are equivalent:
 
-```
+```googlesql
 SELECT JSON_VALUE_ARRAY('{"fruits": ["apples", "oranges", "grapes"]}', '$.fruits') AS string_array;
 SELECT JSON_VALUE_ARRAY('{"fruits": ["apples", "oranges", "grapes"]}', '$."fruits"') AS string_array;
 
@@ -2847,7 +2847,7 @@ SELECT JSON_VALUE_ARRAY('{"fruits": ["apples", "oranges", "grapes"]}', '$."fruit
 
 In cases where a JSON key uses invalid JSONPath characters, you can escape those characters using double quotes: `" "` . For example:
 
-```
+```googlesql
 SELECT JSON_VALUE_ARRAY('{"a.b": {"c": ["world"]}}', '$."a.b".c') AS hello;
 
 /*---------+
@@ -2859,7 +2859,7 @@ SELECT JSON_VALUE_ARRAY('{"a.b": {"c": ["world"]}}', '$."a.b".c') AS hello;
 
 The following examples explore how invalid requests and empty arrays are handled:
 
-```
+```googlesql
 -- An error is thrown if you provide an invalid JSONPath.
 SELECT JSON_VALUE_ARRAY('["foo", "bar", "baz"]', 'INVALID_JSONPath') AS result;
 
@@ -2940,7 +2940,7 @@ SELECT JSON_VALUE_ARRAY('["world", null, 1]') AS result;
 
 ## `LAX_BOOL`
 
-```
+```googlesql
 LAX_BOOL(json_expr)
 ```
 
@@ -2952,7 +2952,7 @@ Arguments:
 
 - `json_expr` : JSON. For example:
 
-  ```
+  ```googlesql
   JSON 'true'
   ```
 
@@ -2978,7 +2978,7 @@ Details:
 
 Example with input that's a JSON boolean:
 
-```
+```googlesql
 SELECT LAX_BOOL(JSON 'true') AS result;
 
 /*--------+
@@ -2990,7 +2990,7 @@ SELECT LAX_BOOL(JSON 'true') AS result;
 
 Examples with inputs that are JSON strings:
 
-```
+```googlesql
 SELECT LAX_BOOL(JSON '"true"') AS result;
 
 /*--------+
@@ -3000,7 +3000,7 @@ SELECT LAX_BOOL(JSON '"true"') AS result;
  +--------*/
 ```
 
-```
+```googlesql
 SELECT LAX_BOOL(JSON '"true "') AS result;
 
 /*--------+
@@ -3010,7 +3010,7 @@ SELECT LAX_BOOL(JSON '"true "') AS result;
  +--------*/
 ```
 
-```
+```googlesql
 SELECT LAX_BOOL(JSON '"foo"') AS result;
 
 /*--------+
@@ -3022,7 +3022,7 @@ SELECT LAX_BOOL(JSON '"foo"') AS result;
 
 Examples with inputs that are JSON numbers:
 
-```
+```googlesql
 SELECT LAX_BOOL(JSON '10') AS result;
 
 /*--------+
@@ -3032,7 +3032,7 @@ SELECT LAX_BOOL(JSON '10') AS result;
  +--------*/
 ```
 
-```
+```googlesql
 SELECT LAX_BOOL(JSON '0') AS result;
 
 /*--------+
@@ -3042,7 +3042,7 @@ SELECT LAX_BOOL(JSON '0') AS result;
  +--------*/
 ```
 
-```
+```googlesql
 SELECT LAX_BOOL(JSON '0.0') AS result;
 
 /*--------+
@@ -3052,7 +3052,7 @@ SELECT LAX_BOOL(JSON '0.0') AS result;
  +--------*/
 ```
 
-```
+```googlesql
 SELECT LAX_BOOL(JSON '-1.1') AS result;
 
 /*--------+
@@ -3064,7 +3064,7 @@ SELECT LAX_BOOL(JSON '-1.1') AS result;
 
 ## `LAX_FLOAT64`
 
-```
+```googlesql
 LAX_FLOAT64(json_expr)
 ```
 
@@ -3076,7 +3076,7 @@ Arguments:
 
 - `json_expr` : JSON. For example:
 
-  ```
+  ```googlesql
   JSON '9.8'
   ```
 
@@ -3102,7 +3102,7 @@ Details:
 
 Examples with inputs that are JSON numbers:
 
-```
+```googlesql
 SELECT LAX_FLOAT64(JSON '9.8') AS result;
 
 /*--------+
@@ -3112,7 +3112,7 @@ SELECT LAX_FLOAT64(JSON '9.8') AS result;
  +--------*/
 ```
 
-```
+```googlesql
 SELECT LAX_FLOAT64(JSON '9') AS result;
 
 /*--------+
@@ -3122,7 +3122,7 @@ SELECT LAX_FLOAT64(JSON '9') AS result;
  +--------*/
 ```
 
-```
+```googlesql
 SELECT LAX_FLOAT64(JSON '9007199254740993') AS result;
 
 /*--------------------+
@@ -3132,7 +3132,7 @@ SELECT LAX_FLOAT64(JSON '9007199254740993') AS result;
  +--------------------*/
 ```
 
-```
+```googlesql
 SELECT LAX_FLOAT64(JSON '1e100') AS result;
 
 /*--------+
@@ -3144,7 +3144,7 @@ SELECT LAX_FLOAT64(JSON '1e100') AS result;
 
 Examples with inputs that are JSON booleans:
 
-```
+```googlesql
 SELECT LAX_FLOAT64(JSON 'true') AS result;
 
 /*--------+
@@ -3154,7 +3154,7 @@ SELECT LAX_FLOAT64(JSON 'true') AS result;
  +--------*/
 ```
 
-```
+```googlesql
 SELECT LAX_FLOAT64(JSON 'false') AS result;
 
 /*--------+
@@ -3166,7 +3166,7 @@ SELECT LAX_FLOAT64(JSON 'false') AS result;
 
 Examples with inputs that are JSON strings:
 
-```
+```googlesql
 SELECT LAX_FLOAT64(JSON '"10"') AS result;
 
 /*--------+
@@ -3176,7 +3176,7 @@ SELECT LAX_FLOAT64(JSON '"10"') AS result;
  +--------*/
 ```
 
-```
+```googlesql
 SELECT LAX_FLOAT64(JSON '"1.1"') AS result;
 
 /*--------+
@@ -3186,7 +3186,7 @@ SELECT LAX_FLOAT64(JSON '"1.1"') AS result;
  +--------*/
 ```
 
-```
+```googlesql
 SELECT LAX_FLOAT64(JSON '"1.1e2"') AS result;
 
 /*--------+
@@ -3196,7 +3196,7 @@ SELECT LAX_FLOAT64(JSON '"1.1e2"') AS result;
  +--------*/
 ```
 
-```
+```googlesql
 SELECT LAX_FLOAT64(JSON '"9007199254740993"') AS result;
 
 /*--------------------+
@@ -3206,7 +3206,7 @@ SELECT LAX_FLOAT64(JSON '"9007199254740993"') AS result;
  +--------------------*/
 ```
 
-```
+```googlesql
 SELECT LAX_FLOAT64(JSON '"+1.5"') AS result;
 
 /*--------+
@@ -3216,7 +3216,7 @@ SELECT LAX_FLOAT64(JSON '"+1.5"') AS result;
  +--------*/
 ```
 
-```
+```googlesql
 SELECT LAX_FLOAT64(JSON '"NaN"') AS result;
 
 /*--------+
@@ -3226,7 +3226,7 @@ SELECT LAX_FLOAT64(JSON '"NaN"') AS result;
  +--------*/
 ```
 
-```
+```googlesql
 SELECT LAX_FLOAT64(JSON '"Inf"') AS result;
 
 /*----------+
@@ -3236,7 +3236,7 @@ SELECT LAX_FLOAT64(JSON '"Inf"') AS result;
  +----------*/
 ```
 
-```
+```googlesql
 SELECT LAX_FLOAT64(JSON '"-InfiNiTY"') AS result;
 
 /*-----------+
@@ -3246,7 +3246,7 @@ SELECT LAX_FLOAT64(JSON '"-InfiNiTY"') AS result;
  +-----------*/
 ```
 
-```
+```googlesql
 SELECT LAX_FLOAT64(JSON '"foo"') AS result;
 
 /*--------+
@@ -3258,7 +3258,7 @@ SELECT LAX_FLOAT64(JSON '"foo"') AS result;
 
 ## `LAX_INT64`
 
-```
+```googlesql
 LAX_INT64(json_expr)
 ```
 
@@ -3270,7 +3270,7 @@ Arguments:
 
 - `json_expr` : JSON. For example:
 
-  ```
+  ```googlesql
   JSON '999'
   ```
 
@@ -3296,7 +3296,7 @@ Details:
 
 Examples with inputs that are JSON numbers:
 
-```
+```googlesql
 SELECT LAX_INT64(JSON '10') AS result;
 
 /*--------+
@@ -3306,7 +3306,7 @@ SELECT LAX_INT64(JSON '10') AS result;
  +--------*/
 ```
 
-```
+```googlesql
 SELECT LAX_INT64(JSON '10.0') AS result;
 
 /*--------+
@@ -3316,7 +3316,7 @@ SELECT LAX_INT64(JSON '10.0') AS result;
  +--------*/
 ```
 
-```
+```googlesql
 SELECT LAX_INT64(JSON '1.1') AS result;
 
 /*--------+
@@ -3326,7 +3326,7 @@ SELECT LAX_INT64(JSON '1.1') AS result;
  +--------*/
 ```
 
-```
+```googlesql
 SELECT LAX_INT64(JSON '3.5') AS result;
 
 /*--------+
@@ -3336,7 +3336,7 @@ SELECT LAX_INT64(JSON '3.5') AS result;
  +--------*/
 ```
 
-```
+```googlesql
 SELECT LAX_INT64(JSON '1.1e2') AS result;
 
 /*--------+
@@ -3346,7 +3346,7 @@ SELECT LAX_INT64(JSON '1.1e2') AS result;
  +--------*/
 ```
 
-```
+```googlesql
 SELECT LAX_INT64(JSON '1e100') AS result;
 
 /*--------+
@@ -3358,7 +3358,7 @@ SELECT LAX_INT64(JSON '1e100') AS result;
 
 Examples with inputs that are JSON booleans:
 
-```
+```googlesql
 SELECT LAX_INT64(JSON 'true') AS result;
 
 /*--------+
@@ -3368,7 +3368,7 @@ SELECT LAX_INT64(JSON 'true') AS result;
  +--------*/
 ```
 
-```
+```googlesql
 SELECT LAX_INT64(JSON 'false') AS result;
 
 /*--------+
@@ -3380,7 +3380,7 @@ SELECT LAX_INT64(JSON 'false') AS result;
 
 Examples with inputs that are JSON strings:
 
-```
+```googlesql
 SELECT LAX_INT64(JSON '"10"') AS result;
 
 /*--------+
@@ -3390,7 +3390,7 @@ SELECT LAX_INT64(JSON '"10"') AS result;
  +--------*/
 ```
 
-```
+```googlesql
 SELECT LAX_INT64(JSON '"1.1"') AS result;
 
 /*--------+
@@ -3400,7 +3400,7 @@ SELECT LAX_INT64(JSON '"1.1"') AS result;
  +--------*/
 ```
 
-```
+```googlesql
 SELECT LAX_INT64(JSON '"1.1e2"') AS result;
 
 /*--------+
@@ -3410,7 +3410,7 @@ SELECT LAX_INT64(JSON '"1.1e2"') AS result;
  +--------*/
 ```
 
-```
+```googlesql
 SELECT LAX_INT64(JSON '"+1.5"') AS result;
 
 /*--------+
@@ -3420,7 +3420,7 @@ SELECT LAX_INT64(JSON '"+1.5"') AS result;
  +--------*/
 ```
 
-```
+```googlesql
 SELECT LAX_INT64(JSON '"1e100"') AS result;
 
 /*--------+
@@ -3430,7 +3430,7 @@ SELECT LAX_INT64(JSON '"1e100"') AS result;
  +--------*/
 ```
 
-```
+```googlesql
 SELECT LAX_INT64(JSON '"foo"') AS result;
 
 /*--------+
@@ -3442,7 +3442,7 @@ SELECT LAX_INT64(JSON '"foo"') AS result;
 
 ## `LAX_STRING`
 
-```
+```googlesql
 LAX_STRING(json_expr)
 ```
 
@@ -3454,7 +3454,7 @@ Arguments:
 
 - `json_expr` : JSON. For example:
 
-  ```
+  ```googlesql
   JSON '"name"'
   ```
 
@@ -3480,7 +3480,7 @@ Details:
 
 Examples with inputs that are JSON strings:
 
-```
+```googlesql
 SELECT LAX_STRING(JSON '"purple"') AS result;
 
 /*--------+
@@ -3490,7 +3490,7 @@ SELECT LAX_STRING(JSON '"purple"') AS result;
  +--------*/
 ```
 
-```
+```googlesql
 SELECT LAX_STRING(JSON '"10"') AS result;
 
 /*--------+
@@ -3502,7 +3502,7 @@ SELECT LAX_STRING(JSON '"10"') AS result;
 
 Examples with inputs that are JSON booleans:
 
-```
+```googlesql
 SELECT LAX_STRING(JSON 'true') AS result;
 
 /*--------+
@@ -3512,7 +3512,7 @@ SELECT LAX_STRING(JSON 'true') AS result;
  +--------*/
 ```
 
-```
+```googlesql
 SELECT LAX_STRING(JSON 'false') AS result;
 
 /*--------+
@@ -3524,7 +3524,7 @@ SELECT LAX_STRING(JSON 'false') AS result;
 
 Examples with inputs that are JSON numbers:
 
-```
+```googlesql
 SELECT LAX_STRING(JSON '10.0') AS result;
 
 /*--------+
@@ -3534,7 +3534,7 @@ SELECT LAX_STRING(JSON '10.0') AS result;
  +--------*/
 ```
 
-```
+```googlesql
 SELECT LAX_STRING(JSON '10') AS result;
 
 /*--------+
@@ -3544,7 +3544,7 @@ SELECT LAX_STRING(JSON '10') AS result;
  +--------*/
 ```
 
-```
+```googlesql
 SELECT LAX_STRING(JSON '1e100') AS result;
 
 /*--------+
@@ -3556,7 +3556,7 @@ SELECT LAX_STRING(JSON '1e100') AS result;
 
 ## `PARSE_JSON`
 
-```
+```googlesql
 PARSE_JSON(
   json_string_expr
   [, wide_number_mode => { 'exact' | 'round' } ]
@@ -3571,7 +3571,7 @@ Arguments:
 
 - `json_string_expr` : A JSON-formatted string. For example:
 
-  ```
+  ```googlesql
   '{"class": {"students": [{"name": "Jane"}]}}'
   ```
 
@@ -3595,7 +3595,7 @@ Numbers from the following domains can be stored in JSON without loss of precisi
 
 In the following example, a JSON-formatted string is converted to `JSON` .
 
-```
+```googlesql
 SELECT PARSE_JSON('{"coordinates": [10, 20], "id": 1}') AS json_data;
 
 /*--------------------------------+
@@ -3610,14 +3610,14 @@ The following queries fail because:
 - The number that was passed in can't be stored without loss of precision.
 - `wide_number_mode=>'exact'` is used implicitly in the first query and explicitly in the second query.
 
-```
+```googlesql
 SELECT PARSE_JSON('{"id": 922337203685477580701}') AS json_data; -- fails
 SELECT PARSE_JSON('{"id": 922337203685477580701}', wide_number_mode=>'exact') AS json_data; -- fails
 ```
 
 The following query rounds the number to a number that can be stored in JSON.
 
-```
+```googlesql
 SELECT PARSE_JSON('{"id": 922337203685477580701}', wide_number_mode=>'round') AS json_data;
 
 /*------------------------------+
@@ -3629,7 +3629,7 @@ SELECT PARSE_JSON('{"id": 922337203685477580701}', wide_number_mode=>'round') AS
 
 You can also use valid JSON-formatted strings that don't represent name/value pairs. For example:
 
-```
+```googlesql
 SELECT PARSE_JSON('6') AS json_data;
 
 /*------------------------------+
@@ -3639,7 +3639,7 @@ SELECT PARSE_JSON('6') AS json_data;
  +------------------------------*/
 ```
 
-```
+```googlesql
 SELECT PARSE_JSON('"red"') AS json_data;
 
 /*------------------------------+
@@ -3651,7 +3651,7 @@ SELECT PARSE_JSON('"red"') AS json_data;
 
 ## `SAFE_TO_JSON`
 
-```
+```googlesql
 SAFE_TO_JSON(sql_value)
 ```
 
@@ -3671,19 +3671,19 @@ Arguments:
 
 The following queries are functionally the same, except that `SAFE_TO_JSON` produces a JSON null instead of an error when a hypothetical unsupported data type is encountered:
 
-```
+```googlesql
 -- Produces a JSON null.
 SELECT SAFE_TO_JSON(CAST(b'' AS UNSUPPORTED_TYPE)) as result;
 ```
 
-```
+```googlesql
 -- Produces an error.
 SELECT TO_JSON(CAST(b'' AS UNSUPPORTED_TYPE), stringify_wide_numbers=>TRUE) as result;
 ```
 
 In the following query, the value for `ut` is ignored because the value is an unsupported type:
 
-```
+```googlesql
 SELECT SAFE_TO_JSON(STRUCT(CAST(b'' AS UNSUPPORTED_TYPE) AS ut) AS result;
 
 /*--------------+
@@ -3695,7 +3695,7 @@ SELECT SAFE_TO_JSON(STRUCT(CAST(b'' AS UNSUPPORTED_TYPE) AS ut) AS result;
 
 The following array produces a JSON null instead of an error because the data type for the array isn't supported.
 
-```
+```googlesql
 SELECT SAFE_TO_JSON([
         CAST(b'' AS UNSUPPORTED_TYPE),
         CAST(b'' AS UNSUPPORTED_TYPE),
@@ -3715,7 +3715,7 @@ The output of `SAFE_TO_JSON` may change over time: If JSON support is added to a
 
 ## `STRING`
 
-```
+```googlesql
 STRING(json_expr)
 ```
 
@@ -3727,7 +3727,7 @@ Arguments:
 
 - `json_expr` : JSON. For example:
 
-  ```
+  ```googlesql
   JSON '"purple"'
   ```
 
@@ -3739,7 +3739,7 @@ Arguments:
 
 **Examples**
 
-```
+```googlesql
 SELECT STRING(JSON '"purple"') AS color;
 
 /*--------+
@@ -3749,7 +3749,7 @@ SELECT STRING(JSON '"purple"') AS color;
  +--------*/
 ```
 
-```
+```googlesql
 SELECT STRING(JSON_QUERY(JSON '{"name": "sky", "color": "blue"}', "$.color")) AS color;
 
 /*-------+
@@ -3761,7 +3761,7 @@ SELECT STRING(JSON_QUERY(JSON '{"name": "sky", "color": "blue"}', "$.color")) AS
 
 The following examples show how invalid requests are handled:
 
-```
+```googlesql
 -- An error is thrown if the JSON isn't of type string.
 SELECT STRING(JSON '123') AS result; -- Throws an error
 SELECT STRING(JSON 'null') AS result; -- Throws an error
@@ -3770,7 +3770,7 @@ SELECT SAFE.STRING(JSON '123') AS result; -- Returns a SQL NULL
 
 ## `STRING_ARRAY`
 
-```
+```googlesql
 STRING_ARRAY(json_expr)
 ```
 
@@ -3782,7 +3782,7 @@ Arguments:
 
 - `json_expr` : JSON. For example:
 
-  ```
+  ```googlesql
   JSON '["purple", "blue"]'
   ```
 
@@ -3794,7 +3794,7 @@ Arguments:
 
 **Examples**
 
-```
+```googlesql
 SELECT STRING_ARRAY(JSON '["purple", "blue"]') AS colors;
 
 /*----------------+
@@ -3806,7 +3806,7 @@ SELECT STRING_ARRAY(JSON '["purple", "blue"]') AS colors;
 
 The following examples show how invalid requests are handled:
 
-```
+```googlesql
 -- An error is thrown if the JSON isn't an array of strings.
 SELECT STRING_ARRAY(JSON '[123]') AS result; -- Throws an error
 SELECT STRING_ARRAY(JSON '[null]') AS result; -- Throws an error
@@ -3815,7 +3815,7 @@ SELECT STRING_ARRAY(JSON 'null') AS result; -- Throws an error
 
 ## `TO_JSON`
 
-```
+```googlesql
 TO_JSON(
   sql_value
   [, stringify_wide_numbers => { TRUE | FALSE } ]
@@ -3851,7 +3851,7 @@ Arguments:
 
 In the following example, the query converts rows in a table to JSON values.
 
-```
+```googlesql
 With CoordinatesTable AS (
     (SELECT 1 AS id, [10, 20] AS coordinates) UNION ALL
     (SELECT 2 AS id, [30, 40] AS coordinates) UNION ALL
@@ -3870,7 +3870,7 @@ FROM CoordinatesTable AS t;
 
 In the following example, the query returns a large numerical value as a JSON string.
 
-```
+```googlesql
 SELECT TO_JSON(9007199254740993, stringify_wide_numbers=>TRUE) as stringify_on;
 
 /*--------------------+
@@ -3882,7 +3882,7 @@ SELECT TO_JSON(9007199254740993, stringify_wide_numbers=>TRUE) as stringify_on;
 
 In the following example, both queries return a large numerical value as a JSON number.
 
-```
+```googlesql
 SELECT TO_JSON(9007199254740993, stringify_wide_numbers=>FALSE) as stringify_off;
 SELECT TO_JSON(9007199254740993) as stringify_off;
 
@@ -3895,7 +3895,7 @@ SELECT TO_JSON(9007199254740993) as stringify_off;
 
 In the following example, only large numeric values are converted to JSON strings.
 
-```
+```googlesql
 With T1 AS (
   (SELECT 9007199254740993 AS id) UNION ALL
   (SELECT 2 AS id))
@@ -3912,7 +3912,7 @@ FROM T1 AS t;
 
 In this example, the values `9007199254740993` ( `INT64` ) and `2.1` ( `FLOAT64` ) are converted to the common supertype `FLOAT64` , which isn't affected by the `stringify_wide_numbers` argument.
 
-```
+```googlesql
 With T1 AS (
   (SELECT 9007199254740993 AS id) UNION ALL
   (SELECT 2.1 AS id))
@@ -3929,7 +3929,7 @@ FROM T1 AS t;
 
 In the following example, a graph path is converted into a JSON array.
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH p=(src:Account)-[t1:Transfers]->(dst:Account)
 RETURN TO_JSON(p) AS json_array
@@ -3980,7 +3980,7 @@ RETURN TO_JSON(p) AS json_array
 
 In the following example, each graph node called `src` is converted into a JSON object:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (src:Account {id: 7})-[t1:Transfers]->(dst:Account)
 RETURN TO_JSON(src) AS json_array
@@ -4015,7 +4015,7 @@ RETURN TO_JSON(src) AS json_array
 
 ## `TO_JSON_STRING`
 
-```
+```googlesql
 TO_JSON_STRING(json_expr)
 ```
 
@@ -4027,7 +4027,7 @@ Arguments:
 
 - `json_expr` : JSON. For example:
 
-  ```
+  ```googlesql
   JSON '{"class": {"students": [{"name": "Jane"}]}}'
   ```
 
@@ -4039,7 +4039,7 @@ A JSON-formatted `STRING`
 
 Convert a JSON value to a JSON-formatted `STRING` value.
 
-```
+```googlesql
 SELECT TO_JSON_STRING(JSON '{"id": 1, "coordinates": [10, 20]}') AS json_string
 
 /*--------------------------------+
@@ -4064,7 +4064,7 @@ The `STRING` version of the extraction functions behaves differently than the `J
 
 The following `STRING` is invalid JSON because it's missing a trailing `}` :
 
-```
+```googlesql
 {"hello": "world"
 ```
 
@@ -4074,7 +4074,7 @@ With the `JSON` type, however, `JSON '{"hello": "world"'` returns a parsing erro
 
 For example:
 
-```
+```googlesql
 SELECT JSON_VALUE('{"hello": "world"', "$.hello") AS hello;
 
 /*-------+
@@ -4084,7 +4084,7 @@ SELECT JSON_VALUE('{"hello": "world"', "$.hello") AS hello;
  +-------*/
 ```
 
-```
+```googlesql
 SELECT JSON_VALUE(JSON '{"hello": "world"', "$.hello") AS hello;
 -- An error is returned: Invalid JSON literal: syntax error while parsing
 -- object - unexpected end of input; expected '}'
@@ -4094,7 +4094,7 @@ SELECT JSON_VALUE(JSON '{"hello": "world"', "$.hello") AS hello;
 
 In the following examples, duplicated keys aren't removed when using a JSON-formatted string. Similarly, keys order is preserved. For the `JSON` type, `JSON '{"key": 1, "key": 2}'` will result in `JSON '{"key":1}'` during parsing.
 
-```
+```googlesql
 SELECT JSON_QUERY('{"key": 1, "key": 2}', "$") AS string;
 
 /*-------------------+
@@ -4104,7 +4104,7 @@ SELECT JSON_QUERY('{"key": 1, "key": 2}', "$") AS string;
  +-------------------*/
 ```
 
-```
+```googlesql
 SELECT JSON_QUERY(JSON '{"key": 1, "key": 2}', "$") AS json;
 
 /*-----------+
@@ -4120,7 +4120,7 @@ When using a JSON-formatted `STRING` type in a JSON function, a JSON `null` valu
 
 When using a JSON type in a JSON function, a JSON `null` value returns a JSON `null` value.
 
-```
+```googlesql
 WITH t AS (
   SELECT '{"name": null}' AS json_string, JSON '{"name": null}' AS json)
 SELECT JSON_QUERY(json_string, "$.name") AS name_string,

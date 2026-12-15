@@ -22,7 +22,7 @@ When you execute the first `MODEL` DDL statement in a GoogleSQL database, Spanne
 
 If you use PostgreSQL (which doesn't use `CREATE MODEL` ) or the service agent doesn't exist for your project, [create it](https://docs.cloud.google.com/sdk/gcloud/reference/beta/services/identity/create) by running the following command:
 
-```
+```bash
 gcloud beta services identity create \
     --service=spanner.googleapis.com \
     --project=PROJECT_ID
@@ -32,7 +32,7 @@ Replace `PROJECT_ID` with the ID of the Google Cloud project that contains your 
 
 If the Spanner database and the Agent Platform endpoint are in different projects, grant the [`roles/spanner.serviceAgent`](https://docs.cloud.google.com/iam/docs/roles-permissions/spanner#spanner.serviceAgent) role to the Spanner service agent in the project hosting the endpoint:
 
-```
+```bash
 gcloud projects add-iam-policy-binding ENDPOINT_PROJECT_ID \
     --member="serviceAccount:service-SPANNER_PROJECT_NUMBER@gcp-sa-spanner.iam.gserviceaccount.com" \
     --role="roles/spanner.serviceAgent"
@@ -65,7 +65,7 @@ To generate a prediction using a model from Model Garden, [select a model from M
 
 Before you use a model with `ML.PREDICT()` , you need to register the model using the `CREATE MODEL` statement.
 
-```
+```googlesql
 CREATE MODEL 'MODEL_NAME'
 INPUT (INPUT_COLUMN_NAME INPUT_COLUMN_TYPE)
 OUTPUT (OUTPUT_COLUMN_NAME OUTPUT_COLUMN_TYPE)
@@ -97,7 +97,7 @@ Replace the following:
 
 Use the [`ML.PREDICT`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/ml-functions#mlpredict) GoogleSQL function with the model selected from Model Garden to generate your prediction.
 
-```
+```googlesql
 SELECT * FROM ML.PREDICT(
   MODEL `MODEL_NAME`,
   `INPUT_RELATION`[, `PARAMETERS`])
@@ -152,7 +152,7 @@ To use a trained or downloaded model with Spanner Agent Platform integration, yo
 
 Use the `ML.PREDICT` GoogleSQL function with the model in a Agent Platform endpoint to generate your prediction. Before you use a model with `ML.PREDICT()` , you need to register the model using the [`CREATE MODEL`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#create-model) statement. Each deployed model has its own unique schema. The following is an example schema from [Classification and regression overview](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/tabular-data/classification-regression/overview)
 
-```
+```googlesql
 CREATE MODEL MyClassificationModel
 INPUT (
   length FLOAT64,
@@ -181,7 +181,7 @@ Replace the following:
 
 Use the [`ML.PREDICT`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/ml-functions#mlpredict) GoogleSQL function with the model selected from Model Garden to generate your prediction.
 
-```
+```googlesql
 SELECT * FROM ML.PREDICT(
   `MODEL_ID`,
   `INPUT_RELATION`[, `PARAMETERS`])
@@ -237,7 +237,7 @@ The following example uses the `gemini-3.8-flash` model, from Model Garden, to g
 
 **Register the `gemini-3.8-flash` model**
 
-```
+```googlesql
 CREATE MODEL GeminiFlash
 INPUT (prompt STRING(MAX))
 OUTPUT (content STRING(MAX))
@@ -254,7 +254,7 @@ This example uses the global endpoint ( `locations/global` ). If you have data-r
 
 **Run the model**
 
-```
+```googlesql
 SELECT content
 FROM ML.PREDICT(
   MODEL GeminiFlash,

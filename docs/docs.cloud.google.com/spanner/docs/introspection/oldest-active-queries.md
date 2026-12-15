@@ -59,7 +59,7 @@ You can run the following example SQL statements using the [client libraries](ht
 
 The following query returns a list of oldest running queries sorted by the start time of the query.
 
-```
+```sql
 SELECT start_time,
        text_fingerprint,
        text,
@@ -88,7 +88,7 @@ The following table shows the output for running the previously mentioned query:
 
 A slight variation on the preceding query, this example returns the top 2 oldest running queries sorted by the start time of the query.
 
-```
+```sql
 SELECT start_time,
        text_fingerprint,
        text,
@@ -135,7 +135,7 @@ You can run the following example SQL statements using the [client libraries](ht
 
 The following query returns the summary stats about running queries.
 
-```
+```sql
 SELECT active_count,
        oldest_start_time,
        count_older_than_1s,
@@ -186,7 +186,7 @@ In this walkthrough, we examine our active queries and determine what action, if
 
 In our example scenario, we notice higher than normal CPU usage, so we decide to run the following query to return a summary of active queries.
 
-```
+```sql
 SELECT active_count,
        oldest_start_time,
        count_older_than_1s,
@@ -207,7 +207,7 @@ It turns out we have one query that is running for more that 100 seconds. This i
 
 We determined in the preceding step that we have a query running for over 100 seconds.To investigate further, we run the following query to return more information about the top 5 oldest running queries.
 
-```
+```sql
 SELECT start_time,
        text_fingerprint,
        text,
@@ -233,7 +233,7 @@ In this example, we found a query that was running an expensive `CROSS JOIN` so 
 
 ### GoogleSQL
 
-```
+```googlesql
 CALL cancel_query(query_id)
 ```
 

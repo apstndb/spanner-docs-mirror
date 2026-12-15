@@ -84,10 +84,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner databases
 ```
 
-```
+```bash
 gcloud beta spanner databases
 ```

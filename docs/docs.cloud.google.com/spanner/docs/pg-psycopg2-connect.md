@@ -12,7 +12,7 @@ Verify that PGAdapter is running on the same machine as the application that is 
 
 For more information, see [Start PGAdapter](https://docs.cloud.google.com/spanner/docs/pgadapter-start) .
 
-```
+```go
 connection = psycopg2.connect(database="DATABASE_NAME",
                               host="APPLICATION_HOST",
                               port=PORT)
@@ -37,7 +37,7 @@ This section explains how to use Unix domain sockets to connect to a PostgreSQL-
 
 To use Unix domain sockets, PGAdapter must be running on the same host as the client application.
 
-```
+```python
 connection = psycopg2.connect(database="DATABASE_NAME",
                               host="/tmp",
                               port=PORT)

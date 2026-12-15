@@ -37,7 +37,7 @@ Using our `Albums` sample schema, for the first page, the query looks like the f
 
 ### GoogleSQL
 
-```
+```sql
 SELECT AlbumId, ReleaseTimestamp
 FROM Albums
 WHERE SEARCH(AlbumTitle_Tokens, "fifth symphony")
@@ -47,7 +47,7 @@ LIMIT 10;
 
 ### PostgreSQL
 
-```
+```sql
 SELECT albumid, releasetimestamp
 FROM albums
 WHERE spanner.search(albumtitle_tokens, 'fifth symphony')
@@ -63,7 +63,7 @@ In our example, `AlbumId` is the only key column (in ascending order) and it can
 
 ### GoogleSQL
 
-```
+```sql
 SELECT AlbumId, ReleaseTimestamp
 FROM Albums
 WHERE (ReleaseTimestamp < @last_page_release_timestamp
@@ -78,7 +78,7 @@ LIMIT @page_size;
 
 This example uses query parameters `$1` , `$2` , `$3` and `$4` which are bound to values specified for `last_page_release_timestamp` , `last_page_album_id` , `query` , and `page_size` , respectively.
 
-```
+```sql
 SELECT albumid, releasetimestamp
 FROM albums
 WHERE (releasetimestamp < $1
@@ -99,7 +99,7 @@ For example, the following query fetches the third page, with a page size of 50:
 
 ### GoogleSQL
 
-```
+```sql
 SELECT AlbumId
 FROM Albums
 WHERE SEARCH(AlbumTitle_Tokens, "fifth symphony")
@@ -109,7 +109,7 @@ LIMIT 50 OFFSET 100;
 
 ### PostgreSQL
 
-```
+```sql
 SELECT albumid
 FROM albums
 WHERE spanner.search(albumtitle_tokens, 'fifth symphony')
@@ -130,7 +130,7 @@ To paginate ranked results, order by the score with the primary key as a tie bre
 
 ### GoogleSQL
 
-```
+```sql
 SELECT
   AlbumId,
   SCORE(AlbumTitle_Tokens, @p) AS Score
@@ -144,7 +144,7 @@ LIMIT 2 OFFSET 0;
 
 This example uses query parameter `$1` , which is bound to the query string.
 
-```
+```sql
 SELECT
   albumid,
   spanner.score(albumtitle_tokens, $1) AS score
@@ -178,7 +178,7 @@ To pin the scorer version at the query level, complete the following steps:
 
     ### GoogleSQL
 
-    ```
+    ```sql
     SELECT
       AlbumId,
       SCORE(AlbumTitle_Tokens, @p,
@@ -193,7 +193,7 @@ To pin the scorer version at the query level, complete the following steps:
 
     This example uses query parameters `$1` , `$2` , `$3` , and `$4` , which are bound to the query string, the scorer options as a `JSONB` value such as `{"version": 2}` , the page size, and the offset, respectively.
 
-    ```
+    ```sql
     SELECT
       albumid,
       spanner.score(albumtitle_tokens, $1, options => $2) AS score

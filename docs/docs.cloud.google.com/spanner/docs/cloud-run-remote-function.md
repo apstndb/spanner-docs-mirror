@@ -101,7 +101,7 @@ Spanner sends HTTPS POST requests with JSON bodies in the following format:
 
 An example of a request:
 
-```
+```json
 // Sample request to a Cloud Run functions to calculate sum of two numbers. This request
 // has two calls batched together into a single request.
 {
@@ -124,7 +124,7 @@ Spanner expects the endpoint to return an HTTPS response in the following format
 
 An example of a successful response:
 
-```
+```json
 // Sample response from the Cloud Run functions which has the sum of the two numbers.
 // Note that the order of the values within the `replies` field matches the `calls`
 // field from the request.
@@ -138,7 +138,7 @@ An example of a successful response:
 
 An example of a failed response:
 
-```
+```json
 {
   // The error message returned by your Cloud Run functions to indicate an error.
   // In this sample, the error message states that an overflow occurred when summing two numbers.
@@ -156,7 +156,7 @@ Your endpoint returns an HTTP 200 code for a successful response. When Spanner r
 
 The following sample Python code implements adding all the integer arguments of the remote function. It handles a request with the arguments for batched invocations and returns all the results in a response.
 
-```
+```python
 """
 Python script which uses Flask framework to spin up an HTTP server to take
 integers and return their sum. In case of overflow, it returns the error
@@ -184,7 +184,7 @@ Assuming that the function is deployed in the project ` PROJECT_ID ` in region `
 
 The following sample Python code implements a web service, which can be built and deployed to Cloud Run for the same functionality.
 
-```
+```python
 """
 Python script which uses Flask framework to spin up an HTTP server to take
 integers and return their sum. In case of overflow, it returns the error
@@ -229,7 +229,7 @@ To create a remote function:
 
 Run the following statements in Spanner:
 
-```
+```sql
 CREATE SCHEMA my_functions;
 CREATE FUNCTION my_functions.remote_sum(x INT64, y INT64)
 RETURNS INT64
@@ -250,7 +250,7 @@ Replace the following:
 
 Run the following statements in Spanner:
 
-```
+```sql
 CREATE SCHEMA my_functions;
 CREATE FUNCTION my_functions.remote_sum(x BIGINT, y BIGINT)
 RETURNS BIGINT
@@ -271,7 +271,7 @@ Replace the following:
 
 To call the remote function from the previous step within a query, use the following example:
 
-```
+```sql
 SELECT my_functions.remote_sum(1, 2); -- 1 + 2 = 3
 ```
 
@@ -287,7 +287,7 @@ Your remote functions written in any language can be used with the Spanner emula
 
 Using Python for this example, save your function implementation to a file named `remote_add.py` .
 
-```
+```python
 import functions_framework
 
 from flask import jsonify
@@ -305,7 +305,7 @@ def remote_add(request):
     return jsonify( { "errorMessage": str(e) } ), 400
 ```
 
-```
+```bash
 # Run in the same directory as remote_add.py
 pip install functions-framework
 functions-framework --target remote_add
@@ -316,7 +316,7 @@ functions-framework --target remote_add
 
 Next, start the Spanner emulator with the `remote_functions_host_port` flag pointing to the address of the Functions Framework instance. Note that only `localhost` hostname is supported.
 
-```
+```bash
 gcloud emulators spanner start --remote_functions_host_port=localhost:8080
 ```
 
@@ -324,7 +324,7 @@ gcloud emulators spanner start --remote_functions_host_port=localhost:8080
 
 Finally, use Google Cloud CLI to create a database with a remote function and invoke it in a query.
 
-```
+```bash
 # Create a new configuration to redirect spanner commands to the emulator.
 gcloud config configurations create emulator
 gcloud config set auth/disable_credentials true
@@ -359,7 +359,7 @@ gcloud spanner databases execute-sql test-database \
 
 The emulator supports only one connection to one Functions Framework instance and a Functions Framework instance can serve only one function. If your database has multiple remote functions, you can use a single router function that can route requests to the appropriate handler based on the invoked endpoint name.
 
-```
+```python
 # main.py
 import functions_framework
 

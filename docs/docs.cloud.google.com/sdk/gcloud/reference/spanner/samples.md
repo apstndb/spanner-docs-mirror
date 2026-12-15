@@ -22,7 +22,7 @@ These sample apps are open source and available at <https://github.com/GoogleClo
 
 To see a list of available sample apps, run:
 
-```
+```bash
 gcloud spanner samples list
 ```
 
@@ -55,10 +55,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner samples
 ```
 
-```
+```bash
 gcloud beta spanner samples
 ```

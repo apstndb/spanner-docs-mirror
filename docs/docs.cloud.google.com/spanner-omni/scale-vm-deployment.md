@@ -26,7 +26,7 @@ Add a new root server to a VM deployment by following these steps:
 
 1.  Start a new server in a new VM in an existing zone. Initialize the server by using the `spanner start` command. The following example starts a root server:
 
-    ```
+    ```bash
     spanner start \
       --root \
       --server-address=HOSTNAME \
@@ -42,7 +42,7 @@ Add a new root server to a VM deployment by following these steps:
 
 2.  Add the server to the existing deployment. Register the new root server with the primary deployment. Ensure that the hostname and port arguments match the parameters used in the `spanner start` command, and specify the zone to assign to the root server.
 
-    ```
+    ```bash
     spanner deployment servers create SERVER_ENDPOINT \
       --zone=ZONE \
       --deployment-endpoint=ENDPOINT
@@ -58,7 +58,7 @@ Add a new root server to a VM deployment by following these steps:
 
 3.  Verify that the server joined the deployment. List the servers to verify the server has been registered and has transitioned to the `Ready` state:
 
-    ```
+    ```bash
     spanner deployment servers list \
       --zone=ZONE \
       --deployment-endpoint=ENDPOINT
@@ -70,7 +70,7 @@ To add a non-root server, start the `spanner` process on a VM and configure it t
 
 This example starts a non-root server and adds it to the deployment:
 
-```
+```bash
 spanner start \
   --server-address=HOSTNAME \
   --join-servers=JOIN_SERVERS \
@@ -93,7 +93,7 @@ To decommission a VM server, follow these steps:
 
 1.  Delete the server from the deployment:
 
-    ```
+    ```bash
     spanner deployment servers delete SERVER_ENDPOINT \
       --zone=ZONE \
       --deployment-endpoint=ENDPOINT
@@ -107,7 +107,7 @@ To decommission a VM server, follow these steps:
 
 2.  Wait for data relocation to complete. Partition relocation takes time depending on the size of the datastore hosted on the server. Monitor the server status until the server is no longer listed in the output:
 
-    ```
+    ```bash
     spanner deployment servers list \
       --zone=ZONE \
       --deployment-endpoint=ENDPOINT

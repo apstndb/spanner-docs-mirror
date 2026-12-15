@@ -41,7 +41,7 @@ The number of root servers per zone must be an odd number between one and nine, 
 
 Because this is a multi-cluster deployment, ensure your Helm configuration YAML file includes the following:
 
-```
+```yaml
 # This is required for a multi-cluster deployment setup.
 
 deployment:
@@ -52,7 +52,7 @@ deployment:
 
 The following is an example of a Helm chart that's configured for a Spanner Omni multi-cluster deployment. This configuration creates a deployment across three Google Cloud regions: `us-west1` , `us-west2` , and `us-west3` . The deployment is spread over five zones, with each zone representing a replica. The replicas in `us-west1` and `us-west2` are read-write, while the single replica in `us-west3` is a witness replica.
 
-```
+```yaml
 # The platform of the deployment
 global:
   platform: gke
@@ -111,7 +111,7 @@ The Spanner Omni servers use server certificates to encrypt inter-server communi
 
 To create the server certificate, run the following commands. In the first command, set the `SERVER_NAMES` variable to a comma-separated list of Spanner Omni server pod fully qualified domain names, or use wildcards as shown in the example.
 
-```
+```bash
 SERVER_NAMES=*.pod.spanner-ns-usw1,*.pod.spanner-ns-usw2,*.pod.spanner-ns-usw3
 ./google/spanner/bin/spanner certificates create-server \
     --hostnames=${SERVER_NAMES} \
@@ -125,7 +125,7 @@ API certificates encrypt communication from systems interacting with the deploym
 
 To create the API certificate, run the following. Replace ` OMNI_ENDPOINT ` with the service endpoints for each cluster.
 
-```
+```bash
 OMNI_ENDPOINT=spanner.spanner-ns-usw1,spanner.spanner-ns-usw2,spanner.spanner-ns-usw3
 ./google/spanner/bin/spanner certificates create-server \
     --filename-prefix=api \
@@ -143,7 +143,7 @@ If you export traces to a remote trace collector, including the Jaeger collector
 
 For each cluster, create the namespace and a generic secret that contains the certificates.
 
-```
+```bash
 # Repeat for each context (for example, ctx-usw1, ctx-usw2, ctx-usw3)
 # Replace NAMESPACE with the appropriate namespace for each region
 
@@ -161,7 +161,7 @@ kubectl create secret generic tls-certs \
 
 If you created a trace collector CA, include `ca-otlp.crt` in the secret instead:
 
-```
+```bash
 # Repeat for each context (for example, ctx-usw1, ctx-usw2, ctx-usw3)
 # Replace NAMESPACE with the appropriate namespace for each region
 
@@ -182,7 +182,7 @@ kubectl create secret generic tls-certs \
 
 Starting with Helm chart version 2.0.0, when you create a deployment with TLS encryption, `helm install` fails unless `deployment.adminPasswordSecret` names a Kubernetes secret that contains the initial `admin` user password under the `password` key. For each cluster, create the secret, and set `deployment.adminPasswordSecret` in your Helm configuration file or with `--set deployment.adminPasswordSecret=spanner-admin-password` :
 
-```
+```bash
 # Repeat for each context (for example, ctx-usw1, ctx-usw2, ctx-usw3)
 # Replace NAMESPACE with the appropriate namespace for each region
 
@@ -202,13 +202,13 @@ For a multi-cluster deployment, apply the Helm chart configuration from your Hel
 
 Before you install Helm for each cluster, create the monitoring namespace on the cluster where you plan to host the observability stack:
 
-```
+```bash
 kubectl create namespace monitoring --context ctx-usw1
 ```
 
 In a deployment with TLS encryption, also push the trace collector certificate to a TLS secret named `jaeger-tls` in the monitoring namespace of that cluster:
 
-```
+```bash
 kubectl create secret tls jaeger-tls -n monitoring --context ctx-usw1 \
   --cert=otlp-certs/collector.crt --key=otlp-certs/collector.key
 ```
@@ -221,7 +221,7 @@ The following commands install a Helm chart on clusters. In each command, ` PATH
 
 #### Install a chart in `us-west1` with monitoring enabled
 
-```
+```bash
 helm upgrade --install spanner-omni oci://us-docker.pkg.dev/spanner-omni/charts/spanner-omni --version 2.0.0 \
   -f PATH_TO_HELM_CONFIG_FILE \
   --namespace spanner-ns-usw1 \
@@ -233,7 +233,7 @@ helm upgrade --install spanner-omni oci://us-docker.pkg.dev/spanner-omni/charts/
 
 #### Install a chart in `us-west2` without monitoring
 
-```
+```bash
 helm upgrade --install spanner-omni oci://us-docker.pkg.dev/spanner-omni/charts/spanner-omni --version 2.0.0 \
   -f  PATH_TO_HELM_CONFIG_FILE \
   --namespace spanner-ns-usw2 \
@@ -244,7 +244,7 @@ helm upgrade --install spanner-omni oci://us-docker.pkg.dev/spanner-omni/charts/
 
 #### Install a chart in `us-west3` without monitoring
 
-```
+```bash
 helm upgrade --install spanner-omni oci://us-docker.pkg.dev/spanner-omni/charts/spanner-omni --version 2.0.0 \
   -f  PATH_TO_HELM_CONFIG_FILE \
   --namespace spanner-ns-usw3 \
@@ -257,7 +257,7 @@ helm upgrade --install spanner-omni oci://us-docker.pkg.dev/spanner-omni/charts/
 
 After you apply the Helm chart configuration, a bootstrap job starts in each Kubernetes cluster. After the bootstrap job starts in the last cluster, run the following command to follow the deployment process:
 
-```
+```bash
 kubectl logs -n spanner-ns-usw3 -l app.kubernetes.io/component=bootstrap -f
 ```
 
@@ -273,13 +273,13 @@ To configure the cluster DNS service:
 
 1.  If you haven't already, clone the [Spanner Omni GitHub repository](https://github.com/GoogleCloudPlatform/spanner-omni) . The script is at `SpannerOmni/scripts/dns-setup.sh` .
 
-    ```
+    ```bash
     git clone https://github.com/GoogleCloudPlatform/spanner-omni.git
     ```
 
 2.  Run the `dns-setup.sh` script:
 
-    ```
+    ```bash
     ./spanner-omni/SpannerOmni/scripts/dns-setup.sh -n CSV_NAME_SPACE_LIST CONTEXTS
     ```
 
@@ -289,7 +289,7 @@ To configure the cluster DNS service:
 
     The following is an example of using the `dns-setup.sh` script:
 
-    ```
+    ```bash
     ./spanner-omni/SpannerOmni/scripts/dns-setup.sh -n spanner-ns-usw1,spanner-ns-usw2,spanner-ns-usw3 ctx-usw1 ctx-usw2 ctx-usw3
     ```
 
@@ -303,7 +303,7 @@ To implement TLS encryption, you must update the API certificate with the extern
 
 1.  Get the service details for each cluster:
 
-    ```
+    ```bash
     kubectl get service spanner -n spanner-ns-usw1 --context ctx-usw1
     kubectl get service spanner -n spanner-ns-usw2 --context ctx-usw2
     kubectl get service spanner -n spanner-ns-usw3 --context ctx-usw3
@@ -311,7 +311,7 @@ To implement TLS encryption, you must update the API certificate with the extern
 
 2.  Update the API certificate to include the external IP addresses or DNS names of the load balancers:
 
-    ```
+    ```bash
     OMNI_ENDPOINT=EXTERNAL_IP_USW1,EXTERNAL_IP_USW2,EXTERNAL_IP_USW3
     ./google/spanner/bin/spanner certificates update \
         --certificate-file=certs/api.crt \
@@ -325,7 +325,7 @@ To implement TLS encryption, you must update the API certificate with the extern
 
 3.  Update the secrets in each Kubernetes cluster with the new API certificate:
 
-    ```
+    ```bash
     # Repeat for each context
     kubectl patch secret tls-certs -n spanner-ns-usw1 --context ctx-usw1 -p "{\"data\":{\"api.crt\":\"$(base64 -w 0 certs/api.crt)\"}}"
     kubectl patch secret tls-certs -n spanner-ns-usw2 --context ctx-usw2 -p "{\"data\":{\"api.crt\":\"$(base64 -w 0 certs/api.crt)\"}}"
@@ -338,7 +338,7 @@ Each cluster in a multi-cluster setup has one load balancer service. You can use
 
 1.  Run the following command to get the service address:
 
-    ```
+    ```bash
     kubectl get service spanner -n spanner-ns-usw1 --context ctx-usw1
     ```
 
@@ -351,7 +351,7 @@ Each cluster in a multi-cluster setup has one load balancer service. You can use
 
 3.  If your deployment uses TLS encryption and you don't use client certificates, log in as the `admin` user. Without a login or a client certificate, the deployment rejects the commands in the next step as unauthenticated.
 
-    ```
+    ```bash
     ./google/spanner/bin/spanner auth login admin \
         --deployment-endpoint=dns:///DEPLOYMENT_ENDPOINT \
         --ca-certificate-file=certs/ca-api.crt
@@ -365,7 +365,7 @@ Each cluster in a multi-cluster setup has one load balancer service. You can use
 
     To create and interact with a GoogleSQL database, run the following:
 
-    ```
+    ```bash
     ./google/spanner/bin/spanner databases create DATABASE_NAME \
         --deployment-endpoint=dns:///DEPLOYMENT_ENDPOINT \
         --ca-certificate-file=certs/ca-api.crt
@@ -380,7 +380,7 @@ Each cluster in a multi-cluster setup has one load balancer service. You can use
 
     To create and interact with a PostgreSQL database, run the following:
 
-    ```
+    ```bash
     ./google/spanner/bin/spanner databases create POSTGRESQL_DATABASE_NAME \
         --database-dialect=POSTGRESQL \
         --deployment-endpoint=dns:///DEPLOYMENT_ENDPOINT \

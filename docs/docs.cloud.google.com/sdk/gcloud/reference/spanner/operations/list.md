@@ -22,49 +22,49 @@ EXAMPLES
 
 To list Cloud Spanner instance operations for an instance, run:
 
-```
+```bash
 gcloud spanner operations list --instance=my-instance-id --type=INSTANCE
 ```
 
 To list Cloud Spanner backup operations for an instance, run:
 
-```
+```bash
 gcloud spanner operations list --instance=my-instance-id --type=BACKUP
 ```
 
 To list Cloud Spanner database operations for an instance, run:
 
-```
+```bash
 gcloud spanner operations list --instance=my-instance-id --type=DATABASE
 ```
 
 To list Cloud Spanner database operations for a database, run:
 
-```
+```bash
 gcloud spanner operations list --instance=my-instance-id --database=my-database-id --type=DATABASE
 ```
 
 To list Cloud Spanner backup operations for a database, run:
 
-```
+```bash
 gcloud spanner operations list --instance=my-instance-id --database=my-database-id --type=BACKUP
 ```
 
 To list Cloud Spanner backup operations for a backup, run:
 
-```
+```bash
 gcloud spanner operations list --instance=my-instance-id --backup=my-backup-id --type=BACKUP
 ```
 
 To list instance partition operations for an instance partition, run:
 
-```
+```bash
 gcloud spanner operations list --instance=my-instance-id --instance-partition=my-partition-id --type=INSTANCE_PARTITION
 ```
 
 To list instance partition operations for all instance partitions belonging to this instance, run:
 
-```
+```bash
 gcloud spanner operations list --instance=my-instance-id --type=INSTANCE_PARTITION
 ```
 
@@ -149,10 +149,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner operations list
 ```
 
-```
+```bash
 gcloud beta spanner operations list
 ```

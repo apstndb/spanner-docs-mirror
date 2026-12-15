@@ -44,7 +44,7 @@ Manage external storage by creating, deleting, and listing storage locations for
 
 To create Amazon S3 external storage, run the following command:
 
-```
+```bash
 spanner external-storages create EXTERNAL_STORAGE_ID \
   --s3-bucket-name=BUCKET_NAME \
   --s3-region=AWS_REGION \
@@ -61,7 +61,7 @@ Before you configure Cloud Storage external storage, ensure that you have these 
 
 To register your Cloud Storage bucket as external storage, run this command:
 
-```
+```bash
 spanner external-storages create EXTERNAL_STORAGE_ID \
   --gcs-bucket-name=BUCKET_NAME
 ```
@@ -75,7 +75,7 @@ Replace the following:
 
 To create Amazon S3-compatible external storage, run the following command:
 
-```
+```bash
 spanner external-storages create EXTERNAL_STORAGE_ID \
     --s3-compatible-bucket-name=BUCKET_NAME \
     --s3-compatible-endpoint=ENDPOINT \
@@ -97,7 +97,7 @@ Configure authentication with Microsoft Entra ID workload identity federation an
 
 - **Server environment variables** : Configure each Spanner Omni server pod with `AZURE_CLIENT_ID` , `AZURE_TENANT_ID` , and `AZURE_FEDERATED_TOKEN_FILE` (such as with Azure Workload Identity on Azure Kubernetes Service), and omit all Azure authentication flags when registering the external storage. This command works only when those environment variables are configured on each server pod:
 
-  ```
+  ```bash
   spanner external-storages create EXTERNAL_STORAGE_ID \
     --azure-storage-account=STORAGE_ACCOUNT_NAME \
     --azure-container=CONTAINER_NAME
@@ -109,7 +109,7 @@ Configure authentication with Microsoft Entra ID workload identity federation an
 
   Spanner Omni reads the federated token from the `KUBERNETES_SERVICE_ACCOUNT_TOKEN_PATH` , `AWS_WEB_IDENTITY_TOKEN_FILE` , or `AZURE_FEDERATED_TOKEN_FILE` environment variable, or from the Google Cloud metadata server on GKE or Compute Engine. If none of those sources provides an Azure-compatible token, also pass `--azure-federated-token-file` with a path relative to each Spanner Omni server's credentials directory ( `BASE_DIR `` /creds` ). The following command includes that optional flag:
 
-  ```
+  ```bash
   spanner external-storages create EXTERNAL_STORAGE_ID \
     --azure-storage-account=STORAGE_ACCOUNT_NAME \
     --azure-container=CONTAINER_NAME \
@@ -131,7 +131,7 @@ Replace the following:
 
 To delete external storage, first ensure no existing or ongoing backups are present. Then, run the following command:
 
-```
+```bash
 spanner external-storages delete EXTERNAL_STORAGE_ID
 ```
 
@@ -139,7 +139,7 @@ spanner external-storages delete EXTERNAL_STORAGE_ID
 
 To get information about external storage, run the following command:
 
-```
+```bash
 spanner external-storages describe EXTERNAL_STORAGE_ID
 ```
 
@@ -147,7 +147,7 @@ spanner external-storages describe EXTERNAL_STORAGE_ID
 
 To get a list of external storage, run the following command:
 
-```
+```bash
 spanner external-storages list
 ```
 
@@ -155,7 +155,7 @@ spanner external-storages list
 
 A backup descriptor represents the metadata and backup file paths of completed backups stored in an external storage.
 
-```
+```bash
 spanner external-storages backup-descriptors list EXTERNAL_STORAGE_ID
 ```
 
@@ -194,7 +194,7 @@ To create backups, you need the following permissions. Ask your administrator to
 
 Create an on-demand backup.
 
-```
+```bash
 spanner backups create BACKUP_NAME \
 --database=DATABASE_ID \
 --retention-period=RETENTION_PERIOD \
@@ -205,7 +205,7 @@ spanner backups create BACKUP_NAME \
 
 Delete the backup metadata and files.
 
-```
+```bash
 spanner backups delete BACKUP_NAME
 ```
 
@@ -213,7 +213,7 @@ spanner backups delete BACKUP_NAME
 
 Retrieve information about a backup.
 
-```
+```bash
 spanner backups describe BACKUP_NAME
 ```
 
@@ -221,7 +221,7 @@ spanner backups describe BACKUP_NAME
 
 List existing Spanner Omni backups in the deployment.
 
-```
+```bash
 spanner backups list
 ```
 
@@ -229,7 +229,7 @@ spanner backups list
 
 Update a backup's expiration date.
 
-```
+```bash
 spanner backups update-metadata BACKUP_NAME \
 --expiration-date=EXPIRATION_DATE
 ```
@@ -242,20 +242,20 @@ To recover a database in another Spanner Omni deployment—for example, to recov
 
 1.  Create external storage in the new deployment that uses the same Amazon S3 bucket, Amazon S3-compatible bucket, Cloud Storage bucket, or Azure Blob container as the original deployment, for example:
 
-    ```
+    ```bash
     spanner external-storages create EXTERNAL_STORAGE_ID \
       --gcs-bucket-name=BUCKET_NAME
     ```
 
 2.  List the backup descriptors in the external storage:
 
-    ```
+    ```bash
     spanner external-storages backup-descriptors list EXTERNAL_STORAGE_ID
     ```
 
 3.  Import the backup metadata into the new deployment:
 
-    ```
+    ```bash
     spanner backups import BACKUP_NAME \
       --external-storage=EXTERNAL_STORAGE_ID \
       --backup-descriptor=BACKUP_DESCRIPTOR \
@@ -291,7 +291,7 @@ To create and manage backup schedules, you need the following permissions. Ask y
 
 Create a new backup schedule for the Spanner Omni database.
 
-```
+```bash
 spanner backup-schedules create SCHEDULE_ID \
   --database=DATABASE_ID \
   --retention-duration=RETENTION_DURATION \
@@ -302,7 +302,7 @@ spanner backup-schedules create SCHEDULE_ID \
 
 Get information about a specific backup schedule.
 
-```
+```bash
 spanner backup-schedules describe SCHEDULE_ID --database=DATABASE_ID
 ```
 
@@ -310,7 +310,7 @@ spanner backup-schedules describe SCHEDULE_ID --database=DATABASE_ID
 
 List all backup schedules for a given database.
 
-```
+```bash
 spanner backup-schedules list --database=DATABASE_ID
 ```
 
@@ -318,7 +318,7 @@ spanner backup-schedules list --database=DATABASE_ID
 
 Update the properties of an existing backup schedule.
 
-```
+```bash
 spanner backup-schedules update SCHEDULE_ID \
   --database=DATABASE_ID \
   --retention-duration=RETENTION_DURATION \
@@ -329,7 +329,7 @@ spanner backup-schedules update SCHEDULE_ID \
 
 Delete a backup schedule from the database.
 
-```
+```bash
 spanner backup-schedules delete SCHEDULE_ID --database=DATABASE_ID
 ```
 
@@ -337,7 +337,7 @@ spanner backup-schedules delete SCHEDULE_ID --database=DATABASE_ID
 
 Set the IAM access control policy for a backup schedule.
 
-```
+```bash
 spanner backup-schedules set-iam-policy SCHEDULE_ID \
   --database=DATABASE_ID \
   policy.json
@@ -347,7 +347,7 @@ spanner backup-schedules set-iam-policy SCHEDULE_ID \
 
 Get the IAM access control policy for a backup schedule.
 
-```
+```bash
 spanner backup-schedules get-iam-policy SCHEDULE_ID --database=DATABASE_ID
 ```
 

@@ -22,19 +22,19 @@ EXAMPLES
 
 To create an empty Cloud Spanner database, run:
 
-```
+```bash
 gcloud spanner databases create testdb --instance=my-instance-id
 ```
 
 To create a Cloud Spanner database with populated schema, run:
 
-```
+```bash
 gcloud spanner databases create testdb --instance=my-instance-id --ddl='CREATE TABLE mytable (a INT64, b INT64) PRIMARY KEY(a)'
 ```
 
 To create a Cloud Spanner database with the PostgreSQL dialect, run:
 
-```
+```bash
 gcloud spanner databases create testdb --instance=my-instance-id --database-dialect=POSTGRESQL
 ```
 
@@ -165,10 +165,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner databases create
 ```
 
-```
+```bash
 gcloud beta spanner databases create
 ```

@@ -12,12 +12,12 @@ You can use either the PostgreSQL JDBC driver or the Spanner JDBC driver with a 
 
 This section explains how to connect the PostgreSQL JDBC driver to a PostgreSQL-dialect database in Spanner. JDBC is the standard Java driver for PostgreSQL.
 
-If you use the PostgreSQL JDBC driver, you must use PGAdapter to translate between the PostgreSQL network protocol and the Spanner network protocol. You can add PGAdapter as a dependency and run it in-process with your application.
+If you use the PostgreSQL JDBC driver, you must use PGAdapter to translate between the PostgreSQL network protocol and the Spanner network protocol. You can add PGAdapter as a dependency and run PGAdapter in-process with your application.
 
 1.  Add PGAdapter and the PostgreSQL JDBC driver as dependencies to your application.  
       
 
-    ```
+    ```markdown
     <dependency>
       <groupId>org.postgresql</groupId>
       <artifactId>postgresql</artifactId>
@@ -32,7 +32,7 @@ If you use the PostgreSQL JDBC driver, you must use PGAdapter to translate betwe
 
 2.  Start PGAdapter in-process with your application.
 
-    ```
+    ```java
     OptionsMetadata.Builder builder =
       OptionsMetadata.newBuilder()
         .setProject("PROJECT_NAME")
@@ -47,9 +47,9 @@ If you use the PostgreSQL JDBC driver, you must use PGAdapter to translate betwe
 
     - ` PORT ` : the port number where PGAdapter is running. Set to `5432` in most cases or `0` to use a dynamically assigned port.
 
-3.  Make sure the PostgreSQL JDBC driver driver is loaded.
+3.  Load the PostgreSQL JDBC driver and open a connection:
 
-    ```
+    ```java
     Class.forName("org.postgresql.Driver");
 
     try (Connection connection =
@@ -76,13 +76,13 @@ This section explains how to use Unix domain sockets to connect PostgreSQL JDBC 
 
 To use Unix domain sockets, PGAdapter must be running on the same host as the client application.
 
-```
+```java
 // Make sure the PG JDBC driver is loaded.
 Class.forName("org.postgresql.Driver");
 
 try (Connection connection = DriverManager.getConnection("jdbc:postgresql://APPLICATION_HOST/DATABASE_NAME"
     + "?socketFactory=org.newsclub.net.unix.AFUNIXSocketFactory$FactoryArg"
-    + "&socketFactoryArg=DIRECTORY_NAME.s.PGSQL.PORT")) {
+    + "&socketFactoryArg=DIRECTORY_NAME/.s.PGSQL.PORT")) {
   try (ResultSet resultSet = connection.createStatement().executeQuery("select 'Hello world!' as hello")) {
     while (resultSet.next()) {
       System.out.printf("Greeting from Cloud Spanner PostgreSQL: %s\n", resultSet.getString(1));
@@ -94,10 +94,8 @@ try (Connection connection = DriverManager.getConnection("jdbc:postgresql://APPL
 Replace the following:
 
 - ` APPLICATION_HOST ` : the hostname or IP address of the machine where PGAdapter is running. If running locally, use `localhost` .
-
-command-line argument. For example, `/tmp` .
-
-- ` PORT ` : the port number where PGAdapter is running. Change this in the connection string if PGAdapter is running on a custom port. Otherwise, use the default port, `5432` .
+- ` DIRECTORY_NAME ` : the Unix domain socket directory configured when starting PGAdapter with the `-dir` command-line argument. For example, `/tmp` .
+- ` PORT ` : the port number where PGAdapter is running. If PGAdapter runs on a custom port, change the port number in the connection string. Otherwise, use the default port, `5432` .
 
 ### Spanner JDBC driver
 
@@ -106,7 +104,7 @@ This section explains how to use the Spanner JDBC driver to connect to a Postgre
 1.  Add the Spanner JDBC driver as a dependency to your application.  
       
 
-    ```
+    ```xml
     <dependencyManagement>
       <dependencies>
         <dependency>
@@ -135,7 +133,7 @@ This section explains how to use the Spanner JDBC driver to connect to a Postgre
 2.  Use a Spanner JDBC connection URL to connect to the PostgreSQL-dialect database.  
       
 
-    ```
+    ```java
     // Make sure the PostgreSQL JDBC driver is loaded.
         Class.forName("org.postgresql.Driver");
 

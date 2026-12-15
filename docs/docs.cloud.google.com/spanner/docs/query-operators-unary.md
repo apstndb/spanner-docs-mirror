@@ -81,7 +81,7 @@ CREATE TABLE Concerts (
 
 You can use the following Data Manipulation Language (DML) statements to add data to these tables:
 
-```
+```sql
 INSERT INTO Singers (SingerId, FirstName, LastName, BirthDate)
 VALUES (1, "Marc", "Richards", "1970-09-03"),
        (2, "Catalina", "Smith", "1990-08-17"),
@@ -118,7 +118,7 @@ An *aggregate* operator implements `GROUP BY` SQL statements and aggregate funct
 
 The following query demonstrates this operator:
 
-```
+```googlesql
 SELECT s.singerid,
        Avg(s.duration) AS average,
        Count(*)        AS count
@@ -171,7 +171,7 @@ An *apply mutations* operator applies the mutations from a [Data Manipulation La
 
 The following query demonstrates this operator:
 
-```
+```googlesql
 DELETE FROM singers
 WHERE  firstname = 'Alice';
 
@@ -266,7 +266,7 @@ A *compute struct* operator creates a variable for a structure that contains fie
 
 The following query demonstrates this operator:
 
-```
+```googlesql
 SELECT FirstName,
        ARRAY(SELECT AS STRUCT song.SongName, song.SongGenre
              FROM Songs AS song
@@ -315,7 +315,7 @@ A *filter* operator reads all rows from its input, applies a scalar predicate on
 
 The following query demonstrates this operator:
 
-```
+```googlesql
 SELECT s.lastname
 FROM   (SELECT s.lastname
         FROM   singers AS s
@@ -366,7 +366,7 @@ A *limit* operator constrains the number of rows returned. An optional `OFFSET` 
 
 The following query demonstrates this operator:
 
-```
+```googlesql
 SELECT s.songname
 FROM   songs AS s
 LIMIT  3;
@@ -417,7 +417,7 @@ A *random ID assign* operator produces output by reading its input rows and addi
 
 For example, the following query uses Bernoulli sampling with a sampling rate of 10 percent.
 
-```
+```googlesql
 SELECT s.songname
 FROM   songs AS s TABLESAMPLE bernoulli (10 PERCENT);
 
@@ -438,7 +438,7 @@ The following example uses [Reservoir](https://en.wikipedia.org/wiki/Reservoir_s
 
 sampling with a sampling rate of 2 rows.
 
-```
+```googlesql
 SELECT s.songname
 FROM   songs AS s TABLESAMPLE reservoir (2 rows);
 
@@ -491,7 +491,7 @@ A *local split union* appears in execution plans that scan a [placement](https:/
 
 For example, suppose the `Singers` table uses a placement key to partition singer data:
 
-```
+```googlesql
 CREATE TABLE Singers (
     SingerId INT64 NOT NULL,
     SingerName STRING(MAX) NOT NULL,
@@ -502,7 +502,7 @@ CREATE TABLE Singers (
 
 Now, consider this query:
 
-```
+```googlesql
 SELECT BirthDate FROM Singers;
 ```
 
@@ -601,7 +601,7 @@ A *serialize result* operator is a special case of the compute struct operator t
 
 The following query demonstrates this operator:
 
-```
+```googlesql
 SELECT array
   (
     select as struct so.songname,
@@ -658,7 +658,7 @@ A *sort* operator reads its input rows, orders them by column(s), and then retur
 
 The following query demonstrates this operator:
 
-```
+```googlesql
 SELECT s.songgenre
 FROM   songs AS s
 ORDER  BY songgenre;
@@ -688,7 +688,7 @@ To constrain the number of rows returned, a sort operator can optionally have `L
 
 The following query demonstrates this operator:
 
-```
+```googlesql
 SELECT s.songgenre
 FROM   songs AS s
 ORDER  BY songgenre
@@ -740,7 +740,7 @@ A *table valued function* operator produces output by reading its input rows and
 
 The following query demonstrates this operator:
 
-```
+```googlesql
 SELECT genre,
        songname
 FROM   ml.predict(model genreclassifier, TABLE songs)

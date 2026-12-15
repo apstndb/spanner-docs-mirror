@@ -59,27 +59,27 @@ PGAdapter requires either Java or Docker to run.
 
     ### Java
 
-    ```
+    ```java
     cd pgadapter/samples/snippets/java-snippets
     mvn package -DskipTests
     ```
 
     ### Go
 
-    ```
+    ```go
     cd pgadapter/samples/snippets/golang-snippets
     ```
 
     ### Node.js
 
-    ```
+    ```javascript
     cd pgadapter/samples/snippets/nodejs-snippets
     npm install
     ```
 
     ### Python
 
-    ```
+    ```python
     cd pgadapter/samples/snippets/python-snippets
     python -m venv ./venv
     pip install -r requirements.txt
@@ -88,13 +88,13 @@ PGAdapter requires either Java or Docker to run.
 
     ### C#
 
-    ```
+    ```c#
     cd pgadapter/samples/snippets/dotnet-snippets
     ```
 
     ### PHP
 
-    ```
+    ```php
     cd pgadapter/samples/snippets/php-snippets
     composer install
     cd samples
@@ -126,7 +126,7 @@ The following commands assume that you have executed `gcloud auth application-de
 
 ### Java Application
 
-```
+```java
 wget https://storage.googleapis.com/pgadapter-jar-releases/pgadapter.tar.gz \
     && tar -xzvf pgadapter.tar.gz
 java -jar pgadapter.jar -i test-instance
@@ -134,7 +134,7 @@ java -jar pgadapter.jar -i test-instance
 
 ### Docker
 
-```
+```docker
 docker pull gcr.io/cloud-spanner-pg-adapter/pgadapter
 docker run \
     --name pgadapter \
@@ -489,37 +489,37 @@ PGDATABASE=example-db ./create_tables.sh example-db
 
 ### Java
 
-```
+```java
 java -jar target/pgadapter-snippets/pgadapter-samples.jar createtables example-db
 ```
 
 ### Go
 
-```
+```go
 go run sample_runner.go createtables example-db
 ```
 
 ### Node.js
 
-```
+```javascript
 npm start createtables example-db
 ```
 
 ### Python
 
-```
+```python
 python create_tables.py example-db
 ```
 
 ### C#
 
-```
+```c#
 dotnet run createtables example-db
 ```
 
 ### PHP
 
-```
+```php
 php create_tables.php example-db
 ```
 
@@ -705,37 +705,37 @@ PGDATABASE=example-db ./create_connection.sh
 
 ### Java
 
-```
+```java
 java -jar target/pgadapter-snippets/pgadapter-samples.jar createconnection example-db
 ```
 
 ### Go
 
-```
+```go
 go run sample_runner.go createconnection example-db
 ```
 
 ### Node.js
 
-```
+```javascript
 npm start createconnection example-db
 ```
 
 ### Python
 
-```
+```python
 python create_connection.py example-db
 ```
 
 ### C#
 
-```
+```c#
 dotnet run createconnection example-db
 ```
 
 ### PHP
 
-```
+```php
 php create_connection.php example-db
 ```
 
@@ -999,37 +999,37 @@ PGDATABASE=example-db ./write_data_with_dml.sh
 
 ### Java
 
-```
+```java
 java -jar target/pgadapter-snippets/pgadapter-samples.jar writeusingdml example-db
 ```
 
 ### Go
 
-```
+```go
 go run sample_runner.go writeusingdml example-db
 ```
 
 ### Node.js
 
-```
+```javascript
 npm start writeusingdml example-db
 ```
 
 ### Python
 
-```
+```python
 python write_data_with_dml.py example-db
 ```
 
 ### C#
 
-```
+```c#
 dotnet run writeusingdml example-db
 ```
 
 ### PHP
 
-```
+```php
 php write_data_with_dml.php example-db
 ```
 
@@ -1321,37 +1321,37 @@ PGDATABASE=example-db ./write_data_with_dml_batch.sh
 
 ### Java
 
-```
+```java
 java -jar target/pgadapter-snippets/pgadapter-samples.jar writeusingdmlbatch example-db
 ```
 
 ### Go
 
-```
+```go
 go run sample_runner.go writeusingdmlbatch example-db
 ```
 
 ### Node.js
 
-```
+```javascript
 npm start writeusingdmlbatch example-db
 ```
 
 ### Python
 
-```
+```python
 python write_data_with_dml_batch.py example-db
 ```
 
 ### C#
 
-```
+```c#
 dotnet run writeusingdmlbatch example-db
 ```
 
 ### PHP
 
-```
+```php
 php write_data_with_dml_batch.php example-db
 ```
 
@@ -1647,37 +1647,37 @@ PGDATABASE=example-db ./write_data_with_copy.sh
 
 ### Java
 
-```
+```java
 java -jar target/pgadapter-snippets/pgadapter-samples.jar write example-db
 ```
 
 ### Go
 
-```
+```go
 go run sample_runner.go write example-db
 ```
 
 ### Node.js
 
-```
+```javascript
 npm start write example-db
 ```
 
 ### Python
 
-```
+```python
 python write_data_with_copy.py example-db
 ```
 
 ### C#
 
-```
+```c#
 dotnet run write example-db
 ```
 
 ### PHP
 
-```
+```php
 php write_data_with_copy.php example-db
 ```
 
@@ -1907,37 +1907,37 @@ PGDATABASE=example-db ./query_data.sh
 
 ### Java
 
-```
+```java
 java -jar target/pgadapter-snippets/pgadapter-samples.jar query example-db
 ```
 
 ### Go
 
-```
+```go
 go run sample_runner.go query example-db
 ```
 
 ### Node.js
 
-```
+```javascript
 npm start query example-db
 ```
 
 ### Python
 
-```
+```python
 python query_data.py example-db
 ```
 
 ### C#
 
-```
+```c#
 dotnet run query example-db
 ```
 
 ### PHP
 
-```
+```php
 php query_data.php example-db
 ```
 
@@ -2164,37 +2164,37 @@ PGDATABASE=example-db ./query_data_with_parameter.sh
 
 ### Java
 
-```
+```java
 java -jar target/pgadapter-snippets/pgadapter-samples.jar querywithparameter example-db
 ```
 
 ### Go
 
-```
+```go
 go run sample_runner.go querywithparameter example-db
 ```
 
 ### Node.js
 
-```
+```javascript
 npm start querywithparameter example-db
 ```
 
 ### Python
 
-```
+```python
 python query_data_with_parameter.py example-db
 ```
 
 ### C#
 
-```
+```c#
 dotnet run querywithparameter example-db
 ```
 
 ### PHP
 
-```
+```php
 php query_data_with_parameter.php example-db
 ```
 
@@ -2386,37 +2386,37 @@ PGDATABASE=example-db ./add_column.sh
 
 ### Java
 
-```
+```java
 java -jar target/pgadapter-snippets/pgadapter-samples.jar addmarketingbudget example-db
 ```
 
 ### Go
 
-```
+```go
 go run sample_runner.go addmarketingbudget example-db
 ```
 
 ### Node.js
 
-```
+```javascript
 npm start addmarketingbudget example-db
 ```
 
 ### Python
 
-```
+```python
 python add_column.py example-db
 ```
 
 ### C#
 
-```
+```c#
 dotnet run addmarketingbudget example-db
 ```
 
 ### PHP
 
-```
+```php
 php add_column.php example-db
 ```
 
@@ -2729,37 +2729,37 @@ PGDATABASE=example-db ./ddl_batch.sh
 
 ### Java
 
-```
+```java
 java -jar target/pgadapter-snippets/pgadapter-samples.jar ddlbatch example-db
 ```
 
 ### Go
 
-```
+```go
 go run sample_runner.go ddlbatch example-db
 ```
 
 ### Node.js
 
-```
+```javascript
 npm start ddlbatch example-db
 ```
 
 ### Python
 
-```
+```python
 python ddl_batch.py example-db
 ```
 
 ### C#
 
-```
+```c#
 dotnet run ddlbatch example-db
 ```
 
 ### PHP
 
-```
+```php
 php ddl_batch.php example-db
 ```
 
@@ -3046,37 +3046,37 @@ PGDATABASE=example-db ./update_data_with_copy.sh
 
 ### Java
 
-```
+```java
 java -jar target/pgadapter-snippets/pgadapter-samples.jar update example-db
 ```
 
 ### Go
 
-```
+```go
 go run sample_runner.go update example-db
 ```
 
 ### Node.js
 
-```
+```javascript
 npm start update example-db
 ```
 
 ### Python
 
-```
+```python
 python update_data_with_copy.py example-db
 ```
 
 ### C#
 
-```
+```c#
 dotnet run update example-db
 ```
 
 ### PHP
 
-```
+```php
 php update_data_with_copy.php example-db
 ```
 
@@ -3295,37 +3295,37 @@ PGDATABASE=example-db ./query_data_with_new_column.sh
 
 ### Java
 
-```
+```java
 java -jar target/pgadapter-snippets/pgadapter-samples.jar querymarketingbudget example-db
 ```
 
 ### Go
 
-```
+```go
 go run sample_runner.go querymarketingbudget example-db
 ```
 
 ### Node.js
 
-```
+```javascript
 npm start querymarketingbudget example-db
 ```
 
 ### Python
 
-```
+```python
 python query_data_with_new_column.py example-db
 ```
 
 ### C#
 
-```
+```c#
 dotnet run querymarketingbudget example-db
 ```
 
 ### PHP
 
-```
+```php
 php query_data_with_new_column.php example-db
 ```
 
@@ -3792,37 +3792,37 @@ PGDATABASE=example-db ./update_data_with_transaction.sh
 
 ### Java
 
-```
+```java
 java -jar target/pgadapter-snippets/pgadapter-samples.jar writewithtransactionusingdml example-db
 ```
 
 ### Go
 
-```
+```go
 go run sample_runner.go writewithtransactionusingdml example-db
 ```
 
 ### Node.js
 
-```
+```javascript
 npm start writewithtransactionusingdml example-db
 ```
 
 ### Python
 
-```
+```python
 python update_data_with_transaction.py example-db
 ```
 
 ### C#
 
-```
+```c#
 dotnet run writewithtransactionusingdml example-db
 ```
 
 ### PHP
 
-```
+```php
 php update_data_with_transaction.php example-db
 ```
 
@@ -4229,37 +4229,37 @@ PGDATABASE=example-db ./tags.sh
 
 ### Java
 
-```
+```java
 java -jar target/pgadapter-snippets/pgadapter-samples.jar tags example-db
 ```
 
 ### Go
 
-```
+```go
 go run sample_runner.go tags example-db
 ```
 
 ### Node.js
 
-```
+```javascript
 npm start tags example-db
 ```
 
 ### Python
 
-```
+```python
 python tags.py example-db
 ```
 
 ### C#
 
-```
+```c#
 dotnet run tags example-db
 ```
 
 ### PHP
 
-```
+```php
 php tags.php example-db
 ```
 
@@ -4609,37 +4609,37 @@ PGDATABASE=example-db ./read_only_transaction.sh
 
 ### Java
 
-```
+```java
 java -jar target/pgadapter-snippets/pgadapter-samples.jar readonlytransaction example-db
 ```
 
 ### Go
 
-```
+```go
 go run sample_runner.go readonlytransaction example-db
 ```
 
 ### Node.js
 
-```
+```javascript
 npm start readonlytransaction example-db
 ```
 
 ### Python
 
-```
+```python
 python read_only_transaction.py example-db
 ```
 
 ### C#
 
-```
+```c#
 dotnet run readonlytransaction example-db
 ```
 
 ### PHP
 
-```
+```php
 php read_only_transaction.php example-db
 ```
 
@@ -4897,37 +4897,37 @@ PGDATABASE=example-db ./data_boost.sh
 
 ### Java
 
-```
+```java
 java -jar target/pgadapter-snippets/pgadapter-samples.jar databoost example-db
 ```
 
 ### Go
 
-```
+```go
 go run sample_runner.go databoost example-db
 ```
 
 ### Node.js
 
-```
+```javascript
 npm start databoost example-db
 ```
 
 ### Python
 
-```
+```python
 python data_boost.py example-db
 ```
 
 ### C#
 
-```
+```c#
 dotnet run databoost example-db
 ```
 
 ### PHP
 
-```
+```php
 php data_boost.php example-db
 ```
 
@@ -5146,37 +5146,37 @@ PGDATABASE=example-db ./partitioned_dml.sh
 
 ### Java
 
-```
+```java
 java -jar target/pgadapter-snippets/pgadapter-samples.jar partitioneddml example-db
 ```
 
 ### Go
 
-```
+```go
 go run sample_runner.go partitioneddml example-db
 ```
 
 ### Node.js
 
-```
+```javascript
 npm start partitioneddml example-db
 ```
 
 ### Python
 
-```
+```python
 python partitioned_dml.py example-db
 ```
 
 ### C#
 
-```
+```c#
 dotnet run datpartitioneddmlboost example-db
 ```
 
 ### PHP
 
-```
+```php
 php partitioned_dml.php example-db
 ```
 

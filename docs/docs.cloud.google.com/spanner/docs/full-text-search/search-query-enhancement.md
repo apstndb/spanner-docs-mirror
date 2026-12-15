@@ -21,7 +21,7 @@ To use enhanced query, set `enhance_query=>true` in the `SEARCH` function. Spann
 
 ### GoogleSQL
 
-```
+```sql
 SELECT AlbumId
 FROM Albums
 WHERE SEARCH(AlbumTitle_Tokens, 'hotl cal', enhance_query=>true)
@@ -29,7 +29,7 @@ WHERE SEARCH(AlbumTitle_Tokens, 'hotl cal', enhance_query=>true)
 
 ### PostgreSQL
 
-```
+```sql
 SELECT albumid
 FROM albums
 WHERE spanner.search(albumtitle_tokens, 'hotl cal', enhance_query=>true)
@@ -56,7 +56,7 @@ There cannot be any columns other than `Key` and `Value` in the table. If a sear
 
 ### GoogleSQL
 
-```
+```sql
 CREATE TABLE MyCustomDictionary (
   Key STRING(MAX) NOT NULL,
   Value ARRAY<STRING(MAX)> NOT NULL,
@@ -66,7 +66,7 @@ OPTIONS (fulltext_dictionary_table = true);
 
 ### PostgreSQL
 
-```
+```sql
 CREATE TABLE mycustomdictionary (
   key character varying  NOT NULL,
   value character varying [] NOT NULL,
@@ -78,7 +78,7 @@ After creating the table, insert your synonyms:
 
 ### GoogleSQL
 
-```
+```sql
 INSERT INTO MyCustomDictionary (Key, Value) VALUES
 ('album', ['vinyl', 'cassette']),
 ('edm', ['electronic dance music']);
@@ -86,7 +86,7 @@ INSERT INTO MyCustomDictionary (Key, Value) VALUES
 
 ### PostgreSQL
 
-```
+```sql
 INSERT INTO mycustomdictionary (key, value) VALUES
 ('album', ARRAY['vinyl', 'cassette']),
 ('edm', ARRAY['electronic dance music']);
@@ -102,7 +102,7 @@ Search expansion only occurs when a search term matches a `Key` . If a search te
 
 ### GoogleSQL
 
-```
+```sql
 INSERT INTO MyCustomDictionary (Key, Value)
 -- 1. Insert album -> vinyl, cassette
 SELECT 'album', ['vinyl', 'cassette']
@@ -114,7 +114,7 @@ FROM UNNEST(['vinyl', 'cassette']) AS syn;
 
 ### PostgreSQL
 
-```
+```sql
 INSERT INTO mycustomdictionary (key, value)
 -- 1. Insert album -> vinyl, cassette
 SELECT 'album', ARRAY['vinyl', 'cassette']
@@ -132,7 +132,7 @@ To use a custom dictionary, specify the dictionary table name in the `dictionary
 
   ### GoogleSQL
 
-  ```
+  ```sql
   SELECT MessageId, Body
   FROM Messages
   WHERE SEARCH(Body_Tokens, 'album', dictionary=>'MyCustomDictionary');
@@ -140,7 +140,7 @@ To use a custom dictionary, specify the dictionary table name in the `dictionary
 
   ### PostgreSQL
 
-  ```
+  ```sql
   SELECT messageid, body
   FROM messages
   WHERE spanner.search(body_tokens, 'album', dictionary=>'mycustomdictionary');
@@ -150,7 +150,7 @@ To use a custom dictionary, specify the dictionary table name in the `dictionary
 
   ### GoogleSQL
 
-  ```
+  ```sql
   SELECT MessageId, Body
   FROM Messages
   WHERE SEARCH(Body_Tokens, 'edm', dictionary=>'MyCustomDictionary');
@@ -158,7 +158,7 @@ To use a custom dictionary, specify the dictionary table name in the `dictionary
 
   ### PostgreSQL
 
-  ```
+  ```sql
   SELECT messageid, body
   FROM messages
   WHERE spanner.search(body_tokens, 'edm', dictionary=>'mycustomdictionary');
@@ -181,7 +181,7 @@ You can set the `fulltext_dictionary_staleness` option for the dictionary table.
 
 The following example shows how to `CREATE` a table with the `fulltext_dictionary_staleness` option:
 
-```
+```sql
 CREATE TABLE MyCustomDictionary (
   Key STRING(MAX) NOT NULL,
   Value ARRAY<STRING(MAX)> NOT NULL,
@@ -194,7 +194,7 @@ OPTIONS (
 
 The following example shows how to `ALTER` table to change or set the `fulltext_dictionary_staleness` option:
 
-```
+```sql
 ALTER TABLE MyCustomDictionary SET OPTIONS (
   fulltext_dictionary_staleness = '60s'
 );
@@ -204,7 +204,7 @@ ALTER TABLE MyCustomDictionary SET OPTIONS (
 
 The following example shows how to `CREATE` a table with the `fulltext_dictionary_staleness` option:
 
-```
+```sql
 -- Create with 5s staleness
 CREATE TABLE mycustomdictionary (
   key character varying NOT NULL,
@@ -226,7 +226,7 @@ The following example uses a hint to perform dictionary table lookups with zero 
 
 ### GoogleSQL
 
-```
+```sql
 @{fulltext_dictionary_staleness="0s"}
 SELECT MessageId, Body
 FROM Messages
@@ -235,7 +235,7 @@ WHERE SEARCH(Body_Tokens, 'Bill', dictionary=>'MyCustomDictionary');
 
 ### PostgreSQL
 
-```
+```sql
 /*@ fulltext_dictionary_staleness='0s' */
 SELECT messageid, body
 FROM messages
@@ -254,7 +254,7 @@ You can combine custom dictionary synonyms with [`enhanced query`](https://docs.
 
 ### GoogleSQL
 
-```
+```sql
 SELECT MessageId, Body
 FROM Messages
 WHERE SEARCH(Body_Tokens, 'album', enhance_query=>true, dictionary=>'MyCustomDictionary');
@@ -262,7 +262,7 @@ WHERE SEARCH(Body_Tokens, 'album', enhance_query=>true, dictionary=>'MyCustomDic
 
 ### PostgreSQL
 
-```
+```sql
 SELECT messageid, body
 FROM messages
 WHERE spanner.search(body_tokens, 'album', enhance_query=>true, dictionary=>'mycustomdictionary');

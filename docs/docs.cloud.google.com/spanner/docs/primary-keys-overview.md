@@ -44,7 +44,7 @@ Depending on your application use case and needs, you can deploy a primary key m
 
 Consider that you are migrating from a database that uses UUID primary keys into Spanner. Configure existing UUID keys as strings in your source database and import them into Spanner as-is. UUID values, v4 in particular, are effectively unique regardless of where they are generated.
 
-You can use the `GENERATE_UUID()` function ( [GoogleSQL](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/utility-functions#generate_uuid) , [PostgreSQL](https://docs.cloud.google.com/spanner/docs/reference/postgresql/functions-and-operators#utility) ) on Spanner to migrate UUID key databases.
+You can use the `GENERATE_UUID()` function ( [GoogleSQL](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/utility-functions#generate_uuid) , [PostgreSQL](https://docs.cloud.google.com/spanner/docs/reference/postgresql/functions#utility) ) on Spanner to migrate UUID key databases.
 
 For instructions on migrating UUID key databases, see [Migrate UUID key columns](https://docs.cloud.google.com/spanner/docs/migrating-primary-keys#migrate-uuid-key-columns) .
 

@@ -16,7 +16,7 @@ You can integrate Spanner GoogleSQL-dialect databases with MyBatis and Spring Bo
 
 In your project, add Apache Maven dependencies for [MyBatis](https://mybatis.org/mybatis-3/) , [Spring Boot](https://spring.io/projects/spring-boot) , and the [Spanner JDBC driver](https://github.com/googleapis/java-spanner-jdbc) .
 
-```
+```xml
 <dependencies>
   <!-- MyBatis and Spring Boot -->
   <dependency>

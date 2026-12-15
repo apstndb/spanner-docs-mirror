@@ -59,10 +59,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner backup-schedules
 ```
 
-```
+```bash
 gcloud beta spanner backup-schedules
 ```

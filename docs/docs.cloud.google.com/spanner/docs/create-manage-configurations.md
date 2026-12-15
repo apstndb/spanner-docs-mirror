@@ -16,7 +16,7 @@ You can list all the available Spanner instance configurations with the [gcloud 
 
 Run the `gcloud spanner instance-configs list` command:
 
-```
+```bash
 gcloud spanner instance-configs list
 ```
 
@@ -311,7 +311,7 @@ For more information, see [Create a custom instance configuration](https://docs.
 
 Run the `gcloud spanner instance-configs describe` command:
 
-```
+```bash
 gcloud spanner instance-configs describe INSTANCE-CONFIG
 ```
 
@@ -322,7 +322,7 @@ The instance configuration, which defines the geographic location of the instanc
 
 To show the details of the `eur6` base configuration, run:
 
-```
+```bash
 gcloud spanner instance-configs describe eur6
 ```
 
@@ -629,7 +629,7 @@ You can't create a custom instance configuration using the Google Cloud console.
 
 Use the `gcloud spanner instance-configs create` command:
 
-```
+```bash
 gcloud spanner instance-configs create CUSTOM-INSTANCE-CONFIG-ID  \
  --display-name=DISPLAY-NAME \
  --base-config=BASE-CONFIG \
@@ -639,7 +639,7 @@ gcloud spanner instance-configs create CUSTOM-INSTANCE-CONFIG-ID  \
 
 You can use the `--clone-config` flag as a convenient way to clone another base or custom instance configuration while also declaring the location and type of a specific custom replica.
 
-```
+```bash
   gcloud spanner instance-configs create CUSTOM-INSTANCE-CONFIG-ID  \
   --display-name=DISPLAY-NAME \
   --clone-config=INSTANCE-CONFIG \
@@ -681,7 +681,7 @@ If you choose to use the flags `--clone-config` and `--add-replicas` (only use `
 
   For example, to create a custom instance configuration with two read-only replicas in `us-east1` while copying all the other replica locations from the `eur6` base instance configuration, run:
 
-  ```
+  ```bash
   gcloud spanner instance-configs create custom-eur6 --clone-config=eur6 \
   --add-replicas=location=us-east1,type=READ_ONLY:location=us-east1,type=READ_ONLY
   ```
@@ -692,7 +692,7 @@ If you choose to use the flags `--clone-config` and `--add-replicas` (only use `
 
   For example, to create a custom instance configuration with one read-only replica in `us-east4` while copying all the other replica locations from the `nam3` base instance configuration except the read-only replica in `us-central1` , run:
 
-  ```
+  ```bash
   gcloud spanner instance-configs create custom-nam3 --clone-config=nam3 \
     --add-replicas=location=us-east4,type=READ_ONLY \
     --skip-replicas=location=us-central1,type=READ_ONLY
@@ -712,7 +712,7 @@ The following flags and values are optional:
 
 For example, to create a custom instance configuration with the `eur6` base configuration with one additional read-only replica in `us-east1` , run:
 
-```
+```bash
 gcloud spanner instance-configs create custom-eur6 \
   --display-name="Custom eur6" --clone-config=eur6 \
   --add-replicas=location=us-east1,type=READ_ONLY \
@@ -720,7 +720,7 @@ gcloud spanner instance-configs create custom-eur6 \
 
 You can also create a custom instance configuration without the `--clone-config` flag:
 
-```
+```bash
 gcloud spanner instance-configs create custom-eur6 \
   --display-name="Custom eur6" --base-config=eur6 \
   --replicas=location=europe-west4,type=READ_WRITE:location=europe-west3,type=READ_WRITE:location=europe-west4,type=READ_WRITE:location=europe-west3,type=READ_WRITE:location=europe-west6,type=WITNESS:location=us-east1,type=READ_ONLY
@@ -1286,7 +1286,7 @@ You cannot change or update the replicas of your custom instance configuration. 
 
 Use the `gcloud spanner instance-configs update` command:
 
-```
+```bash
 gcloud spanner instance-configs update CUSTOM-INSTANCE-CONFIG-ID \
   --display-name=NEW-DISPLAY-NAME \
   --update-labels=KEY=VALUE,[...], \
@@ -1313,7 +1313,7 @@ The following flags and values are optional:
 
 For example:
 
-```
+```bash
 gcloud spanner instance-configs update custom-eur6 \
   --display-name="Customer managed europe replicas"
 ```
@@ -1721,7 +1721,7 @@ To delete a custom instance configuration, first delete any instance in the inst
 
 Use the `gcloud spanner instance-configs delete` command, replacing `CUSTOM-INSTANCE-CONFIG-ID` with the custom instance configuration ID:
 
-```
+```bash
 gcloud spanner instance-configs delete CUSTOM-INSTANCE-CONFIG-ID
 ```
 

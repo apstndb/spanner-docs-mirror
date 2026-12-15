@@ -144,7 +144,7 @@ See the [Spanner schema design best practices](https://docs.cloud.google.com/spa
 
 You can create a draft schema in the Google Cloud console as shown in the following image.
 
-![Create a draft schema in the Console.](https://docs.cloud.google.com/static/spanner/docs/images/poc-schema-design-example.svg)
+![Create a draft schema in the Google Cloud console.](https://docs.cloud.google.com/static/spanner/docs/images/poc-schema-design-example.svg)
 
 ### Schema migration with the Spanner migration tool
 
@@ -233,7 +233,7 @@ Load testing lets you observe Spanner performance when handling workloads to ens
 
 [Apache JMeter](https://jmeter.apache.org/) , enhanced through the Machmeter project, provides a powerful framework for distributed load testing with Spanner. Machmeter includes prebuilt JMeter configurations specifically designed for simulating Spanner workloads. These configurations can be tailored to execute representative queries, transactions, and batch operations, letting you measure Spanner's performance under different scenarios.
 
-JMeter's ability to simulate concurrent users and transactions makes it a good choice for testing the scalability and resilience of your Spanner instance. You can deploy JMeter in a distributed mode using Kubernetes or the managed service [GKE](https://docs.cloud.google.com/kubernetes-engine/docs) to scale your test environment. The results offer insights into how Spanner manages specific workloads, scales under increasing demand, and performs during peak loads.
+JMeter's ability to simulate concurrent users and transactions makes it a good choice for testing the scalability and resilience of your Spanner instance. You can deploy JMeter in a distributed mode using Kubernetes or the managed service [Google Kubernetes Engine (GKE)](https://docs.cloud.google.com/kubernetes-engine/docs) to scale your test environment. The results offer insights into how Spanner manages specific workloads, scales under increasing demand, and performs during peak loads.
 
 For more information and example configurations, see the [Machmeter repository](https://github.com/cloudspannerecosystem/machmeter/tree/master/machmeter/usecases) .
 
@@ -274,7 +274,7 @@ During a POC load test, hotspot insights help you decide where to optimize your 
 
 **[Key Visualizer](https://docs.cloud.google.com/spanner/docs/key-visualizer)** provides a visual representation of database usage patterns over time across the entire key space of both tables and indexes. It generates heatmaps that show read and write activity, highlighting areas of high intensity and potentially [problematic patterns](https://docs.cloud.google.com/spanner/docs/key-visualizer/patterns) . During a POC, this tool helps to validate schema design and identify potential scalability limitations. As the load increases, you can observe how the workload is distributed across your key space and respective tables and indexes.
 
-**[Introspection tables](https://docs.cloud.google.com/spanner/docs/introspection)** , primarily its system of `Spanner_SYS` tables, provide a wealth of information about the database's internal state and performance. These tables expose detailed statistics on query execution, transaction behavior, lock contention, and schema details. During a POC load test, these introspection tables provide a data-driven approach to performance diagnostics, beyond what the previously mentioned insights tools offers. For example, you can use them to troubleshoot the root cause of otherwise hard to detect [lock conflicts in your database](https://docs.cloud.google.com/spanner/docs/introspection/lock-statistics#apply_best_practices_to_reduce_lock_contention) and derive actionable insights for optimization.
+**[Introspection tables](https://docs.cloud.google.com/spanner/docs/introspection)** , primarily its system of `SPANNER_SYS` tables, provide a wealth of information about the database's internal state and performance. These tables expose detailed statistics on query execution, transaction behavior, lock contention, and schema details. During a POC load test, these introspection tables provide a data-driven approach to performance diagnostics, beyond what the previously mentioned insights tools offers. For example, you can use them to troubleshoot the root cause of otherwise hard to detect [lock conflicts in your database](https://docs.cloud.google.com/spanner/docs/introspection/lock-statistics#apply_best_practices_to_reduce_lock_contention) and derive actionable insights for optimization.
 
 ## Optimization
 

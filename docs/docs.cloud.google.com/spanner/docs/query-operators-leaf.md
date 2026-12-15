@@ -70,7 +70,7 @@ CREATE TABLE Concerts (
 
 You can use the following Data Manipulation Language (DML) statements to add data to these tables:
 
-```
+```sql
 INSERT INTO Singers (SingerId, FirstName, LastName, BirthDate)
 VALUES (1, "Marc", "Richards", "1970-09-03"),
        (2, "Catalina", "Smith", "1990-08-17"),
@@ -107,7 +107,7 @@ An *array unnest* operator flattens an input array into rows of elements. Each r
 
 The following query demonstrates this operator:
 
-```
+```googlesql
 SELECT a, b FROM UNNEST([1,2,3]) a WITH OFFSET b;
 
 /*---+---+
@@ -179,7 +179,7 @@ The *unit relation* returns one row. It is a special case of the *generate relat
 
 The following query demonstrates this operator:
 
-```
+```googlesql
 SELECT 1 + 2 AS Result;
 
 /*--------+
@@ -221,7 +221,7 @@ The *empty relation* returns no rows. It is a special case of the *generate rela
 
 The following query demonstrates this operator:
 
-```
+```googlesql
 SELECT *
 FROM   albums
 LIMIT  0
@@ -273,7 +273,7 @@ If a query must look up all rows in a table, a full scan occurs, which appears i
 
 The following query demonstrates this operator:
 
-```
+```googlesql
 SELECT s.lastname
 FROM   singers@{FORCE_INDEX=SingersByFirstLastName} as s
 WHERE  s.firstname = 'Catalina';
@@ -330,7 +330,7 @@ A *filter scan* operator always appears on top of a [table or index scan](https:
 
 The following query demonstrates this operator:
 
-```
+```googlesql
 SELECT lastname
 FROM   singers
 WHERE  singerid = 1

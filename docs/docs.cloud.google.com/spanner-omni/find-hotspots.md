@@ -12,7 +12,7 @@ This document describes how to diagnose hotspots, or queries with high CPU usage
 
 - Instead of going to the Google Cloud console to query `SPANNER_SYS.*` tables, you query your database directly using the Spanner Omni CLI. For example, the following query shows the data splits with the highest CPU usage over the past 5 hours in the database, and ranks them by CPU usage:
 
-  ```
+  ```bash
   spanner sql \
   --database DATABASE_ID --execute \
   "SELECT * \

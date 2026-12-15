@@ -60,7 +60,7 @@ GROUP
 
 Fully qualified names (FQNs) combine the schema name and the object name to identify a database object, for example, `sales.customers` . When you add an FQN in DDL, it requires quotes around each part of the name:
 
-```
+```sql
 "foo"."Group"
 ```
 
@@ -70,7 +70,7 @@ PostgreSQL is case sensitive. Quoted identifiers are case preserving. Unquoted i
 
 **Examples**
 
-```
+```sql
 CREATE TABLE Foo (a int primary key);  select * from foo;    -- works
 CREATE TABLE Foo (a int primary key);  select * from "foo";  -- works
 CREATE TABLE "Foo" (a int primary key);  select * from foo;  -- fails
@@ -81,7 +81,7 @@ CREATE TABLE Foo (a int primary key);  select * from "Foo";  -- fails
 
 In the following example, the tokens `SELECT` , `UPDATE` , and `VALUES` are examples of keywords, that is, words that have a fixed meaning in the SQL language.
 
-```
+```sql
 SELECT * FROM MY_TABLE;
 UPDATE MY_TABLE SET A = 5;
 INSERT INTO MY_TABLE VALUES (3, 'hi there');
@@ -99,7 +99,7 @@ A string constant in SQL is an arbitrary sequence of characters bounded by singl
 
 Two string constants that are only separated by whitespace with at least one newline are concatenated and effectively treated as if the string had been written as one constant. For example:
 
-```
+```sql
 SELECT 'foo'
 'bar';
 ```
@@ -282,7 +282,7 @@ While the syntax varies, the available hints and their intended effects remain l
 
 In PostgreSQL databases, embed hints within comments using the following format:
 
-```
+```sql
 /*@ hint_key = value [, ...] */
 ```
 
@@ -293,7 +293,7 @@ In PostgreSQL databases, embed hints within comments using the following format:
 
 **Example**
 
-```
+```sql
 -- Example of statement hints
 /*@ OPTIMIZER_VERSION = latest, USE_ADDITIONAL_PARALLELISM = TRUE */
 SELECT * FROM Singers;

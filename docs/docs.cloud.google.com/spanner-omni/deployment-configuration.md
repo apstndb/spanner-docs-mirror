@@ -19,7 +19,7 @@ To learn how to create a deployment, see one of the following:
 
 When you create a deployment on VMs or bare-metal servers, you pass this configuration file to the `spanner deployment create` command in the Spanner Omni CLI:
 
-```
+```bash
 spanner deployment create --config-file=deployment.yaml
 ```
 
@@ -38,7 +38,7 @@ The deployment configuration defines the following key elements:
 
 The following example shows the top-level structure of a deployment configuration file:
 
-```
+```yaml
 # Deployment name
 name: regional-deployment
 
@@ -112,7 +112,7 @@ A location represents a physical data center or cloud region where machines are 
 
 You define locations in the `location` list:
 
-```
+```yaml
 location:
   - name: us-central1
   - name: europe-west2
@@ -130,7 +130,7 @@ Location names must satisfy the following requirements:
 
 The `location_distance` list specifies network latency between pairs of locations. Spanner Omni uses this information to optimize replication and query routing.
 
-```
+```yaml
 location_distance:
   - src: us-central1
     dest: europe-west2
@@ -152,7 +152,7 @@ Network latency in physical networks isn't always symmetric. If you provide both
 
 A zone is a logical grouping of one or more servers within a location. For data replication, each zone represents a Paxos replica. A deployment must have at least one zone.
 
-```
+```yaml
 zone:
   - name: us-central1-a
     location: us-central1
@@ -223,7 +223,7 @@ For a configuration example, see [Multi-location deployment with witness replica
 
 Spanner Omni relies on software TrueTime to provide external consistency without requiring specialized GPS hardware or atomic clocks. The `clock_sla` object defines the expected synchronization bounds for server clocks across the deployment:
 
-```
+```yaml
 clock_sla:
   jitter_in_s: 0.005
   rate_error_in_ppm: 200
@@ -240,7 +240,7 @@ For more information about time synchronization, see [TrueTime and external cons
 
 The `deployment_settings` object configures global deployment behavior, including leader location preference and network security:
 
-```
+```yaml
 deployment_settings:
   preferred_leader_location: us-central1
   security_settings:
@@ -281,7 +281,7 @@ The following examples demonstrate common deployment patterns.
 
 The following configuration creates a high-availability regional deployment across three zones in a single location:
 
-```
+```yaml
 name: regional-prod
 location:
   - name: us-central1
@@ -313,7 +313,7 @@ zone:
 
 The following configuration creates a multi-location deployment spanning two data centers and a witness site, with preferred leader placement. The `location_distance` list specifies realistic, asymmetric network latencies between each pair of locations. The two `READ_WRITE` zones each use three root servers for high availability, while the `WITNESS` zone uses `single_server: true` with a single root server because witness replicas don't store user data:
 
-```
+```yaml
 name: multi-site-deployment
 location:
   - name: datacenter-east
@@ -367,7 +367,7 @@ deployment_settings:
 
 The following configuration defines a deployment with mTLS and password authentication enabled:
 
-```
+```yaml
 name: secure-deployment
 location:
   - name: us-central1

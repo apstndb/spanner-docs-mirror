@@ -38,7 +38,7 @@ The following sample shows how to set request tags using the Spanner client libr
 
 ### C++
 
-```
+```c++
 void SetRequestTag(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
   spanner::SqlStatement select(
@@ -59,7 +59,7 @@ void SetRequestTag(google::cloud::spanner::Client client) {
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Collections.Generic;
@@ -105,7 +105,7 @@ public class RequestTagAsyncSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -148,7 +148,7 @@ func queryWithTag(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 static void setRequestTag(DatabaseClient databaseClient) {
   // Sets the request tag to "app=concert,env=dev,action=select".
   // This request tag will only be set on this request.
@@ -170,7 +170,7 @@ static void setRequestTag(DatabaseClient databaseClient) {
 
 ### Node.js
 
-```
+```javascript
 /**
  * TODO(developer): Uncomment the following lines before running the sample.
  */
@@ -209,7 +209,7 @@ queryTags();
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 
 /**
@@ -246,7 +246,7 @@ function set_request_tag(string $instanceId, string $databaseId): void
 
 ### Python
 
-```
+```python
 # instance_id = "your-spanner-instance"
 # database_id = "your-spanner-db-id"
 spanner_client = spanner.Client()
@@ -265,7 +265,7 @@ with database.snapshot() as snapshot:
 
 ### Ruby
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"
@@ -287,7 +287,7 @@ end
 
 The following query returns the query statistics over 10 minute intervals.
 
-```
+```sql
 SELECT t.text,
        t.request_tag,
        t.execution_count,
@@ -331,7 +331,7 @@ The following sample shows how to set transaction tags using the Spanner client 
 
 ### C++
 
-```
+```c++
 void SetTransactionTag(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
   using ::google::cloud::StatusOr;
@@ -382,7 +382,7 @@ void SetTransactionTag(google::cloud::spanner::Client client) {
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System.Threading.Tasks;
 
@@ -433,7 +433,7 @@ public class TransactionTagAsyncSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -484,7 +484,7 @@ func readWriteTransactionWithTag(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 static void setTransactionTag(DatabaseClient databaseClient) {
   // Sets the transaction tag to "app=concert,env=dev".
   // This transaction tag will be applied to all the individual operations inside this
@@ -531,7 +531,7 @@ static void setTransactionTag(DatabaseClient databaseClient) {
 
 ### Node.js
 
-```
+```javascript
 /**
  * TODO(developer): Uncomment the following lines before running the sample.
  */
@@ -599,7 +599,7 @@ transactionTag();
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 use Google\Cloud\Spanner\Transaction;
 
@@ -650,7 +650,7 @@ function set_transaction_tag(string $instanceId, string $databaseId): void
 
 ### Python
 
-```
+```python
 # instance_id = "your-spanner-instance"
 # database_id = "your-spanner-db-id"
 spanner_client = spanner.Client()
@@ -692,7 +692,7 @@ database.run_in_transaction(update_venues, transaction_tag="app=concert,env=dev"
 
 ### Ruby
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"
@@ -728,7 +728,7 @@ end
 
 The following query returns the transaction statistics over 10 minute intervals.
 
-```
+```sql
 SELECT t.fprint,
        t.transaction_tag,
        t.read_columns,
@@ -756,7 +756,7 @@ The following query returns the lock statistics over 10 minute intervals.
 
 The [`CAST()`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/conversion_rules#casting) function converts the `row_range_start_key` BYTES field to a STRING.
 
-```
+```sql
 SELECT
    CAST(s.row_range_start_key AS STRING) AS row_range_start_key,
    s.lock_wait_seconds,
@@ -809,7 +809,7 @@ If you manually assign a `request_tag` or `transaction_tag` on a request or tran
 
 To force-enable or force-disable autotagging globally without modifying application code, set environment variables in your runtime environment:
 
-```
+```bash
 # Force-enable globally
 export SPANNER_ENABLE_AUTO_TAGGING=true
 
@@ -823,7 +823,7 @@ The following samples show how to enable call-stack autotagging using the Spanne
 
 ### Go
 
-```
+```go
 package main
 
 import (
@@ -851,7 +851,7 @@ func main() {
 
 ### Java
 
-```
+```java
 import com.google.cloud.spanner.Spanner;
 import com.google.cloud.spanner.SpannerOptions;
 import java.util.Arrays;
@@ -937,7 +937,7 @@ The following scenarios describe how to use tags to troubleshoot performance iss
 
 The following query returns the raw data for the top transactions in the selected time period.
 
-```
+```sql
 SELECT
  fprint,
  transaction_tag,
@@ -973,7 +973,7 @@ Suppose you have added new transactions to the **payment** app and you want to l
 
 The following query returns the transaction statistics for payment app over 10 minute intervals.
 
-```
+```sql
 SELECT
   transaction_tag,
   avg_total_latency_sec,
@@ -999,7 +999,7 @@ Similarly, you can find queries or reads from a specific application in [query s
 
 To find out which transactions and row keys experienced the high lock wait times, we query the `LOCK_STAT_TOP_10MINUTE` table, which lists the row keys, columns, and corresponding transactions that are involved in the lock conflict.
 
-```
+```sql
 SELECT CAST(s.row_range_start_key AS STRING) AS row_range_start_key,
        t.total_lock_wait_seconds,
        s.lock_wait_seconds,

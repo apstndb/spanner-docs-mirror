@@ -22,7 +22,7 @@ EXAMPLES
 
 To run the web UI assistant:
 
-```
+```bash
 gcloud alpha spanner migrate web
 ```
 

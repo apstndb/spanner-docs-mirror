@@ -61,7 +61,7 @@ In this pattern, the view selects from a single table, and the `KEY` clause in t
 
 For example, the following selects a subset of rows from the `Account` table. The graph `KEY(account_id)` matches the `Account` table's primary key, which ensures that each row produced by the view is unique.
 
-```
+```googlesql
 -- Table has PRIMARY KEY(account_id).
 CREATE TABLE Account (
   account_id INT64 NOT NULL,
@@ -94,7 +94,7 @@ In this pattern, the view's query uses a `GROUP BY` or a `SELECT DISTINCT` claus
 
 Example with `GROUP BY` :
 
-```
+```googlesql
 CREATE TABLE Customer (
   customer_id INT64,
   name STRING(MAX)
@@ -124,7 +124,7 @@ CREATE PROPERTY GRAPH OrderGraph
 
 Example with `SELECT DISTINCT` :
 
-```
+```googlesql
 CREATE TABLE SaleOrder (
   order_id INT64,
   customer_id INT64,
@@ -155,7 +155,7 @@ The following example defines a view named `CustomerOrderTrusted` that joins the
 
 By specifying `KEY(order_id)` and setting `validate_element_key_uniqueness = false` in the `OPTIONS` clause, you can define the property graph without modifying the view query:
 
-```
+```googlesql
 -- View uses a JOIN without GROUP BY or DISTINCT.
 CREATE VIEW CustomerOrderTrusted
   SQL SECURITY INVOKER AS
@@ -227,7 +227,7 @@ When you use views to define graph elements, enforce data integrity (for example
 
 For example, when you [transition from schemaless to a formalized graph](https://docs.cloud.google.com/spanner/docs/graph/graph-with-views-how-to#schemaless-transition) , use `CHECK` constraints to validate data in your base tables ( `GraphNode` and `GraphEdge` ). The following code applies these constraints within the JSON properties to ensure data integrity at the source and prevent runtime query errors.
 
-```
+```googlesql
 -- Enforce that the 'name' property exists for nodes with the 'person' label.
 ALTER TABLE GraphNode
 ADD CONSTRAINT NameMustExistForPersonConstraint

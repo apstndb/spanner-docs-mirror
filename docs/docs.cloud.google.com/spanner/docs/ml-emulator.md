@@ -44,7 +44,7 @@ To learn more about how to use the `ML.PREDICT` function to generate predictions
 
 Before you can use a model with the [ML.PREDICT](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/ml-functions#mlpredict) function, you must register the model using the [CREATE MODEL](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#create-model) statement and provide the `input` and `output` values:
 
-```
+```googlesql
 CREATE MODEL FraudDetection
 INPUT (Amount INT64, Name STRING(MAX))
 OUTPUT (Outcome BOOL)
@@ -65,7 +65,7 @@ Replace the following:
 
 Use the [`ML.PREDICT`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/ml-functions#mlpredict) GoogleSQL function to generate your prediction.
 
-```
+```googlesql
 SELECT Outcome
 FROM ML.PREDICT(
     MODEL FraudDetection,
@@ -111,7 +111,7 @@ When using a custom callback for a model, you must [fork](https://docs.github.co
 
 Before you can use a model with the [ML.PREDICT](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/ml-functions#mlpredict) function, you must register the model using the [CREATE MODEL](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#create-model) statement:
 
-```
+```googlesql
 CREATE MODEL GeminiPro
 INPUT (prompt STRING(MAX))
 OUTPUT (content STRING(MAX))
@@ -133,7 +133,7 @@ Replace the following:
 
 Use a callback to add custom logic to the `GeminiPro` model.
 
-```
+```c++
 absl::Status ModelEvaluator::Predict(
     const googlesql::Model* model,
     const CaseInsensitiveStringMap<const ModelColumn>& model_inputs,
@@ -168,7 +168,7 @@ absl::Status ModelEvaluator::Predict(
 
 Use the [`ML.PREDICT`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/ml-functions#mlpredict) GoogleSQL function to generate your prediction.
 
-```
+```googlesql
 SELECT content
     FROM ML.PREDICT(MODEL GeminiPro, (SELECT "Is 7 a prime number?" AS prompt))
 ```
@@ -183,7 +183,7 @@ Use the `spanner.ML_PREDICT_ROW` PostgreSQL function to generate your prediction
 
 Use a callback to add custom logic to the `GeminiPro` model.
 
-```
+```c++
 absl::Status ModelEvaluator::PgPredict(
     absl::string_view endpoint, const googlesql::JSONValueConstRef& instance,
     const googlesql::JSONValueConstRef& parameters,

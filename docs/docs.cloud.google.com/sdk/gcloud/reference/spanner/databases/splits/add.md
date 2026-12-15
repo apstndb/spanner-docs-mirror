@@ -22,7 +22,7 @@ EXAMPLES
 
 To add split points to the given Spanner database, run:
 
-```
+```bash
 gcloud spanner databases splits add my-database-id --instance=my-instance-id --splits-file=path/to/splits.txt --initiator=my-initiator-string --split-expiration-date=2024-08-15T15:55:10Z
 ```
 
@@ -79,10 +79,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner databases splits add
 ```
 
-```
+```bash
 gcloud beta spanner databases splits add
 ```

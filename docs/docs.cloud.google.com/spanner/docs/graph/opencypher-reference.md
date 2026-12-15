@@ -59,7 +59,7 @@ Spanner Graph query capabilities are similar to those of openCypher. The differe
 
 In openCypher, there is one default graph, and queries operate on the default graph. In Spanner Graph, you can define more than one graph and a query must start with the `GRAPH` clause to specify the graph to query. For example:
 
-```
+```sql
    GRAPH FinGraph
    MATCH (p:Person)
    RETURN p.name;
@@ -97,20 +97,20 @@ The following example shows how the results of a query change with `TRAIL` mode:
 </thead>
 <tbody>
 <tr class="odd">
-<td><pre data-fenced=""><code>MATCH
+<td><pre class="sql"><code>MATCH
   (src:Account)-[t1:Transfers]-&gt;
   (dst:Account)-[t2:Transfers]-&gt;
   (src)-[t1]-&gt;(dst)
 WHERE src.id = 16
 RETURN src.id AS src_id, dst.id AS dst_id;</code></pre></td>
-<td><pre data-fenced=""><code>GRAPH FinGraph
+<td><pre class="sql"><code>GRAPH FinGraph
 MATCH TRAIL
   (src:Account)-[t1:Transfers]-&gt;
   (dst:Account)-[t2:Transfers]-&gt;
   (src)-[t1]-&gt;(dst)
 WHERE src.id = 16
 RETURN src.id AS src_id, dst.id AS dst_id;</code></pre></td>
-<td><pre data-fenced=""><code>GRAPH FinGraph
+<td><pre class="sql"><code>GRAPH FinGraph
 MATCH
   (src:Account)-[t1:Transfers]-&gt;
   (dst:Account)-[t2:Transfers]-&gt;
@@ -156,10 +156,10 @@ RETURN src.id AS src_id, dst.id AS dst_id;</code></pre></td>
 </thead>
 <tbody>
 <tr class="odd">
-<td><pre data-fenced=""><code>MATCH (account:Account)
+<td><pre class="sql"><code>MATCH (account:Account)
 WHERE account.id = 16
 RETURN account;</code></pre></td>
-<td><pre data-fenced=""><code>GRAPH FinGraph
+<td><pre class="sql"><code>GRAPH FinGraph
 MATCH (account:Account)
 WHERE account.id = 16
 RETURN TO_JSON(account) AS account;</code></pre></td>
@@ -186,11 +186,11 @@ Variable-length pattern matching in openCypher is called *path quantification* i
 </thead>
 <tbody>
 <tr class="odd">
-<td><pre data-fenced=""><code>MATCH (src:Account)-[:Transfers*1..2]-&gt;(dst:Account)
+<td><pre class="sql"><code>MATCH (src:Account)-[:Transfers*1..2]-&gt;(dst:Account)
 WHERE src.id = 16
 RETURN dst.id
 ORDER BY dst.id;</code></pre></td>
-<td><pre data-fenced=""><code>GRAPH FinGraph
+<td><pre class="sql"><code>GRAPH FinGraph
 MATCH (src:Account)-[:Transfers]-&gt;{1,2}(dst:Account)
 WHERE src.id = 16
 RETURN dst.id
@@ -216,10 +216,10 @@ Spanner Graph lets you directly access the variables used in path quantification
 </thead>
 <tbody>
 <tr class="odd">
-<td><pre data-fenced=""><code>MATCH p=(src:Account)-[:Transfers*1..3]-&gt;(dst:Account)
+<td><pre class="sql"><code>MATCH p=(src:Account)-[:Transfers*1..3]-&gt;(dst:Account)
 WHERE src.id = 16
 RETURN relationships(p);</code></pre></td>
-<td><pre data-fenced=""><code>GRAPH FinGraph
+<td><pre class="sql"><code>GRAPH FinGraph
 MATCH (src:Account) -[e:Transfers]-&gt;{1,3} (dst:Account)
 WHERE src.id = 16
 RETURN TO_JSON(e) AS e;</code></pre></td>
@@ -249,12 +249,12 @@ Spanner Graph uses a different syntax to find a single shortest path between nod
 </thead>
 <tbody>
 <tr class="odd">
-<td><pre data-fenced=""><code>MATCH
+<td><pre class="sql"><code>MATCH
   (src:Account {id: 7}),
   (dst:Account {id: 20}),
   p = shortestPath((src)-[*1..10]-&gt;(dst))
 RETURN length(p) AS path_length;</code></pre></td>
-<td><pre data-fenced=""><code>GRAPH FinGraph
+<td><pre class="sql"><code>GRAPH FinGraph
 MATCH ANY SHORTEST
   (src:Account {id: 7})-[e:Transfers]-&gt;{1, 3}
   (dst:Account {id: 20})
@@ -295,14 +295,14 @@ Spanner Graph requires explicit aliasing for complicated expressions.</td>
 <tr class="even">
 <td><br />
 Supported.</td>
-<td><pre data-fenced=""><code>GRAPH FinGraph
+<td><pre class="sql"><code>GRAPH FinGraph
 MATCH (p:Person)
 RETURN EXTRACT(YEAR FROM p.birthday) AS birthYear;</code></pre></td>
 </tr>
 <tr class="odd">
 <td><br />
 Not supported.</td>
-<td><pre data-fenced=""><code>GRAPH FinGraph
+<td><pre class="sql"><code>GRAPH FinGraph
 MATCH (p:Person)
 RETURN EXTRACT(YEAR FROM p.birthday); -- No aliasing</code></pre></td>
 </tr>
@@ -323,7 +323,7 @@ Spanner Graph requires a constant expression for the offset and the limit.</td>
 <tr class="odd">
 <td><br />
 Supported.</td>
-<td><pre data-fenced=""><code>GRAPH FinGraph
+<td><pre class="sql"><code>GRAPH FinGraph
 MATCH (n:Account)
 RETURN n.id
 SKIP @offsetParameter
@@ -332,7 +332,7 @@ LIMIT 3;</code></pre></td>
 <tr class="even">
 <td><br />
 Not supported.</td>
-<td><pre data-fenced=""><code>GRAPH FinGraph
+<td><pre class="sql"><code>GRAPH FinGraph
 MATCH (n:Account)
 RETURN n.id
 LIMIT VALUE {
@@ -354,7 +354,7 @@ LIMIT VALUE {
 </tr>
 <tr class="even">
 <td></td>
-<td><pre data-fenced=""><code>GRAPH FinGraph
+<td><pre class="sql"><code>GRAPH FinGraph
 LET arr = [1, 2, 3]
 FOR num IN arr
 RETURN num;</code></pre></td>
@@ -508,7 +508,7 @@ Node and Edge</td>
 </tr>
 <tr class="odd">
 <td><code>[] dynamic property reference </code>
-<pre data-fenced=""><code>MATCH (n) RETURN n[n.name]</code></pre></td>
+<pre class="sql"><code>MATCH (n) RETURN n[n.name]</code></pre></td>
 <td>Not supported.</td>
 <td></td>
 </tr>
@@ -517,7 +517,7 @@ Node and Edge</td>
 <td><code>size(pattern)</code></td>
 <td>Not supported. Use a subquery as following<br />
 
-<pre data-fenced=""><code>VALUE {
+<pre class="sql"><code>VALUE {
   MATCH pattern
   RETURN COUNT(*) AS count;
 }</code></pre></td>
@@ -888,11 +888,11 @@ Use <code>ARRAY_SLICE</code> and <code>ARRAY_LENGTH</code> instead.</td>
 <tr class="odd">
 <td>Chain of comparison<br />
 
-<pre data-fenced=""><code>a &lt; b &lt; c</code></pre></td>
+<pre class="sql"><code>a &lt; b &lt; c</code></pre></td>
 <td>Spanner Graph doesn't support a chain of comparison. This is equivalent to comparisons conjuncted with <code>AND</code> .<br />
 For example:<br />
 
-<pre data-fenced=""><code>a &lt; b AND b &lt; C</code></pre></td>
+<pre class="sql"><code>a &lt; b AND b &lt; C</code></pre></td>
 <td></td>
 </tr>
 <tr class="even">
@@ -912,7 +912,7 @@ For example:<br />
 <br />
 For example:<br />
 
-<pre data-fenced=""><code>boolean_1 &lt;&gt; boolean_2</code></pre></td>
+<pre class="sql"><code>boolean_1 &lt;&gt; boolean_2</code></pre></td>
 <td></td>
 </tr>
 <tr class="odd">
@@ -987,10 +987,10 @@ The following queries show the difference between using parameters in openCypher
 <tbody>
 <tr class="odd">
 <td>Parameter</td>
-<td><pre data-fenced=""><code>MATCH (n:Person)
+<td><pre class="sql"><code>MATCH (n:Person)
 WHERE n.id = $id
 RETURN n.name;</code></pre></td>
-<td><pre data-fenced=""><code>GRAPH FinGraph
+<td><pre class="sql"><code>GRAPH FinGraph
 MATCH (n:Person)
 WHERE n.id = @id
 RETURN n.name;</code></pre></td>
@@ -1020,14 +1020,14 @@ Spanner Graph uses [GoogleSQL DML](https://docs.cloud.google.com/spanner/docs/re
 <tbody>
 <tr class="odd">
 <td>Create nodes and edges</td>
-<td><pre data-fenced=""><code>CREATE (:Person {id: 100, name: &#39;John&#39;});
+<td><pre class="sql"><code>CREATE (:Person {id: 100, name: &#39;John&#39;});
 CREATE (:Account {id: 1000, is_blocked: FALSE});
 
 
 MATCH (p:Person {id: 100}),
       (a:Account {id: 1000})
 CREATE (p)-[:Owns {create_time: timestamp()}]-&gt;(a);</code></pre></td>
-<td><pre data-fenced=""><code>INSERT INTO
+<td><pre class="sql"><code>INSERT INTO
 Person (id, name)
 VALUES (100, &quot;John&quot;);
 
@@ -1043,10 +1043,10 @@ VALUES (100, 1000, CURRENT_TIMESTAMP());</code></pre></td>
 <tr class="even">
 <td>Create nodes and edges with query results<br />
 </td>
-<td><pre data-fenced=""><code>MATCH (a:Account {id: 1}), (oa:Account)
+<td><pre class="sql"><code>MATCH (a:Account {id: 1}), (oa:Account)
 WHERE oa &lt;&gt; a
 CREATE (a)-[:Transfers {amount: 100, create_time: timestamp()}]-&gt;(oa);</code></pre></td>
-<td><pre data-fenced=""><code>INSERT INTO AccountTransferAccount(id, to_id, create_time, amount)
+<td><pre class="sql"><code>INSERT INTO AccountTransferAccount(id, to_id, create_time, amount)
 SELECT a.id, oa.id, CURRENT_TIMESTAMP(), 100
 FROM GRAPH_TABLE(
   FinGraph
@@ -1079,9 +1079,9 @@ In Spanner Graph, the labels are statically assigned according to the `CREATE PR
 <tbody>
 <tr class="odd">
 <td>Update properties</td>
-<td><pre data-fenced=""><code>MATCH (p:Person {id: 100})
+<td><pre class="sql"><code>MATCH (p:Person {id: 100})
 SET p.country = &#39;United States&#39;;</code></pre></td>
-<td><pre data-fenced=""><code>UPDATE Person AS p
+<td><pre class="sql"><code>UPDATE Person AS p
 SET p.country = &#39;United States&#39;
 WHERE p.id = 100;</code></pre></td>
 </tr>
@@ -1108,8 +1108,8 @@ To update Spanner Graph labels, see [Create, update, or drop a Spanner Graph sch
 <tbody>
 <tr class="odd">
 <td>Insert new element or update properties</td>
-<td><pre data-fenced=""><code>MERGE (p:Person {id: 100, country: &#39;United States&#39;});</code></pre></td>
-<td><pre data-fenced=""><code>INSERT OR UPDATE INTO Person
+<td><pre class="sql"><code>MERGE (p:Person {id: 100, country: &#39;United States&#39;});</code></pre></td>
+<td><pre class="sql"><code>INSERT OR UPDATE INTO Person
 (id, country)
 VALUES (100, &#39;United States&#39;);</code></pre></td>
 </tr>
@@ -1136,9 +1136,9 @@ Deleting edges is the same as deleting the input table.
 <tbody>
 <tr class="odd">
 <td>Delete nodes and edges</td>
-<td><pre data-fenced=""><code>MATCH (p:Person {id:100}), (a:Account {id:1000})
+<td><pre class="sql"><code>MATCH (p:Person {id:100}), (a:Account {id:1000})
 DELETE (p)-[:Owns]-&gt;(a);</code></pre></td>
-<td><pre data-fenced=""><code>DELETE PersonOwnAccount
+<td><pre class="sql"><code>DELETE PersonOwnAccount
 WHERE id = 100 AND account_id = 1000;</code></pre></td>
 </tr>
 </tbody>
@@ -1162,8 +1162,8 @@ Deleting nodes requires handling potential dangling edges. When `DELETE CASCADE`
 <tbody>
 <tr class="odd">
 <td>Delete nodes and associated edges</td>
-<td><pre data-fenced=""><code>DETACH DELETE (:Account {id: 1000});</code></pre></td>
-<td><pre data-fenced=""><code>DELETE Account
+<td><pre class="sql"><code>DETACH DELETE (:Account {id: 1000});</code></pre></td>
+<td><pre class="sql"><code>DELETE Account
 WHERE id = 1000;</code></pre></td>
 </tr>
 </tbody>
@@ -1187,19 +1187,19 @@ WHERE id = 1000;</code></pre></td>
 <tbody>
 <tr class="odd">
 <td>Return results after insertion or update</td>
-<td><pre data-fenced=""><code>MATCH (p:Person {id: 100})
+<td><pre class="sql"><code>MATCH (p:Person {id: 100})
 SET p.country = &#39;United States&#39;
 RETURN p.id, p.name;</code></pre></td>
-<td><pre data-fenced=""><code>UPDATE Person AS p
+<td><pre class="sql"><code>UPDATE Person AS p
 SET p.country = &#39;United States&#39;
 WHERE p.id = 100
 THEN RETURN id, name;</code></pre></td>
 </tr>
 <tr class="even">
 <td>Return results after deletion</td>
-<td><pre data-fenced=""><code>DELETE (p:Person {id: 100})
+<td><pre class="sql"><code>DELETE (p:Person {id: 100})
 RETURN p.country;</code></pre></td>
-<td><pre data-fenced=""><code>DELETE FROM Person
+<td><pre class="sql"><code>DELETE FROM Person
 WHERE id = 100
 THEN RETURN country;</code></pre></td>
 </tr>

@@ -50,7 +50,7 @@ Track replication lag to verify that all in-flight changes are written to MySQL:
 
 Alternatively, in Metrics Explorer, query the user counter by using Monitoring Query Language (MQL):
 
-```
+```mql
 fetch dataflow_job
 | metric 'dataflow.googleapis.com/job/user_counter'
 | filter (metric.job_id == 'JOB_ID' && metric.metric_name == 'replication_lag_insecondsLOGICAL_SHARD_NAME_MAX')

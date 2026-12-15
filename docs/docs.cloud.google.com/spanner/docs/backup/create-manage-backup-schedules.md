@@ -54,7 +54,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backup-schedules create SCHEDULE_ID \
   --project=PROJECT_ID \
   --instance=INSTANCE_ID \
@@ -69,7 +69,7 @@ gcloud spanner backup-schedules create SCHEDULE_ID \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backup-schedules create SCHEDULE_ID `
   --project=PROJECT_ID `
   --instance=INSTANCE_ID `
@@ -84,7 +84,7 @@ gcloud spanner backup-schedules create SCHEDULE_ID `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backup-schedules create SCHEDULE_ID ^
   --project=PROJECT_ID ^
   --instance=INSTANCE_ID ^
@@ -866,7 +866,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backup-schedules describe SCHEDULE_ID \
   --project=PROJECT_ID \
   --instance=INSTANCE_ID \
@@ -877,7 +877,7 @@ gcloud spanner backup-schedules describe SCHEDULE_ID \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backup-schedules describe SCHEDULE_ID `
   --project=PROJECT_ID `
   --instance=INSTANCE_ID `
@@ -888,7 +888,7 @@ gcloud spanner backup-schedules describe SCHEDULE_ID `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backup-schedules describe SCHEDULE_ID ^
   --project=PROJECT_ID ^
   --instance=INSTANCE_ID ^
@@ -1231,7 +1231,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backup-schedules list \
   --project=PROJECT_ID \
   --instance=INSTANCE_ID \
@@ -1242,7 +1242,7 @@ gcloud spanner backup-schedules list \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backup-schedules list `
   --project=PROJECT_ID `
   --instance=INSTANCE_ID `
@@ -1253,7 +1253,7 @@ gcloud spanner backup-schedules list `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backup-schedules list ^
   --project=PROJECT_ID ^
   --instance=INSTANCE_ID ^
@@ -1645,7 +1645,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backup-schedules update SCHEDULE_ID \
   --project=PROJECT_ID \
   --instance=INSTANCE_ID \
@@ -1659,7 +1659,7 @@ gcloud spanner backup-schedules update SCHEDULE_ID \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backup-schedules update SCHEDULE_ID `
   --project=PROJECT_ID `
   --instance=INSTANCE_ID `
@@ -1673,7 +1673,7 @@ gcloud spanner backup-schedules update SCHEDULE_ID `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backup-schedules update SCHEDULE_ID ^
   --project=PROJECT_ID ^
   --instance=INSTANCE_ID ^
@@ -2207,7 +2207,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backup-schedules delete SCHEDULE_ID \
   --project=PROJECT_ID \
   --instance=INSTANCE_ID \
@@ -2218,7 +2218,7 @@ gcloud spanner backup-schedules delete SCHEDULE_ID \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backup-schedules delete SCHEDULE_ID `
   --project=PROJECT_ID `
   --instance=INSTANCE_ID `
@@ -2229,7 +2229,7 @@ gcloud spanner backup-schedules delete SCHEDULE_ID `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backup-schedules delete SCHEDULE_ID ^
   --project=PROJECT_ID ^
   --instance=INSTANCE_ID ^
@@ -2518,7 +2518,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backup-schedules set-iam-policy SCHEDULE_ID \
   --project=PROJECT_ID \
   --instance=INSTANCE_ID \
@@ -2530,7 +2530,7 @@ gcloud spanner backup-schedules set-iam-policy SCHEDULE_ID \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backup-schedules set-iam-policy SCHEDULE_ID `
   --project=PROJECT_ID `
   --instance=INSTANCE_ID `
@@ -2542,7 +2542,7 @@ gcloud spanner backup-schedules set-iam-policy SCHEDULE_ID `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backup-schedules set-iam-policy SCHEDULE_ID ^
   --project=PROJECT_ID ^
   --instance=INSTANCE_ID ^
@@ -2683,7 +2683,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backup-schedules get-iam-policy SCHEDULE_ID \
   --project=PROJECT_ID \
   --instance=INSTANCE_ID \
@@ -2694,7 +2694,7 @@ gcloud spanner backup-schedules get-iam-policy SCHEDULE_ID \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backup-schedules get-iam-policy SCHEDULE_ID `
   --project=PROJECT_ID `
   --instance=INSTANCE_ID `
@@ -2705,7 +2705,7 @@ gcloud spanner backup-schedules get-iam-policy SCHEDULE_ID `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud spanner backup-schedules get-iam-policy SCHEDULE_ID ^
   --project=PROJECT_ID ^
   --instance=INSTANCE_ID ^

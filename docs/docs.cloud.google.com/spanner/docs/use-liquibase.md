@@ -96,7 +96,7 @@ This quickstart shows you how to use Liquibase to add a `Singers` table to a dat
 
 1.  Enter the following YAML into your favorite editor.
 
-    ```
+    ```yaml
     databaseChangeLog:
       - preConditions:
          onFail: HALT

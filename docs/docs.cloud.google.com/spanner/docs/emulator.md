@@ -50,19 +50,19 @@ To run the emulator using the gcloud CLI:
 
 1.  Install the `cloud-spanner-emulator` component:
 
-    ```
+    ```bash
     gcloud components install cloud-spanner-emulator
     ```
 
     If gcloud CLI is already installed, run the following command to ensure all of its components are updated:
 
-    ```
+    ```bash
     gcloud components update
     ```
 
 2.  Start the emulator:
 
-    ```
+    ```bash
     gcloud emulators spanner start
     ```
 
@@ -81,13 +81,13 @@ To run the emulator using Docker:
 
 2.  Get the latest emulator image:
 
-    ```
+    ```bash
     docker pull gcr.io/cloud-spanner-emulator/emulator
     ```
 
 3.  Run the emulator in Docker:
 
-    ```
+    ```bash
     docker run -p 9010:9010 -p 9020:9020 gcr.io/cloud-spanner-emulator/emulator
     ```
 
@@ -101,7 +101,7 @@ To use the emulator with gcloud CLI, disable authentication and override the end
 
 1.  Create and activate an emulator configuration:
 
-    ```
+    ```bash
     gcloud config configurations create emulator
     gcloud config set auth/disable_credentials true
     gcloud config set project your-project-id
@@ -112,7 +112,7 @@ To use the emulator with gcloud CLI, disable authentication and override the end
 
 2.  After configured, gcloud CLI sends your commands to the emulator instead of the production service. Verify this by creating an instance with the emulator's instance config:
 
-    ```
+    ```bash
     gcloud spanner instances create test-instance \
       --config=emulator-config --description="Test Instance" --nodes=1
     ```
@@ -121,7 +121,7 @@ To use the emulator with gcloud CLI, disable authentication and override the end
 
 To switch between the emulator and your default configuration, run:
 
-```
+```bash
 # To switch to default (production) configuration:
 gcloud config configurations activate default
 
@@ -137,13 +137,13 @@ You can use [supported versions](https://docs.cloud.google.com/spanner/docs/emul
 
 ### Linux/macOS
 
-```
+```bash
 export SPANNER_EMULATOR_HOST=localhost:9010
 ```
 
 ### Windows
 
-```
+```bash
 set SPANNER_EMULATOR_HOST=localhost:9010
 ```
 
@@ -151,13 +151,13 @@ Or with [gcloud env-init](https://docs.cloud.google.com/sdk/gcloud/reference/emu
 
 ### Linux/macOS
 
-```
+```bash
 $(gcloud emulators spanner env-init)
 ```
 
 ### Windows
 
-```
+```bash
 gcloud emulators spanner env-init > set_vars.cmd && set_vars.cmd
 ```
 
@@ -200,7 +200,7 @@ The following table lists the versions of the [client libraries](https://docs.cl
 
 For the C# client library, specify the [`emulatordetection`](https://docs.cloud.google.com/dotnet/docs/reference/Google.Api.Gax/latest/Google.Api.Gax.EmulatorDetection) option in the [connection string](https://docs.cloud.google.com/dotnet/docs/reference/Google.Cloud.Spanner.Data/latest/connection_string) . Unlike the other client libraries, C# ignores the `SPANNER_EMULATOR_HOST` environment variable by default. The following example shows the connection string:
 
-```
+```c#
 var builder = new SpannerConnectionStringBuilder
 {
     DataSource = $"projects/{projectId}/instances/{instanceId}/databases/{databaseId}",

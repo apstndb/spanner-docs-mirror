@@ -37,13 +37,13 @@ The `CREATE SCHEMA` command ( [GoogleSQL](https://docs.cloud.google.com/spanner/
 
     Run the `CREATE SCHEMA` statement to create the named schema, for example:
 
-    ```
+    ```googlesql
     CREATE SCHEMA sch1;
     ```
 
     Add database objects in the named schema, for example:
 
-    ```
+    ```googlesql
     CREATE SEQUENCE sch1.sequence OPTIONS (
       sequence_kind = 'bit_reversed_positive'
     );
@@ -161,20 +161,20 @@ To access an object in a named schema, you must have usage permission on the nam
 
     Create your custom role for the named schema. In the following example, we use `role1` and `role2` .
 
-    ```
+    ```googlesql
     CREATE ROLE role1
     CREATE ROLE role2
     ```
 
     Grant the role to the tables that use the named schema using `GRANT ALL` . In the following example, we use `sch1` for the named schema and `role1` for the role.
 
-    ```
+    ```googlesql
     GRANT SELECT ON ALL TABLES IN SCHEMA sch1 TO ROLE role1
     ```
 
     Grant usage on the schema for the roles you created. In the following example, we grant usage on `sch1` to `role1` and `role2` .
 
-    ```
+    ```googlesql
     GRANT USAGE ON SCHEMA sch1 TO ROLE role1, role2
     ```
 
@@ -223,7 +223,7 @@ By default, all users and roles have the `USAGE` permission on the default schem
 
     In the following example, we grant access to all tables to `role1` .
 
-    ```
+    ```googlesql
     GRANT SELECT ON ALL TABLES IN SCHEMA default TO ROLE role1
     ```
 
@@ -253,7 +253,7 @@ You can revoke the default fine-grained access control permissions on the defaul
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
     REVOKE USAGE ON SCHEMA DEFAULT FROM ROLE public
     ```
 
@@ -269,7 +269,7 @@ You can revoke the default fine-grained access control permissions on the defaul
 
     In the following example, we grant access to the default schema to `role1` .
 
-    ```
+    ```googlesql
     GRANT USAGE ON SCHEMA default to ROLE role1
     ```
 
@@ -292,7 +292,7 @@ Alternatively, you can use SQL to view all schemas in the `information_schema.sc
 
 The following example shows how view names schemas and their owners:
 
-```
+```sql
 SELECT schema_name, schema_owner
   FROM information_schema.schemata
   ORDER BY schema_owner
@@ -300,7 +300,7 @@ SELECT schema_name, schema_owner
 
 This statement provides a list of schemas and owners, similar to the following:
 
-```
+```sql
 public spanner_admin
 products  spanner_admin
 analytics  spanner_admin
@@ -332,7 +332,7 @@ The `DROP SCHEMA` command ( [GoogleSQL](https://docs.cloud.google.com/spanner/do
 
     In the following example, we drop `sch1` .
 
-    ```
+    ```googlesql
     DROP SCHEMA IF EXISTS sch1;
     ```
 

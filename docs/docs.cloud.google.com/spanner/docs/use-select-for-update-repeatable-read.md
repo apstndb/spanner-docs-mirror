@@ -31,7 +31,7 @@ This section provides guidance on query syntax when using the `FOR UPDATE` claus
 
 The most common usage is in a top-level `SELECT` statement. For example:
 
-```
+```sql
 SELECT SingerId, SingerInfo
 FROM Singers WHERE SingerID = 5
 FOR UPDATE;
@@ -45,7 +45,7 @@ The `FOR UPDATE` clause doesn't verify the ranges scanned within the `WITH` stat
 
 In the following query, no scanned ranges are validated because the `FOR UPDATE` isn't propagated to the common table expressions (CTE) query.
 
-```
+```sql
 WITH s AS (SELECT SingerId, SingerInfo FROM Singers WHERE SingerID > 5)
 SELECT * FROM s
 FOR UPDATE;
@@ -55,7 +55,7 @@ If the `FOR UPDATE` clause is specified in the CTE query, then the scanned range
 
 In the following example, the `SingerId` and `SingerInfo` cells for the rows where `SingerId > 5` are validated.
 
-```
+```sql
 WITH s AS
   (SELECT SingerId, SingerInfo FROM Singers WHERE SingerId > 5 FOR UPDATE)
 SELECT * FROM s;
@@ -67,14 +67,14 @@ You can use the `FOR UPDATE` clause in an outer-level query that has one or more
 
 The following query validates the `SingerId` and `SingerInfo` cells for rows where `SingerId > 5.`
 
-```
+```sql
 (SELECT SingerId, SingerInfo FROM Singers WHERE SingerId > 5) AS t
 FOR UPDATE;
 ```
 
 The following query doesn't validate any cells in the `Albums` table because it's within an expression subquery. The `SingerId` and `SingerInfo` cells for the rows returned by the expression subquery are validated.
 
-```
+```sql
 SELECT SingerId, SingerInfo
 FROM Singers
 WHERE SingerId = (SELECT SingerId FROM Albums WHERE MarketingBudget > 100000)
@@ -85,7 +85,7 @@ FOR UPDATE;
 
 You can use the `FOR UPDATE` clause to query a view as shown in the following example:
 
-```
+```sql
 CREATE VIEW SingerBio AS SELECT SingerId, FullName, SingerInfo FROM Singers;
 
 SELECT * FROM SingerBio WHERE SingerId = 5 FOR UPDATE;

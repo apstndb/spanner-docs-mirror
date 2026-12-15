@@ -16,7 +16,7 @@ To insert commit timestamps in your database, complete the following steps:
 
 1.  [Create a column with type `TIMESTAMP`](https://docs.cloud.google.com/spanner/docs/commit-timestamp#create-column) with the column option `allow_commit_timestamp` set to `true` in the schema definition. For example:
 
-    ```
+    ```sql
     CREATE TABLE Performances (
         ...
         LastUpdateTime  TIMESTAMP NOT NULL OPTIONS (allow_commit_timestamp=true)
@@ -57,7 +57,7 @@ Using commit timestamps under the following scenarios creates [hotspots](https:/
 
 - Commit timestamp column as the first part of the primary key of a table:
 
-  ```
+  ```sql
   CREATE TABLE Users (
     LastAccess TIMESTAMP NOT NULL,
     UserId     INT64 NOT NULL,
@@ -67,13 +67,13 @@ Using commit timestamps under the following scenarios creates [hotspots](https:/
 
 - The first part of the primary key of a secondary index:
 
-  ```
+  ```sql
   CREATE INDEX UsersByLastAccess ON Users(LastAccess)
   ```
 
   or
 
-  ```
+  ```sql
   CREATE INDEX UsersByLastAccessAndName ON Users(LastAccess, FirstName)
   ```
 
@@ -83,7 +83,7 @@ Using commit timestamps under the following scenarios creates [hotspots](https:/
 
 The following DDL creates a table with a column that supports commit timestamps.
 
-```
+```sql
 CREATE TABLE Performances (
     SingerId        INT64 NOT NULL,
     VenueId         INT64 NOT NULL,
@@ -105,7 +105,7 @@ The option `allow_commit_timestamp` is case sensitive.
 
 To add a commit timestamp column to an existing table, use the `ALTER TABLE` statement. For example to add a `LastUpdateTime` column to the `Performances` table, use the following statement:
 
-```
+```sql
 ALTER TABLE Performances ADD COLUMN LastUpdateTime TIMESTAMP
     NOT NULL OPTIONS (allow_commit_timestamp=true)
 ```
@@ -114,7 +114,7 @@ ALTER TABLE Performances ADD COLUMN LastUpdateTime TIMESTAMP
 
 You can convert an existing timestamp column into a commit timestamp column, but doing so requires Spanner to validate that the existing timestamp values are in the past. For example:
 
-```
+```sql
 ALTER TABLE Performances ALTER COLUMN LastUpdateTime
     SET OPTIONS (allow_commit_timestamp=true)
 ```
@@ -125,7 +125,7 @@ You cannot change the data type or `NULL` annotation of a column in an `ALTER TA
 
 If you want to remove commit timestamp support from a column, use the option `allow_commit_timestamp=null` in an `ALTER TABLE` statement. The commit timestamp behavior is removed, but the column is still a timestamp. Changing the option does not alter any other characteristics of the column, such as type or nullability ( `NOT NULL` ). For example:
 
-```
+```sql
 ALTER TABLE Performances ALTER COLUMN LastUpdateTime
     SET OPTIONS (allow_commit_timestamp=null)
 ```
@@ -138,7 +138,7 @@ You use the [`PENDING_COMMIT_TIMESTAMP`](https://docs.cloud.google.com/spanner/d
 
 The following DML statement updates the `LastUpdateTime` column in the `Performances` table with the commit timestamp:
 
-```
+```sql
 UPDATE Performances SET LastUpdateTime = PENDING_COMMIT_TIMESTAMP()
    WHERE SingerId=1 AND VenueId=2 AND EventDate="2015-10-21"
 ```
@@ -147,7 +147,7 @@ The following code example uses the [`PENDING_COMMIT_TIMESTAMP`](https://docs.cl
 
 ### C++
 
-```
+```c++
 void DmlStandardUpdateWithTimestamp(google::cloud::spanner::Client client) {
   using ::google::cloud::StatusOr;
   namespace spanner = ::google::cloud::spanner;
@@ -169,7 +169,7 @@ void DmlStandardUpdateWithTimestamp(google::cloud::spanner::Client client) {
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Threading.Tasks;
@@ -194,7 +194,7 @@ public class UpdateUsingDmlWithTimestampCoreAsyncSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -230,7 +230,7 @@ func updateUsingDMLWithTimestamp(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 static void updateUsingDmlWithTimestamp(DatabaseClient dbClient) {
   dbClient
       .readWriteTransaction()
@@ -247,7 +247,7 @@ static void updateUsingDmlWithTimestamp(DatabaseClient dbClient) {
 
 ### Node.js
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -292,7 +292,7 @@ database.runTransaction(async (err, transaction) => {
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 use Google\Cloud\Spanner\Transaction;
 
@@ -327,7 +327,7 @@ function update_data_with_dml_timestamp(string $instanceId, string $databaseId):
 
 ### Python
 
-```
+```python
 # instance_id = "your-spanner-instance"
 # database_id = "your-spanner-db-id"
 
@@ -349,7 +349,7 @@ database.run_in_transaction(update_albums)
 
 ### Ruby
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"
@@ -371,7 +371,7 @@ puts "#{row_count} records updated."
 
 ### Ruby
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"
@@ -403,7 +403,7 @@ The following example queries the commit timestamp column of the table.
 
 ### C++
 
-```
+```c++
 void QueryDataWithTimestamp(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
 
@@ -438,7 +438,7 @@ void QueryDataWithTimestamp(google::cloud::spanner::Client client) {
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Collections.Generic;
@@ -480,7 +480,7 @@ public class QueryDataWithTimestampColumnAsyncSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -542,7 +542,7 @@ func queryWithTimestamp(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 static void queryMarketingBudgetWithTimestamp(DatabaseClient dbClient) {
   // Rows without an explicit value for MarketingBudget will have a MarketingBudget equal to
   // null. A try-with-resource block is used to automatically release resources held by
@@ -570,7 +570,7 @@ static void queryMarketingBudgetWithTimestamp(DatabaseClient dbClient) {
 
 ### Node.js
 
-```
+```javascript
 // ...
 
 // Imports the Google Cloud client library
@@ -622,7 +622,7 @@ try {
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 
 /**
@@ -674,7 +674,7 @@ function query_data_with_timestamp_column(string $instanceId, string $databaseId
 
 ### Python
 
-```
+```python
 def query_data_with_timestamp(instance_id, database_id):
     """Queries sample data from the database using SQL.
 
@@ -704,7 +704,7 @@ def query_data_with_timestamp(instance_id, database_id):
 
 ### Ruby
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"
@@ -730,7 +730,7 @@ You can provide your own value for the commit timestamp column, instead of passi
 
 Suppose that you want to create a changelog of every mutation that happens to a table and then use that changelog for auditing. An example would be a table that stores the history of changes to word processing documents. The commit timestamp makes creating the changelog easier, because the timestamps can enforce ordering of the changelog entries. You could build a changelog that stores the history of changes to a given document using a schema like the following example:
 
-```
+```sql
 CREATE TABLE Documents (
   UserId     INT64 NOT NULL,
   DocumentId INT64 NOT NULL,
@@ -762,7 +762,7 @@ To activate this optimization, a query's `WHERE` clause must include a compariso
 
 For example, consider the following `Performances` table, which includes a commit timestamp column:
 
-```
+```sql
 CREATE TABLE Performances (
     SingerId INT64 NOT NULL,
     VenueId INT64 NOT NULL,
@@ -774,13 +774,13 @@ CREATE TABLE Performances (
 
 This query benefits from the commit-timestamp optimization described earlier, because it has a greater-than-or-equal-to comparison between the table's commit timestamp column and a constant expression—in this case, a literal:
 
-```
+```sql
 SELECT * FROM Performances WHERE LastUpdateTime >= "2022-05-01";
 ```
 
 The following query also qualifies for the optimization, since it has a greater-than comparison between the commit timestamp and a function whose arguments all evaluate to constants during the query's execution:
 
-```
+```sql
 SELECT * FROM Performances
   WHERE LastUpdateTime > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 30 DAY);
 ```

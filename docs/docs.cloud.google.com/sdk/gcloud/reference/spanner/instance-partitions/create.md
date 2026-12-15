@@ -22,7 +22,7 @@ EXAMPLES
 
 To create a Spanner instance partition, run:
 
-```
+```bash
 gcloud spanner instance-partitions create my-instance-partition-id --instance=my-instance-id --config=regional-us-east1 --description=my-instance-display-name --nodes=3
 ```
 
@@ -136,10 +136,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner instance-partitions create
 ```
 
-```
+```bash
 gcloud beta spanner instance-partitions create
 ```

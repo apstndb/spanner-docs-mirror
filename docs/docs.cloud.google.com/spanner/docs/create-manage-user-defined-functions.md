@@ -14,7 +14,7 @@ Use the `CREATE FUNCTION` statement to define a SQL scalar function with the fol
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE [OR REPLACE] FUNCTION function_name ( [ function_parameter [, ...] ] )
   [ RETURNS data_type ]
   [ SQL SECURITY INVOKER ]
@@ -70,7 +70,7 @@ The following example creates UDFs in the schema `hr` to calculate an employee's
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE FUNCTION hr.calculate_bonus(salary INT64, bonus_percent FLOAT64) RETURNS INT64 AS (
   CAST(salary * bonus_percent / 100 AS INT64)
 );
@@ -88,7 +88,7 @@ You can invoke the UDF in the following way:
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT hr.calculate_bonus(base_salary, 10.0) FROM Employees WHERE department = 'Sales';
 ```
 
@@ -104,7 +104,7 @@ Use the `DROP FUNCTION` statement to delete a UDF in either dialect.
 
 ### GoogleSQL
 
-```
+```googlesql
 DROP FUNCTION [IF EXISTS] function_name
 ```
 

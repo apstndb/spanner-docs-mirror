@@ -6,7 +6,7 @@ description: Manage sessions in Spanner GoogleSQL databases using JDBC session m
 data_source: docs.cloud.google.com
 ---
 
-The Spanner JDBC driver (Java Database Connectivity) supports session management statements, which let you modify the state of your connection, execute transactions, and efficiently execute batches of statements.
+The Spanner JDBC driver (Java Database Connectivity) supports session management statements, which let you modify the state of your connection, run transactions, and efficiently run batches of statements.
 
 The following commands apply to GoogleSQL-dialect databases.
 
@@ -20,7 +20,7 @@ The following statements make changes to or display properties of the current co
 
 A boolean indicating whether or not the connection is in read-only mode. The default is `false` .
 
-```
+```sql
 SHOW VARIABLE READONLY
 SET READONLY = { true | false }
 ```
@@ -29,9 +29,9 @@ You can change the value of this property only while there is no active transact
 
 ##### Example: Read-only transaction (Click to expand)
 
-The following example shows how to use this property to execute read-only transactions in Spanner.
+The following example shows how to use this property to run read-only transactions in Spanner.
 
-```
+```sql
 SET READONLY = TRUE;
 -- This transaction is a read-only transaction.
 BEGIN TRANSACTION;
@@ -57,29 +57,29 @@ COMMIT;
 
 A boolean indicating whether or not the connection is in autocommit mode. The default is `true` .
 
-```
+```sql
 SHOW VARIABLE AUTOCOMMIT
 SET AUTOCOMMIT = { true | false }
 ```
 
 You can change the value of this property only when there is no active transaction.
 
-When `AUTOCOMMIT` is set to false, a new transaction is initiated automatically after you execute `COMMIT` or `ROLLBACK` . The first statement that you execute starts the transaction.
+When `AUTOCOMMIT` is set to false, a new transaction is initiated automatically after you run `COMMIT` or `ROLLBACK` . The first statement that you run starts the transaction.
 
 ##### Example: Autocommit (Click to expand)
 
 The following example shows how to use the \`autocommit\` property.
 
-```
+```sql
 -- The default value for AUTOCOMMIT is true.
 SHOW VARIABLE AUTOCOMMIT;
 
--- This insert statement is automatically committed after it is executed, as
+-- This insert statement is automatically committed after it is run, as
 -- the connection is in autocommit mode.
 INSERT INTO T (id, col_a, col_b) VALUES (1, 100, 1);
 
 -- Turning off autocommit means that a new transaction is automatically started
--- when the next statement is executed.
+-- when the next statement is run.
 SET AUTOCOMMIT = FALSE;
 -- The following statement starts a new transaction.
 INSERT INTO T (id, col_a, col_b) VALUES (2, 200, 2);
@@ -90,11 +90,11 @@ INSERT INTO T (id, col_a, col_b) VALUES (3, 300, 3);
 -- Commit the current transaction with the two INSERT statements.
 COMMIT;
 
--- Transactions can also be executed in autocommit mode by executing the BEGIN
+-- Transactions can also be run in autocommit mode by running the BEGIN
 -- statement.
 SET AUTOCOMMIT = TRUE;
 
--- Execute a transaction while in autocommit mode.
+-- Run a transaction while in autocommit mode.
 BEGIN;
 INSERT INTO T (id, col_a, col_b) VALUES (4, 400, 4);
 INSERT INTO T (id, col_a, col_b) VALUES (5, 500, 5);
@@ -105,14 +105,14 @@ COMMIT;
 
 A boolean indicating whether the connection automatically retries aborted transactions. The default is `true` .
 
-```
+```sql
 SHOW VARIABLE RETRY_ABORTS_INTERNALLY
 SET RETRY_ABORTS_INTERNALLY = { true | false }
 ```
 
-You can change the value of this property only after a transaction has started (see [`BEGIN TRANSACTION`](https://docs.cloud.google.com/spanner/docs/jdbc-session-mgmt-commands#start_a_transaction) ) and before any statements are executed within the transaction.
+You can change the value of this property only after a transaction has started (see [`BEGIN TRANSACTION`](https://docs.cloud.google.com/spanner/docs/jdbc-session-mgmt-commands#start_a_transaction) ) and before any statements are run within the transaction.
 
-When you set `RETRY_ABORTS_INTERNALLY` to true, the connection keeps a checksum of all data that the connection returns to the client application. This is used to retry the transaction if it is aborted by Spanner.
+When you set `RETRY_ABORTS_INTERNALLY` to true, the connection keeps a checksum of all data that the connection returns to the client application. The connection uses the checksum to retry the transaction if Spanner aborts the transaction.
 
 The default value is `true` . We recommend setting this value to `false` if your application already retries aborted transactions.
 
@@ -120,28 +120,28 @@ The default value is `true` . We recommend setting this value to `false` if your
 
 A `STRING` property indicating the autocommit mode for [Data Manipulation Language (DML)](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/dml-syntax) statements.
 
-```
+```sql
 SHOW VARIABLE AUTOCOMMIT_DML_MODE
 SET AUTOCOMMIT_DML_MODE = { 'TRANSACTIONAL' | 'PARTITIONED_NON_ATOMIC' }
 ```
 
 The possible values are:
 
-- In `TRANSACTIONAL` mode, the driver executes DML statements as separate atomic transactions. The driver creates a new transaction, executes the DML statement, and either commits the transaction upon successful execution or rolls back the transaction in the case of an error.
-- In `PARTITIONED_NON_ATOMIC` mode, the driver executes DML statements as [partitioned update statements](https://docs.cloud.google.com/spanner/docs/dml-partitioned) . A partitioned update statement can run as a series of many transactions, each covering a subset of the rows impacted. The partitioned statement provides weakened semantics in exchange for better scalability and performance.
+- In `TRANSACTIONAL` mode, the driver runs DML statements as separate atomic transactions. The driver creates a new transaction, runs the DML statement, and either commits the transaction upon successful execution or rolls back the transaction in the case of an error.
+- In `PARTITIONED_NON_ATOMIC` mode, the driver runs DML statements as [partitioned update statements](https://docs.cloud.google.com/spanner/docs/dml-partitioned) . A partitioned update statement can run as a series of many transactions, each covering a subset of the rows impacted. The partitioned statement provides weakened semantics in exchange for better scalability and performance.
 
 The default is `TRANSACTIONAL` .
 
 ##### Example: Partitioned DML (Click to expand)
 
-The following example shows how to execute \[Partitioned DML\](/spanner/docs/dml-partitioned) using the Spanner JDBC driver.
+The following example shows how to run \[Partitioned DML\](/spanner/docs/dml-partitioned) by using the Spanner JDBC driver.
 
-```
+```sql
 -- Change autocommit DML mode to use Partitioned DML.
 SET AUTOCOMMIT_DML_MODE = 'PARTITIONED_NON_ATOMIC';
 
 -- Delete all singers that have been marked as inactive.
--- This statement is executed using Partitioned DML.
+-- This statement is run using Partitioned DML.
 DELETE
 FROM singers
 WHERE active=false;
@@ -154,12 +154,12 @@ SET AUTOCOMMIT_DML_MODE = 'TRANSACTIONAL';
 
 A property of type `STRING` indicating the current timeout value for statements.
 
-```
+```sql
 SHOW VARIABLE STATEMENT_TIMEOUT
 SET STATEMENT_TIMEOUT = { '<INT64>{ s | ms | us | ns }' | NULL }
 ```
 
-The `INT64` value is a whole number followed by a suffix indicating the time unit. A value of `NULL` indicates that there is no timeout value set. If a statement timeout value has been set, statements that take longer than the specified timeout value will cause a `java.sql.SQLTimeoutException` error and invalidate the transaction.
+The `INT64` value is a whole number followed by a suffix indicating the time unit. A value of `NULL` indicates that there is no timeout value set. If a statement timeout value has been set, statements that take longer than the specified timeout value cause a `java.sql.SQLTimeoutException` error and invalidate the transaction.
 
 The supported time units are:
 
@@ -220,13 +220,13 @@ You can modify the value of this property only while there is no active transact
 
 ##### Example: Read-only staleness (Click to expand)
 
-The following example shows how to execute queries using a custom staleness value with the Spanner JDBC driver.
+The following example shows how to run queries by using a custom staleness value with the Spanner JDBC driver.
 
-```
+```sql
 -- Set the read-only staleness to MAX_STALENESS 10 seconds.
 SET READ_ONLY_STALENESS = 'MAX_STALENESS 10s';
 
--- Execute a query in auto-commit mode. This returns results that are up to
+-- Run a query in auto-commit mode. This returns results that are up to
 -- 10 seconds stale.
 SELECT FirstName, LastName
 FROM Singers
@@ -261,7 +261,7 @@ ORDER BY LastName;
 
 A property of type `STRING` indicating the [optimizer version](https://docs.cloud.google.com/spanner/docs/query-optimizer/versions) . The version is either an integer or ' `LATEST` '.
 
-```
+```sql
 SHOW VARIABLE OPTIMIZER_VERSION
 SET OPTIMIZER_VERSION = { 'version'|'LATEST'|'' }
 ```
@@ -272,17 +272,17 @@ The default is `''` .
 
 ##### Example: Optimizer version (Click to expand)
 
-The following example shows how to execute queries using a specific \[optimizer version\](/spanner/docs/query-optimizer/versions) with the Spanner JDBC driver.
+The following example shows how to run queries by using a specific \[optimizer version\](/spanner/docs/query-optimizer/versions) with the Spanner JDBC driver.
 
-```
--- Set the optimizer version to 5 and execute a query.
+```sql
+-- Set the optimizer version to 5 and run a query.
 SET OPTIMIZER_VERSION = '5';
 
 SELECT FirstName, LastName
 FROM Singers
 ORDER BY LastName;
 
--- Execute the same query with the latest optimizer version.
+-- Run the same query with the latest optimizer version.
 SET OPTIMIZER_VERSION = 'LATEST';
 
 SELECT FirstName, LastName
@@ -302,7 +302,7 @@ ORDER BY LastName;
 
 A property of type `STRING` indicating the current [optimizer statistics package](https://docs.cloud.google.com/spanner/docs/query-optimizer/manage-query-optimizer) that is used by this connection.
 
-```
+```sql
 SHOW VARIABLE OPTIMIZER_STATISTICS_PACKAGE
 SET OPTIMIZER_STATISTICS_PACKAGE = { 'package'|'' }
 ```
@@ -313,20 +313,20 @@ The default is `''` .
 
 ##### Example: Optimizer statistics package (Click to expand)
 
-The following example shows how to execute queries using a specific \[optimizer statistics package\](/spanner/docs/query-optimizer/versions) with the Spanner JDBC driver.
+The following example shows how to run queries by using a specific \[optimizer statistics package\](/spanner/docs/query-optimizer/versions) with the Spanner JDBC driver.
 
-```
+```sql
 -- Show the available optimizer statistics packages in this database.
 SELECT * FROM INFORMATION_SCHEMA.SPANNER_STATISTICS;
 
--- Set the optimizer statistics package and execute a query.
+-- Set the optimizer statistics package and run a query.
 SET OPTIMIZER_STATISTICS_PACKAGE = 'auto_20240124_06_47_29UTC';
 
 SELECT FirstName, LastName
 FROM Singers
 ORDER BY LastName;
 
--- Execute the same query with the default optimizer statistics package.
+-- Run the same query with the default optimizer statistics package.
 SET OPTIMIZER_STATISTICS_PACKAGE = '';
 
 SELECT FirstName, LastName
@@ -336,9 +336,9 @@ ORDER BY LastName;
 
 #### RETURN_COMMIT_STATS
 
-A property of type `BOOL` indicating whether statistics should be returned for transactions on this connection. You can see returned statistics by executing the `SHOW VARIABLE COMMIT_RESPONSE` command.
+A property of type `BOOL` indicating whether statistics should be returned for transactions on this connection. You can see returned statistics by running the `SHOW VARIABLE COMMIT_RESPONSE` command.
 
-```
+```sql
 SHOW VARIABLE RETURN_COMMIT_STATS
 SET RETURN_COMMIT_STATS = { true | false }
 ```
@@ -349,11 +349,11 @@ The default is `false` .
 
 The following example shows how to view commit statistics for a transaction with the Spanner JDBC driver.
 
-```
+```sql
 -- Enable the returning of commit stats.
 SET RETURN_COMMIT_STATS = true;
 
--- Execute a transaction.
+-- Run a transaction.
 BEGIN;
 INSERT INTO T (id, col_a, col_b)
 VALUES (1, 100, 1), (2, 200, 2), (3, 300, 3);
@@ -368,7 +368,7 @@ SHOW VARIABLE COMMIT_RESPONSE;
 
 A property of type `STRING` indicating the relative priority for Spanner requests. The priority acts as a hint to the Spanner scheduler and doesn't guarantee order of execution.
 
-```
+```sql
 SHOW VARIABLE RPC_PRIORITY
 SET RPC_PRIORITY = {'HIGH'|'MEDIUM'|'LOW'|'NULL'}
 ```
@@ -379,7 +379,7 @@ The default is `'NULL'` .
 
 You can also use a statement hint to specify the RPC priority:
 
-```
+```sql
 @{RPC_PRIORITY=PRIORITY_LOW} SELECT * FROM Albums
 ```
 
@@ -393,12 +393,12 @@ The following statements manage [request and transaction tags](https://docs.clou
 
 A property of type `STRING` that contains the request tag for the next statement.
 
-```
+```sql
 SHOW VARIABLE STATEMENT_TAG
 SET STATEMENT_TAG = 'tag-name'
 ```
 
-Sets the request tag for the next statement to be executed. Only one tag can be set per statement. The tag doesn't span multiple statements; it must be set on a per statement basis. A request tag can be removed by setting it to the empty string ( `''` ).
+Sets the request tag for the next statement to be run. You can set only one tag per statement. The tag doesn't span multiple statements. You must set the tag on a per-statement basis. To remove a request tag, set the tag to the empty string ( `''` ).
 
 The default is `''` .
 
@@ -406,7 +406,7 @@ You can set both transaction tags and statement tags for the same statement.
 
 You can also use a statement hint to add a statement tag:
 
-```
+```sql
 @{STATEMENT_TAG='my-tag'} SELECT * FROM Albums
 ```
 
@@ -416,7 +416,7 @@ For more information, see [Troubleshoot with request tags and transaction tags](
 
 The following example shows how to set statement tags with the Spanner JDBC driver.
 
-```
+```sql
 -- Set the statement tag that should be included with the next statement.
 SET STATEMENT_TAG = 'tag1';
 SELECT FirstName, LastName
@@ -443,12 +443,12 @@ ORDER BY TrackNumber;
 
 A property of type `STRING` that contains the transaction tag for the next transaction.
 
-```
+```sql
 SHOW VARIABLE TRANSACTION_TAG
 SET TRANSACTION_TAG = 'tag-name'
 ```
 
-Sets the transaction tag for the current transaction to be executed. Only one tag can be set per transaction. The tag doesn't span multiple transactions; it must be set on a per transaction basis. A transaction tag can be removed by setting it to the empty string ( `''` ). The transaction tag must be set before any statements have been executed in the transaction.
+Sets the transaction tag for the current transaction to be run. You can set only one tag per transaction. The tag doesn't span multiple transactions. You must set the tag on a per-transaction basis. To remove a transaction tag, set the tag to the empty string ( `''` ). You must set the transaction tag before you run any statements in the transaction.
 
 The default is `''` .
 
@@ -460,7 +460,7 @@ For more information, see [Troubleshoot with request tags and transaction tags](
 
 The following example shows how to set transaction tags with the Spanner JDBC driver.
 
-```
+```sql
 BEGIN;
 -- Set the transaction tag for the current transaction.
 SET TRANSACTION_TAG = 'transaction-tag-1';
@@ -492,18 +492,18 @@ The following statements manage and commit Spanner transactions.
 
 #### READ_TIMESTAMP
 
-```
+```sql
 SHOW VARIABLE READ_TIMESTAMP
 ```
 
-Returns a result set with one row and one column of type `TIMESTAMP` containing the read timestamp of the most recent read-only transaction. This statement returns a timestamp only when either a read-only transaction is still active and has executed at least one query, or immediately after a read-only transaction is committed and before a new transaction starts. Otherwise, the result is `NULL` .
+Returns a result set with one row and one column of type `TIMESTAMP` containing the read timestamp of the most recent read-only transaction. This statement returns a timestamp only when either a read-only transaction is still active and has run at least one query, or immediately after a read-only transaction is committed and before a new transaction starts. Otherwise, the result is `NULL` .
 
 ##### Example: Read timestamp (Click to expand)
 
 The following example shows how to view the last read timestamp for a read-only operation with the Spanner JDBC driver.
 
-```
--- Execute a query in autocommit mode using the default read-only staleness
+```sql
+-- Run a query in autocommit mode using the default read-only staleness
 -- (strong).
 SELECT FirstName, LastName
 FROM Singers
@@ -512,7 +512,7 @@ ORDER BY LastName;
 -- Show the read timestamp that was used for the previous query.
 SHOW VARIABLE READ_TIMESTAMP;
 
--- Set a non-deterministic read-only staleness and execute the same query.
+-- Set a non-deterministic read-only staleness and run the same query.
 SET READ_ONLY_STALENESS = 'MAX_STALENESS 20s';
 
 SELECT FirstName, LastName
@@ -550,18 +550,18 @@ COMMIT;
 
 #### COMMIT_TIMESTAMP
 
-```
+```sql
 SHOW VARIABLE COMMIT_TIMESTAMP
 ```
 
-Returns a result set with one row and one column of type `TIMESTAMP` containing the commit timestamp of the last read-write transaction that Spanner committed. This statement returns a timestamp only when you execute it after you commit a read-write transaction and before you execute any subsequent `SELECT` , `DML` , or schema change statements. Otherwise, the result is `NULL` .
+Returns a result set with one row and one column of type `TIMESTAMP` containing the commit timestamp of the last read-write transaction that Spanner committed. This statement returns a timestamp only when you run it after you commit a read-write transaction and before you run any subsequent `SELECT` , `DML` , or schema change statements. Otherwise, the result is `NULL` .
 
 ##### Example: Commit timestamp (Click to expand)
 
 The following example shows how to view the last commit timestamp for a write operation with the Spanner JDBC driver.
 
-```
--- Execute a DML statement.
+```sql
+-- Run a DML statement.
 INSERT INTO T (id, col_a, col_b)
 VALUES (1, 100, 1), (2, 200, 2), (3, 300, 3);
 
@@ -571,14 +571,14 @@ SHOW VARIABLE COMMIT_TIMESTAMP;
 
 #### COMMIT_RESPONSE
 
-```
+```sql
 SHOW VARIABLE COMMIT_RESPONSE
 ```
 
 Returns a result set with one row and two columns:
 
 - `COMMIT_TIMESTAMP` (type= `TIMESTAMP` ) indicates when the most recent transaction was committed.
-- `MUTATION_COUNT` (type= `INT64` ) indicates how many mutations were applied in the committed transaction. This value is always empty when executed on the emulator.
+- `MUTATION_COUNT` (type= `INT64` ) indicates how many mutations were applied in the committed transaction. This value is always empty when run on the emulator.
 
 The mutation count is available only if `SET RETURN_COMMIT_STATS` was set to `true` prior to the transaction commit.
 
@@ -586,11 +586,11 @@ The mutation count is available only if `SET RETURN_COMMIT_STATS` was set to `tr
 
 The following example shows how to view the last commit response for a write operation with the Spanner JDBC driver.
 
-```
+```sql
 -- Enable returning commit stats in addition to the commit timestamp.
 SET RETURN_COMMIT_STATS = true;
 
--- Execute a DML statement.
+-- Run a DML statement.
 INSERT INTO T (id, col_a, col_b)
 VALUES (1, 100, 1), (2, 200, 2), (3, 300, 3);
 
@@ -600,7 +600,7 @@ SHOW VARIABLE COMMIT_RESPONSE;
 
 #### BEGIN \[TRANSACTION\]
 
-```
+```sql
 BEGIN [TRANSACTION]
 ```
 
@@ -609,15 +609,15 @@ Starts a new transaction. The keyword `TRANSACTION` is optional.
 - Use `COMMIT` or `ROLLBACK` to terminate a transaction.
 - If you have enabled [`AUTOCOMMIT` mode](https://docs.cloud.google.com/spanner/docs/jdbc-session-mgmt-commands#autocommit) , this statement temporarily takes the connection out of `AUTOCOMMIT` mode. The connection returns to `AUTOCOMMIT` mode when the transaction ends.
 - The transaction mode is determined by the current `READONLY` setting for this connection. This value is set by using the `SET READONLY = {TRUE | FALSE}` command.
-- The transaction mode can be changed by executing `SET TRANSACTION READ ONLY` or `SET TRANSACTION READ WRITE` directly after executing `BEGIN [TRANSACTION]` .
+- The transaction mode can be changed by running `SET TRANSACTION READ ONLY` or `SET TRANSACTION READ WRITE` directly after running `BEGIN [TRANSACTION]` .
 
-You can execute this statement only while there is no active transaction.
+You can run this statement only while there is no active transaction.
 
 ##### Example: BEGIN TRANSACTION (Click to expand)
 
 The following example shows how to start different types of transactions with the Spanner JDBC driver.
 
-```
+```sql
 -- This starts a transaction using the current defaults of this connection.
 -- The value of READONLY determines whether the transaction is a
 -- read-write or a read-only transaction.
@@ -637,7 +637,7 @@ FROM Singers
 ORDER BY LastName;
 COMMIT;
 
--- Execute 'SET TRANSACTION READ WRITE' or 'SET TRANSACTION READ ONLY' directly
+-- Run 'SET TRANSACTION READ WRITE' or 'SET TRANSACTION READ ONLY' directly
 -- after the BEGIN statement to override the current default of the connection.
 SET READONLY=FALSE;
 BEGIN;
@@ -650,7 +650,7 @@ COMMIT;
 
 #### COMMIT \[TRANSACTION\]
 
-```
+```sql
 COMMIT [TRANSACTION]
 ```
 
@@ -659,20 +659,20 @@ Commits the current transaction. The keyword `TRANSACTION` is optional.
 - Committing a read-write transaction makes all updates of this transaction visible to other transactions and releases all of the transaction's locks on Spanner.
 - Committing a read-only transaction ends the current read-only transaction. Any subsequent statement starts a new transaction. There is no semantic difference between `COMMIT` and `ROLLBACK` for a read-only transaction.
 
-You can execute this statement only while there is an active transaction.
+You can run this statement only while there is an active transaction.
 
 ##### Example: COMMIT TRANSACTION (Click to expand)
 
 The following example shows how to commit a transaction with the Spanner JDBC driver.
 
-```
--- Execute a regular read-write transaction.
+```sql
+-- Run a regular read-write transaction.
 BEGIN;
 INSERT INTO T (id, col_a, col_b)
 VALUES (1, 100, 1);
 COMMIT;
 
--- Execute a read-only transaction. Read-only transactions also need to be
+-- Run a read-only transaction. Read-only transactions also need to be
 -- either committed or rolled back in the Spanner JDBC driver in order
 -- to mark the end of the transaction.
 BEGIN;
@@ -685,22 +685,22 @@ COMMIT;
 
 #### ROLLBACK \[TRANSACTION\]
 
-```
+```sql
 ROLLBACK [TRANSACTION]
 ```
 
-Performs a `ROLLBACK` of the current transaction. The keywords `TRANSACTION` is optional.
+Performs a `ROLLBACK` of the current transaction. The keyword `TRANSACTION` is optional.
 
 - Performing a `ROLLBACK` of a read-write transaction clears any buffered mutations, rolls back the transaction on Spanner, and releases any locks the transaction held.
 - Performing a `ROLLBACK` of a read-only transaction ends the current read-only transaction. Any subsequent statements start a new transaction. There is no semantic difference between `COMMIT` and `ROLLBACK` for a read-only transaction on a connection.
 
-You can execute this statement only while there is an active transaction.
+You can run this statement only while there is an active transaction.
 
 ##### Example: ROLLBACK TRANSACTION (Click to expand)
 
-The following example shows how to rollback a transaction with the Spanner JDBC driver.
+The following example shows how to roll back a transaction with the Spanner JDBC driver.
 
-```
+```sql
 -- Use ROLLBACK to undo the effects of a transaction.
 BEGIN;
 INSERT INTO T (id, col_a, col_b)
@@ -722,13 +722,13 @@ ROLLBACK;
 
 #### SET TRANSACTION
 
-```
+```sql
 SET TRANSACTION { READ ONLY | READ WRITE }
 ```
 
 Sets the transaction mode for the current transaction.
 
-You can execute this statement only when `AUTOCOMMIT` is `false` , or if you have started a transaction by executing `BEGIN [TRANSACTION]` and have not yet executed any statements in the transaction.
+You can run this statement only when `AUTOCOMMIT` is `false` , or if you have started a transaction by running `BEGIN [TRANSACTION]` and have not yet run any statements in the transaction.
 
 This statement sets the transaction mode for the current transaction only. When the transaction commits or rolls back, the next transaction uses the default mode for the connection (see [`SET READONLY`](https://docs.cloud.google.com/spanner/docs/jdbc-session-mgmt-commands#readonly) ).
 
@@ -738,7 +738,7 @@ This statement sets the transaction mode for the current transaction only. When 
 
 The following example shows how to set transaction characteristics with the Spanner JDBC driver.
 
-```
+```sql
 -- Start a transaction and set the transaction mode to read-only.
 BEGIN;
 SET TRANSACTION READ ONLY;
@@ -766,30 +766,30 @@ The following statements manage batches of DDL statements and send those batches
 
 #### START BATCH DDL
 
-```
+```sql
 START BATCH DDL
 ```
 
-Starts a batch of DDL statements on the connection. All subsequent statements during the batch must be DDL statements. The DDL statements are buffered locally and sent to Spanner as one batch when you execute `RUN BATCH` . Executing multiple DDL statements as one batch is typically faster than running the statements separately.
+Starts a batch of DDL statements on the connection. All subsequent statements during the batch must be DDL statements. The DDL statements are buffered locally and sent to Spanner as one batch when you run `RUN BATCH` . Running multiple DDL statements as one batch is typically faster than running the statements separately.
 
-You can execute this statement only while there is no active transaction.
+You can run this statement only while there is no active transaction.
 
 ##### Example: DDL batch (Click to expand)
 
-The following example shows how to execute a DDL batch with the Spanner JDBC driver.
+The following example shows how to run a DDL batch with the Spanner JDBC driver.
 
-```
+```sql
 -- Start a DDL batch. All following statements must be DDL statements.
 START BATCH DDL;
 
--- This statement is buffered locally until RUN BATCH is executed.
+-- This statement is buffered locally until RUN BATCH is run.
 CREATE TABLE Singers (
   SingerId  INT64 NOT NULL,
   FirstName STRING(MAX),
   LastName  STRING(MAX)
 ) PRIMARY KEY (SingerId);
 
--- This statement is buffered locally until RUN BATCH is executed.
+-- This statement is buffered locally until RUN BATCH is run.
 CREATE TABLE Albums (
   AlbumId  INT64 NOT NULL,
   Title    STRING(MAX),
@@ -803,13 +803,13 @@ RUN BATCH;
 
 #### RUN BATCH
 
-```
+```sql
 RUN BATCH
 ```
 
-Sends all buffered DDL statements in the current DDL batch to the database, waits for Spanner to execute these statements, and ends the current DDL batch.
+Sends all buffered DDL statements in the current DDL batch to the database, waits for Spanner to run these statements, and ends the current DDL batch.
 
-If Spanner cannot execute at least one DDL statement, `RUN BATCH` returns an error for the first DDL statement that Spanner cannot execute. Otherwise, `RUN BATCH` returns successfully.
+If Spanner cannot run at least one DDL statement, `RUN BATCH` returns an error for the first DDL statement that Spanner cannot run. Otherwise, `RUN BATCH` returns successfully.
 
 > **Note:** If a DDL statement in the batch returns an error, Spanner might still have applied the preceding DDL statements in the same batch to the database.
 
@@ -817,13 +817,13 @@ If Spanner cannot execute at least one DDL statement, `RUN BATCH` returns an err
 
 Clears all buffered DDL statements in the current DDL batch and ends the batch.
 
-You can execute this statement only when a DDL batch is active. You can use `ABORT BATCH` regardless of whether or not the batch has buffered DDL statements. All preceding DDL statements in the batch will be aborted.
+You can run this statement only when a DDL batch is active. You can use `ABORT BATCH` regardless of whether or not the batch has buffered DDL statements. This statement discards all buffered DDL statements in the batch.
 
 ##### Example: Abort DDL batch (Click to expand)
 
 The following example shows how to abort a DDL batch with the Spanner JDBC driver.
 
-```
+```sql
 -- Start a DDL batch. All following statements must be DDL statements.
 START BATCH DDL;
 
@@ -847,9 +847,9 @@ ABORT BATCH;
 
 #### START BATCH DML and RUN Batch
 
-The following statements batch the two DML statements together and send these in one call to the server. A DML batch can be executed as part of a transaction or in autocommit mode.
+The following statements batch the two DML statements together and send these statements in one call to the server. A DML batch can be run as part of a transaction or in autocommit mode.
 
-```
+```sql
 START BATCH DML;
 INSERT INTO MYTABLE (ID, NAME) VALUES (1, 'ONE');
 INSERT INTO MYTABLE (ID, NAME) VALUES (2, 'TWO');
@@ -858,9 +858,9 @@ RUN BATCH;
 
 ##### Example: DML batch (Click to expand)
 
-The following example shows how to execute a DML batch with the Spanner JDBC driver.
+The following example shows how to run a DML batch with the Spanner JDBC driver.
 
-```
+```sql
 -- Start a DML batch. All following statements must be a DML statement.
 START BATCH DML;
 
@@ -889,38 +889,38 @@ ROLLBACK;
 
 ## Data Boost and partitioned query statements
 
-The [`partitionQuery`](https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.databases.sessions/partitionQuery) API divides a query into smaller pieces, or partitions, and uses multiple machines to fetch the partitions in parallel. Each partition is identified by a partition token. The PartitionQuery API has higher latency than the standard query API, because it is only intended for bulk operations such as exporting or scanning the whole database.
+The [`partitionQuery`](https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.databases.sessions/partitionQuery) API divides a query into smaller pieces, or partitions, and uses multiple machines to fetch the partitions in parallel. Each partition is identified by a partition token. The `partitionQuery` API has higher latency than the standard query API because the `partitionQuery` API is intended only for bulk operations such as exporting or scanning the whole database.
 
-[Data Boost for Spanner](https://docs.cloud.google.com/spanner/docs/databoost/databoost-overview) lets you execute analytics queries and data exports with near-zero impact to existing workloads on the provisioned Spanner instance. Data Boost only supports [partitioned queries](https://docs.cloud.google.com/spanner/docs/reads#read_data_in_parallel) .
+[Data Boost for Spanner](https://docs.cloud.google.com/spanner/docs/databoost/databoost-overview) lets you run analytics queries and data exports with near-zero impact to existing workloads on the provisioned Spanner instance. Data Boost only supports [partitioned queries](https://docs.cloud.google.com/spanner/docs/reads#read_data_in_parallel) .
 
 You can enable Data Boost with the `SET DATA_BOOST_ENABLED` statement.
 
-The Spanner JDBC driver supports three alternatives for executing partitioned queries:
+The Spanner JDBC driver supports three alternatives for running partitioned queries:
 
 - `SET AUTO_PARTITION_MODE = true`
 - `RUN PARTITIONED QUERY sql`
 - `PARTITION sql` followed by multiple `RUN PARTITION 'partition-token'`
 
-Each of these methods are described in the following sections.
+The following sections describe each of these methods.
 
 #### DATA_BOOST_ENABLED
 
 A property of type `BOOL` indicating whether this connection should use [Data Boost](https://docs.cloud.google.com/spanner/docs/databoost/databoost-overview) for partitioned queries. The default is `false` .
 
-```
+```sql
 SHOW VARIABLE DATA_BOOST_ENABLED
 SET DATA_BOOST_ENABLED = { true | false }
 ```
 
-##### Example: Execute a query using Data Boost (Click to expand)
+##### Example: Run a query using Data Boost (Click to expand)
 
-The following example shows how to a query using Data Boost with the Spanner JDBC driver.
+The following example shows how to run a query by using Data Boost with the Spanner JDBC driver.
 
-```
+```sql
 -- Enable Data Boost on this connection.
 SET DATA_BOOST_ENABLED = true;
 
--- Execute a partitioned query. Data Boost is only used for partitioned queries.
+-- Run a partitioned query. Data Boost is only used for partitioned queries.
 RUN PARTITIONED QUERY SELECT FirstName, LastName FROM Singers;
 ```
 
@@ -928,23 +928,23 @@ For a full example, see [DataBoostExample.](https://github.com/GoogleCloudPlatfo
 
 #### AUTO_PARTITION_MODE
 
-A property of type `BOOL` indicating whether the connection automatically uses partitioned queries for all queries that are executed.
+A property of type `BOOL` indicating whether the connection automatically uses partitioned queries for all queries that are run.
 
-```
+```sql
 SHOW VARIABLE AUTO_PARTITION_MODE
 SET AUTO_PARTITION_MODE = { true | false}
 ```
 
-- Set this variable to `true` if you want the connection to use partitioned query for all queries that are executed.
+- Set this variable to `true` if you want the connection to use partitioned query for all queries that are run.
 - Also set `DATA_BOOST_ENABLED` to `true` if you want the connection to use [Data Boost](https://docs.cloud.google.com/spanner/docs/databoost/databoost-overview) for all queries.
 
 The default is `false` .
 
-##### Example: Execute (Click to expand)
+##### Example: Run (Click to expand)
 
-This example executes two queries with the Spanner JDBC driver using \[Data Boost\](/spanner/docs/databoost/databoost-overview)
+The following example runs two queries with the Spanner JDBC driver by using \[Data Boost\](/spanner/docs/databoost/databoost-overview).
 
-```
+```sql
 SET AUTO_PARTITION_MODE = true
 SET DATA_BOOST_ENABLED = true
 SELECT FirstName, LastName FROM Singers
@@ -955,36 +955,36 @@ For a full example, see [AutoPartitionModeExample.](https://github.com/GoogleClo
 
 #### RUN PARTITIONED QUERY
 
-```
+```sql
 RUN PARTITIONED QUERY <sql>
 ```
 
-Executes a query as a partitioned query on Spanner. Ensure that `DATA_BOOST_ENABLED` is set to `true` to execute the query with [Data Boost](https://docs.cloud.google.com/spanner/docs/databoost/databoost-overview) :
+Runs a query as a partitioned query on Spanner. Ensure that `DATA_BOOST_ENABLED` is set to `true` to run the query with [Data Boost](https://docs.cloud.google.com/spanner/docs/databoost/databoost-overview) :
 
-```
+```sql
 SET DATA_BOOST_ENABLED = true
 RUN PARTITIONED QUERY SELECT FirstName, LastName FROM Singers
 ```
 
-The Spanner JDBC driver internally partitions the query and executes partitions in parallel. The results are merged into one result set and returned to the application. The number of worker threads executing partitions can be set with the variable `MAX_PARTITIONED_PARALLELISM` .
+The Spanner JDBC driver internally partitions the query and runs partitions in parallel. The driver merges the results into one result set and returns the result set to the application. To set the number of worker threads that run partitions, set the `MAX_PARTITIONED_PARALLELISM` variable.
 
 For a full example, see [RunPartitionedQueryExample.](https://github.com/GoogleCloudPlatform/java-docs-samples/blob/-/spanner/jdbc/src/main/java/com/example/spanner/jdbc/RunPartitionedQueryExample.java)
 
 #### PARTITION \<SQL\>
 
-```
+```sql
 PARTITION <sql>
 ```
 
-Creates a list of partitions to execute a query against Spanner and returns these a list of partition tokens. Each partition token can be executed on a separate connection on the same or another client using the `RUN PARTITION 'partition-token'` command.
+Creates a list of partitions to run a query against Spanner and returns a list of partition tokens. You can run each partition on a separate connection on the same or another client by using the `RUN PARTITION 'partition-token'` command.
 
 ##### Example: Partition query (Click to expand)
 
-The following example shows how to partition a query and then execute each partition separately using the Spanner JDBC driver.
+The following example shows how to partition a query and then run each partition separately by using the Spanner JDBC driver.
 
-```
+```sql
 -- Partition a query. This returns a list of partition tokens that can be
--- executed either on this connection or on any other connection to the same
+-- run either on this connection or on any other connection to the same
 -- database.
 PARTITION SELECT FirstName, LastName FROM Singers;
 
@@ -997,25 +997,25 @@ For a full example, see [PartitionQueryExample.](https://github.com/GoogleCloudP
 
 #### RUN PARTITION 'partition-token'
 
-```
+```sql
 RUN PARTITION 'partition-token'
 ```
 
-Executes a query partition that has previously been returned by the `PARTITION` command. The command can be executed on any connection that is connected to the same database as the database that created the partition tokens.
+Runs a query partition that the `PARTITION` command previously returned. You can run this command on any connection that is connected to the same database as the database that created the partition tokens.
 
 #### MAX_PARTITIONED_PARALLELISM
 
-A property of type `INT64` indicating the number of worker threads the Spanner JDBC driver uses to execute partitions. This value is used for:
+A property of type `INT64` indicating the number of worker threads the Spanner JDBC driver uses to run partitions. The driver uses this value for:
 
 - `AUTO_PARTITION_MODE = true`
 - `RUN PARTITIONED QUERY sql`
 
-```
+```sql
 SHOW VARIABLE MAX_PARTITIONED_PARALLELISM
 SET MAX_PARTITIONED_PARALLELISM = <INT64>
 ```
 
-Sets the maximum number of worker threads that the Spanner JDBC driver can use to execute partitions. Setting this value to `0` instructs the Spanner JDBC driver to use the number of CPU cores on the client machine as the maximum.
+Sets the maximum number of worker threads that the Spanner JDBC driver can use to run partitions. Setting this value to `0` instructs the Spanner JDBC driver to use the number of CPU cores on the client machine as the maximum.
 
 The default is `0` .
 
@@ -1023,7 +1023,7 @@ The default is `0` .
 
 A property of type `STRING` that sets the directed read option for the following statements.
 
-```
+```sql
 SHOW VARIABLE DIRECTED_READ
 SET DIRECTED_READ='{"includeReplicas":{"replicaSelections":[{"location":"<location-name>"}]}}'
 ```
@@ -1034,20 +1034,20 @@ For more information, see [Directed reads](https://docs.cloud.google.com/spanner
 
 The following statements enable and disable emulated [savepoints](https://docs.oracle.com/javase/8/docs/api/java/sql/Savepoint.html) in transactions. You can create a savepoint by calling the [`java.sql.Connection#setSavepoint()`](https://docs.oracle.com/javase/8/docs/api/java/sql/Connection.html#setSavepoint--) method.
 
-The Spanner JDBC driver emulates savepoints to support frameworks that rely on these for nested transactions. Savepoints are emulated by keeping track of a running checksum for the results that have been returned by statements in the transaction. When rolling back to a savepoint, the Spanner JDBC driver rolls back the transaction, and then retries the transaction up to the point where the savepoint was set. The checksum of the retry is compared to the checksum of the initial transaction to verify that the same results were returned.
+The Spanner JDBC driver emulates savepoints to support frameworks that rely on savepoints for nested transactions. The driver emulates savepoints by keeping track of a running checksum for the results that have been returned by statements in the transaction. When rolling back to a savepoint, the Spanner JDBC driver rolls back the transaction, and then retries the transaction up to the point where the savepoint was set. The driver compares the checksum of the retry to the checksum of the initial transaction to verify that the retry returned the same results.
 
 #### SAVEPOINT_SUPPORT
 
-```
+```sql
 SHOW VARIABLE SAVEPOINT_SUPPORT
 SET SAVEPOINT_SUPPORT = { 'DISABLED' | 'FAIL_AFTER_ROLLBACK' | 'ENABLED' }
 ```
 
 A property of type `STRING` indicating the current `SAVEPOINT_SUPPORT` configuration. Possible values are:
 
-- `DISABLED` : All savepoint commands are disabled and will fail.
+- `DISABLED` : All savepoint commands are disabled and fail.
 - `FAIL_AFTER_ROLLBACK` : Savepoint commands are enabled. Rolling back to a savepoint rolls back the entire transaction. The transaction fails if you try to use the transaction after rolling back to a savepoint.
-- `ENABLED` : All savepoint commands are enabled. Rolling back to a savepoint will rollback the transaction and retry is performed to the savepoint. This operation fails with an `AbortedDueToConcurrentModificationException` error if the underlying data that has been used by the transaction up to the savepoint has changed.
+- `ENABLED` : All savepoint commands are enabled. Rolling back to a savepoint rolls back the transaction and retries the transaction up to the savepoint. This operation fails with an `AbortedDueToConcurrentModificationException` error if the underlying data that has been used by the transaction up to the savepoint has changed.
 
 The default value is `FAIL_AFTER_ROLLBACK` .
 
@@ -1057,7 +1057,7 @@ You can change the value of this variable only while there is no active transact
 
 The following example shows how to enable and disable savepoints support in the Spanner JDBC driver.
 
-```
+```java
 try (Connection connection =
     DriverManager.getConnection(
         String.format(

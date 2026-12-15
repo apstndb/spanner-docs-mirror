@@ -18,7 +18,7 @@ You don't need to use [PGAdapter](https://docs.cloud.google.com/spanner/docs/pga
 
 Spring Data JDBC selects the database dialect it uses based on the JDBC driver that has been configured as a data source in Spring Data. You must add an additional Spring configuration class to your application to instruct Spring Data JDBC to use the PostgreSQL dialect when the Spanner JDBC driver is used:
 
-```
+```java
 @Configuration
 public class JdbcConfiguration extends AbstractJdbcConfiguration {
 
@@ -50,7 +50,7 @@ To see an example, refer to the full [working sample application](https://github
 
 In your project, add Apache Maven dependencies for [Spring Data JDBC](https://spring.io/projects/spring-data-jdbc) and the [Spanner JDBC driver](https://github.com/googleapis/java-spanner-jdbc) .
 
-```
+```xml
 <dependencies>
   <!-- Spring Data JDBC -->
   <dependency>

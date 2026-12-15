@@ -26,7 +26,7 @@ In the `ORDER BY` clause, you can specify a collation specification for a collat
 
 For example:
 
-```
+```googlesql
 SELECT Place
 FROM Locations
 ORDER BY Place COLLATE "und:ci"
@@ -54,7 +54,7 @@ When a collation specification isn't assigned or is empty, the ordering behavior
 
 ### Unicode collation specification
 
-```
+```googlesql
 collation_specification:
   'language_tag[:collation_attribute]'
 ```
@@ -85,7 +85,7 @@ If you're using the `unicode` language tag with a collation attribute, these cav
 
 This is what the `ci` collation attribute looks like when used with the `und` language tag in the `ORDER BY` clause:
 
-```
+```googlesql
 SELECT Place
 FROM Locations
 ORDER BY Place COLLATE 'und:ci'
@@ -104,7 +104,7 @@ ORDER BY Place COLLATE 'und:ci'
 
 - There are a wide range of unicode code points (punctuation, symbols, etc), that are treated as if they aren't there. So strings with and without them are sorted identically. For example, the format control code point `U+2060` is ignored when the following strings are sorted:
 
-  ```
+  ```googlesql
   SELECT *
   FROM UNNEST([
     'oran\u2060ge1',

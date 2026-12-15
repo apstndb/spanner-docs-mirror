@@ -22,19 +22,19 @@ EXAMPLES
 
 To trigger change quorum from single-region mode to dual-region mode, run:
 
-```
+```bash
 gcloud spanner databases change-quorum my-database-id --instance=my-instance-id --dual-region
 ```
 
 To trigger change quorum from dual-region mode to single-region mode with serving location as `asia-south1` , run:
 
-```
+```bash
 gcloud spanner databases change-quorum my-database-id --instance=my-instance-id --single-region --serving-location=asia-south1
 ```
 
 To trigger change quorum using etag specified, run:
 
-```
+```bash
 gcloud spanner databases change-quorum my-database-id --instance=my-instance-id --dual-region --etag=ETAG
 ```
 
@@ -102,10 +102,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner databases change-quorum
 ```
 
-```
+```bash
 gcloud beta spanner databases change-quorum
 ```

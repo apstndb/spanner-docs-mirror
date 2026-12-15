@@ -12,7 +12,7 @@ For information about how to use DML statements, see [Inserting, updating, and d
 
 ## Tables used in examples
 
-```
+```sql
 CREATE TABLE Singers (
   SingerId    INT64 NOT NULL,
   FirstName   STRING(1024),
@@ -119,7 +119,7 @@ message Album {
 
 Use the `INSERT` statement to add new rows to a table. The `INSERT` statement can insert one or more rows specified by value expressions, or zero or more rows produced by a query. The statement by default returns the number of rows inserted into the table.
 
-```
+```sql
 INSERT [[OR] IGNORE | UPDATE]
 [INTO] table_name
  (column_name_1 [, ..., column_name_n] )
@@ -211,7 +211,7 @@ Use the `DEFAULT` keyword to insert the default value of a column. If a column i
 
 The use of default values is subject to current Spanner limits, including the mutation limit. If a column has a default value and it is used in an insert or update, the column is counted as one mutation. For example, assuming that table `T` has three columns and that `col_a` has a default value, the following inserts each result in three mutations:
 
-```
+```sql
 INSERT INTO T (id, col_a, col_b) VALUES (1, DEFAULT, 1);
 INSERT INTO T (id, col_a, col_b) VALUES (2, 200, 2);
 INSERT INTO T (id, col_b) VALUES (3, 3);
@@ -227,7 +227,7 @@ Use the `INSERT OR IGNORE` clause to insert new rows that don't exist in the tab
 
 For example, if the primary key is `SingerId` and the table already contains a `SingerId` of 7, then in the following example, `INSERT` would insert the first row and ignore the second row:
 
-```
+```sql
 INSERT OR IGNORE INTO Singers
     (SingerId, FirstName, LastName, Birthdate, Status, SingerInfo)
 VALUES (5, "Zak", "Sterling", "1996-03-12", "active", "nationality:'USA'"),
@@ -244,7 +244,7 @@ An exception to these rules is columns with `ON UPDATE` expressions. These colum
 
 In the following statement, `INSERT OR UPDATE` modifies the column value of `Status` from `active` to `inactive` in the existing table with the primary key `SingerId` of `5` . It also automatically updates the column value of `LastUpdatedTime` to the `ON UPDATE` expression, `PENDING_COMMIT_TIMESTAMP()` .
 
-```
+```sql
 INSERT OR UPDATE INTO Singers
     (SingerId, Status)
 VALUES (5, "inactive");
@@ -326,7 +326,7 @@ The section provides code examples for `INSERT` statements.
 
 The following example adds two rows to the `Singers` table.
 
-```
+```sql
 INSERT INTO Singers (SingerId, FirstName, LastName, SingerInfo)
 VALUES(1, 'Marc', 'Richards', "nationality: 'USA'"),
       (2, 'Catalina', 'Smith', "nationality: 'Brazil'"),
@@ -345,7 +345,7 @@ These are the two new rows in the table:
 
 The following example shows how to copy the data from one table into another table using a `SELECT` statement as the input:
 
-```
+```sql
 INSERT INTO Singers (SingerId, FirstName, LastName)
 SELECT SingerId, FirstName, LastName
 FROM AckworthSingers;
@@ -361,7 +361,7 @@ If the `Singers` table had no rows, and the `AckworthSingers` table had three ro
 
 The following example shows how to use `UNNEST` to return a table that is the input to the `INSERT` command.
 
-```
+```sql
 INSERT INTO Singers (SingerId, FirstName, LastName)
 SELECT *
 FROM UNNEST ([(4, 'Lea', 'Martin'),
@@ -384,7 +384,7 @@ After adding these three additional rows to the table from the previous example,
 
 The following example shows how to insert a row into a table, where one of the values is computed using a subquery:
 
-```
+```sql
 INSERT INTO Singers (SingerId, FirstName)
 VALUES (4, (SELECT FirstName FROM AckworthSingers WHERE SingerId = 4));
 ```
@@ -417,7 +417,7 @@ The following table shows the data after the statement is executed.
 
 To include multiple columns, you include multiple subqueries:
 
-```
+```sql
 INSERT INTO Singers (SingerId, FirstName, LastName)
 VALUES (4,
         (SELECT FirstName FROM AckworthSingers WHERE SingerId = 4),
@@ -428,7 +428,7 @@ VALUES (4,
 
 The following query inserts two rows into a table, uses `THEN RETURN` to fetch the SingerId column from these rows, and computes a new column called `FullName` .
 
-```
+```sql
 INSERT INTO Singers (SingerId, FirstName, LastName)
 VALUES
     (7, 'Melissa', 'Garcia'),
@@ -445,7 +445,7 @@ The following table shows the query result:
 
 The following query inserts a row to the `Fans` table. Spanner automatically generates a Version 4 UUID for the primary key `FanId` , and returns it using the `THEN RETURN` clause.
 
-```
+```sql
 INSERT INTO Fans (FirstName, LastName)
 VALUES ('Melissa', 'Garcia')
 THEN RETURN FanId;
@@ -459,7 +459,7 @@ The following table shows the query result:
 
 The following query tries to insert or update a row into a table. It uses `THEN RETURN` to fetch the modified row and `WITH ACTION` to show the modified row action type.
 
-```
+```sql
 INSERT OR UPDATE Singers (SingerId, FirstName, LastName)
 VALUES (7, 'Melissa', 'Gartner')
 THEN RETURN WITH ACTION SingerId, FirstName || ' ' || LastName AS FullName;
@@ -473,7 +473,7 @@ THEN RETURN WITH ACTION SingerId, FirstName || ' ' || LastName AS FullName;
 
 The following query inserts a row in the `Singers` table for singers with an ID between 10 and 100. If an ID already exists in `Singers` , it's ignored.
 
-```
+```sql
 INSERT OR IGNORE INTO Singers (
   SingerId, FirstName, LastName, BirthDate, Status, SingerInfo)
   (SELECT id, fname, lname, dob, status, info
@@ -486,14 +486,14 @@ INSERT OR IGNORE INTO Singers (
 
 The following example checks for a UNIQUE constraint on a list of the `(FirstName, LastName)` columns:
 
-```
+```googlesql
 INSERT INTO Singers (SingerId, FirstName, LastName) excluded
 ON CONFLICT(FirstName, LastName) DO UPDATE SET SingerId = excluded.SingerId;
 ```
 
 The following example checks for a conflict on the `UNIQUE CONSTRAINT UniqueIndex_SingerName` .
 
-```
+```googlesql
 INSERT INTO Singers (SingerId, FirstName, LastName, BirthDate, Status, LastUpdated)
 VALUES (101, 'Adele', 'Adkins', '1988-05-05', 'Active', CURRENT_TIMESTAMP())
 ON CONFLICT ON UNIQUE CONSTRAINT UniqueIndex_SingerName
@@ -502,7 +502,7 @@ DO UPDATE SET Status = excluded.Status, LastUpdated = Singers.LastUpdated;
 
 The following example checks for a conflict on the `PRIMARY KEY (SingerId)` :
 
-```
+```googlesql
 INSERT INTO Singers (SingerId, FirstName, LastName) excluded
 ON CONFLICT(SingerId)
 DO UPDATE SET FirstName = excluded.FirstName;
@@ -510,13 +510,13 @@ DO UPDATE SET FirstName = excluded.FirstName;
 
 For the following unique index:
 
-```
+```googlesql
 CREATE UNIQUE INDEX Index_AlbumInfo_SingerAlbum ON AlbumInfo (SingerId, AlbumId);
 ```
 
 The following shows an example for updating a table where the primary key is `(SingerId, AlbumId)` , using a unique index.
 
-```
+```googlesql
 INSERT INTO AlbumInfo (SingerId, AlbumId, AlbumTitle, MarketingBudget)
 VALUES (10, 1, 'My New Album', 750000)
 ON CONFLICT(SingerId, AlbumId)
@@ -525,7 +525,7 @@ DO UPDATE SET AlbumTitle = EXCLUDED.AlbumTitle, MarketingBudget = EXCLUDED.Marke
 
 For the next example, imagine the `AlbumInfo` table has a default value for `LastReviewScore INT64 DEFAULT 75` , and a generated column `EstimatedProfit INT64 AS (MarketingBudget * 2) STORED` :
 
-```
+```googlesql
 INSERT INTO AlbumInfo (SingerId, AlbumId, AlbumTitle, MarketingBudget)
 VALUES (10, 2, 'The Second Album', 600000)
 ON CONFLICT(SingerId, AlbumId)
@@ -534,7 +534,7 @@ DO UPDATE SET LastReviewScore = EXCLUDED.LastReviewScore, EstimatedProfit = EXCL
 
 The following example updates only a subset of columns while others remain unchanged:
 
-```
+```googlesql
 INSERT INTO AlbumInfo (SingerId, AlbumId, AlbumTitle, MarketingBudget)
 VALUES (10, 1, 'Brand New Album Title', 800000)
 ON CONFLICT(SingerId, AlbumId)
@@ -545,7 +545,7 @@ DO UPDATE SET AlbumTitle = EXCLUDED.AlbumTitle;
 
 The following example ignores the row if `SingerId` , `AlbumId` , or `MarketingBudget` has duplicates.
 
-```
+```googlesql
 INSERT INTO Singers (SingerId, FirstName)
 VALUES (1, 'John')
 ON CONFLICT DO NOTHING;
@@ -553,7 +553,7 @@ ON CONFLICT DO NOTHING;
 
 The following example checks for a conflict on the `PRIMARY KEY (SingerId)` :
 
-```
+```googlesql
 INSERT INTO Singers (SingerId, FirstName, LastName) excluded
 ON CONFLICT(SingerId) DO NOTHING;
 ```
@@ -562,7 +562,7 @@ ON CONFLICT(SingerId) DO NOTHING;
 
 Use the `DELETE` statement to delete rows from a table.
 
-```
+```sql
 [statement_hint_expr] DELETE [FROM] table_name [table_hint_expr] [[AS] alias] WHERE condition [return_clause];
 
 statement_hint_expr: '@{' statement_hint_key = statement_hint_value '}'
@@ -582,7 +582,7 @@ select_all:
 
 The `WHERE` clause is required. This requirement can help prevent accidentally deleting all the rows in a table. To delete all rows in a table, set the `condition` to `true` :
 
-```
+```sql
 DELETE FROM table_name WHERE true;
 ```
 
@@ -592,7 +592,7 @@ The `WHERE` clause can contain any valid SQL statement, including a subquery tha
 
 The `WHERE` clause has an implicit alias to `table_name` . This alias lets you reference columns in `table_name` without qualifying them with `table_name` . For example, if your statement started with `DELETE FROM Singers` , then you could access any columns of `Singers` in the `WHERE` clause. In this example, `FirstName` is a column in the `Singers` table:
 
-```
+```sql
 DELETE FROM Singers WHERE FirstName = 'Alice';
 ```
 
@@ -627,7 +627,7 @@ This section contains code examples for `DELETE` examples.
 
 The following `DELETE` statement deletes all singers whose first name is `Alice` .
 
-```
+```sql
 DELETE FROM Singers WHERE FirstName = 'Alice';
 ```
 
@@ -650,7 +650,7 @@ The following table shows the data after the statement is executed.
 
 The following statement deletes any singer in `SINGERS` whose first name is not in `AckworthSingers` .
 
-```
+```sql
 DELETE FROM Singers
 WHERE FirstName NOT IN (SELECT FirstName from AckworthSingers);
 ```
@@ -690,7 +690,7 @@ The following table shows the data after the statement is executed.
 
 The following query deletes all rows in a table that contains a singer called `Melissa` and returns all columns in the deleted rows except the `LastUpdated` column.
 
-```
+```sql
 DELETE FROM Singers WHERE Firstname = 'Melissa'
 THEN RETURN * EXCEPT (LastUpdated);
 ```
@@ -705,7 +705,7 @@ The following table shows the query result:
 
 Use the `UPDATE` statement to update existing rows in a table.
 
-```
+```sql
 [statement_hint_expr] UPDATE table_name [table_hint_expr] [[AS] alias]
 SET update_item [, ...]
 WHERE condition [return_clause];
@@ -761,7 +761,7 @@ Columns not included in the `SET` clause are not modified.
 
 Column updates are performed simultaneously. For example, you can swap two column values using a single `SET` clause:
 
-```
+```googlesql
 SET x = y, y = x
 ```
 
@@ -778,7 +778,7 @@ The `DEFAULT` keyword sets the value of a column to its default value. If the co
 
 The use of default values is subject to current Spanner limits, including the mutation limit. If a column has a default value and it is used in an insert or update, the column is counted as one mutation. For example, assume that in table `T` , `col_a` has a default value. The following updates each result in two mutations. One comes from the primary key, and another comes from either the explicit value (1000) or the default value.
 
-```
+```sql
 UPDATE T SET col_a = 1000 WHERE id=1;
 UPDATE T SET col_a = DEFAULT WHERE id=3;
 ```
@@ -793,13 +793,13 @@ If the target table includes an `ON UPDATE` expression for a column, that column
 
 The following example automatically sets the `LastUpdated` column in the `Singers` table to the commit timestamp, whether or not the value of `Status` changed.
 
-```
+```googlesql
 UPDATE Singers SET Status = 'inactive' WHERE SingerId = 10;
 ```
 
 The following example doesn't trigger `ON UPDATE` for the `LastUpdated` column because an explicit value has been provided.
 
-```
+```googlesql
 UPDATE Singers
 SET Status = 'active', LastUpdated = TIMESTAMP ("2025-07-15 15:30:00+00")
 WHERE SingerId = 10;
@@ -819,7 +819,7 @@ With the optional `THEN RETURN` clause, you can obtain data from rows that are b
 
 The `WHERE` clause has an implicit alias to `table_name` . This alias lets you reference columns in `table_name` without qualifying them with `table_name` . For example, if your statement starts with `UPDATE Singers` , then you can access any columns of `Singers` in the `WHERE` clause. In this example, `FirstName` and `LastName` are columns in the `Singers` table:
 
-```
+```sql
 UPDATE Singers
 SET BirthDate = '1990-10-10'
 WHERE FirstName = 'Marc' AND LastName = 'Richards';
@@ -835,7 +835,7 @@ This section contains code examples for `UPDATE` statements.
 
 The following example updates the `Singers` table by updating the `BirthDate` column in one of the rows.
 
-```
+```sql
 UPDATE Singers
 SET BirthDate = '1990-10-10', SingerInfo = "nationality:'USA'"
 WHERE FirstName = 'Marc' AND LastName = 'Richards';
@@ -861,7 +861,7 @@ The following table shows the data after the statement is executed.
 
 The following example updates an `ARRAY` column.
 
-```
+```sql
 UPDATE Concerts SET TicketPrices = [25, 50, 100] WHERE VenueId = 1;
 ```
 
@@ -885,7 +885,7 @@ The following table shows the data after the statement is executed.
 
 The following query updates all rows where the singer first name is equal to `Russell` and returns the `SingerId` in the updated rows. It also extracts the year from the updated `BirthDate` column as a new output column called `year` .
 
-```
+```sql
 UPDATE Singers
 SET BirthDate = '1990-10-10'
 WHERE FirstName = 'Russell'
@@ -904,7 +904,7 @@ You can use [bound `STRUCT` parameters](https://docs.cloud.google.com/spanner/do
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Threading.Tasks;
@@ -935,7 +935,7 @@ public class UpdateUsingDmlWithStructCoreAsyncSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -977,7 +977,7 @@ func updateUsingDMLStruct(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 static void updateUsingDmlWithStruct(DatabaseClient dbClient) {
   Struct name =
       Struct.newBuilder().set("FirstName").to("Timothy").set("LastName").to("Campbell").build();
@@ -1001,7 +1001,7 @@ static void updateUsingDmlWithStruct(DatabaseClient dbClient) {
 
 ### Node.js
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -1053,7 +1053,7 @@ database.runTransaction(async (err, transaction) => {
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 use Google\Cloud\Spanner\Database;
 use Google\Cloud\Spanner\Transaction;
@@ -1107,7 +1107,7 @@ function update_data_with_dml_structs(string $instanceId, string $databaseId): v
 
 ### Python
 
-```
+```python
 # instance_id = "your-spanner-instance"
 # database_id = "your-spanner-db-id"
 
@@ -1138,7 +1138,7 @@ database.run_in_transaction(write_with_struct)
 
 ### Ruby
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"
@@ -1165,7 +1165,7 @@ puts "#{row_count} record updated."
 
 Use the [`PENDING_COMMIT_TIMESTAMP`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/timestamp_functions) function to write commit timestamps to a `TIMESTAMP` column. The column must have the `allow_commit_timestamp` option set to `true` . The following DML statement updates the `LastUpdated` column in the `Singers` table with the commit timestamp:
 
-```
+```sql
 UPDATE Singers SET LastUpdated = PENDING_COMMIT_TIMESTAMP() WHERE SingerId = 1;
 ```
 
@@ -1177,7 +1177,7 @@ You can update non-repeating and repeating fields in protocol buffers. Consider 
 
 The following statement updates the value of `tracks` :
 
-```
+```sql
 UPDATE Singers s
 SET s.AlbumInfo.tracks = 15
 WHERE s.SingerId = 5 AND s.AlbumInfo.title = "Fire is hot";
@@ -1185,7 +1185,7 @@ WHERE s.SingerId = 5 AND s.AlbumInfo.title = "Fire is hot";
 
 You can also update a repeated field using an array of values:
 
-```
+```sql
 UPDATE Singers s
 SET s.AlbumInfo.comments = ["A good album!", "Hurt my ears!", "Totally unlistenable."]
 WHERE s.SingerId = 5 AND s.AlbumInfo.title = "Fire is Hot";
@@ -1197,7 +1197,7 @@ You can construct DML statements inside a parent update statement that modify a 
 
 For example, the `Album` message contains a repeated field called `comments` . This nested update statement adds a comment to an album:
 
-```
+```sql
 UPDATE Singers s
 SET (INSERT s.AlbumInfo.comments
      VALUES ("Groovy!"))
@@ -1206,7 +1206,7 @@ WHERE s.SingerId = 5 AND s.AlbumInfo.title = "Fire is Hot";
 
 `Album` also contains a repeated protocol buffer, `Song` , which provides information about a song on the album. This nested update statement updates the album with a new song:
 
-```
+```sql
 UPDATE Singers s
 SET (INSERT s.AlbumInfo.Song(Song)
      VALUES ("songtitle: 'Bonus Track', length: 180"))
@@ -1215,7 +1215,7 @@ WHERE s.SingerId = 5 AND s.AlbumInfo.title = "Fire is Hot";
 
 If the repeated field is another protocol buffer, you can provide the protocol buffer as a string literal. For example, the following statement adds a new song to the album and updates the number of tracks.
 
-```
+```sql
 UPDATE Singers s
 SET (INSERT s.AlbumInfo.Song
      VALUES ('''songtitle: 'Bonus Track', length:180''')),
@@ -1227,7 +1227,7 @@ You can also nest a nested update statement in another nested update statement. 
 
 The following statement adds a new chart to a song:
 
-```
+```sql
 UPDATE Singers s
 SET (UPDATE s.AlbumInfo.Song so
     SET (INSERT INTO so.Chart
@@ -1238,7 +1238,7 @@ WHERE s.SingerId = 5;
 
 This following statement updates the chart to reflect a new rank for the song:
 
-```
+```sql
 UPDATE Singers s
 SET (UPDATE s.AlbumInfo.Song so
      SET (UPDATE so.Chart c
@@ -1254,7 +1254,7 @@ GoogleSQL treats an array or repeated field inside a row that matches an `UPDATE
 
 The previous sections demonstrates how to update a single value in a compound data type. You can also modify multiple fields in a compound data type within a single statement. For example:
 
-```
+```sql
 UPDATE Singers s
 SET
     (DELETE FROM s.SingerInfo.Residence r WHERE r.City = 'Seattle'),
@@ -1277,7 +1277,7 @@ You must construct nested statements that affect the same field in the following
 
 For example:
 
-```
+```sql
 UPDATE Singers s
 SET
     (DELETE FROM s.SingerInfo.Residence r WHERE r.City = 'Seattle'),
@@ -1288,7 +1288,7 @@ WHERE SingerId = 3 AND s.AlbumInfo.title = 'Go! Go! Go!';
 
 The following statement is invalid, because the `UPDATE` statement happens after the `INSERT` statement.
 
-```
+```sql
 UPDATE Singers s
 SET
     (DELETE FROM s.SingerInfo.Residence r WHERE r.City = 'Seattle'),

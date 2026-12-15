@@ -136,7 +136,7 @@ A common table expression (CTE) includes a CTE name and `SELECT` statement.
 
 In this example, a `WITH` clause defines two CTEs that are referenced in the related set operation, where one CTE is referenced by each of the set operation's input query expressions:
 
-```
+```sql
 WITH subQ1 AS (SELECT SchoolID FROM Roster),
      subQ2 AS (SELECT OpponentID FROM PlayerStats)
 SELECT * FROM subQ1
@@ -146,7 +146,7 @@ SELECT * FROM subQ2
 
 `WITH` is not supported in a subquery. This returns an error:
 
-```
+```sql
 SELECT account
 FROM (
   WITH result AS (SELECT * FROM NPCs)
@@ -182,7 +182,7 @@ The following is what happens when you have two CTEs that reference themselves o
 
 This produces an error. A cannot reference itself because self-references are not supported:
 
-```
+```sql
 WITH
   A AS (SELECT 1 AS n UNION ALL (SELECT n + 1 FROM A WHERE n < 3))
 SELECT * FROM A
@@ -192,7 +192,7 @@ SELECT * FROM A
 
 This produces an error. A cannot reference B because references between CTEs can go backwards but not forwards:
 
-```
+```sql
 WITH
   A AS (SELECT * FROM B),
   B AS (SELECT 1 AS n)
@@ -203,7 +203,7 @@ SELECT * FROM B
 
 B can reference A because references between CTEs can go backwards:
 
-```
+```sql
 WITH
   A AS (SELECT 1 AS n),
   B AS (SELECT * FROM A)
@@ -218,7 +218,7 @@ SELECT * FROM B
 
 This produces an error. `A` and `B` reference each other, which creates a cycle:
 
-```
+```sql
 WITH
   A AS (SELECT * FROM B),
   B AS (SELECT * FROM A)
@@ -229,7 +229,7 @@ SELECT * FROM B
 
 ### `FOR UPDATE` clause
 
-```
+```sql
 SELECT
 ...
 FOR UPDATE;
@@ -243,7 +243,7 @@ To be consistent with other PostgreSQL-dialect databases, you can't use the `FOR
 
 Example:
 
-```
+```sql
 SELECT marketingbudget
 FROM albums
 WHERE singerid = 1 and albumid = 1
@@ -391,7 +391,7 @@ Spanner supports the following function hints as extensions to open source Postg
 
 In the following example, inline expressions are enabled by default for `x` . The query computes `x` twice, once by each reference:
 
-```
+```sql
 SELECT
   SUBSTRING(x, 2, 5) AS w,
   SUBSTRING(x, 3, 7) AS y
@@ -400,7 +400,7 @@ FROM (SELECT SHA512(z) AS x FROM t) AS subquery
 
 In the following example, inline expressions are disabled for `x` . The query computes `x` once, and each reference uses the result:
 
-```
+```sql
 SELECT
   SUBSTRING(x, 2, 5) AS w,
   SUBSTRING(x, 3, 7) AS y
@@ -446,21 +446,21 @@ The following examples illustrate the use of the `TABLESAMPLE` operator.
 
 Select from a table using the `SPANNER.RESERVOIR` sampling method with a sample size of 100 rows:
 
-```
+```sql
 SELECT MessageId
 FROM Messages TABLESAMPLE SPANNER.RESERVOIR (100);
 ```
 
 Select from a table using the `BERNOULLI` sampling method with a sample size of approximately 0.1%:
 
-```
+```sql
 SELECT MessageId
 FROM Messages TABLESAMPLE BERNOULLI (0.1);
 ```
 
 Use a `TABLESAMPLE` operation with a join to another table:
 
-```
+```sql
 SELECT T.Subject, M.MessageId
 FROM Threads AS T TABLESAMPLE SPANNER.RESERVOIR(10),
      Messages AS M TABLESAMPLE BERNOULLI(50)
@@ -469,7 +469,7 @@ WHERE T.ServerId='test' AND T.ThreadId = M.ThreadId;
 
 Casting a literal to a numeric literal is supported:
 
-```
+```sql
 SELECT MessageId
 FROM Messages TABLESAMPLE SPANNER.RESERVOIR (CAST(45.56 AS BIGINT));
 
@@ -479,7 +479,7 @@ FROM Messages TABLESAMPLE BERNOULLI ('50'::DOUBLE PRECISION);
 
 Implicit coercion of a literal to a numeric literal is supported:
 
-```
+```sql
 SELECT MessageId FROM Messages TABLESAMPLE BERNOULLI ('50');
 ```
 
@@ -493,7 +493,7 @@ The `TABLESAMPLE` operator doesn't support the following operations:
 
 `TABLESAMPLE` can be applied to a base table or a view inside subqueries:
 
-```
+```sql
 SELECT Subject
 FROM (SELECT MessageId, Subject
       FROM Messages TABLESAMPLE BERNOULLI(50) WHERE ServerId = 'test') Messages2
@@ -538,7 +538,7 @@ The `UNNEST` operator takes the following input values:
 
   Example:
 
-  ```
+  ```sql
   SELECT * FROM UNNEST (ARRAY[10,20,30]) as numbers;
 
   /*---------*

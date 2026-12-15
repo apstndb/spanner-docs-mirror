@@ -47,7 +47,7 @@ The following queries perform better with a schemaless design because they use q
 
 - This query's quantified path pattern uses multiple edge types ( `Transfer` or `Withdraw` ) and doesn't specify intermediate node types for paths longer than one hop.
 
-  ```
+  ```sql
   GRAPH FinGraph
   MATCH p = (:Account {id:1})-[:Transfer|Withdraw]->{1,3}(:Account)
   RETURN TO_JSON(p) AS p;
@@ -55,7 +55,7 @@ The following queries perform better with a schemaless design because they use q
 
 - This query's quantified path pattern finds paths of one to three hops between `Person` and `Account` nodes, using multiple edge types ( `Owns` or `Transfers` ), without specifying intermediate node types for longer paths. This allows paths to traverse intermediate nodes of various types. For example, `(:Person)-[:Owns]->(:Account)-[:Transfers]->(:Account)` .
 
-  ```
+  ```sql
   GRAPH FinGraph
   MATCH p = (:Person {id:1})-[:Owns|Transfers]->{1,3}(:Account)
   RETURN TO_JSON(p) AS p;
@@ -63,7 +63,7 @@ The following queries perform better with a schemaless design because they use q
 
 - This query's quantified path pattern finds paths of one to three hops between `Person` and `Account` nodes, without specifying any edge labels. Similar to the prior query, it allows paths to traverse intermediate nodes of various types.
 
-  ```
+  ```sql
   GRAPH FinGraph
   MATCH p = (:Person {id:1})-[]->{1,3}(:Account)
   RETURN TO_JSON(p) AS p;
@@ -71,7 +71,7 @@ The following queries perform better with a schemaless design because they use q
 
 - This query finds paths of one to three hops between `Account` nodes using edges of type `Owns` in any direction ( `-[:Owns]-` ). Because paths can traverse edges in either direction and intermediate nodes aren't specified, a two-hop path might go through nodes of different types. For example, `(:Account)-[:Owns]-(:Person)-[:Owns]-(:Account)` .
 
-  ```
+  ```sql
   GRAPH FinGraph
   MATCH p = (:Account {id:1})-[:Owns]-{1,3}(:Account)
   RETURN TO_JSON(p) AS p;
@@ -81,7 +81,7 @@ The following queries perform better with a schemaless design because they use q
 
 The following query performs comparably with both schematized and schemaless designs. Its quantified path, `(:Account)-[:Transfer]->{1,3}(:Account)` , involves one node type, `Account` , and one edge type, `Transfer` . Because the path involves only one node type and one edge type, performance is comparable for both designs. Even though intermediate nodes aren't explicitly labeled, the pattern constrains them to be `Account` nodes. The `Person` node appears outside of this quantified path.
 
-```
+```sql
 GRAPH FinGraph
 MATCH p = (:Person {id:1})-[:Owns]->(:Account)-[:Transfer]->{1,3}(:Account)
 RETURN TO_JSON(p) AS p;
@@ -107,7 +107,7 @@ You can traverse an edge in two directions:
 
 The following example query performs forward edge traversal of `Owns` edges for a given person:
 
-```
+```sql
 GRAPH FinGraph
 MATCH (person:Person {id: 1})-[owns:Owns]->(accnt:Account)
 RETURN accnt.id;
@@ -115,7 +115,7 @@ RETURN accnt.id;
 
 The following example query performs reverse edge traversal of `Owns` edges for a given account:
 
-```
+```sql
 GRAPH FinGraph
 MATCH (accnt:Account {id: 1})<-[owns:Owns]-(person:Person)
 RETURN person.name;
@@ -140,7 +140,7 @@ In this edge table example, `PersonOwnAccount` does the following:
 
 - Creates an enforced foreign key to the destination node table `Account` .
 
-```
+```sql
 CREATE TABLE Person (
   id               INT64 NOT NULL,
   name             STRING(MAX),
@@ -170,7 +170,7 @@ In this edge table example, `PersonOwnAccount` does the following:
 
 - Creates an informational foreign key to the destination node table `Account` .
 
-```
+```sql
 CREATE TABLE Person (
   id               INT64 NOT NULL,
   name             STRING(MAX),
@@ -212,7 +212,7 @@ This example shows a secondary index to optimize reverse edge traversal for the 
 
 For more information about interleaving indexes, see [Indexes and interleaving](https://docs.cloud.google.com/spanner/docs/secondary-indexes#indexes_and_interleaving) .
 
-```
+```sql
 CREATE TABLE PersonOwnAccount (
   id               INT64 NOT NULL,
   account_id       INT64 NOT NULL,
@@ -234,7 +234,7 @@ A secondary index enables efficient lookup of nodes and edges based on specific 
 
 The following query that finds accounts for a specified nickname. Because it doesn't use a secondary index, all `Account` nodes must be scanned to find the matching results:
 
-```
+```sql
 GRAPH FinGraph
 MATCH (acct:Account)
 WHERE acct.nick_name = "abcd"
@@ -243,7 +243,7 @@ RETURN acct.id;
 
 Create a secondary index on the filtered property in your schema to speed up the filtering process:
 
-```
+```sql
 CREATE TABLE Account (
   id               INT64 NOT NULL,
   create_time      TIMESTAMP,
@@ -265,7 +265,7 @@ You can use a secondary index to improve the performance of filtering edges base
 
 Without a secondary index, this query must scan all of a person's edges to find the edges that match the `create_time` filter:
 
-```
+```sql
 GRAPH FinGraph
 MATCH (person:Person)-[owns:Owns]->(acct:Account)
 WHERE person.id = 1
@@ -275,7 +275,7 @@ RETURN acct.id;
 
 The following code improves query efficiency by creating a secondary index on the edge source node reference ( `id` ) and the edge property ( `create_time` ). The query also defines the index as an interleaved child of the source node input table, which colocates the index with the source node.
 
-```
+```sql
 CREATE TABLE PersonOwnAccount (
   id               INT64 NOT NULL,
   account_id       INT64 NOT NULL,
@@ -292,7 +292,7 @@ INTERLEAVE IN Person;
 
 Without a secondary index, the following reverse edge traversal query must read all the edges before it can find the person that owns the specified account after the specified `create_time` :
 
-```
+```sql
 GRAPH FinGraph
 MATCH (acct:Account)<-[owns:Owns]-(person:Person)
 WHERE acct.id = 1
@@ -302,7 +302,7 @@ RETURN person.id;
 
 The following code improves query efficiency by creating a secondary index on the edge destination node reference ( `account_id` ) and the edge property ( `create_time` ). The query also defines the index as the interleaved child of the destination node table, which colocates the index with the destination node.
 
-```
+```sql
 CREATE TABLE PersonOwnAccount (
   id               INT64 NOT NULL,
   account_id       INT64 NOT NULL,
@@ -334,7 +334,7 @@ You can use interleaving and enforced foreign keys on both endpoints to prevent 
 
 The following example uses an enforced foreign key and interleaves the edge input table into the source node input table using the `INTERLEAVE IN PARENT` clause. Together, using an enforced foreign key and interleaving can also help [optimize forward edge traversal](https://docs.cloud.google.com/spanner/docs/graph/best-practices-designing-schema#optimize-forward-edge-traversal) .
 
-```
+```sql
   CREATE TABLE PersonOwnAccount (
     id               INT64 NOT NULL,
     account_id       INT64 NOT NULL,
@@ -356,7 +356,7 @@ The following examples show how to use `ON DELETE CASCADE` in your Spanner Graph
 
 Use interleaving to delete dangling edges when the source node is deleted. The following shows how to use interleaving to delete the outgoing edges when the source node ( `Person` ) is deleted. For more information, see [Create interleaved tables](https://docs.cloud.google.com/spanner/docs/schema-and-data-model#create-interleaved-tables) .
 
-```
+```sql
 CREATE TABLE PersonOwnAccount (
   id               INT64 NOT NULL,
   account_id       INT64 NOT NULL,
@@ -372,7 +372,7 @@ CREATE TABLE PersonOwnAccount (
 
 Use a foreign key constraint to delete dangling edges when the destination node is deleted. The following example shows how to use a foreign key with `ON DELETE CASCADE` in an edge table to delete incoming edges when the destination node ( `Account` ) is deleted:
 
-```
+```sql
 CONSTRAINT FK_Account FOREIGN KEY(account_id)
   REFERENCES Account(id) ON DELETE CASCADE
 ```
@@ -385,7 +385,7 @@ To prevent dangling edges in these scenarios, don't interleave into the source n
 
 The following example uses `AccountTransferAccount` as the edge input table. It defines two foreign keys, one on each end node of the transfer edge, both with the `ON DELETE CASCADE` action.
 
-```
+```sql
 CREATE TABLE AccountTransferAccount (
   id               INT64 NOT NULL,
   to_id            INT64 NOT NULL,
@@ -403,7 +403,7 @@ CREATE TABLE AccountTransferAccount (
 
 The following example uses TTL to delete accounts 90 days after their closure:
 
-```
+```sql
   CREATE TABLE Account (
     id               INT64 NOT NULL,
     create_time      TIMESTAMP,
@@ -426,7 +426,7 @@ In the following example, the `AccountTransferAccount` edge table is subject to 
 - A TTL policy deletes transfer records that are more than ten years old.
 - The `ON DELETE CASCADE` clause deletes all transfer records associated with a source when that account is deleted.
 
-```
+```sql
 CREATE TABLE AccountTransferAccount (
   id               INT64 NOT NULL,
   to_id            INT64 NOT NULL,

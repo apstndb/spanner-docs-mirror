@@ -18,7 +18,7 @@ For example, consider the following schema:
 
 ### GoogleSQL
 
-```
+```sql
 CREATE TABLE Albums (
   AlbumId STRING(MAX) NOT NULL,
   Title STRING(MAX),
@@ -32,7 +32,7 @@ CREATE SEARCH INDEX AlbumsIndex ON Albums(Title_Tokens, Studio_Tokens);
 
 ### PostgreSQL
 
-```
+```sql
 CREATE TABLE albums (
   albumid character varying NOT NULL,
   title character varying,
@@ -50,7 +50,7 @@ A query can now search two fields: `Title_Tokens` and `Studio_Tokens` .
 
 ### GoogleSQL
 
-```
+```sql
 SELECT AlbumId
 FROM Albums
 WHERE SEARCH(Title_Tokens, "fifth symphony")
@@ -59,7 +59,7 @@ WHERE SEARCH(Title_Tokens, "fifth symphony")
 
 ### PostgreSQL
 
-```
+```sql
 SELECT albumid
 FROM albums
 WHERE spanner.search(title_tokens, 'fifth symphony')
@@ -72,7 +72,7 @@ Spanner supports multi-column search queries in conjunction, disjunction, and ne
 
   ### GoogleSQL
 
-  ```
+  ```sql
   SELECT AlbumId
   FROM Albums
   WHERE SEARCH(Title_Tokens, 'car') AND SEARCH(Studio_Tokens, 'sun')
@@ -80,7 +80,7 @@ Spanner supports multi-column search queries in conjunction, disjunction, and ne
 
   ### PostgreSQL
 
-  ```
+  ```sql
   SELECT albumid
   FROM albums
   WHERE spanner.search(title_tokens, 'car') AND spanner.search(studio_tokens, 'sun')
@@ -90,7 +90,7 @@ Spanner supports multi-column search queries in conjunction, disjunction, and ne
 
   ### GoogleSQL
 
-  ```
+  ```sql
   SELECT AlbumId
   FROM Albums
   WHERE SEARCH(Title_Tokens, 'car') OR SEARCH(Studio_Tokens, 'sun')
@@ -98,7 +98,7 @@ Spanner supports multi-column search queries in conjunction, disjunction, and ne
 
   ### PostgreSQL
 
-  ```
+  ```sql
   SELECT albumid
   FROM albums
   WHERE spanner.search(title_tokens, 'car') OR spanner.search(studio_tokens, 'sun')
@@ -108,7 +108,7 @@ Spanner supports multi-column search queries in conjunction, disjunction, and ne
 
   ### GoogleSQL
 
-  ```
+  ```sql
   SELECT AlbumId
   FROM Albums
   WHERE NOT SEARCH(Title_Tokens, 'car')
@@ -116,7 +116,7 @@ Spanner supports multi-column search queries in conjunction, disjunction, and ne
 
   ### PostgreSQL
 
-  ```
+  ```sql
   SELECT albumid
   FROM albums
   WHERE NOT spanner.search(title_tokens, 'car')
@@ -126,7 +126,7 @@ Spanner supports multi-column search queries in conjunction, disjunction, and ne
 
   ### GoogleSQL
 
-  ```
+  ```sql
   SELECT AlbumId
   FROM Albums
   WHERE SEARCH(Title_Tokens, '-car')
@@ -134,7 +134,7 @@ Spanner supports multi-column search queries in conjunction, disjunction, and ne
 
   ### PostgreSQL
 
-  ```
+  ```sql
   SELECT albumid
   FROM albums
   WHERE spanner.search(title_tokens, '-car')
@@ -146,7 +146,7 @@ Additionally, you can reference the same `TOKENLIST` column multiple times.
 
 ### GoogleSQL
 
-```
+```sql
 SELECT AlbumId
 FROM Albums
 WHERE (SEARCH(Title_Tokens, 'car') OR SEARCH(Studio_Tokens, 'sun'))
@@ -155,7 +155,7 @@ WHERE (SEARCH(Title_Tokens, 'car') OR SEARCH(Studio_Tokens, 'sun'))
 
 ### PostgreSQL
 
-```
+```sql
 SELECT albumid
 FROM albums
 WHERE (spanner.search(title_tokens, 'car') OR spanner.search(studio_tokens, 'sun'))
@@ -166,7 +166,7 @@ Use either the [rquery language](https://docs.cloud.google.com/spanner/docs/full
 
 ### GoogleSQL
 
-```
+```sql
 SELECT AlbumId
 FROM Albums
 WHERE SEARCH(Title_Tokens, 'car OR guy')
@@ -178,7 +178,7 @@ WHERE SEARCH(Title_Tokens, 'car') OR SEARCH(Title_Tokens, 'guy')
 
 ### PostgreSQL
 
-```
+```sql
 SELECT albumid
 FROM albums
 WHERE spanner.search(title_tokens, 'car OR guy')

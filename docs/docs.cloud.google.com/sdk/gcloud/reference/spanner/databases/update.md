@@ -22,25 +22,25 @@ EXAMPLES
 
 To enable database deletion protection on a Cloud Spanner database 'my-database', run:
 
-```
+```bash
 gcloud spanner databases update my-database --enable-drop-protection
 ```
 
 To disable database deletion protection on a Cloud Spanner database 'my-database', run:
 
-```
+```bash
 gcloud spanner databases update my-database --no-enable-drop-protection
 ```
 
 To update KMS key references for a Cloud Spanner database 'my-database', run:
 
-```
+```bash
 gcloud spanner databases update my-database --kms-keys="KEY1,KEY2"
 ```
 
 To remove all KMS key references and revert a Cloud Spanner database 'my-database' to Google-managed encryption, run:
 
-```
+```bash
 gcloud spanner databases update my-database --clear-kms-keys
 ```
 
@@ -105,13 +105,13 @@ Backups are not re-encrypted. Each backup keeps using the KMS key it was created
 
 To wait until background re-encryption finishes, run:
 
-```
+```bash
 gcloud beta spanner databases wait-for-reencryption DATABASE --instance=INSTANCE (--kms-keys="KEY1,KEY2" | --clear-kms-keys)
 ```
 
 Or check progress manually with:
 
-```
+```bash
 gcloud spanner databases describe DATABASE --instance=INSTANCE --format="value(encryptionConfig,encryptionInfo)"
 ```
 
@@ -119,10 +119,10 @@ and wait until `encryptionInfo` lists only the target encryption key(s) (or only
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner databases update
 ```
 
-```
+```bash
 gcloud beta spanner databases update
 ```

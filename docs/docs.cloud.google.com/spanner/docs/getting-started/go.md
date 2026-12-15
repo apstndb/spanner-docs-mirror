@@ -38,19 +38,19 @@ In particular, make sure that you run [`gcloud auth application-default login`](
 
 3.  Download the samples to your machine.
 
-    ```
+    ```go
     git clone https://github.com/GoogleCloudPlatform/golang-samples $GOPATH/src/github.com/GoogleCloudPlatform/golang-samples
     ```
 
 4.  Change to the directory that contains the Spanner sample code:
 
-    ```
+    ```go
     cd $GOPATH/src/github.com/GoogleCloudPlatform/golang-samples/spanner/spanner_snippets
     ```
 
 5.  Set the `PROJECT_ID` environment variable to your Google Cloud project ID:
 
-    ```
+    ```go
     export PROJECT_ID=[MY_PROJECT_ID]
     ```
 
@@ -74,7 +74,7 @@ Take a look through the `snippet.go` file, which shows how to use Spanner. The c
 
 ### GoogleSQL
 
-```
+```googlesql
 go run snippet.go createdatabase projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
@@ -86,7 +86,7 @@ go run snippet.go pgcreatedatabase projects/PROJECT_ID/instances/test-instance/d
 
 You should see:
 
-```
+```go
 Created database [example-db]
 ```
 
@@ -358,7 +358,7 @@ Run the sample using the `dmlwrite` argument for Google SQL and the `pgdmlwrite`
 
 ### GoogleSQL
 
-```
+```googlesql
 go run snippet.go dmlwrite projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
@@ -370,7 +370,7 @@ go run snippet.go pgdmlwrite projects/PROJECT_ID/instances/test-instance/databas
 
 You should see:
 
-```
+```go
 4 record(s) inserted.
 ```
 
@@ -425,7 +425,7 @@ func write(w io.Writer, db string) error {
 
 Run the sample using the `write` argument:
 
-```
+```go
 go run snippet.go write projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
@@ -443,14 +443,14 @@ Execute the following SQL statement to read the values of all columns from the `
 
 ### GoogleSQL
 
-```
+```googlesql
 gcloud spanner databases execute-sql example-db --instance=test-instance \
     --sql='SELECT SingerId, AlbumId, AlbumTitle FROM Albums'
 ```
 
 ### GoogleSQL Pipe syntax
 
-```
+```sql
 gcloud spanner databases execute-sql example-db --instance=test-instance \
     --sql='FROM Albums |> SELECT SingerId, AlbumId, AlbumTitle'
 ```
@@ -459,7 +459,7 @@ gcloud spanner databases execute-sql example-db --instance=test-instance \
 
 The result shows:
 
-```
+```go
 SingerId AlbumId AlbumTitle
 1        1       Total Junk
 1        2       Go, Go, Go
@@ -522,13 +522,13 @@ func query(w io.Writer, db string) error {
 
 Run the sample using the `query` argument.
 
-```
+```go
 go run snippet.go query projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
 You should see the following result:
 
-```
+```go
 1 1 Total Junk
 1 2 Go, Go, Go
 2 1 Green
@@ -647,7 +647,7 @@ Run the sample using the `querywithparameter` argument for Google SQL and the `p
 
 ### GoogleSQL
 
-```
+```googlesql
 go run snippet.go querywithparameter projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
@@ -659,7 +659,7 @@ go run snippet.go pgqueryparameter projects/PROJECT_ID/instances/test-instance/d
 
 You should see output similar to:
 
-```
+```go
 12 Melissa Garcia
 ```
 
@@ -712,13 +712,13 @@ func read(w io.Writer, db string) error {
 
 Run the sample using the `read` argument.
 
-```
+```go
 go run snippet.go read projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
 You should see output similar to:
 
-```
+```go
 1 1 Total Junk
 1 2 Go, Go, Go
 2 1 Green
@@ -740,7 +740,7 @@ Use the following [`ALTER TABLE`](https://docs.cloud.google.com/spanner/docs/ref
 
 ### GoogleSQL
 
-```
+```googlesql
 gcloud spanner databases ddl update example-db --instance=test-instance \
     --ddl='ALTER TABLE Albums ADD COLUMN MarketingBudget INT64'
 ```
@@ -754,7 +754,7 @@ gcloud spanner databases ddl update example-db --instance=test-instance \
 
 You should see:
 
-```
+```go
 Schema updating...done.
 ```
 
@@ -838,7 +838,7 @@ Run the sample using the `addnewcolumn` argument for Google SQL and the `pgaddne
 
 ### GoogleSQL
 
-```
+```googlesql
 go run snippet.go addnewcolumn projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
@@ -850,7 +850,7 @@ go run snippet.go pgaddnewcolumn projects/PROJECT_ID/instances/test-instance/dat
 
 You should see:
 
-```
+```go
 Added MarketingBudget column.
 ```
 
@@ -886,7 +886,7 @@ func update(w io.Writer, db string) error {
 
 Run the sample using the `update` argument.
 
-```
+```go
 go run snippet.go update projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
@@ -1002,7 +1002,7 @@ To execute this query, run the sample using the `querynewcolumn` argument for Go
 
 ### GoogleSQL
 
-```
+```googlesql
 go run snippet.go querynewcolumn projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
@@ -1014,7 +1014,7 @@ go run snippet.go pgquerynewcolumn projects/PROJECT_ID/instances/test-instance/d
 
 You should see:
 
-```
+```go
 1 1 100000
 1 2 NULL
 2 1 NULL
@@ -1188,13 +1188,13 @@ func pgWriteWithTransactionUsingDML(w io.Writer, db string) error {
 
 Run the sample using the `dmlwritetxn` argument.
 
-```
+```go
 go run snippet.go dmlwritetxn projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
 You should see:
 
-```
+```go
 Moved 200000 from Album2's MarketingBudget to Album1's.
 ```
 
@@ -1216,14 +1216,14 @@ You can add an index on the command line using the gcloud CLI or programmaticall
 
 Use the following [`CREATE INDEX`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#create_index) command to add an index to the database:
 
-```
+```bash
 gcloud spanner databases ddl update example-db --instance=test-instance \
     --ddl='CREATE INDEX AlbumsByAlbumTitle ON Albums(AlbumTitle)'
 ```
 
 You should see:
 
-```
+```go
 Schema updating...done.
 ```
 
@@ -1267,7 +1267,7 @@ func addIndex(ctx context.Context, w io.Writer, db string) error {
 
 Adding an index can take a few minutes. After the index is added, you should see:
 
-```
+```go
 Added index
 ```
 
@@ -1320,13 +1320,13 @@ func readUsingIndex(w io.Writer, db string) error {
 
 Run the sample using the `readindex` argument.
 
-```
+```go
 go run snippet.go readindex projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
 You should see:
 
-```
+```go
 2 Forever Hold Your Peace
 2 Go, Go, Go
 1 Green
@@ -1344,7 +1344,7 @@ Create an alternate definition of `AlbumsByAlbumTitle` that stores a copy of `Ma
 
 ### GoogleSQL
 
-```
+```googlesql
 gcloud spanner databases ddl update example-db --instance=test-instance \
     --ddl='CREATE INDEX AlbumsByAlbumTitle2 ON Albums(AlbumTitle) STORING (MarketingBudget)
 ```
@@ -1358,7 +1358,7 @@ gcloud spanner databases ddl update example-db --instance=test-instance \
 
 Adding an index can take a few minutes. After the index is added, you should see:
 
-```
+```go
 Schema updating...done.
 ```
 
@@ -1446,7 +1446,7 @@ Run the sample using the `addstoringindex` argument.
 
 ### GoogleSQL
 
-```
+```googlesql
 go run snippet.go addstoringindex projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
@@ -1458,7 +1458,7 @@ go run snippet.go pgaddstoringindex projects/PROJECT_ID/instances/test-instance/
 
 Adding an index can take a few minutes. After the index is added, you should see:
 
-```
+```go
 Added storing index
 ```
 
@@ -1511,13 +1511,13 @@ func readStoringIndex(w io.Writer, db string) error {
 
 Run the sample using the `readstoringindex` argument.
 
-```
+```go
 go run snippet.go readstoringindex projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
 You should see output similar to:
 
-```
+```go
 2 Forever Hold Your Peace 300000
 2 Go, Go, Go NULL
 1 Green NULL
@@ -1594,13 +1594,13 @@ func readOnlyTransaction(w io.Writer, db string) error {
 
 Run the sample using the `readonlytransaction` argument.
 
-```
+```go
 go run snippet.go readonlytransaction projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
 You should see output similar to:
 
-```
+```go
 2 2 Forever Hold Your Peace
 1 2 Go, Go, Go
 2 1 Green
@@ -1623,7 +1623,7 @@ If you delete an instance, all databases within it are automatically deleted. Th
 
 #### On the command line
 
-```
+```go
 gcloud spanner databases delete example-db --instance=test-instance
 ```
 
@@ -1645,7 +1645,7 @@ Deleting an instance automatically drops all databases created in that instance.
 
 #### On the command line
 
-```
+```go
 gcloud spanner instances delete test-instance
 ```
 

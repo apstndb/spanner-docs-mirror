@@ -42,7 +42,7 @@ The following example shows how to use the `CREATE TABLE` DDL statement to creat
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE Orders (
 OrderID INT64 NOT NULL,
 CustomerID INT64 NOT NULL,
@@ -81,7 +81,7 @@ The following example shows an alternative table creation statement. Here, the f
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE Orders (
 OrderID INT64 NOT NULL,
 CustomerID INT64 NOT NULL,
@@ -109,14 +109,14 @@ You also want to make sure that customers can only order products that exist. If
 
 If your table has no existing constraints, you can use the `ALTER TABLE` DDL statement to add an [enforced foreign key constraint](https://docs.cloud.google.com/spanner/docs/foreign-keys/overview#constraint_validation) to the existing `Orders` table as shown in the following example:
 
-```
+```sql
 ALTER TABLE Orders
   ADD CONSTRAINT DB_ProductOrder FOREIGN KEY (ProductID) REFERENCES Products (ProductID);
 ```
 
 The referencing column in `Orders` is `ProductID` , and it references the `ProductID` column in `Products` . If you are fine with Spanner naming these constraints for you, use the following syntax:
 
-```
+```sql
 ALTER TABLE Orders
   ADD FOREIGN KEY (ProductID) REFERENCES Products (ProductID);
 ```
@@ -129,7 +129,7 @@ The following `CREATE TABLE` DDL statement for the `Orders` table includes the f
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE Orders (
 OrderID INT64 NOT NULL,
 CustomerID INT64 NOT NULL,
@@ -164,7 +164,7 @@ The following `CREATE TABLE` DDL statement for the `Orders` table includes a for
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE Orders (
 OrderID INT64 NOT NULL,
 CustomerID INT64,
@@ -195,7 +195,7 @@ PRIMARY KEY (OrderID)
 
 You also want to make sure that orders are only created for products that exist. You can use `ALTER TABLE` to add another foreign key constraint with `ON DELETE CASCADE` action to the orders table as follows:
 
-```
+```sql
 ALTER TABLE Orders
   ADD CONSTRAINT DB_ProductOrder FOREIGN KEY (ProductID)
     REFERENCES Products (ProductID) ON DELETE CASCADE;
@@ -213,7 +213,7 @@ Continuing with the previous example, imagine you want to model the relationship
 
 You can create the `Orders` table using informational foreign keys:
 
-```
+```sql
 CREATE TABLE Orders (
     OrderID INT64 NOT NULL,
     CustomerID INT64 NOT NULL,
@@ -232,7 +232,7 @@ You can allow the query optimizer to use the relationships to generate efficient
 
 ## Query data across foreign key relationships
 
-```
+```sql
 SELECT * FROM Orders
   INNER JOIN Customers ON Orders.CustomerID = Customers.CustomerID
   INNER JOIN Products ON Orders.ProductsID = Products.ProductID;
@@ -254,7 +254,7 @@ The following examples show what happens when you try to modify the data in a wa
 
   What happens if you try the following modification, given the sample data from the preceding diagram?
 
-  ```
+  ```sql
   INSERT INTO Orders (OrderID, ProductID, Quantity, CustomerID)
   VALUES (19, 337876, 4, 447);
   ```
@@ -272,7 +272,7 @@ The following examples show what happens when you try to modify the data in a wa
 
   Imagine a situation where a customer unsubscribes from your online store. You want to remove the customer from your backend, so you attempt the following operation.
 
-  ```
+  ```sql
   DELETE FROM Customers WHERE CustomerID = 721;
   ```
 
@@ -292,7 +292,7 @@ For more information on backing indexes, see [Foreign keys backing indexes](http
 
 *What constraints are defined in my database?*
 
-```
+```sql
 SELECT tc.CONSTRAINT_NAME, tc.TABLE_NAME, tc.CONSTRAINT_TYPE
 FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS as tc
 WHERE tc.CONSTRAINT_TYPE = 'FOREIGN KEY';
@@ -300,7 +300,7 @@ WHERE tc.CONSTRAINT_TYPE = 'FOREIGN KEY';
 
 *What foreign keys are defined in my database?*
 
-```
+```sql
 SELECT rc.CONSTRAINT_NAME, rc.UNIQUE_CONSTRAINT_NAME, rc.SPANNER_STATE
 FROM INFORMATION_SCHEMA.REFERENTIAL_CONSTRAINTS as rc;
 ```
@@ -309,7 +309,7 @@ FROM INFORMATION_SCHEMA.REFERENTIAL_CONSTRAINTS as rc;
 
 Foreign key backing indexes are managed by Spanner , so querying for `SPANNER_IS_MANAGED` on the `INDEXES` view returns all backing indexes.
 
-```
+```sql
 SELECT i.TABLE_NAME, i.INDEX_NAME, i.INDEX_TYPE, i.INDEX_STATE,
   i.IS_UNIQUE, i.IS_NULL_FILTERED, i.SPANNER_IS_MANAGED
 FROM INFORMATION_SCHEMA.INDEXES as i
@@ -318,7 +318,7 @@ WHERE SPANNER_IS_MANAGED = 'YES';
 
 *What is the referential action defined with the foreign key constraint?*
 
-```
+```sql
 SELECT rc.CONSTRAINT_NAME, rc.UNIQUE_CONSTRAINT_NAME, rc.DELETE_RULE,
   rc.UPDATE_RULE
 FROM INFORMATION_SCHEMA.REFERENTIAL_CONSTRAINTS as rc;
@@ -326,7 +326,7 @@ FROM INFORMATION_SCHEMA.REFERENTIAL_CONSTRAINTS as rc;
 
 *Is a foreign key [enforced](https://docs.cloud.google.com/spanner/docs/foreign-keys/overview#enforced-foreign-keys) or [not enforced](https://docs.cloud.google.com/spanner/docs/foreign-keys/overview#informational-foreign-keys) ?*
 
-```
+```sql
 SELECT tc.CONSTRAINT_NAME, tc.TABLE_NAME, tc.CONSTRAINT_TYPE, tc.ENFORCED
 FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS as tc
 WHERE tc.CONSTRAINT_TYPE = 'FOREIGN KEY';
@@ -338,7 +338,7 @@ For more information, see [Information Schema](https://docs.cloud.google.com/spa
 
 The following DDL drops a foreign key constraint from the `Orders` table.
 
-```
+```sql
 ALTER TABLE Orders
   DROP CONSTRAINT FK_CustomerOrder;
 ```
@@ -361,7 +361,7 @@ In the following example, the enforced foreign key definitions indicate that:
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE TopHits (
 Rank INT64 NOT NULL,
 SongName STRING(MAX),
@@ -412,7 +412,7 @@ One special type of circular reference is a table that defines a foreign key tha
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE Employees (
 EmployeeId INT64 NOT NULL,
 EmployeeName STRING(MAX) NOT NULL,

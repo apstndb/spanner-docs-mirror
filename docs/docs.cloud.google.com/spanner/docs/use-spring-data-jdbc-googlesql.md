@@ -16,7 +16,7 @@ You can integrate Spanner GoogleSQL-dialect databases with Spring Data JDBC by a
 
 Spring Data JDBC selects the database dialect it uses based on the JDBC driver that has been configured as a data source in Spring Data. You must add an additional dialect provider to your application to instruct Spring Data JDBC to use the GoogleSQL dialect when the Spanner JDBC driver is used:
 
-```
+```java
 public class SpannerDialectProvider implements DialectResolver.JdbcDialectProvider {
   @Override
   public Optional<Dialect> getDialect(JdbcOperations operations) {
@@ -38,7 +38,7 @@ public class SpannerDialectProvider implements DialectResolver.JdbcDialectProvid
 
 This dialect provider must be added to the `spring.factories` file in your application:
 
-```
+```properties
 org.springframework.data.jdbc.repository.config.DialectResolver$JdbcDialectProvider=org.springframework.data.jdbc.repository.config.DialectResolver.DefaultDialectProvider,com.google.cloud.spanner.sample.SpannerDialectProvider
 ```
 
@@ -48,7 +48,7 @@ To see an example, refer to the full [working sample application](https://github
 
 In your project, add Apache Maven dependencies for [Spring Data JDBC](https://spring.io/projects/spring-data-jdbc) and the [Spanner JDBC driver](https://github.com/googleapis/java-spanner-jdbc) .
 
-```
+```xml
 <dependencies>
   <!-- Spring Data JDBC -->
   <dependency>

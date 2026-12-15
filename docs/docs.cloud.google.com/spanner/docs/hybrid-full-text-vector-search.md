@@ -49,7 +49,7 @@ Vector metrics (such as [`APPROX_DOT_PRODUCT`](https://docs.cloud.google.com/spa
 
 The query uses `UNNEST(ARRAY(...) WITH OFFSET` ) to assign a rank to the top 100 candidates from each method. It then calculates a standardized score using the inverse of those rankings and aggregates the results to return the top five matches.
 
-```
+```googlesql
 SELECT SUM(1 / (60 + rank)) AS rrf_score, key
 FROM (
   (
@@ -96,7 +96,7 @@ Where:
 
 To implement RSF, you must normalize the scores from the vector and FTS to a common scale. The following example calculates the minimum and maximum scores in separate `WITH` clauses to derive the normalization factors. It then combines the results using a `FULL OUTER JOIN` , summing the normalized scores from the approximate nearest neighbor (ANN) search (converted from `cosine_distance` ) and the FTS.
 
-```
+```googlesql
 WITH ann AS (
   SELECT key, APPROX_COSINE_DISTANCE(@vector, embedding,
     OPTIONS => JSON '{"num_leaves_to_search": 50}') AS cosine_distance,
@@ -155,7 +155,7 @@ The example search in this section takes the following steps to narrow down the 
 - Uses `SEARCH (text_tokens, 'Green')` to find rows where the `text_tokens` column contains the text `Green` . The top 1000 rows are returned by a [resort order defined by the search index](https://docs.cloud.google.com/spanner/docs/full-text-search/search-indexes#search-index-sort-order) .
 - Uses a vector function, `DOT_PRODUCT(@vector, embedding)` to calculate the similarity between the query vector (@vector) and the stored document vector (embedding). It then sorts the results and returns the final top 10 matches.
 
-```
+```googlesql
 SELECT key
 FROM (
   SELECT key, embedding
@@ -183,7 +183,7 @@ You can integrate ML reranking using the Spanner [`ML.PREDICT`](https://docs.clo
     - `text_pair ARRAY<string(max)>` is the query text in the example.
     - `score` is the relevance scores assigned by the ML model for the input pairs of texts.
 
-    ```
+    ```googlesql
     CREATE MODEL Reranker
     INPUT (text ARRAY<string(max)>, text_pair ARRAY<string(max)>)
     OUTPUT (score FLOAT32)
@@ -195,7 +195,7 @@ You can integrate ML reranking using the Spanner [`ML.PREDICT`](https://docs.clo
 
 3.  Use a subquery to retrieve the initial candidates (such as the top 100 results from an ANN search) and pass them to `ML.PREDICT` . The function returns a new score column for the final ordering.
 
-    ```
+    ```googlesql
     SELECT key
     FROM ML.PREDICT(
         MODEL Reranker, (

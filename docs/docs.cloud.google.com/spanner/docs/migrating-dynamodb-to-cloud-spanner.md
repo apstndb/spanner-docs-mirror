@@ -764,7 +764,7 @@ In order to adapt the migration portion of this tutorial to your own situation, 
 
 1.  To parse incoming JSON and build mutations, use [GSON](https://github.com/google/gson/blob/master/UserGuide.md) . Adjust the JSON definition to match your data.
 
-    ```
+    ```java
     public static class Record implements Serializable {
 
       private Item Item;
@@ -814,7 +814,7 @@ In order to adapt the migration portion of this tutorial to your own situation, 
 
 2.  Adjust the corresponding JSON mapping.
 
-    ```
+    ```java
     mutation.set("Username").to(record.Item.Username.S);
 
     Optional.ofNullable(record.Item.Zipcode).ifPresent(x -> {

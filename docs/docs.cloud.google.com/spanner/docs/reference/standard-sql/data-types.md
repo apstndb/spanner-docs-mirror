@@ -171,7 +171,7 @@ An empty array and a `NULL` array are two distinct values. Arrays can contain `N
 
 ### Declare an array type
 
-```
+```googlesql
 ARRAY<T>
 ```
 
@@ -194,7 +194,7 @@ You can construct an array using array literals or array functions.
 
 You can build an array literal in GoogleSQL using brackets ( `[` and `]` ). Each element in an array is separated by a comma.
 
-```
+```googlesql
 SELECT [1, 2, 3] AS numbers;
 
 SELECT ["apple", "pear", "orange"] AS fruit;
@@ -204,7 +204,7 @@ SELECT [true, false, true] AS booleans;
 
 You can also create arrays from any expressions that have compatible types. For example:
 
-```
+```googlesql
 SELECT [a, b, c]
 FROM
   (SELECT 5 AS a,
@@ -222,13 +222,13 @@ Notice that the second example contains three expressions: one that returns an `
 
 To declare a specific data type for an array, use angle brackets ( `<` and `>` ). For example:
 
-```
+```googlesql
 SELECT ARRAY<FLOAT64>[1, 2, 3] AS floats;
 ```
 
 Arrays of most data types, such as `INT64` or `STRING` , don't require that you declare them first.
 
-```
+```googlesql
 SELECT [1, 2, 3] AS numbers;
 ```
 
@@ -242,7 +242,7 @@ You can also construct an `ARRAY` with generated values.
 
 [`GENERATE_ARRAY`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/array_functions#generate_array) generates an array of values from a starting and ending value and a step value. For example, the following query generates an array that contains all of the odd integers from 11 to 33, inclusive:
 
-```
+```googlesql
 SELECT GENERATE_ARRAY(11, 33, 2) AS odds;
 
 /*--------------------------------------------------+
@@ -254,7 +254,7 @@ SELECT GENERATE_ARRAY(11, 33, 2) AS odds;
 
 You can also generate an array of values in descending order by giving a negative step value:
 
-```
+```googlesql
 SELECT GENERATE_ARRAY(21, 14, -1) AS countdown;
 
 /*----------------------------------+
@@ -270,7 +270,7 @@ SELECT GENERATE_ARRAY(21, 14, -1) AS countdown;
 
 You can generate a set of `DATE` values using `GENERATE_DATE_ARRAY` . For example, this query returns the current `DATE` and the following `DATE` s at 1 `WEEK` intervals up to and including a later `DATE` :
 
-```
+```googlesql
 SELECT
   GENERATE_DATE_ARRAY('2017-11-21', '2017-12-31', INTERVAL 1 WEEK)
     AS date_array;
@@ -318,7 +318,7 @@ A date value represents a Gregorian calendar date, independent of time zone. A d
 
 ### Canonical format
 
-```
+```googlesql
 YYYY-[M]M-[D]D
 ```
 
@@ -356,7 +356,7 @@ To learn more about the literal representation of an enum type, see [Enum litera
 
 A variable with a `GRAPH_ELEMENT` type is produced by a graph query. The generated type has this format:
 
-```
+```googlesql
 GRAPH_ELEMENT<T>
 ```
 
@@ -372,7 +372,7 @@ If a graph element has dynamic properties enabled, the [field access operator](h
 
 In the following example, `n` represents a graph element in the [`FinGraph`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-schema-statements#fin_graph) property graph:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (n:Person)
 RETURN n.name
@@ -386,7 +386,7 @@ RETURN n.name
 
 The graph path data type represents a sequence of nodes interleaved with edges and has this format:
 
-```
+```googlesql
 GRAPH_PATH<NODE_TYPE, EDGE_TYPE>
 ```
 
@@ -402,7 +402,7 @@ An `INTERVAL` object represents duration or amount of time, without referring to
 
 ##### Canonical format
 
-```
+```googlesql
 [sign]Y-M [sign]D [sign]H:M:S[.F]
 ```
 
@@ -423,13 +423,13 @@ You can construct an interval with an interval literal that supports a [single d
 
 #### Construct an interval with a single datetime part
 
-```
+```googlesql
 INTERVAL step_size step_unit
 ```
 
 You can construct an `INTERVAL` object with an `INT64` expression and one [interval-supported datetime part](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types#interval_datetime_parts) . For example:
 
-```
+```googlesql
 -- 1 year, 0 months, 0 days, 0 hours, 0 minutes, and 0 seconds (1-0 0 0:0:0)
 INTERVAL 1 YEAR
 INTERVAL 4 QUARTER
@@ -462,7 +462,7 @@ For additional examples, see [Interval literals](https://docs.cloud.google.com/s
 
 #### Construct an interval with a datetime part range
 
-```
+```googlesql
 INTERVAL datetime_parts_string starting_datetime_part TO ending_datetime_part
 ```
 
@@ -490,7 +490,7 @@ You can use one of the following formats with the [interval-supported datetime p
 
 For example:
 
-```
+```googlesql
 -- 0 years, 8 months, 20 days, 17 hours, 0 minutes, and 0 seconds (0-8 20 17:0:0)
 INTERVAL '8 20 17' MONTH TO HOUR
 
@@ -697,7 +697,7 @@ You can construct a protocol buffer using the [`NEW`](https://docs.cloud.google.
 
 You can create a protocol buffer using the [`NEW`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/operators#new_operator) operator with a map constructor:
 
-```
+```googlesql
 NEW protocol_buffer {
   field_name: literal_or_expression
   field_name { ... }
@@ -713,7 +713,7 @@ Where:
 
 **Example**
 
-```
+```googlesql
 NEW googlesql.examples.astronomy.Planet {
   planet_name: 'Jupiter'
   facts: {
@@ -760,7 +760,7 @@ When using this syntax, the following rules apply:
 
 Simple:
 
-```
+```googlesql
 SELECT
   key,
   name,
@@ -769,7 +769,7 @@ SELECT
 
 Nested messages and arrays:
 
-```
+```googlesql
 SELECT
   NEW googlesql.examples.music.Album {
     album_name: 'New Moon'
@@ -783,7 +783,7 @@ SELECT
 
 Non-literal expressions as values:
 
-```
+```googlesql
 SELECT
   NEW googlesql.examples.music.Chart {
     rank: (SELECT COUNT(*) FROM Singers WHERE SingerInfo.nationality = 'Canadian')
@@ -795,7 +795,7 @@ The following examples infer the protocol buffer data type from context:
 
 - From `ARRAY` constructor:
 
-  ```
+  ```googlesql
   SELECT
     ARRAY<googlesql.examples.music.Chart>[
       { rank: 1 chart_name: '2' },
@@ -804,7 +804,7 @@ The following examples infer the protocol buffer data type from context:
 
 - From `STRUCT` constructor:
 
-  ```
+  ```googlesql
   SELECT
     STRUCT<STRING, chart googlesql.examples.music.Chart, INT64>(
       'New Moon', { rank: 1 chart_name: '2' }, 7).chart
@@ -814,13 +814,13 @@ The following examples infer the protocol buffer data type from context:
 
   - Simple column:
 
-  ```
+  ```googlesql
   UPDATE TableName SET proto_column = { rank: 1 chart_name: '2' }
   ```
 
   - Array column:
 
-  ```
+  ```googlesql
   UPDATE TableName
   SET proto_array_column = [
     { rank: 1 chart_name: '2' }, { rank: 2 chart_name: '3' }]
@@ -828,7 +828,7 @@ The following examples infer the protocol buffer data type from context:
 
 - From generated column names in `CREATE` :
 
-  ```
+  ```googlesql
   CREATE TABLE TableName (
     proto_column googlesql.examples.music.Chart  AS (
       { rank: 1 chart_name: '2' }))
@@ -836,7 +836,7 @@ The following examples infer the protocol buffer data type from context:
 
 - From column names in default values in `CREATE` :
 
-  ```
+  ```googlesql
   CREATE TABLE TableName(
     proto_column googlesql.examples.music.Chart DEFAULT (
       { rank: 1 chart_name: '2' }))
@@ -846,13 +846,13 @@ The following examples infer the protocol buffer data type from context:
 
 You can create a protocol buffer using the [`NEW`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/operators#new_operator) operator with a parenthesized list of arguments and aliases to specify field names:
 
-```
+```googlesql
 NEW protocol_buffer(field [AS alias], ...)
 ```
 
 **Example**
 
-```
+```googlesql
 SELECT
   key,
   name,
@@ -884,13 +884,13 @@ Direct comparison of protocol buffers isn't supported. There are a few alternati
 |----------|-------------------------------------------|
 | `STRING` | Variable-length character (Unicode) data. |
 
-Input string values must be UTF-8 encoded and output string values will be UTF-8 encoded. Alternate encodings like CESU-8 and Modified UTF-8 aren't treated as valid UTF-8.
+Input `STRING` values must be UTF-8 encoded, and output `STRING` values are UTF-8 encoded. Alternate encodings like CESU-8 and Modified UTF-8 aren't treated as valid UTF-8.
 
 All functions and operators that act on string values operate on Unicode characters rather than bytes. For example, functions like `SUBSTR` and `LENGTH` applied to string input count the number of characters, not bytes.
 
 Each Unicode character has a numeric value called a code point assigned to it. Lower code points are assigned to lower characters. When characters are compared, the code points determine which characters are less than or greater than other characters.
 
-Most functions on strings are also defined on bytes. The bytes version operates on raw bytes rather than Unicode characters. Strings and bytes are separate types that can't be used interchangeably. There is no implicit casting in either direction. Explicit casting between string and bytes does UTF-8 encoding and decoding. Casting bytes to string returns an error if the bytes aren't valid UTF-8.
+Most functions on `STRING` values are also defined on [`BYTES` values](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types#bytes_type) . The `BYTES` versions of these functions operate on raw bytes rather than Unicode characters. The `STRING` and `BYTES` data types are separate and can't be used interchangeably. There's no implicit casting in either direction. When you explicitly cast a `STRING` value to `BYTES` , the characters are encoded as UTF-8. When you cast a `BYTES` value to `STRING` , the bytes are decoded as UTF-8, and the cast returns an error if the bytes aren't valid UTF-8.
 
 To learn more about the literal representation of a string type, see [String literals](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/lexical#string_and_bytes_literals) .
 
@@ -906,7 +906,7 @@ Spanner APIs have rules about where queries can return structs. For details, see
 
 ### Struct type declaration
 
-```
+```googlesql
 STRUCT<T>
 ```
 
@@ -926,7 +926,7 @@ You can construct a struct using tuple syntax, typeless struct syntax, or typed 
 
 #### Tuple syntax
 
-```
+```googlesql
 (expr1, expr2 [, ... ])
 ```
 
@@ -940,13 +940,13 @@ The output type is an anonymous struct type with anonymous fields with types mat
 
 You can also use tuple syntax to compare multipart keys, for example, in a `WHERE` clause:
 
-```
+```googlesql
 WHERE (Key1,Key2) IN ( (12,34), (56,78) )
 ```
 
 #### Typeless struct syntax
 
-```
+```googlesql
 STRUCT( expr1 [AS field_name] [, ... ])
 ```
 
@@ -965,7 +965,7 @@ Duplicate field names are allowed. Fields without names are considered anonymous
 
 #### Typed struct syntax
 
-```
+```googlesql
 STRUCT<[field_name] field_type, ...>( expr1 [, ... ])
 ```
 
@@ -1013,13 +1013,13 @@ Follow the rules for encoding to and decoding from JSON values as described in [
 
 For example:
 
-```
+```googlesql
 2014-09-27T12:30:00.45Z
 ```
 
 Timestamp values must be expressed in Zulu time and can't include a UTC offset. For example, the following timestamp isn't supported:
 
-```
+```googlesql
 -- NOT SUPPORTED! TIMESTAMPS CANNOT INCLUDE A UTC OFFSET WHEN USED WITH THE REST AND RPC APIS
 2014-09-27 12:30:00.45-8:00
 ```
@@ -1032,7 +1032,7 @@ Use the language-specific timestamp format.
 
 The canonical format for a timestamp literal has the following parts:
 
-```
+```googlesql
 {
   civil_date_part[time_part [time_zone]] |
   civil_date_part[time_part[time_zone_offset]] |
@@ -1071,11 +1071,11 @@ Time zones are represented by strings in one of these canonical formats:
 
 The following timestamps are identical because the time zone offset for `America/Los_Angeles` is `-08` for the specified date and time.
 
-```
+```googlesql
 SELECT UNIX_MILLIS(TIMESTAMP '2008-12-25 15:30:00 America/Los_Angeles') AS millis;
 ```
 
-```
+```googlesql
 SELECT UNIX_MILLIS(TIMESTAMP '2008-12-25 15:30:00-08:00') AS millis;
 ```
 
@@ -1083,13 +1083,13 @@ SELECT UNIX_MILLIS(TIMESTAMP '2008-12-25 15:30:00-08:00') AS millis;
 
 You can specify UTC using the following suffix:
 
-```
+```googlesql
 {Z|z}
 ```
 
 You can also specify UTC using the following time zone name:
 
-```
+```googlesql
 Etc/UTC
 ```
 
@@ -1097,7 +1097,7 @@ The `Z` suffix is a placeholder that implies UTC when converting an [RFC 3339-fo
 
 In SQL timestamp literals, the `Z` suffix isn't case sensitive, unlike in the [REST and RPC APIs](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types#for_rest_and_rpc_apis) , which require an uppercase `Z` . When using the `Z` suffix, no space is allowed between the `Z` and the rest of the timestamp. The following are examples of using the `Z` suffix and the `Etc/UTC` time zone name:
 
-```
+```googlesql
 SELECT TIMESTAMP '2014-09-27T12:30:00.45Z'
 SELECT TIMESTAMP '2014-09-27 12:30:00.45z'
 SELECT TIMESTAMP '2014-09-27T12:30:00.45 Etc/UTC'
@@ -1107,13 +1107,13 @@ SELECT TIMESTAMP '2014-09-27T12:30:00.45 Etc/UTC'
 
 You can specify the offset from UTC using the following format:
 
-```
+```googlesql
 {+|-}H[H][:M[M]]
 ```
 
 Examples:
 
-```
+```googlesql
 -08:00
 -8:15
 +3:00
@@ -1123,7 +1123,7 @@ Examples:
 
 When using this format, no space is allowed between the time zone and the rest of the timestamp.
 
-```
+```googlesql
 2014-09-27 12:30:00.45-8:00
 ```
 
@@ -1131,7 +1131,7 @@ When using this format, no space is allowed between the time zone and the rest o
 
 Format:
 
-```
+```googlesql
 tz_identifier
 ```
 
@@ -1139,7 +1139,7 @@ A time zone name is a tz identifier from the [tz database](https://www.iana.org/
 
 Examples:
 
-```
+```googlesql
 America/Los_Angeles
 America/Argentina/Buenos_Aires
 Etc/UTC
@@ -1148,7 +1148,7 @@ Pacific/Auckland
 
 When using a time zone name, a space is required between the name and the rest of the timestamp:
 
-```
+```googlesql
 2014-09-27 12:30:00.45 America/Los_Angeles
 ```
 
@@ -1170,7 +1170,7 @@ A timestamp is unaffected by daylight saving time (DST) because it represents a 
 
 - During the transition from standard time to DST, one hour is skipped. A civil time from the skipped hour is treated the same as if it were written an hour later. For example, in the `America/Los_Angeles` time zone, the hour between 2 AM and 3 AM on March 10, 2024 is skipped on a clock. The times 2:30 AM and 3:30 AM on that date are treated as the same point in time:
 
-  ```
+  ```googlesql
   SELECT
   FORMAT_TIMESTAMP("%c %Z", "2024-03-10 02:30:00 America/Los_Angeles", "UTC") AS two_thirty,
   FORMAT_TIMESTAMP("%c %Z", "2024-03-10 03:30:00 America/Los_Angeles", "UTC") AS three_thirty;
@@ -1184,7 +1184,7 @@ A timestamp is unaffected by daylight saving time (DST) because it represents a 
 
 - When there's ambiguity in how to represent a civil time in a particular time zone because of DST, the later time is chosen:
 
-  ```
+  ```googlesql
   SELECT
   FORMAT_TIMESTAMP("%c %Z", "2024-03-10 10:30:00 UTC", "America/Los_Angeles") as ten_thirty;
 
@@ -1197,7 +1197,7 @@ A timestamp is unaffected by daylight saving time (DST) because it represents a 
 
 - During the transition from DST to standard time, one hour is repeated. A civil time that shows a time during that hour is treated as if it's the earlier instance of that time. For example, in the `America/Los_Angeles` time zone, the hour between 1 AM and 2 AM on November 3, 2024, is repeated on a clock. The time 1:30 AM on that date is treated as the earlier (DST) instance of that time.
 
-  ```
+  ```googlesql
   SELECT
   FORMAT_TIMESTAMP("%c %Z", "2024-11-03 01:30:00 America/Los_Angeles", "UTC") as one_thirty,
   FORMAT_TIMESTAMP("%c %Z", "2024-11-03 02:30:00 America/Los_Angeles", "UTC") as two_thirty;
@@ -1243,7 +1243,7 @@ The following ASCII string format of lowercase hexadecimal digits is used to rep
 
 You can cast a UUID to a string by using the following syntax:
 
-```
+```googlesql
 SELECT CAST(NEW_UUID() AS STRING) AS uuid_str;
 ```
 
@@ -1251,11 +1251,11 @@ You can also cast a string to a UUID, either explicitly or by using an implicit 
 
 **Examples**
 
-```
+```googlesql
 SELECT uuid_col >= CAST("00000000-0000-0000-0000-000000000000" AS UUID) FROM Items;
 ```
 
-```
+```googlesql
 SELECT uuid_col >= "00000000-0000-0000-0000-000000000000" FROM Items;
 ```
 
@@ -1263,7 +1263,7 @@ SELECT uuid_col >= "00000000-0000-0000-0000-000000000000" FROM Items;
 
 You can cast a UUID to bytes by using the following syntax:
 
-```
+```googlesql
 SELECT CAST(NEW_UUID() AS BYTES) AS uuid_bytes;
 ```
 
@@ -1283,7 +1283,7 @@ The comparison operator compares UUIDs using their internal representation. Howe
 
 **Example**
 
-```
+```googlesql
 SELECT NEW_UUID() >= "00000000-0000-0000-0000-000000000000" AS is_ge;
 
 /*-------+

@@ -39,7 +39,7 @@ To change the default time zone of your database, run the following statement:
 
 Use the [`ALTER DATABASE` statement](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#alter-database) :
 
-```
+```sql
 ALTER DATABASE DATABASE-NAME SET OPTIONS (default_time_zone = 'TIME-ZONE-NAME');
 ```
 
@@ -52,7 +52,7 @@ Replace the following:
 
 Use the [`ALTER DATABASE` statement](https://docs.cloud.google.com/spanner/docs/reference/postgresql/data-definition-language#alter-database) :
 
-```
+```sql
 ALTER DATABASE DATABASE-NAME SET spanner.default_time_zone = 'TIME-ZONE-NAME';
 ```
 
@@ -73,7 +73,7 @@ Statement:
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT TIMESTAMP("2072-12-25 15:30:00") AS timestamp_str;
 ```
 
@@ -85,7 +85,7 @@ SELECT '2072-12-25 15:30:00'::timestamptz AS timestamp_str;
 
 Output:
 
-```
+```googlesql
 /*----------------------*
  | timestamp_str        |
  +----------------------+
@@ -97,7 +97,7 @@ Statement:
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT EXTRACT(HOUR FROM TIMESTAMP("2072-12-25 15:30:00Z")) AS hour;
 ```
 
@@ -109,7 +109,7 @@ SELECT EXTRACT(HOUR FROM '2072-12-25 15:30:00Z'::timestamptz) AS hour;
 
 Output:
 
-```
+```googlesql
 /*------*
  | hour |
  +------+
@@ -121,7 +121,7 @@ Statement:
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT TIMESTAMP_TRUNC(TIMESTAMP "2072-12-25 15:30:00Z", DAY) AS date_str;
 ```
 
@@ -133,7 +133,7 @@ SELECT DATE_TRUNC('day', TIMESTAMPTZ '2072-12-25 15:30:00Z') AS date_str;
 
 Output:
 
-```
+```googlesql
 /*----------------------*
  | date_str             |
  +----------------------+
@@ -149,7 +149,7 @@ Statement:
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT TIMESTAMP("2072-12-25 15:30:00") AS timestamp_str;
 ```
 
@@ -161,7 +161,7 @@ SELECT '2072-12-25 15:30:00'::timestamptz AS timestamp_str;
 
 Output:
 
-```
+```googlesql
 /*----------------------*
  | timestamp_str        |
  +----------------------+
@@ -173,7 +173,7 @@ Statement:
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT EXTRACT(HOUR FROM TIMESTAMP("2072-12-25 15:30:00Z")) AS hour;
 ```
 
@@ -185,7 +185,7 @@ SELECT EXTRACT(HOUR FROM '2072-12-25 15:30:00Z'::timestamptz) AS hour;
 
 Output:
 
-```
+```googlesql
 /*------*
  | hour |
  +------+
@@ -197,7 +197,7 @@ Statement:
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT TIMESTAMP_TRUNC(TIMESTAMP "2072-12-25 15:30:00Z", DAY) AS date_str;
 ```
 
@@ -209,7 +209,7 @@ SELECT DATE_TRUNC('day', TIMESTAMPTZ '2072-12-25 15:30:00Z') AS date_str;
 
 Output:
 
-```
+```googlesql
 /*----------------------*
  | date_str             |
  +----------------------+
@@ -225,14 +225,14 @@ When a function or string literal includes a defined time zone parameter, the da
 
 Statement:
 
-```
+```googlesql
 SELECT FORMAT_TIMESTAMP("%c", TIMESTAMP "2050-12-25 15:30:55+00", "Australia/Sydney")
 AS formatted;
 ```
 
 Output:
 
-```
+```googlesql
 /*--------------------------*
 | formatted                |
 +--------------------------+
@@ -242,13 +242,13 @@ Output:
 
 Statement:
 
-```
+```googlesql
 SELECT TIMESTAMP("2072-12-25 15:30:00+11:00") AS timestamp_str;
 ```
 
 Output:
 
-```
+```googlesql
 /*----------------------*
 | timestamp_str        |
 +----------------------+
@@ -266,7 +266,7 @@ SELECT '2072-12-25 15:30:00+11:00'::timestamptz AS timestamp_str;
 
 Output:
 
-```
+```googlesql
 /*----------------------*
 | timestamp_str        |
 +----------------------+

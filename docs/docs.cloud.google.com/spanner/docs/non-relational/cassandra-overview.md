@@ -98,7 +98,7 @@ The `cassandra_type` column option lets you define mappings between the Cassandr
 
 For example, if there's a table in Cassandra with the following schema:
 
-```
+```sql
 CREATE TABLE Albums (
   albumId uuid,
   title varchar,
@@ -115,7 +115,7 @@ CREATE TABLE Albums (
 
 In Spanner, you use type annotations to map to the Cassandra data types, as shown in the following:
 
-```
+```sql
 CREATE TABLE Albums (
   albumId       STRING(MAX) OPTIONS (cassandra_type = 'uuid'),
   title         STRING(MAX) OPTIONS (cassandra_type = 'varchar'),
@@ -146,13 +146,13 @@ You can use the `ALTER TABLE` statement to add, modify, or remove the `cassandra
 
 To add a `cassandra_type` option to a column that doesn't have it yet, use the `ALTER TABLE` statement. For example, if the `albumId` column in the `Albums` table was created without a `cassandra_type` option, the following statement sets the option to `uuid` :
 
-```
+```sql
 ALTER TABLE Albums ALTER COLUMN albumId SET OPTIONS (cassandra_type='uuid');
 ```
 
 To modify an existing `cassandra_type` option, use the `ALTER TABLE` statement with the new `cassandra_type` value. For example, to change the `cassandra_type` of the `numberOfSongs` column in the Albums table from `tinyint` to `bigint` , use the following statement:
 
-```
+```sql
 ALTER TABLE Albums ALTER COLUMN numberOfSongs SET OPTIONS (cassandra_type='bigint');
 ```
 
@@ -170,7 +170,7 @@ You can only make the following changes to an existing `cassandra_type` option:
 
 To remove the `cassandra_type` option from a column, set the option to `NULL` :
 
-```
+```sql
 ALTER TABLE Albums ALTER COLUMN numberOfSongs SET OPTIONS (cassandra_type=NULL);
 ```
 

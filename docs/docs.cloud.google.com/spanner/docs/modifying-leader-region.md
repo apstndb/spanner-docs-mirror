@@ -47,7 +47,7 @@ You can change the leader region of a database. To monitor the progress of this 
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Admin.Database.V1;
 using Google.Cloud.Spanner.Common.V1;
 using Google.LongRunning;
@@ -89,7 +89,7 @@ public class UpdateDatabaseWithDefaultLeaderAsyncSample
 
 ### C++
 
-```
+```c++
 void UpdateDatabaseWithDefaultLeader(
     google::cloud::spanner_admin::DatabaseAdminClient client,
     std::string const& project_id, std::string const& instance_id,
@@ -110,7 +110,7 @@ void UpdateDatabaseWithDefaultLeader(
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -159,7 +159,7 @@ func updateDatabaseWithDefaultLeader(w io.Writer, db string, defaultLeader strin
 
 ### Java
 
-```
+```java
 import com.google.cloud.spanner.Spanner;
 import com.google.cloud.spanner.SpannerException;
 import com.google.cloud.spanner.SpannerExceptionFactory;
@@ -213,7 +213,7 @@ public class UpdateDatabaseWithDefaultLeaderSample {
 
 ### Node.js
 
-```
+```javascript
 /**
  * TODO(developer): Uncomment the following lines before running the sample.
  */
@@ -265,7 +265,7 @@ updateDatabaseWithDefaultLeader();
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\Admin\Database\V1\Client\DatabaseAdminClient;
 use Google\Cloud\Spanner\Admin\Database\V1\GetDatabaseRequest;
 use Google\Cloud\Spanner\Admin\Database\V1\UpdateDatabaseDdlRequest;
@@ -313,7 +313,7 @@ function update_database_with_default_leader(
 
 ### Python
 
-```
+```python
 def update_database_with_default_leader(instance_id, database_id, default_leader):
     """Updates a database with tables with a default leader."""
     from google.cloud.spanner_admin_database_v1.types import spanner_database_admin
@@ -343,7 +343,7 @@ def update_database_with_default_leader(instance_id, database_id, default_leader
 
 ### Ruby
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"
@@ -443,7 +443,7 @@ Replace the following:
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Admin.Database.V1;
 using Google.Cloud.Spanner.Common.V1;
 using System;
@@ -502,7 +502,7 @@ public class CreateDatabaseWithDefaultLeaderAsyncSample
 
 ### C++
 
-```
+```c++
 void CreateDatabaseWithDefaultLeader(
     google::cloud::spanner_admin::DatabaseAdminClient client,
     std::string const& project_id, std::string const& instance_id,
@@ -524,7 +524,7 @@ void CreateDatabaseWithDefaultLeader(
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -591,7 +591,7 @@ func createDatabaseWithDefaultLeader(w io.Writer, db string, defaultLeader strin
 
 ### Java
 
-```
+```java
 import com.google.cloud.spanner.SpannerException;
 import com.google.cloud.spanner.SpannerExceptionFactory;
 import com.google.cloud.spanner.admin.database.v1.DatabaseAdminClient;
@@ -653,7 +653,7 @@ public class CreateDatabaseWithDefaultLeaderSample {
 
 ### Node.js
 
-```
+```javascript
 /**
  * TODO(developer): Uncomment the following lines before running the sample.
  */
@@ -727,7 +727,7 @@ createDatabaseWithDefaultLeader();
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\Admin\Database\V1\Client\DatabaseAdminClient;
 use Google\Cloud\Spanner\Admin\Database\V1\CreateDatabaseRequest;
 use Google\Cloud\Spanner\Admin\Database\V1\GetDatabaseRequest;
@@ -792,7 +792,7 @@ function create_database_with_default_leader(
 
 ### Python
 
-```
+```python
 def create_database_with_default_leader(instance_id, database_id, default_leader):
     """Creates a database with tables with a default leader."""
     from google.cloud.spanner_admin_database_v1.types import spanner_database_admin
@@ -836,7 +836,7 @@ def create_database_with_default_leader(instance_id, database_id, default_leader
 
 ### Ruby
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"
@@ -928,7 +928,7 @@ Replace the following:
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Admin.Database.V1;
 using Google.Cloud.Spanner.Common.V1;
 using System;
@@ -956,7 +956,7 @@ public class GetDatabaseDdlAsyncSample
 
 ### C++
 
-```
+```c++
 void GetDatabaseDdl(google::cloud::spanner_admin::DatabaseAdminClient client,
                     std::string const& project_id,
                     std::string const& instance_id,
@@ -971,7 +971,7 @@ void GetDatabaseDdl(google::cloud::spanner_admin::DatabaseAdminClient client,
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -1014,7 +1014,7 @@ func getDatabaseDdl(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 import com.google.cloud.spanner.Spanner;
 import com.google.cloud.spanner.SpannerOptions;
 import com.google.cloud.spanner.admin.database.v1.DatabaseAdminClient;
@@ -1051,7 +1051,7 @@ public class GetDatabaseDdlSample {
 
 ### Node.js
 
-```
+```javascript
 /**
  * TODO(developer): Uncomment the following lines before running the sample.
  */
@@ -1097,7 +1097,7 @@ getDatabaseDdl();
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\Admin\Database\V1\Client\DatabaseAdminClient;
 use Google\Cloud\Spanner\Admin\Database\V1\GetDatabaseDdlRequest;
 
@@ -1132,7 +1132,7 @@ function get_database_ddl(string $projectId, string $instanceId, string $databas
 
 ### Python
 
-```
+```python
 def get_database_ddl(instance_id, database_id):
     """Gets the database DDL statements."""
     spanner_client = spanner.Client()
@@ -1151,7 +1151,7 @@ def get_database_ddl(instance_id, database_id):
 
 ### Ruby
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"
@@ -1192,7 +1192,7 @@ Replace the following:
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Threading.Tasks;
@@ -1231,7 +1231,7 @@ public class GetDatabaseDefaultLeaderFromInformationSchemaAsyncSample
 
 ### C++
 
-```
+```c++
 void QueryInformationSchemaDatabaseOptions(
     google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
@@ -1267,7 +1267,7 @@ void QueryInformationSchemaDatabaseOptions(
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -1320,7 +1320,7 @@ func queryInformationSchemaDatabaseOptions(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 import com.google.cloud.spanner.DatabaseClient;
 import com.google.cloud.spanner.DatabaseId;
 import com.google.cloud.spanner.ResultSet;
@@ -1375,7 +1375,7 @@ public class QueryInformationSchemaDatabaseOptionsSample {
 
 ### Node.js
 
-```
+```javascript
 /**
  * TODO(developer): Uncomment the following lines before running the sample.
  */
@@ -1421,7 +1421,7 @@ getDatabaseDdl();
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 
 /**
@@ -1461,7 +1461,7 @@ function query_information_schema_database_options(string $instanceId, string $d
 
 ### Python
 
-```
+```python
 def query_information_schema_database_options(instance_id, database_id):
     """Queries the default leader of a database."""
     spanner_client = spanner.Client()
@@ -1481,7 +1481,7 @@ def query_information_schema_database_options(instance_id, database_id):
 
 ### Ruby
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID
@@ -1506,7 +1506,7 @@ end
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Admin.Database.V1;
 using Google.Cloud.Spanner.Common.V1;
 using System;
@@ -1536,7 +1536,7 @@ public class ListDatabasesSample
 
 ### C++
 
-```
+```c++
 void ListDatabases(google::cloud::spanner_admin::DatabaseAdminClient client,
                    std::string const& project_id,
                    std::string const& instance_id) {
@@ -1557,7 +1557,7 @@ void ListDatabases(google::cloud::spanner_admin::DatabaseAdminClient client,
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -1601,7 +1601,7 @@ func listDatabases(w io.Writer, instanceId string) error {
 
 ### Java
 
-```
+```java
 import com.google.cloud.spanner.Spanner;
 import com.google.cloud.spanner.SpannerOptions;
 import com.google.cloud.spanner.admin.database.v1.DatabaseAdminClient;
@@ -1644,7 +1644,7 @@ public class ListDatabasesSample {
 
 ### Node.js
 
-```
+```javascript
 /**
  * TODO(developer): Uncomment the following lines before running the sample.
  */
@@ -1681,7 +1681,7 @@ listDatabases();
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\Admin\Database\V1\Client\DatabaseAdminClient;
 use Google\Cloud\Spanner\Admin\Database\V1\ListDatabasesRequest;
 
@@ -1714,7 +1714,7 @@ function list_databases(string $projectId, string $instanceId): void
 
 ### Python
 
-```
+```python
 def list_databases(instance_id):
     """Lists databases and their leader options."""
     from google.cloud.spanner_admin_database_v1.types import spanner_database_admin
@@ -1738,7 +1738,7 @@ def list_databases(instance_id):
 
 ### Ruby
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 
@@ -1778,7 +1778,7 @@ The regions that you can choose are listed under `leaderOptions` .
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Admin.Instance.V1;
 using System;
 using System.Threading.Tasks;
@@ -1803,7 +1803,7 @@ public class GetInstanceConfigAsyncSample
 
 ### C++
 
-```
+```c++
 void GetInstanceConfig(google::cloud::spanner_admin::InstanceAdminClient client,
                        std::string const& project_id,
                        std::string const& config_id) {
@@ -1819,7 +1819,7 @@ void GetInstanceConfig(google::cloud::spanner_admin::InstanceAdminClient client,
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -1855,7 +1855,7 @@ func getInstanceConfig(w io.Writer, instanceConfigName string) error {
 
 ### Java
 
-```
+```java
 import com.google.cloud.spanner.Spanner;
 import com.google.cloud.spanner.SpannerOptions;
 import com.google.cloud.spanner.admin.instance.v1.InstanceAdminClient;
@@ -1898,7 +1898,7 @@ public class GetInstanceConfigSample {
 
 ### Node.js
 
-```
+```javascript
 /**
  * TODO(developer): Uncomment the following line before running the sample.
  */
@@ -1935,7 +1935,7 @@ getInstanceConfig();
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\Admin\Instance\V1\Client\InstanceAdminClient;
 use Google\Cloud\Spanner\Admin\Instance\V1\GetInstanceConfigRequest;
 
@@ -1965,7 +1965,7 @@ function get_instance_config(string $projectId, string $instanceConfig): void
 
 ### Python
 
-```
+```python
 def get_instance_config(instance_config):
     """Gets the leader options for the instance configuration."""
     spanner_client = spanner.Client()
@@ -1984,7 +1984,7 @@ def get_instance_config(instance_config):
 
 ### Ruby
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_config_id = "Spanner instance config ID"
 
@@ -2014,7 +2014,7 @@ gcloud spanner instance-configs list
 
 ### C#
 
-```
+```c#
 using Google.Api.Gax.ResourceNames;
 using Google.Cloud.Spanner.Admin.Instance.V1;
 using System;
@@ -2053,7 +2053,7 @@ public class ListInstanceConfigsSample
 
 ### C++
 
-```
+```c++
 void ListInstanceConfigs(
     google::cloud::spanner_admin::InstanceAdminClient client,
     std::string const& project_id) {
@@ -2073,7 +2073,7 @@ void ListInstanceConfigs(
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -2123,7 +2123,7 @@ func listInstanceConfigs(w io.Writer, projectName string) error {
 
 ### Java
 
-```
+```java
 import com.google.cloud.spanner.Spanner;
 import com.google.cloud.spanner.SpannerOptions;
 import com.google.cloud.spanner.admin.instance.v1.InstanceAdminClient;
@@ -2163,7 +2163,7 @@ public class ListInstanceConfigsSample {
 
 ### Node.js
 
-```
+```javascript
 /**
  * TODO(developer): Uncomment the following line before running the sample.
  */
@@ -2203,7 +2203,7 @@ listInstanceConfigs();
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\Admin\Instance\V1\Client\InstanceAdminClient;
 use Google\Cloud\Spanner\Admin\Instance\V1\ListInstanceConfigsRequest;
 
@@ -2237,7 +2237,7 @@ function list_instance_configs(string $projectId): void
 
 ### Python
 
-```
+```python
 def list_instance_config():
     """Lists the available instance configurations."""
     from google.cloud.spanner_admin_instance_v1.types import spanner_instance_admin
@@ -2261,7 +2261,7 @@ def list_instance_config():
 
 ### Ruby
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 
 require "google/cloud/spanner"

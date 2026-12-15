@@ -22,7 +22,7 @@ EXAMPLES
 
 To list available sample applications, run:
 
-```
+```bash
 gcloud spanner samples list
 ```
 
@@ -53,10 +53,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner samples list
 ```
 
-```
+```bash
 gcloud beta spanner samples list
 ```

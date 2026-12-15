@@ -16,7 +16,7 @@ GoogleSQL for Spanner supports the following security functions.
 
 ## `SESSION_USER`
 
-```
+```googlesql
 SESSION_USER()
 ```
 
@@ -30,7 +30,7 @@ For first-party users, returns the email address of the user that's running the 
 
 **Example**
 
-```
+```googlesql
 SELECT SESSION_USER() as user;
 
 /*----------------------+

@@ -16,7 +16,7 @@ To send messages to a queue using DML ( `INSERT INTO` ) or the Mutation API (see
 
 ### GoogleSQL
 
-```
+```googlesql
 GRANT INSERT ON QUEUE QUEUE_NAME TO ROLE ROLE_NAME;
 ```
 
@@ -30,7 +30,7 @@ To revoke the privilege:
 
 ### GoogleSQL
 
-```
+```googlesql
 REVOKE INSERT ON QUEUE QUEUE_NAME FROM ROLE ROLE_NAME;
 ```
 
@@ -48,7 +48,7 @@ To allow a database role to stream messages from the queue, grant `EXECUTE` on t
 
 ### GoogleSQL
 
-```
+```googlesql
 GRANT EXECUTE ON TABLE FUNCTION RECEIVE_QUEUE_NAME TO ROLE ROLE_NAME;
 ```
 
@@ -62,7 +62,7 @@ To revoke the privilege:
 
 ### GoogleSQL
 
-```
+```googlesql
 REVOKE EXECUTE ON TABLE FUNCTION RECEIVE_QUEUE_NAME FROM ROLE ROLE_NAME;
 ```
 
@@ -82,7 +82,7 @@ To extend leases, the role must have `EXECUTE` on the `RENEWLEASE_ `` QUEUE_NAME
 
 ### GoogleSQL
 
-```
+```googlesql
 GRANT EXECUTE ON TABLE FUNCTION RENEWLEASE_QUEUE_NAME TO ROLE ROLE_NAME;
 ```
 
@@ -96,7 +96,7 @@ To revoke the privilege:
 
 ### GoogleSQL
 
-```
+```googlesql
 REVOKE EXECUTE ON TABLE FUNCTION RENEWLEASE_QUEUE_NAME FROM ROLE ROLE_NAME;
 ```
 
@@ -118,7 +118,7 @@ To read or inspect messages directly from a queue using standard SQL ( `SELECT *
 
 ### GoogleSQL
 
-```
+```googlesql
 GRANT SELECT ON QUEUE QUEUE_NAME TO ROLE ROLE_NAME;
 ```
 
@@ -132,7 +132,7 @@ To revoke the privilege:
 
 ### GoogleSQL
 
-```
+```googlesql
 REVOKE SELECT ON QUEUE QUEUE_NAME FROM ROLE ROLE_NAME;
 ```
 
@@ -150,7 +150,7 @@ To acknowledge or delete messages from a queue using DML ( `DELETE FROM` ) or th
 
 ### GoogleSQL
 
-```
+```googlesql
 GRANT DELETE ON QUEUE QUEUE_NAME TO ROLE ROLE_NAME;
 ```
 
@@ -164,7 +164,7 @@ To revoke the privilege:
 
 ### GoogleSQL
 
-```
+```googlesql
 REVOKE DELETE ON QUEUE QUEUE_NAME FROM ROLE ROLE_NAME;
 ```
 
@@ -192,7 +192,7 @@ The following example configures separate database roles for a producer, a consu
 
 ### GoogleSQL
 
-```
+```sql
 -- Create producer role and grant send permissions
 CREATE ROLE queue_producer;
 GRANT INSERT ON QUEUE OrdersQueue TO ROLE queue_producer;
@@ -210,7 +210,7 @@ GRANT SELECT ON QUEUE OrdersQueue TO ROLE queue_reader;
 
 ### PostgreSQL
 
-```
+```sql
 -- Create producer role and grant send permissions
 CREATE ROLE queue_producer;
 GRANT INSERT ON QUEUE OrdersQueue TO queue_producer;

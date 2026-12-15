@@ -50,7 +50,7 @@ You must create two separate certificate authorities (CAs) to isolate internal i
 
 1.  Create the internal server CA for inter-server communication:
 
-    ```
+    ```bash
     ./google/spanner/bin/spanner certificates create-ca --ca-certificate-directory=certs
     ```
 
@@ -58,7 +58,7 @@ You must create two separate certificate authorities (CAs) to isolate internal i
 
 2.  Create a separate CA for the API and client certificates, and copy its CA certificate to `certs/ca-api.crt` :
 
-    ```
+    ```bash
     ./google/spanner/bin/spanner certificates create-ca \
         --ca-certificate-directory=api-certs \
         --ca-private-key-directory=$HOME/.spanner/api-private-keys
@@ -69,7 +69,7 @@ You must create two separate certificate authorities (CAs) to isolate internal i
 
 3.  If you export traces to a remote trace collector, including the Jaeger collector that the Helm chart installs with `monitoring.enabled=true` , create a separate CA for the trace collector, and copy its CA certificate to `certs/ca-otlp.crt` :
 
-    ```
+    ```bash
     ./google/spanner/bin/spanner certificates create-ca \
         --ca-certificate-directory=otlp-certs \
         --ca-private-key-directory=$HOME/.spanner/otlp-private-keys
@@ -96,7 +96,7 @@ This configuration provides flexibility in managing these certificates. For exam
 
 Create the server certificate:
 
-```
+```bash
 # Comma-separate names of the Spanner servers; wildcards are supported.
 SERVER_NAMES=*.pod.NAMESPACE
 ./google/spanner/bin/spanner certificates create-server --hostnames=${SERVER_NAMES} --ca-certificate-directory certs --output-directory certs
@@ -108,7 +108,7 @@ This command creates `server.crt` and `server.key` in the `certs` directory.
 
 Create the API certificate using the API CA:
 
-```
+```bash
 OMNI_ENDPOINT=spanner.NAMESPACE.svc
 ./google/spanner/bin/spanner certificates create-server \
     --filename-prefix=api \
@@ -124,7 +124,7 @@ This command creates `api.crt` and `api.key` in the `certs` directory. If necess
 
 If you created a trace collector CA, create the collector's TLS certificate using the trace collector CA:
 
-```
+```bash
 ./google/spanner/bin/spanner certificates create-server \
     --filename-prefix=collector \
     --hostnames=COLLECTOR_HOST \
@@ -145,7 +145,7 @@ Sign client certificates with the API and client CA ( `api-certs/ca.crt` , which
 
 Create the client certificate:
 
-```
+```bash
 USERNAME=admin
 ./google/spanner/bin/spanner certificates create-client $USERNAME \
     --output-directory=clientcerts \
@@ -157,7 +157,7 @@ This command creates `client.crt` and `client.key` in the `clientcerts` director
 
 If you plan to use client certificates with the Java client library, you must generate the certificate key in PKCS#8 format. Use the following command:
 
-```
+```bash
 USERNAME=admin
 ./google/spanner/bin/spanner certificates create-client $USERNAME \
     --output-directory=clientcerts \
@@ -172,7 +172,7 @@ Spanner Omni uses a Key Encryption Key (KEK) wrapper keyset mounted at `/spanner
 
 To generate a new wrapper keyset file using `spanner keys create-keyset` , run the following command:
 
-```
+```bash
 ./google/spanner/bin/spanner keys create-keyset --output-file=kms/wrapper_key
 ```
 
@@ -184,13 +184,13 @@ Run the following commands to create the namespace and push the certificates, wr
 
 1.  Create the namespace:
 
-    ```
+    ```bash
     kubectl create namespace NAMESPACE
     ```
 
 2.  Push the TLS certificates to a secret:
 
-    ```
+    ```bash
     kubectl create secret generic tls-certs \
       --from-file=ca.crt="certs/ca.crt" \
       --from-file=ca-api.crt="certs/ca-api.crt" \
@@ -203,7 +203,7 @@ Run the following commands to create the namespace and push the certificates, wr
 
     If you created a trace collector CA, include `ca-otlp.crt` in the secret instead. Each server pod reads `ca-otlp.crt` from the `tls-certs` secret, which is mounted at `/spanner/tls` :
 
-    ```
+    ```bash
     kubectl create secret generic tls-certs \
       --from-file=ca.crt="certs/ca.crt" \
       --from-file=ca-api.crt="certs/ca-api.crt" \
@@ -217,7 +217,7 @@ Run the following commands to create the namespace and push the certificates, wr
 
 3.  If you install the Helm chart with `monitoring.enabled=true` , as in [Step 3](https://docs.cloud.google.com/spanner-omni/deploy-encryption-kubernetes#create-secure-deployment) , push the trace collector certificate to a TLS secret named `jaeger-tls` in the `monitoring` namespace:
 
-    ```
+    ```bash
     kubectl create namespace monitoring
     kubectl create secret tls jaeger-tls -n monitoring \
       --cert=otlp-certs/collector.crt --key=otlp-certs/collector.key
@@ -227,7 +227,7 @@ Run the following commands to create the namespace and push the certificates, wr
 
 4.  Push the wrapper keyset to a secret ( `wrapper-key` ), which is mounted at `/spanner/kms` in each server pod:
 
-    ```
+    ```bash
     kubectl create secret generic wrapper-key \
       --from-file=wrapper_key="kms/wrapper_key" \
       -n NAMESPACE
@@ -235,7 +235,7 @@ Run the following commands to create the namespace and push the certificates, wr
 
 5.  Create a password file containing the password for the default `admin` user, with restricted permissions (readable only by its owner, permissions 600):
 
-    ```
+    ```bash
     printf '%s' 'PASSWORD' > admin_password.txt
     chmod 600 admin_password.txt
     ```
@@ -250,7 +250,7 @@ Run the following commands to create the namespace and push the certificates, wr
 
 6.  Create a secret for the administrator password:
 
-    ```
+    ```bash
     kubectl create secret generic spanner-admin-password \
       --from-file=password=admin_password.txt \
       -n NAMESPACE
@@ -266,7 +266,7 @@ Refer to [Create a Helm chart configuration](https://docs.cloud.google.com/spann
 
 To enable TLS and configure the administrator password, set the following values in your Helm chart configuration:
 
-```
+```yaml
 # Enables TLS
 global:
   insecureMode: false
@@ -282,7 +282,7 @@ deployment:
 
 Run the following command to create the deployment:
 
-```
+```bash
 helm upgrade --install spanner-omni oci://us-docker.pkg.dev/spanner-omni/charts/spanner-omni \
   --version VERSION \
   --set global.platform=gke \
@@ -297,7 +297,7 @@ helm upgrade --install spanner-omni oci://us-docker.pkg.dev/spanner-omni/charts/
 
 The command triggers a bootstrap job. You can track the progress by watching the logs of this job:
 
-```
+```bash
 kubectl logs -n NAMESPACE -l app.kubernetes.io/component=bootstrap -f
 ```
 
@@ -307,7 +307,7 @@ The output indicates the progress. When complete, you see a message stating "Dep
 
 Run the following command to verify the pod status:
 
-```
+```bash
 kubectl get pods --watch --namespace NAMESPACE
 ```
 
@@ -317,7 +317,7 @@ All pods are in the `READY` state.
 
 This step is required if you want clients to connect from outside the Kubernetes cluster.
 
-```
+```bash
 # Get the service details
 kubectl get service spanner -n NAMESPACE
 
@@ -349,7 +349,7 @@ If you enabled mTLS for clients, use the following flags with each command:
 
 Log in to Spanner Omni (this step is optional if you use client certificates):
 
-```
+```bash
 ./google/spanner/bin/spanner auth login admin \
     --ca-certificate-file=certs/ca-api.crt \
     --deployment-endpoint=DEPLOYMENT_ENDPOINT
@@ -365,7 +365,7 @@ Successfully logged in as "admin"
 
 Run the following command to create a database:
 
-```
+```bash
 ./google/spanner/bin/spanner --deployment-endpoint=DEPLOYMENT_ENDPOINT databases create DATABASE_NAME --ca-certificate-file=certs/ca-api.crt --client-certificate-directory=clientcerts
 ```
 
@@ -373,7 +373,7 @@ Run the following command to create a database:
 
 Run the following command to open the shell:
 
-```
+```bash
 ./google/spanner/bin/spanner sql --database=DATABASE_NAME --deployment-endpoint=DEPLOYMENT_ENDPOINT --ca-certificate-file=certs/ca-api.crt --client-certificate-directory=clientcerts
 ```
 
@@ -381,7 +381,7 @@ Run the following command to open the shell:
 
 Run the following SQL commands:
 
-```
+```sql
 spanner> CREATE TABLE names (nameId INT64 NOT NULL, name String(100)) PRIMARY KEY (nameId);
 Query OK, 0 rows affected (4.62 sec)
 
@@ -393,7 +393,7 @@ Query OK, 1 rows affected (0.18 sec)
 
 To list the databases, run the following command:
 
-```
+```bash
 ./google/spanner/bin/spanner databases list --ca-certificate-file=certs/ca-api.crt --client-certificate-directory=clientcerts --deployment-endpoint=DEPLOYMENT_ENDPOINT
 ```
 
@@ -405,13 +405,13 @@ The output looks similar to the following:
 
 To query the data, run the following command:
 
-```
+```bash
 ./google/spanner/bin/spanner sql --database=DATABASE_NAME --ca-certificate-file=certs/ca-api.crt --client-certificate-directory=clientcerts --deployment-endpoint=DEPLOYMENT_ENDPOINT
 ```
 
 Run the following SQL commands:
 
-```
+```sql
 SHOW TABLES;
 SELECT * FROM names;
 ```
@@ -426,7 +426,7 @@ If you installed Spanner Omni with `monitoring.enabled=true` , Prometheus scrape
 
 Run the following commands to get the service details:
 
-```
+```bash
 # Prometheus service details. Default port is 9090.
 kubectl get service prometheus-service -n monitoring
 

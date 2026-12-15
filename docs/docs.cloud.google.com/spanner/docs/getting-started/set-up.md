@@ -33,7 +33,7 @@ You might also be able to get the required permissions through [custom roles](ht
 
 1.  Open a terminal window, and set your project as the default project for the Google Cloud CLI, replacing `MY_PROJECT_ID` with your project ID (not your project name):
 
-    ```
+    ```bash
     gcloud config set project MY_PROJECT_ID
     ```
 
@@ -57,7 +57,7 @@ When you use the Google Cloud console to access Google Cloud services and APIs, 
 
 [Install](https://docs.cloud.google.com/sdk/docs/install) the Google Cloud CLI. After installation, [initialize](https://docs.cloud.google.com/sdk/docs/initializing) the Google Cloud CLI by running the following command:
 
-```
+```bash
 gcloud init
 ```
 
@@ -65,7 +65,7 @@ If you're using an external identity provider (IdP), you must first [sign in to 
 
 To set up the gcloud CLI to use service account impersonation to authenticate to Google APIs, rather than your user credentials, run the following command:
 
-```
+```bash
 gcloud config set auth/impersonate_service_account SERVICE_ACCT_EMAIL
 ```
 
@@ -81,7 +81,7 @@ To use Terraform code in a local development environment, install and initialize
 
 3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-    ```
+    ```bash
     gcloud auth application-default login
     ```
 
@@ -101,7 +101,7 @@ To use client libraries in a local development environment, install and initiali
 
 3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-    ```
+    ```bash
     gcloud auth application-default login
     ```
 
@@ -113,7 +113,7 @@ For more information, see [Set up authentication for a local development environ
 
 To set up your local ADC file to use service account impersonation to authenticate to Google APIs, rather than your user credentials, run the following command:
 
-```
+```bash
 gcloud auth application-default login --impersonate-service-account=SERVICE_ACCT_EMAIL
 ```
 
@@ -135,7 +135,7 @@ You can use service account impersonation to generate an access token for REST A
 
 Now that you've set up your development environment and authentication, run the [`gcloud` command-line](https://docs.cloud.google.com/spanner/docs/gcloud-spanner) tool to interact with Spanner:
 
-```
+```bash
 gcloud spanner instance-configs list
 ```
 

@@ -85,7 +85,7 @@ You can make schema updates that require validating that the existing data meets
 
 For example, suppose you have defined the following `music.proto` file with a `RecordLabel` enum and `Songwriter` protocol message:
 
-```
+```sql
   enum RecordLabel {
     COOL_MUSIC_INC = 0;
     PACIFIC_ENTERTAINMENT = 1;
@@ -102,7 +102,7 @@ To add a `Songwriters` table in your schema:
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE PROTO BUNDLE (
   googlesql.example.music.Songwriter,
   googlesql.example.music.RecordLabel,
@@ -129,25 +129,25 @@ The following schema updates are allowed, but they require validation and might 
 
 - Adding the `NOT NULL` annotation to a non-key column. For example:
 
-  ```
+  ```sql
   ALTER TABLE Songwriters ALTER COLUMN Nickname STRING(MAX) NOT NULL;
   ```
 
 - Reducing the length of a column. For example:
 
-  ```
+  ```sql
   ALTER TABLE Songwriters ALTER COLUMN FirstName STRING(10);
   ```
 
 - Altering from `BYTES` to `STRING` . For example:
 
-  ```
+  ```sql
   ALTER TABLE Songwriters ALTER COLUMN OpaqueData STRING(MAX);
   ```
 
 - Altering from `INT64/INT32` to `ENUM` . For example:
 
-  ```
+  ```sql
   ALTER TABLE Albums ALTER COLUMN Label googlesql.example.music.RecordLabel;
   ```
 
@@ -155,7 +155,7 @@ The following schema updates are allowed, but they require validation and might 
 
 - Enabling [commit timestamps](https://docs.cloud.google.com/spanner/docs/commit-timestamp#converting_a_timestamp_column_to_a_commit_timestamp_column) on an existing `TIMESTAMP` column. For example:
 
-  ```
+  ```sql
   ALTER TABLE Albums ALTER COLUMN LastUpdateTime SET OPTIONS (allow_commit_timestamp = true);
   ```
 

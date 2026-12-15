@@ -18,7 +18,7 @@ You can use the Google Cloud console to visualize Spanner Graph query results in
 
 The following sample query returns the paths of account transfers, which you can visualize:
 
-```
+```sql
 GRAPH FinGraph
 MATCH result_paths = (account:Account {is_blocked: True})-[:Transfers]->(dest_account:Account)
 RETURN SAFE_TO_JSON(result_paths) AS result_paths
@@ -124,7 +124,7 @@ The following can help you troubleshoot and understand Spanner Graph visualizati
 
 - The following query can't be visualized because it returns nodes and edge identifiers:
 
-```
+```sql
 GRAPH FinGraph
 MATCH (person:Person {name: "Dana"})-[owns:Owns]->(account:Account)
 RETURN person.id as person_id, account.id as account_id
@@ -132,7 +132,7 @@ RETURN person.id as person_id, account.id as account_id
 
 - The following query can't be visualized because it returns property values:
 
-```
+```sql
 GRAPH FinGraph
 MATCH (person:Person {name: "Dana"})-[owns:Owns]->(account:Account)
 RETURN owns.create_time, account.nick_name

@@ -23,13 +23,13 @@ You can connect `psql` to Spanner in two ways:
 
 3.  Run `psql` through `spgc` by specifying the full database resource name:
 
-    ```
+    ```bash
     spgc psql -d "projects/PROJECT_ID/instances/INSTANCE_ID/databases/DATABASE_ID"
     ```
 
     Alternatively, set `GOOGLE_CLOUD_PROJECT` and `SPANNER_INSTANCE` (and optionally `SPANNER_DATABASE` ):
 
-    ```
+    ```bash
     export GOOGLE_CLOUD_PROJECT=PROJECT_ID
     export SPANNER_INSTANCE=INSTANCE_ID
 
@@ -40,7 +40,7 @@ You can connect `psql` to Spanner in two ways:
 
 4.  Optional: Verify that `psql` connected to a PostgreSQL-dialect database by running the following query:
 
-    ```
+    ```sql
     SELECT 1::bigint;
     ```
 

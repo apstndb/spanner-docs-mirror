@@ -26,7 +26,7 @@ The following is a summary of the updates made to the query optimizer in each re
 
   ### GoogleSQL
 
-  ```
+  ```googlesql
   SELECT s.SingerId, s.FirstName, s.LastName
   FROM Singers s
   WHERE LOWER(s.FirstName) > 'k'
@@ -107,7 +107,7 @@ The following is a summary of the updates made to the query optimizer in each re
 
   ### GoogleSQL
 
-  ```
+  ```googlesql
   SELECT ...
   FROM (...)
   JOIN@{join_method=hash_join, hash_join_execution=one_pass} (...)
@@ -138,7 +138,7 @@ The following is a summary of the updates made to the query optimizer in each re
 
   ### GoogleSQL
 
-  ```
+  ```googlesql
   @{join_method=merge_join}
   SELECT ...
   ```
@@ -154,7 +154,7 @@ The following is a summary of the updates made to the query optimizer in each re
 
   ### GoogleSQL
 
-  ```
+  ```googlesql
   SELECT ...
   FROM (...)
   JOIN@{join_method=merge_join} (...)
@@ -174,7 +174,7 @@ The following is a summary of the updates made to the query optimizer in each re
 
   ### GoogleSQL
 
-  ```
+  ```googlesql
   SELECT ...
   FROM (...)
   JOIN@{join_method=push_broadcast_hash_join} (...)
@@ -196,7 +196,7 @@ The following is a summary of the updates made to the query optimizer in each re
 
   ### GoogleSQL
 
-  ```
+  ```googlesql
   CREATE TABLE myTable(
     a INT64,
     b INT64,
@@ -219,7 +219,7 @@ The following is a summary of the updates made to the query optimizer in each re
 
   Prior to this change, the following query would have loaded column `c` even though it is not required by the query.
 
-  ```
+  ```sql
   SELECT a, b
   FROM myTable
   GROUP BY a, b
@@ -231,7 +231,7 @@ The following is a summary of the updates made to the query optimizer in each re
 
   ### GoogleSQL
 
-  ```
+  ```googlesql
   SELECT a2.*
   FROM Albums@{FORCE_INDEX=_BASE_TABLE} a1
   JOIN Albums@{FORCE_INDEX=_BASE_TABLE} a2 USING(SingerId)
@@ -255,7 +255,7 @@ The following is a summary of the updates made to the query optimizer in each re
 
   Example:
 
-  ```
+  ```sql
   SELECT
     t.ConcertDate,
     (

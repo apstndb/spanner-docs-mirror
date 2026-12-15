@@ -18,7 +18,7 @@ We recommend that new projects use this built-in dialect, as it does not require
 
 To use the built-in dialect, add the Maven dependencies for Hibernate ORM core and the Spanner JDBC driver to your project's `pom.xml` file. To find the latest versions of these dependencies, see the [Hibernate ORM releases](https://github.com/hibernate/hibernate-orm) and the [Spanner JDBC driver releases](https://github.com/googleapis/google-cloud-java/tree/main/java-spanner-jdbc) :
 
-```
+```xml
 <dependencies>
   <!-- Hibernate ORM Core -->
   <dependency>
@@ -38,7 +38,7 @@ To use the built-in dialect, add the Maven dependencies for Hibernate ORM core a
 
 Configure your project's `hibernate.properties` file (typically located in the `src/main/resources` directory) to use the built-in Spanner Dialect:
 
-```
+```properties
 hibernate.dialect=org.hibernate.dialect.SpannerDialect
 hibernate.connection.driver_class=com.google.cloud.spanner.jdbc.JdbcDriver
 hibernate.connection.url=jdbc:cloudspanner:/projects/YOUR-PROJECT/instances/YOUR-INSTANCE/databases/YOUR-DATABASE
@@ -60,7 +60,7 @@ Advanced features supported by the Google-maintained dialect include:
 
 To use the Google-maintained dialect, add the Maven dependencies to your project's `pom.xml` file:
 
-```
+```xml
 <dependencies>
   <!-- The Spanner JDBC driver dependency -->
   <dependency>
@@ -79,7 +79,7 @@ To use the Google-maintained dialect, add the Maven dependencies to your project
 
 Configure your project's `hibernate.properties` file to use the Google-maintained Spanner Dialect and JDBC Driver:
 
-```
+```properties
 hibernate.dialect=com.google.cloud.spanner.hibernate.SpannerDialect
 hibernate.connection.driver_class=com.google.cloud.spanner.jdbc.JdbcDriver
 hibernate.connection.url=jdbc:cloudspanner:/projects/YOUR-PROJECT/instances/YOUR-INSTANCE/databases/YOUR-DATABASE

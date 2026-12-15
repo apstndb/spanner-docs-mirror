@@ -16,7 +16,7 @@ To enable pattern-matching expressions acceleration, tokenize a lower-cased `STR
 
 ### GoogleSQL
 
-```
+```sql
 CREATE TABLE Albums (
 AlbumId INT64 NOT NULL,
 AlbumTitle STRING(MAX),
@@ -30,7 +30,7 @@ ON Albums(AlbumTitle_Ngram_Tokens) STORING (AlbumTitle);
 
 ### PostgreSQL
 
-```
+```sql
 CREATE TABLE albums (
 albumid bigint NOT NULL,
 album_title varchar,
@@ -57,7 +57,7 @@ In GoogleSQL, we accelerate [`LIKE`](https://docs.cloud.google.com/spanner/docs/
 
 - `LIKE` predicate:
 
-  ```
+  ```sql
   SELECT AlbumId
   FROM Albums @{FORCE_INDEX=AlbumsIndex}
   WHERE AlbumTitle LIKE "%999%";
@@ -65,7 +65,7 @@ In GoogleSQL, we accelerate [`LIKE`](https://docs.cloud.google.com/spanner/docs/
 
 - `STARTS_WITH` predicate:
 
-  ```
+  ```sql
   SELECT AlbumId
   FROM Albums @{FORCE_INDEX=AlbumsIndex}
   WHERE STARTS_WITH(AlbumTitle, "apple")
@@ -73,7 +73,7 @@ In GoogleSQL, we accelerate [`LIKE`](https://docs.cloud.google.com/spanner/docs/
 
 - `ENDS_WITH` predicate:
 
-  ```
+  ```sql
   SELECT AlbumId
   FROM Albums @{FORCE_INDEX=AlbumsIndex}
   WHERE ENDS_WITH(AlbumTitle, "apple")
@@ -81,7 +81,7 @@ In GoogleSQL, we accelerate [`LIKE`](https://docs.cloud.google.com/spanner/docs/
 
 - `REGEXP_CONTAINS` predicate:
 
-  ```
+  ```sql
   SELECT AlbumId
   FROM Albums @{FORCE_INDEX=AlbumsIndex}
   WHERE REGEXP_CONTAINS(AlbumTitle, r"(good|great)[ ]+morning")
@@ -93,7 +93,7 @@ In PostgreSQL, we accelerate [`LIKE`](https://docs.cloud.google.com/spanner/docs
 
 - `LIKE` predicate:
 
-  ```
+  ```sql
   SELECT albumid
   FROM albums /*@ FORCE_INDEX = albumsidx */
   WHERE album_title like '%999%';
@@ -101,7 +101,7 @@ In PostgreSQL, we accelerate [`LIKE`](https://docs.cloud.google.com/spanner/docs
 
 - `STARTS_WITH` predicate:
 
-  ```
+  ```sql
   SELECT albumid
   FROM albums /*@ FORCE_INDEX = albumsidx */
   WHERE starts_with(album_title, 'apple')

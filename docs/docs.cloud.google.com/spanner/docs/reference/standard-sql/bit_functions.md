@@ -20,7 +20,7 @@ GoogleSQL for Spanner supports the following bit functions.
 
 ## `BIT_COUNT`
 
-```
+```googlesql
 BIT_COUNT(expression)
 ```
 
@@ -36,7 +36,7 @@ Returns the number of bits that are set in the input `expression` . For signed i
 
 **Example**
 
-```
+```googlesql
 SELECT a, BIT_COUNT(a) AS a_bits, FORMAT("%T", b) as b, BIT_COUNT(b) AS b_bits
 FROM UNNEST([
   STRUCT(0 AS a, b'' AS b), (0, b'\x00'), (5, b'\x05'), (8, b'\x00\x08'),
@@ -61,7 +61,7 @@ FROM UNNEST([
 
 ## `BIT_REVERSE`
 
-```
+```googlesql
 BIT_REVERSE(value, preserve_sign)
 ```
 
@@ -82,7 +82,7 @@ The same data type as `value` .
 
 **Example**
 
-```
+```googlesql
 SELECT BIT_REVERSE(100, true) AS results
 
 /*---------------------+
@@ -92,7 +92,7 @@ SELECT BIT_REVERSE(100, true) AS results
  +---------------------*/
 ```
 
-```
+```googlesql
 SELECT BIT_REVERSE(100, false) AS results
 
 /*---------------------+
@@ -102,7 +102,7 @@ SELECT BIT_REVERSE(100, false) AS results
  +---------------------*/
 ```
 
-```
+```googlesql
 SELECT BIT_REVERSE(-100, true) AS results
 
 /*----------------------+
@@ -112,7 +112,7 @@ SELECT BIT_REVERSE(-100, true) AS results
  +----------------------*/
 ```
 
-```
+```googlesql
 SELECT BIT_REVERSE(-100, false) AS results
 
 /*---------------------+

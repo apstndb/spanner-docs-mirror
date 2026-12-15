@@ -20,7 +20,7 @@ The following example creates a table for albums and tokenizes the title for eac
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE Albums (
   AlbumId INT64 NOT NULL,
   Title STRING(MAX),
@@ -48,7 +48,7 @@ Create a search index on `Title_Tokens` . Optionally, you can store `Title` , `G
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE SEARCH INDEX AlbumsIndex
 ON Albums (Title_Tokens)
 STORING (Title, Genres, Rating)
@@ -68,7 +68,7 @@ For this example, insert the following data into the table.
 
 ### GoogleSQL
 
-```
+```googlesql
 INSERT INTO Albums (AlbumId, Title, Rating, Genres, Likes) VALUES
 (1, "The Foo Strike Again", 5, ["Rock", "Alternative"], 600),
 (2, "Who are the Who?", 5, ["Progressive", "Indie"], 200),
@@ -90,7 +90,7 @@ This example shows how to perform a facet count on a Rating facet. It performs a
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT Rating, COUNT(*) AS result_count
 FROM Albums
 WHERE SEARCH(Title_Tokens, "foo")
@@ -127,7 +127,7 @@ This example shows the steps for performing facet counting on multiple facets. I
 
 ### GoogleSQL
 
-```
+```googlesql
 WITH search_results AS (
   SELECT AlbumId, Title, Genres, Rating, Likes
   FROM Albums

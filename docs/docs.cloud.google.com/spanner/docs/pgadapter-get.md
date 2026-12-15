@@ -18,13 +18,13 @@ Run PGAdapter in a Docker container using one of the following options:
 
 To get the latest version of the standard image, run the following command:
 
-```
+```bash
 docker pull gcr.io/cloud-spanner-pg-adapter/pgadapter
 ```
 
 To get a previous version, append the version as a tag:
 
-```
+```bash
 docker pull gcr.io/cloud-spanner-pg-adapter/pgadapter:vVERSION_NUMBER
 ```
 
@@ -34,7 +34,7 @@ We also publish a [distroless Docker image](https://github.com/GoogleContainerTo
 
 To pull the distroless image, run the following command:
 
-```
+```bash
 docker pull gcr.io/cloud-spanner-pg-adapter/pgadapter-distroless
 ```
 
@@ -46,7 +46,7 @@ Run PGAdapter as a standalone process in the JVM by getting the JAR file using o
 
 To download the latest JAR file and dependencies, run the following command:
 
-```
+```bash
 wget https://storage.googleapis.com/pgadapter-jar-releases/pgadapter.tar.gz \
   && tar -xzvf pgadapter.tar.gz
 ```
@@ -55,7 +55,7 @@ wget https://storage.googleapis.com/pgadapter-jar-releases/pgadapter.tar.gz \
 
 To download a specific version of the JAR file, set the version when you download it.
 
-```
+```bash
 VERSION=VERSION_NUMBER
 wget https://storage.googleapis.com/pgadapter-jar-releases/pgadapter-${VERSION}.tar.gz \
   && tar -xzvf pgadapter-${VERSION}.tar.gz
@@ -67,13 +67,13 @@ To build the JAR file and assemble dependencies from source, run the following c
 
 1.  Clone the repository:
 
-    ```
+    ```bash
     git clone https://github.com/GoogleCloudPlatform/pgadapter.git
     ```
 
 2.  Build the package:
 
-    ```
+    ```bash
     mvn package -P assembly
     ```
 
@@ -87,7 +87,7 @@ Add `google-cloud-spanner-pgadapter` as a dependency to your project.
 
 If you use Maven, add the following dependency to your `pom.xml` file:
 
-```
+```markdown
 <dependency>
   <groupId>com.google.cloud</groupId>
   <artifactId>google-cloud-spanner-pgadapter</artifactId>

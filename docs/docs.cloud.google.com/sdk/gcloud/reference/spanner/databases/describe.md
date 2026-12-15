@@ -22,7 +22,7 @@ EXAMPLES
 
 To describe a Cloud Spanner database, run:
 
-```
+```bash
 gcloud spanner databases describe my-database-id --instance=my-instance-id
 ```
 
@@ -66,10 +66,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner databases describe
 ```
 
-```
+```bash
 gcloud beta spanner databases describe
 ```

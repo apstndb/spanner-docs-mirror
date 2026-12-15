@@ -16,13 +16,15 @@ To set up and run a Spanner Omni container, follow these steps:
 
 1.  Create a Docker volume to store Spanner Omni data. Using a volume prevents data loss if the container is accidentally deleted.
 
-    ```
+    ```bash
     docker volume create spanner
     ```
 
-2.  Start the Spanner Omni server:
+2.  Optional: To verify the container image before you run it, see [Verify container images](https://docs.cloud.google.com/spanner-omni/download#verify-container-images) .
 
-    ```
+3.  Start the Spanner Omni server:
+
+    ```bash
     docker run -d --network host --name spanneromni -v "spanner:/spanner" us-docker.pkg.dev/spanner-omni/images/spanner-omni:2026.r5.2 start-single-server
     ```
 
@@ -33,47 +35,47 @@ To set up and run a Spanner Omni container, follow these steps:
     | `15000` to `15025` | Spanner Omni servers        |
     | `15026`            | Spanner Omni console server |
 
-3.  Ensure that the container is running:
+4.  Ensure that the container is running:
 
-    ```
+    ```bash
     docker ps
     ```
 
-4.  Create a sample database.
+5.  Create a sample database.
 
     Spanner Omni includes commands to create a sample database and populate it with data. The following command creates a sample database named `retail-sample` .
 
-    ```
+    ```bash
     docker exec -it spanneromni /google/spanner/bin/spanner databases create-sample-db retail --database-name=retail-sample
     ```
 
-5.  Verify that the database was created:
+6.  Verify that the database was created:
 
-    ```
+    ```bash
     docker exec -it spanneromni /google/spanner/bin/spanner databases list
     ```
 
     The output shows that a database named `retail-sample` has been created.
 
-6.  Check the schema of the database:
+7.  Check the schema of the database:
 
-    ```
+    ```bash
     docker exec -it spanneromni /google/spanner/bin/spanner databases ddl describe retail-sample
     ```
 
     The output shows the DDL for all tables, relationships, search indexes, vector indexes, and graphs. This multi-model schema represents an ecommerce environment that tracks the customer journey from browsing to checkout. It uses advanced features like full-text search indexes, vector embeddings, and a property graph layer.
 
-7.  Connect to the database and open the SQL shell:
+8.  Connect to the database and open the SQL shell:
 
-    ```
+    ```bash
     docker exec -it spanneromni /google/spanner/bin/spanner sql --database=retail-sample
     ```
 
     The `spanner-cli>` prompt appears, letting you run queries.
 
-8.  Explore the database tables:
+9.  Explore the database tables:
 
-    ```
+    ```sql
     SHOW TABLES;
     ```
 
@@ -87,7 +89,7 @@ Search for products using full-text search. This query uses the `SEARCH()` funct
 
 The following example searches for `phone` to find smartphones and telephones:
 
-```
+```sql
 SELECT ProductID, Name, Description, PriceUSD
 FROM Products
 WHERE SEARCH(Name_Tokens, 'phone')
@@ -101,7 +103,7 @@ Search for products based on specific characteristics or features mentioned in t
 
 The following example searches for `waterproof` across all product categories:
 
-```
+```sql
 SELECT ProductID, Name, Description, PriceUSD
 FROM Products
 WHERE SEARCH(Description_Tokens, 'waterproof')
@@ -115,7 +117,7 @@ Use vector similarity search to find products semantically similar to a referenc
 
 Replace `PRODUCT_ID` with the ID of the product you want recommendations for:
 
-```
+```sql
 WITH
  ReferenceProduct AS (
    SELECT ProductEmbedding
@@ -138,7 +140,7 @@ Retrieve the complete purchase history for a specific user, including product de
 
 Replace `USER_ID` with the target user's ID:
 
-```
+```sql
 SELECT o.OrderID, o.OrderDate, p.Name, p.Category, oi.Quantity, oi.PriceAtOrderUSD
 FROM Orders o
 JOIN OrderItems oi
@@ -153,7 +155,7 @@ ORDER BY o.OrderDate DESC;
 
 Use full-text search to find orders by their status. This allows for flexible matching of terms like "shipped" or "shipping".
 
-```
+```sql
 SELECT OrderID, UserID, OrderDate, TotalAmountUSD
 FROM Orders
 WHERE SEARCH(OrderStatus_Tokens, 'shipped')
@@ -165,7 +167,7 @@ LIMIT 20;
 
 Identify high-value orders within a specific date range for business analysis.
 
-```
+```sql
 SELECT OrderID, UserID, OrderDate, TotalAmountUSD
 FROM Orders
 WHERE
@@ -179,7 +181,7 @@ LIMIT 10;
 
 Calculate sales metrics, such as units sold and total revenue, aggregated by product category.
 
-```
+```sql
 SELECT
  p.Category,
  COUNT(oi.OrderItemID) AS total_sales,
@@ -199,7 +201,7 @@ ORDER BY revenue DESC;
 
 Use full-text search to find payments performed using specific methods, such as "credit card".
 
-```
+```sql
 SELECT p.PaymentID, p.OrderID, p.PaymentDate, p.AmountUSD, p.Status
 FROM Payments p
 WHERE SEARCH(p.PaymentMethod_Tokens, 'credit card')
@@ -213,7 +215,7 @@ Use graph query syntax to traverse relationships and find all users who purchase
 
 Replace `PRODUCT_ID` with the target product ID:
 
-```
+```sql
 GRAPH ECommerceGraph
   MATCH (p:Products { ProductID: PRODUCT_ID })<-[:OrderItems]-(o:Orders)
   MATCH (u:Users)
@@ -225,7 +227,7 @@ GRAPH ECommerceGraph
 
 Spanner Omni includes a web-based Spanner Omni console for monitoring and management. To start the Spanner Omni console, run the following command:
 
-```
+```bash
 docker exec -it spanneromni /google/spanner/bin/omni-jre/bin/java -jar /google/spanner/bin/spanner-console
 ```
 

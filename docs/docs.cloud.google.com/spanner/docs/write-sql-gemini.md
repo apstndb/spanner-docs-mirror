@@ -75,14 +75,14 @@ To generate SQL in Spanner with Gemini assistance, follow these steps:
 
     For example, if you enter the prompt `-- add a row to table singers` and press `Return` , then Gemini generates SQL that's similar to the following:
 
-    ```
+    ```sql
     INSERT INTO Singers (SingerId, FirstName, LastName, BirthDate)
     VALUES (1, Alex, 'M.', '1977-10-16');
     ```
 
     To continue the example using the `Singers` table, if you enter the prompt `-- show all singers born in the 70s` , then Gemini generates SQL that's similar to the following:
 
-    ```
+    ```sql
     SELECT *
     FROM Singers
     WHERE Singers.BirthDate

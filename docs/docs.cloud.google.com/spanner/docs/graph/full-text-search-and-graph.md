@@ -27,7 +27,7 @@ The first [step to using full-text search](https://docs.cloud.google.com/spanner
 
 The following example adds the `nick_name_token` column and uses the [TOKENIZE_FULLTEXT](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/search_functions#tokenize_fulltext) function to tokenize the text in the `Account.nick_name` column. Next, the search index is created on the `nick_name_token` column.
 
-```
+```sql
 ALTER TABLE Account
 ADD COLUMN nick_name_token TOKENLIST
 AS (TOKENIZE_FULLTEXT(nick_name)) STORED HIDDEN;
@@ -38,7 +38,7 @@ ON Account(nick_name_token) STORING (nick_name);
 
 The following example uses the [TOKENIZE_FULLTEXT](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/search_functions#tokenize_fulltext) function to tokenize the text in `Account.nick_name` and creates a search index on the `nick_name_token` column that contains the tokens.
 
-```
+```sql
 ALTER TABLE AccountTransferAccount
 ADD COLUMN notes STRING(MAX);
 ALTER TABLE AccountTransferAccount
@@ -50,7 +50,7 @@ ON AccountTransferAccount(notes_token) STORING (notes);
 
 Since some new columns were added to `Account` and `AccountTransferAccount` and you access them as new graph properties in search functions, you need to update the property graph definition using the following statement (more explained in [update existing node or edge definitions](https://docs.cloud.google.com/spanner/docs/graph/create-update-drop-schema#update-existing-node-or-edge) ).
 
-```
+```sql
 CREATE OR REPLACE PROPERTY GRAPH FinGraph
   NODE TABLES (Account, Person)
   EDGE TABLES (
@@ -73,7 +73,7 @@ This example shows you how to search for nodes in the graph and explore their re
 
 1.  Update `Account.nick_name` with some text messages.
 
-    ```
+    ```sql
     UPDATE Account SET nick_name = "Fund for vacation at the north pole" WHERE id = 7;
     UPDATE Account SET nick_name = "Fund -- thrill rides!" WHERE id = 16;
     UPDATE Account SET nick_name = "Rainy day fund for the things I still want to do" WHERE id = 20;
@@ -81,7 +81,7 @@ This example shows you how to search for nodes in the graph and explore their re
 
 2.  Use the [`SEARCH`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/search_functions#search_fulltext) function to find `Account` nodes in the graph that have either "rainy day" OR "vacation" in their `nick_name` . Use graph traversal to find the amount of money that was transferred into those Accounts. Score the matches by search relevance. Sort and return the results in descending relevance order. Note that you can look for the disjunction of tokens in the same search function call.
 
-    ```
+    ```sql
     GRAPH FinGraph
     MATCH (n:Account)<-[e:Transfers]-(:Account)
     WHERE SEARCH(n.nick_name_token, '"rainy day" | vacation')
@@ -103,7 +103,7 @@ This example shows you how to search for specific edges in the graph
 
 1.  Update `AccountTransferAccount.notes` with a text message.
 
-    ```
+    ```sql
     UPDATE AccountTransferAccount SET notes = 'for trip fund'
     WHERE id = 16 AND to_id = 20;
     UPDATE AccountTransferAccount SET notes = '&lt;trip&#39;s very fun!&gt;'
@@ -114,7 +114,7 @@ This example shows you how to search for specific edges in the graph
 
 2.  Use full-text search to find Transfers edges that contain "trip". Use graph traversal to find the source and destination nodes of those transfers.
 
-    ```
+    ```sql
     GRAPH FinGraph
     MATCH (a:Account)-[e:Transfers WHERE SEARCH(e.notes_token, 'trip')]->(b:Account)
     RETURN a.id AS src_id, b.id AS dst_id, e.notes

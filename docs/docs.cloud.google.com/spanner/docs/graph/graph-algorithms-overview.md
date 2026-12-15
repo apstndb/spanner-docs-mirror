@@ -26,7 +26,7 @@ Graph algorithms are invoked as built-in function calls in Spanner Graph queries
 
 The following example shows how to run a connected component analysis in a graph called `FinGraph` to identify clusters of `Accounts` connected by `Transfers` and persist output to a Cloud Storage as `my-bucket-name/my-output.csv` . For details, see [Run algorithms](https://docs.cloud.google.com/spanner/docs/graph/run-algorithms) .
 
-```
+```googlesql
 EXPORT DATA OPTIONS (
   uri = "gs://my-bucket-name/my-output.csv",
   format = "csv"

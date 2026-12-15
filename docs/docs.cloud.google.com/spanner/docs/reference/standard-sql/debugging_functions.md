@@ -16,7 +16,7 @@ GoogleSQL for Spanner supports the following debugging functions.
 
 ## `ERROR`
 
-```
+```googlesql
 ERROR(error_message)
 ```
 
@@ -40,14 +40,14 @@ GoogleSQL infers the return type in context.
 
 In the following example, the query produces an error message:
 
-```
+```googlesql
 -- ERROR: Show this error message (while evaluating error("Show this error message"))
 SELECT ERROR('Show this error message')
 ```
 
 In the following example, the query returns an error message if the value of the row doesn't match one of two defined values.
 
-```
+```googlesql
 SELECT
   CASE
     WHEN value = 'foo' THEN 'Value is foo.'
@@ -72,7 +72,7 @@ WHERE x > 0 AND ERROR('Example error');
 
 In the next example, the `WHERE` clause evaluates an `IF` condition, which ensures that GoogleSQL only evaluates the `ERROR` function if the condition fails.
 
-```
+```googlesql
 SELECT *
 FROM (SELECT -1 AS x)
 WHERE IF(x > 0, true, ERROR(FORMAT('Error: x must be positive but is %t', x)));

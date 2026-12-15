@@ -80,7 +80,7 @@ When creating a vector index, specify the `vector_length` of your embedding colu
 
 The following is an example of how to create a vector index:
 
-```
+```sql
 CREATE VECTOR INDEX INDEX_NAME
   ON TABLE_NAME(EMBEDDING_COLUMN)
   OPTIONS (distance_type = 'DISTANCE_TYPE', tree_depth = 2, num_leaves = 1000);
@@ -98,7 +98,7 @@ For large datasets—such as tables with tens of millions of rows or more—you 
 
 As a general guideline, aim for at least 50 sampled rows per leaf. For example, for a 10-million-row dataset with 10,000 leaves, a 5% sampling rate ( `clustering_sampling_percentage = 5` ) samples 500,000 rows, or 50 rows per leaf, as the following example shows:
 
-```
+```sql
 CREATE VECTOR INDEX VectorIndex
   ON BaseTable(Embedding)
   WHERE Embedding IS NOT NULL

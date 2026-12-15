@@ -93,7 +93,7 @@ This section includes several example SQL statements that retrieve read statisti
 
 The following query returns the raw data for the top read shapes in the most recent 1-minute time intervals.
 
-```
+```sql
 SELECT fprint,
        read_columns,
        execution_count,
@@ -118,7 +118,7 @@ ORDER BY interval_end DESC LIMIT 3;
 
 The following query returns the read shapes with the highest CPU usage in the most recent hour:
 
-```
+```sql
 SELECT read_columns,
        execution_count,
        avg_cpu_seconds,
@@ -196,7 +196,7 @@ This section includes several example SQL statements that retrieve aggregate rea
 
 The following query returns the number of CPU hours consumed by read shapes in the most recent hour:
 
-```
+```sql
 SELECT (avg_cpu_seconds * execution_count / 60 / 60)
   AS total_cpu_hours
 FROM spanner_sys.read_stats_total_hour
@@ -215,7 +215,7 @@ WHERE interval_end =
 
 The following query returns the total number of read shapes executed in the most recent complete 1-minute interval:
 
-```
+```sql
 SELECT interval_end,
        execution_count
 FROM spanner_sys.read_stats_total_minute
@@ -254,7 +254,7 @@ Start your investigation by looking for a time when your application began to ex
 
 Having selected a time period to start our investigation, we'll look at statistics gathered in the `READ_STATS_TOTAL_10MINUTE` table around that time. The results of this query might give us clues about how CPU and other read statistics changed over that period of time. The following query returns the aggregated read statistics from `4:30 pm` to `7:30 pm` (inclusive).
 
-```
+```sql
 SELECT
   interval_end,
   ROUND(avg_cpu_seconds,4) as avg_cpu_seconds,
@@ -296,7 +296,7 @@ Here we see that average CPU time, `avg_cpu_seconds` , is higher in the **highli
 
 Digging a little deeper, we now query the `READ_STATS_TOP_10MINUTE` table for the interval which was picked in the preceding step. The results of this query can help indicate which read shapes cause high CPU usage.
 
-```
+```sql
 SELECT
   read_columns,
   ROUND(avg_cpu_seconds,4) as avg_cpu_seconds,
@@ -330,7 +330,7 @@ When you have gone through the preceding steps, consider whether supplying any o
 
 - Try the following query to find the top read shapes ranked by the number of times Spanner executed for each read shape:
 
-  ```
+  ```sql
   SELECT interval_end, read_columns, execution_count
   FROM SPANNER_SYS.READ_STATS_TOP_MINUTE
   ORDER BY execution_count DESC

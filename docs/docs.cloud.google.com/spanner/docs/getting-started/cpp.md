@@ -36,7 +36,7 @@ In particular, make sure that you run [`gcloud auth application-default login`](
 
 1.  Clone the sample app repository to your local machine:
 
-    ```
+    ```c++
     git clone https://github.com/googleapis/google-cloud-cpp $HOME/google-cloud-cpp
     ```
 
@@ -44,25 +44,25 @@ In particular, make sure that you run [`gcloud auth application-default login`](
 
 3.  Change to the directory that contains the Spanner sample code:
 
-    ```
+    ```c++
     cd $HOME/google-cloud-cpp
     ```
 
 4.  Build the samples with this command:
 
-    ```
+    ```c++
     bazel build //google/cloud/spanner/samples:samples
     ```
 
 5.  Set up authentication and authorization for the `google-cloud-cpp` project.
 
-    ```
+    ```c++
     gcloud auth application-default login
     ```
 
 6.  Create an environment variable called `PROJECT_ID` . Replace ` [MY_PROJECT_ID] ` with your Google Cloud project ID. You can find this ID in your project's [Welcome](https://console.cloud.google.com/welcome) page.
 
-    ```
+    ```c++
     export PROJECT_ID=[MY_PROJECT_ID]
     ```
 
@@ -86,7 +86,7 @@ Take a look through the `google/cloud/spanner/samples/samples.cc` file, which sh
 
 ### GoogleSQL
 
-```
+```googlesql
 bazel run //google/cloud/spanner/samples:samples -- \
       create-database PROJECT_ID test-instance example-db
 ```
@@ -105,7 +105,7 @@ bazel run //google/cloud/spanner/samples:postgresql_samples -- \
 
 You should see:
 
-```
+```c++
 Created database [projects/${PROJECT_ID}/instances/test-instance/databases/example-db]
 ```
 
@@ -253,14 +253,14 @@ void DmlGettingStartedInsert(google::cloud::spanner::Client client) {
 
 Run the sample using the `getting-started-insert` argument.
 
-```
+```c++
 bazel run //google/cloud/spanner/samples:samples -- \
     getting-started-insert PROJECT_ID test-instance example-db
 ```
 
 You should see:
 
-```
+```c++
 Insert was successful [spanner_dml_getting_started_insert]
 ```
 
@@ -304,14 +304,14 @@ void InsertData(google::cloud::spanner::Client client) {
 
 Run the sample using the `insert-data` argument.
 
-```
+```c++
 bazel run //google/cloud/spanner/samples:samples -- \
     insert-data PROJECT_ID test-instance example-db
 ```
 
 You should see:
 
-```
+```c++
 Insert was successful [spanner_insert_data]
 ```
 
@@ -327,14 +327,14 @@ Execute the following SQL statement to read the values of all columns from the `
 
 ### GoogleSQL
 
-```
+```googlesql
 gcloud spanner databases execute-sql example-db --instance=test-instance \
     --sql='SELECT SingerId, AlbumId, AlbumTitle FROM Albums'
 ```
 
 ### GoogleSQL Pipe syntax
 
-```
+```sql
 gcloud spanner databases execute-sql example-db --instance=test-instance \
     --sql='FROM Albums |> SELECT SingerId, AlbumId, AlbumTitle'
 ```
@@ -343,7 +343,7 @@ gcloud spanner databases execute-sql example-db --instance=test-instance \
 
 The result shows:
 
-```
+```c++
 SingerId AlbumId AlbumTitle
 1        1       Total Junk
 1        2       Go, Go, Go
@@ -377,14 +377,14 @@ void QueryData(google::cloud::spanner::Client client) {
 
 Run the sample using the `query_data` argument.
 
-```
+```c++
 bazel run //google/cloud/spanner/samples:samples -- \
     query-data PROJECT_ID test-instance example-db
 ```
 
 You should see the following result:
 
-```
+```c++
 SingerId: 1     LastName: Richards
 SingerId: 2     LastName: Smith
 SingerId: 3     LastName: Trentor
@@ -448,14 +448,14 @@ void QueryWithParameter(google::cloud::spanner::Client client) {
 
 Run the sample using the query-with-parameter command.
 
-```
+```c++
 bazel run //google/cloud/spanner/samples:samples -- \
     query-with-parameter PROJECT_ID test-instance example-db
 ```
 
 You should see the following result:
 
-```
+```c++
 SingerId: 12    FirstName: Melissa      LastName: Garcia
 ```
 
@@ -487,14 +487,14 @@ void ReadData(google::cloud::spanner::Client client) {
 
 Run the sample using the `read-data` argument.
 
-```
+```c++
 bazel run //google/cloud/spanner/samples:samples -- \
     read-data PROJECT_ID test-instance example-db
 ```
 
 You should see output similar to:
 
-```
+```c++
 SingerId: 1, AlbumId: 1, AlbumTitle: Total Junk
 SingerId: 1, AlbumId: 2, AlbumTitle: Go, Go, Go
 SingerId: 2, AlbumId: 1, AlbumTitle: Green
@@ -516,7 +516,7 @@ Use the following [`ALTER TABLE`](https://docs.cloud.google.com/spanner/docs/ref
 
 ### GoogleSQL
 
-```
+```googlesql
 gcloud spanner databases ddl update example-db --instance=test-instance \
     --ddl='ALTER TABLE Albums ADD COLUMN MarketingBudget INT64'
 ```
@@ -530,7 +530,7 @@ gcloud spanner databases ddl update example-db --instance=test-instance \
 
 You should see:
 
-```
+```c++
 Schema updating...done.
 ```
 
@@ -579,14 +579,14 @@ void AddColumn(google::cloud::spanner_admin::DatabaseAdminClient client,
 
 Run the sample using the `add-column` command.
 
-```
+```c++
 bazel run //google/cloud/spanner/samples:samples -- \
     add-column PROJECT_ID test-instance example-db
 ```
 
 You should see:
 
-```
+```c++
 Added MarketingBudget column
 ```
 
@@ -610,7 +610,7 @@ void UpdateData(google::cloud::spanner::Client client) {
 
 Run the sample using the `update-data` argument.
 
-```
+```c++
 bazel run //google/cloud/spanner/samples:samples -- \
     update-data PROJECT_ID test-instance example-db
 ```
@@ -646,14 +646,14 @@ void QueryNewColumn(google::cloud::spanner::Client client) {
 
 To execute this query, run the sample using the `query-new-column` argument.
 
-```
+```c++
 bazel run //google/cloud/spanner/samples:samples -- \
     query-new-column PROJECT_ID test-instance example-db
 ```
 
 You should see:
 
-```
+```c++
 SingerId: 1 AlbumId: 1  MarketingBudget: 100000
 SingerId: 1 AlbumId: 2  MarketingBudget: NULL
 SingerId: 2 AlbumId: 1  MarketingBudget: NULL
@@ -781,14 +781,14 @@ void DmlGettingStartedUpdate(google::cloud::spanner::Client client) {
 
 Run the sample using the `getting-started-update` argument.
 
-```
+```c++
 bazel run //google/cloud/spanner/samples:samples -- \
     getting-started-update PROJECT_ID test-instance example-db
 ```
 
 You should see:
 
-```
+```c++
 Update was successful [spanner_dml_getting_started_update]
 ```
 
@@ -810,14 +810,14 @@ You can add an index on the command line using the gcloud CLI or programmaticall
 
 Use the following [`CREATE INDEX`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#create_index) command to add an index to the database:
 
-```
+```bash
 gcloud spanner databases ddl update example-db --instance=test-instance \
     --ddl='CREATE INDEX AlbumsByAlbumTitle ON Albums(AlbumTitle)'
 ```
 
 You should see:
 
-```
+```c++
 Schema updating...done.
 ```
 
@@ -845,14 +845,14 @@ void AddIndex(google::cloud::spanner_admin::DatabaseAdminClient client,
 
 Run the sample using the `add-index` argument.
 
-```
+```c++
 bazel run //google/cloud/spanner/samples:samples -- \
     add-index PROJECT_ID test-instance example-db
 ```
 
 Adding an index can take a few minutes. After the index is added, you should see output similar to this:
 
-```
+```c++
 `AlbumsByAlbumTitle` Index successfully added, new DDL:
 database: "projects/PROJECT_ID/instances/test-instance/databases/example-db"
 statements: "CREATE INDEX AlbumsByAlbumTitle ON Albums(AlbumTitle)"
@@ -891,14 +891,14 @@ void ReadDataWithIndex(google::cloud::spanner::Client client) {
 
 Run the sample using the `read-data-with-index` argument.
 
-```
+```c++
 bazel run //google/cloud/spanner/samples:samples -- \
     read-data-with-index PROJECT_ID test-instance example-db
 ```
 
 You should see:
 
-```
+```c++
 AlbumId: 2  AlbumTitle: Forever Hold Your Peace
 AlbumId: 2  AlbumTitle: Go, Go, Go
 AlbumId: 1  AlbumTitle: Green
@@ -916,7 +916,7 @@ Create an alternate definition of `AlbumsByAlbumTitle` that stores a copy of `Ma
 
 ### GoogleSQL
 
-```
+```googlesql
 gcloud spanner databases ddl update example-db --instance=test-instance \
     --ddl='CREATE INDEX AlbumsByAlbumTitle2 ON Albums(AlbumTitle) STORING (MarketingBudget)
 ```
@@ -930,7 +930,7 @@ gcloud spanner databases ddl update example-db --instance=test-instance \
 
 Adding an index can take a few minutes. After the index is added, you should see:
 
-```
+```c++
 Schema updating...done.
 ```
 
@@ -958,14 +958,14 @@ void AddStoringIndex(google::cloud::spanner_admin::DatabaseAdminClient client,
 
 Run the sample using the `add-storing-index` argument.
 
-```
+```c++
 bazel run //google/cloud/spanner/samples:samples -- \
     add-storing-index PROJECT_ID test-instance example-db
 ```
 
 You should see output similar to this:
 
-```
+```c++
 `AlbumsByAlbumTitle2` Index successfully added, new DDL:
 database: "projects/PROJECT_ID/instances/test-instance/databases/example-db"
 statements: "CREATE INDEX AlbumsByAlbumTitle2 ON Albums(AlbumTitle) STORING (MarketingBudget)"
@@ -1007,14 +1007,14 @@ void ReadDataWithStoringIndex(google::cloud::spanner::Client client) {
 
 Run the sample using the `read-data-with-storing-index` argument.
 
-```
+```c++
 bazel run //google/cloud/spanner/samples:samples -- \
     read-data-with-storing-index PROJECT_ID test-instance example-db
 ```
 
 You should see output similar to:
 
-```
+```c++
 AlbumId: 2  AlbumTitle: Forever Hold Your Peace MarketingBudget: 520000
 AlbumId: 2  AlbumTitle: Go, Go, Go  MarketingBudget: NULL
 AlbumId: 1  AlbumTitle: Green   MarketingBudget: NULL
@@ -1061,14 +1061,14 @@ void ReadOnlyTransaction(google::cloud::spanner::Client client) {
 
 Run the sample using the `read-only-transaction` argument.
 
-```
+```c++
 bazel run //google/cloud/spanner/samples:samples -- \
     read-only-transaction PROJECT_ID test-instance example-db
 ```
 
 You should see output similar to:
 
-```
+```c++
 Read 1 results
 SingerId: 2 AlbumId: 2 AlbumTitle: Forever Hold Your Peace
 SingerId: 1 AlbumId: 2 AlbumTitle: Go, Go, Go
@@ -1093,7 +1093,7 @@ If you delete an instance, all databases within it are automatically deleted. Th
 
 #### On the command line
 
-```
+```c++
 gcloud spanner databases delete example-db --instance=test-instance
 ```
 
@@ -1115,7 +1115,7 @@ Deleting an instance automatically drops all databases created in that instance.
 
 #### On the command line
 
-```
+```c++
 gcloud spanner instances delete test-instance
 ```
 

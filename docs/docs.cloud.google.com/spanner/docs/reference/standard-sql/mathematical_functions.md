@@ -79,7 +79,7 @@ GoogleSQL for Spanner supports mathematical functions. All mathematical function
 
 ## `ABS`
 
-```
+```googlesql
 ABS(X)
 ```
 
@@ -102,7 +102,7 @@ Computes absolute value. Returns an error if the argument is an integer and the 
 
 ## `ACOS`
 
-```
+```googlesql
 ACOS(X)
 ```
 
@@ -122,7 +122,7 @@ If X is `NUMERIC` then, the output is `FLOAT64` .
 
 ## `ACOSH`
 
-```
+```googlesql
 ACOSH(X)
 ```
 
@@ -141,7 +141,7 @@ If X is `NUMERIC` then, the output is `FLOAT64` .
 
 ## `APPROX_COSINE_DISTANCE`
 
-```
+```googlesql
 APPROX_COSINE_DISTANCE(vector1, vector2, options=>value)
 ```
 
@@ -180,7 +180,7 @@ You can add a filter such as `WHERE s.id = 42` to your query. However, that migh
 
   In the following example vector, there are four dimensions. The magnitude is `10.0` for dimension `0` , `55.0` for dimension `1` , `40.0` for dimension `2` , and `34.0` for dimension `3` :
 
-  ```
+  ```googlesql
   [10.0, 55.0, 40.0, 34.0]
   ```
 
@@ -220,7 +220,7 @@ In the following example, vectors are used to compute the approximate cosine dis
 
 In the following example, up to 1000 leaves in the vector index are searched to produce the approximate nearest two vectors using cosine distance:
 
-```
+```googlesql
 SELECT FirstName, LastName
 FROM Singers@{FORCE_INDEX=Singer_vector_index} AS s
 ORDER BY APPROX_COSINE_DISTANCE(@queryVector, s.embedding, options=>JSON'{"num_leaves_to_search": 1000}')
@@ -236,7 +236,7 @@ LIMIT 2;
 
 ## `APPROX_DOT_PRODUCT`
 
-```
+```googlesql
 APPROX_DOT_PRODUCT(vector1, vector2, options=>value)
 ```
 
@@ -276,7 +276,7 @@ You can add a filter such as `WHERE s.id = 42` to your query. However, that migh
 
   In the following example vector, there are four dimensions. The magnitude is `10.0` for dimension `0` , `55.0` for dimension `1` , `40.0` for dimension `2` , and `34.0` for dimension `3` :
 
-  ```
+  ```googlesql
   [10.0, 55.0, 40.0, 34.0]
   ```
 
@@ -314,7 +314,7 @@ You can add a filter such as `WHERE s.id = 42` to your query. However, that migh
 
 In the following example, up to 1000 leaves in the vector index are searched to produce the approximate nearest two vectors using dot product distance:
 
-```
+```googlesql
 SELECT FirstName, LastName
 FROM Singers@{FORCE_INDEX=Singer_vector_index} AS s
 ORDER BY APPROX_DOT_PRODUCT(@queryVector, s.embedding, options=>JSON'{"num_leaves_to_search": 1000}') DESC
@@ -330,7 +330,7 @@ LIMIT 2;
 
 ## `APPROX_EUCLIDEAN_DISTANCE`
 
-```
+```googlesql
 APPROX_EUCLIDEAN_DISTANCE(vector1, vector2, options=>value)
 ```
 
@@ -369,7 +369,7 @@ You can add a filter such as `WHERE s.id = 42` to your query. However, that migh
 
   In the following example vector, there are four dimensions. The magnitude is `10.0` for dimension `0` , `55.0` for dimension `1` , `40.0` for dimension `2` , and `34.0` for dimension `3` :
 
-  ```
+  ```googlesql
   [10.0, 55.0, 40.0, 34.0]
   ```
 
@@ -409,7 +409,7 @@ In the following example, vectors are used to compute the approximate Euclidean 
 
 In the following example, up to 1000 leaves in the vector index are searched to produce the approximate nearest two vectors using Euclidean distance:
 
-```
+```googlesql
 SELECT FirstName, LastName
 FROM Singers@{FORCE_INDEX=Singer_vector_index} AS s
 ORDER BY APPROX_EUCLIDEAN_DISTANCE(@queryVector, 0.1], s.embedding, options=>JSON'{"num_leaves_to_search": 1000}')
@@ -425,7 +425,7 @@ LIMIT 2;
 
 ## `ASIN`
 
-```
+```googlesql
 ASIN(X)
 ```
 
@@ -445,7 +445,7 @@ If X is `NUMERIC` then, the output is `FLOAT64` .
 
 ## `ASINH`
 
-```
+```googlesql
 ASINH(X)
 ```
 
@@ -463,7 +463,7 @@ If X is `NUMERIC` then, the output is `FLOAT64` .
 
 ## `ATAN`
 
-```
+```googlesql
 ATAN(X)
 ```
 
@@ -481,7 +481,7 @@ If X is `NUMERIC` then, the output is `FLOAT64` .
 
 ## `ATAN2`
 
-```
+```googlesql
 ATAN2(X, Y)
 ```
 
@@ -508,7 +508,7 @@ If Y is `NUMERIC` then, the output is `FLOAT64` .
 
 ## `ATANH`
 
-```
+```googlesql
 ATANH(X)
 ```
 
@@ -528,7 +528,7 @@ If X is `NUMERIC` then, the output is `FLOAT64` .
 
 ## `CEIL`
 
-```
+```googlesql
 CEIL(X)
 ```
 
@@ -558,7 +558,7 @@ Returns the smallest integral value that isn't less than X.
 
 ## `CEILING`
 
-```
+```googlesql
 CEILING(X)
 ```
 
@@ -568,7 +568,7 @@ Synonym of CEIL(X)
 
 ## `COS`
 
-```
+```googlesql
 COS(X)
 ```
 
@@ -584,7 +584,7 @@ Computes the cosine of X where X is specified in radians. Never fails.
 
 ## `COSH`
 
-```
+```googlesql
 COSH(X)
 ```
 
@@ -602,7 +602,7 @@ If X is `NUMERIC` then, the output is `FLOAT64` .
 
 ## `COSINE_DISTANCE`
 
-```
+```googlesql
 COSINE_DISTANCE(vector1, vector2)
 ```
 
@@ -626,7 +626,7 @@ Computes the [cosine distance](https://en.wikipedia.org/wiki/Cosine_similarity#C
 
   In the following example vector, there are four dimensions. The magnitude is `10.0` for dimension `0` , `55.0` for dimension `1` , `40.0` for dimension `2` , and `34.0` for dimension `3` :
 
-  ```
+  ```googlesql
   [10.0, 55.0, 40.0, 34.0]
   ```
 
@@ -646,7 +646,7 @@ Computes the [cosine distance](https://en.wikipedia.org/wiki/Cosine_similarity#C
 
 In the following example,vectors are used to compute the cosine distance:
 
-```
+```googlesql
 SELECT COSINE_DISTANCE([1.0, 2.0], [3.0, 4.0]) AS results;
 
 /*----------+
@@ -658,15 +658,15 @@ SELECT COSINE_DISTANCE([1.0, 2.0], [3.0, 4.0]) AS results;
 
 The ordering of numeric values in a vector doesn't impact the results produced by this function. For example these queries produce the same results even though the numeric values in each vector is in a different order:
 
-```
+```googlesql
 SELECT COSINE_DISTANCE([1.0, 2.0], [3.0, 4.0]) AS results;
 ```
 
-```
+```googlesql
 SELECT COSINE_DISTANCE([2.0, 1.0], [4.0, 3.0]) AS results;
 ```
 
-```
+```googlesql
  /*----------+
   | results  |
   +----------+
@@ -676,21 +676,21 @@ SELECT COSINE_DISTANCE([2.0, 1.0], [4.0, 3.0]) AS results;
 
 In the following example, the function can't compute cosine distance against the first vector, which is a zero vector:
 
-```
+```googlesql
 -- ERROR
 SELECT COSINE_DISTANCE([0.0, 0.0], [3.0, 4.0]) AS results;
 ```
 
 Both vectors must have the same dimensions. If not, an error is produced. In the following example, the first vector has two dimensions and the second vector has three:
 
-```
+```googlesql
 -- ERROR
 SELECT COSINE_DISTANCE([9.0, 7.0], [8.0, 4.0, 5.0]) AS results;
 ```
 
 ## `DIV`
 
-```
+```googlesql
 DIV(X, Y)
 ```
 
@@ -717,7 +717,7 @@ The return data type is determined by the argument types with the following tabl
 
 ## `DOT_PRODUCT`
 
-```
+```googlesql
 DOT_PRODUCT(vector1, vector2)
 ```
 
@@ -742,7 +742,7 @@ Computes the [dot product](https://mathworld.wolfram.com/DotProduct.html) of two
 
   In the following example vector, there are four dimensions. The magnitude is `10.0` for dimension `0` , `55.0` for dimension `1` , `40.0` for dimension `2` , and `34.0` for dimension `3` :
 
-  ```
+  ```googlesql
   [10.0, 55.0, 40.0, 34.0]
   ```
 
@@ -760,7 +760,7 @@ Computes the [dot product](https://mathworld.wolfram.com/DotProduct.html) of two
 
 **Examples**
 
-```
+```googlesql
 SELECT DOT_PRODUCT([100], [200]) AS results
 
 /*---------+
@@ -770,7 +770,7 @@ SELECT DOT_PRODUCT([100], [200]) AS results
  +---------*/
 ```
 
-```
+```googlesql
 SELECT DOT_PRODUCT([100, 10], [200, 6]) AS results
 
 /*---------+
@@ -780,7 +780,7 @@ SELECT DOT_PRODUCT([100, 10], [200, 6]) AS results
  +---------*/
 ```
 
-```
+```googlesql
 SELECT DOT_PRODUCT([100, 10, 1], [200, 6, 2]) AS results
 
 /*---------+
@@ -790,7 +790,7 @@ SELECT DOT_PRODUCT([100, 10, 1], [200, 6, 2]) AS results
  +---------*/
 ```
 
-```
+```googlesql
 SELECT DOT_PRODUCT([], []) AS results
 
 /*---------+
@@ -802,7 +802,7 @@ SELECT DOT_PRODUCT([], []) AS results
 
 ## `EXP`
 
-```
+```googlesql
 EXP(X)
 ```
 
@@ -824,7 +824,7 @@ Computes *e* to the power of X, also called the natural exponential function. If
 
 ## `EUCLIDEAN_DISTANCE`
 
-```
+```googlesql
 EUCLIDEAN_DISTANCE(vector1, vector2)
 ```
 
@@ -848,7 +848,7 @@ Computes the [Euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distan
 
   In the following example vector, there are four dimensions. The magnitude is `10.0` for dimension `0` , `55.0` for dimension `1` , `40.0` for dimension `2` , and `34.0` for dimension `3` :
 
-  ```
+  ```googlesql
   [10.0, 55.0, 40.0, 34.0]
   ```
 
@@ -868,7 +868,7 @@ Computes the [Euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distan
 
 In the following example, vectors are used to compute the Euclidean distance:
 
-```
+```googlesql
 SELECT EUCLIDEAN_DISTANCE([1.0, 2.0], [3.0, 4.0]) AS results;
 
 /*----------+
@@ -880,15 +880,15 @@ SELECT EUCLIDEAN_DISTANCE([1.0, 2.0], [3.0, 4.0]) AS results;
 
 The ordering of magnitudes in a vector doesn't impact the results produced by this function. For example these queries produce the same results even though the magnitudes in each vector is in a different order:
 
-```
+```googlesql
 SELECT EUCLIDEAN_DISTANCE([1.0, 2.0], [3.0, 4.0]);
 ```
 
-```
+```googlesql
 SELECT EUCLIDEAN_DISTANCE([2.0, 1.0], [4.0, 3.0]);
 ```
 
-```
+```googlesql
  /*----------+
   | results  |
   +----------+
@@ -898,14 +898,14 @@ SELECT EUCLIDEAN_DISTANCE([2.0, 1.0], [4.0, 3.0]);
 
 Both vectors must have the same dimensions. If not, an error is produced. In the following example, the first vector has two dimensions and the second vector has three:
 
-```
+```googlesql
 -- ERROR
 SELECT EUCLIDEAN_DISTANCE([9.0, 7.0], [8.0, 4.0, 5.0]) AS results;
 ```
 
 ## `FLOOR`
 
-```
+```googlesql
 FLOOR(X)
 ```
 
@@ -935,7 +935,7 @@ Returns the largest integral value that isn't greater than X.
 
 ## `GREATEST`
 
-```
+```googlesql
 GREATEST(X1,...,XN)
 ```
 
@@ -953,7 +953,7 @@ Data type of the input values.
 
 ## `IEEE_DIVIDE`
 
-```
+```googlesql
 IEEE_DIVIDE(X, Y)
 ```
 
@@ -977,7 +977,7 @@ Divides X by Y; this function never fails. Returns `FLOAT64` unless both X and Y
 
 ## `IS_INF`
 
-```
+```googlesql
 IS_INF(X)
 ```
 
@@ -995,7 +995,7 @@ Returns `FALSE` for `NUMERIC` inputs since `NUMERIC` can't be `INF` .
 
 ## `IS_NAN`
 
-```
+```googlesql
 IS_NAN(X)
 ```
 
@@ -1012,7 +1012,7 @@ Returns `FALSE` for `NUMERIC` inputs since `NUMERIC` can't be `NaN` .
 
 ## `LEAST`
 
-```
+```googlesql
 LEAST(X1,...,XN)
 ```
 
@@ -1030,7 +1030,7 @@ Data type of the input values.
 
 ## `LN`
 
-```
+```googlesql
 LN(X)
 ```
 
@@ -1052,7 +1052,7 @@ Computes the natural logarithm of X. Generates an error if X is less than or equ
 
 ## `LOG`
 
-```
+```googlesql
 LOG(X [, Y])
 ```
 
@@ -1082,7 +1082,7 @@ If only X is present, `LOG` is a synonym of `LN` . If Y is also present, `LOG` c
 
 ## `LOG10`
 
-```
+```googlesql
 LOG10(X)
 ```
 
@@ -1105,7 +1105,7 @@ Similar to `LOG` , but computes logarithm to base 10.
 
 ## `MOD`
 
-```
+```googlesql
 MOD(X, Y)
 ```
 
@@ -1129,7 +1129,7 @@ The return data type is determined by the argument types with the following tabl
 
 ## `POW`
 
-```
+```googlesql
 POW(X, Y)
 ```
 
@@ -1168,7 +1168,7 @@ The return data type is determined by the argument types with the following tabl
 
 ## `POWER`
 
-```
+```googlesql
 POWER(X, Y)
 ```
 
@@ -1178,7 +1178,7 @@ Synonym of [`POW(X, Y)`](https://docs.cloud.google.com/spanner/docs/reference/st
 
 ## `ROUND`
 
-```
+```googlesql
 ROUND(X [, N])
 ```
 
@@ -1210,7 +1210,7 @@ If only X is present, rounds X to the nearest integer. If N is present, rounds X
 
 ## `SAFE_ADD`
 
-```
+```googlesql
 SAFE_ADD(X, Y)
 ```
 
@@ -1233,7 +1233,7 @@ Equivalent to the addition operator ( `+` ), but returns `NULL` if overflow occu
 
 ## `SAFE_DIVIDE`
 
-```
+```googlesql
 SAFE_DIVIDE(X, Y)
 ```
 
@@ -1258,7 +1258,7 @@ Equivalent to the division operator ( `X / Y` ), but returns `NULL` if an error 
 
 ## `SAFE_MULTIPLY`
 
-```
+```googlesql
 SAFE_MULTIPLY(X, Y)
 ```
 
@@ -1281,7 +1281,7 @@ Equivalent to the multiplication operator ( `*` ), but returns `NULL` if overflo
 
 ## `SAFE_NEGATE`
 
-```
+```googlesql
 SAFE_NEGATE(X)
 ```
 
@@ -1303,7 +1303,7 @@ Equivalent to the unary minus operator ( `-` ), but returns `NULL` if overflow o
 
 ## `SAFE_SUBTRACT`
 
-```
+```googlesql
 SAFE_SUBTRACT(X, Y)
 ```
 
@@ -1326,7 +1326,7 @@ Returns the result of Y subtracted from X. Equivalent to the subtraction operato
 
 ## `SIGN`
 
-```
+```googlesql
 SIGN(X)
 ```
 
@@ -1349,7 +1349,7 @@ Returns `-1` , `0` , or `+1` for negative, zero and positive arguments respectiv
 
 ## `SIN`
 
-```
+```googlesql
 SIN(X)
 ```
 
@@ -1365,7 +1365,7 @@ Computes the sine of X where X is specified in radians. Never fails.
 
 ## `SINH`
 
-```
+```googlesql
 SINH(X)
 ```
 
@@ -1383,7 +1383,7 @@ If X is `NUMERIC` then, the output is `FLOAT64` .
 
 ## `SQRT`
 
-```
+```googlesql
 SQRT(X)
 ```
 
@@ -1405,7 +1405,7 @@ Computes the square root of X. Generates an error if X is less than 0.
 
 ## `TAN`
 
-```
+```googlesql
 TAN(X)
 ```
 
@@ -1421,7 +1421,7 @@ Computes the tangent of X where X is specified in radians. Generates an error if
 
 ## `TANH`
 
-```
+```googlesql
 TANH(X)
 ```
 
@@ -1439,7 +1439,7 @@ If X is `NUMERIC` then, the output is `FLOAT64` .
 
 ## `TRUNC`
 
-```
+```googlesql
 TRUNC(X [, N])
 ```
 

@@ -14,13 +14,13 @@ For fine-grained access control users, you can grant either one or both of the f
 
   ### GoogleSQL
 
-  ```
+  ```sql
   GRANT SELECT ON SEQUENCE SEQUENCE_NAME TO ROLE ROLE_NAME;
   ```
 
   ### PostgreSQL
 
-  ```
+  ```sql
   GRANT SELECT ON SEQUENCE SEQUENCE_NAME TO ROLE_NAME;
   ```
 
@@ -28,13 +28,13 @@ For fine-grained access control users, you can grant either one or both of the f
 
   ### GoogleSQL
 
-  ```
+  ```sql
   GRANT UPDATE ON SEQUENCE SEQUENCE_NAME TO ROLE ROLE_NAME;
   ```
 
   ### PostgreSQL
 
-  ```
+  ```sql
   GRANT UPDATE ON SEQUENCE SEQUENCE_NAME TO ROLE_NAME;
   ```
 

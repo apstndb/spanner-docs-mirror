@@ -46,7 +46,7 @@ For any deployment other than a single server, create a YAML configuration file 
 
 The following example shows a configuration for a regional deployment across three zones.
 
-```
+```yaml
 name: regional-deployment
 location:
   - name: us-central1
@@ -72,7 +72,7 @@ zone:
 
 The following example shows a configuration for a deployment across three locations.
 
-```
+```yaml
 name: multi-location-deployment
 location:
   - name: us-central1
@@ -104,15 +104,17 @@ Repeat these steps for each machine in the deployment:
 
 2.  Download the binary:
 
-    ```
+    ```bash
     gsutil cp gs://spanner-omni/VERSION/spanner-omni-VERSION-linux-x86_64.tar.gz .
     ```
 
     You can also use `scp` or other file transfer tools to copy the binary to your VMs.
 
-3.  Extract the binary:
+3.  Optional: To verify the archive before you use it, see [Verify standalone binaries](https://docs.cloud.google.com/spanner-omni/download#verify-standalone-binaries) .
 
-    ```
+4.  Extract the binary:
+
+    ```bash
     tar -xvf spanner-omni-VERSION-linux-x86_64.tar.gz
     ```
 
@@ -124,7 +126,7 @@ Create a base directory on each server to store data, metadata, and logs. If a s
 
 For a single server deployment, run the following command:
 
-```
+```bash
 spanner start-single-server --base-dir=SPANNER_BASE_DIR
 ```
 
@@ -134,13 +136,13 @@ After the server starts, proceed to [Step 6: Interact with the deployment](https
 
 For scale-out deployments, start the server on each machine. The `--server-address` and `--zone` flags match the values in your deployment configuration. The network resolves the `server_address` .
 
-```
+```bash
 spanner start --root --server-address=RESOLVABLE_HOSTNAME --zone=ZONE_NAME --base-dir=SPANNER_BASE_DIR
 ```
 
 For example:
 
-```
+```bash
 spanner start --root --server-address=rootserver1 --zone=us-central-1a --base-dir=./spanbasedir
 ```
 
@@ -152,7 +154,7 @@ To create the deployment, follow these steps:
 
 2.  On that root server, run the following command to create the deployment:
 
-    ```
+    ```bash
     spanner deployment create --config-file=deployment.yaml
     ```
 
@@ -160,7 +162,7 @@ To create the deployment, follow these steps:
 
 3.  Validate the deployment by listing the zones:
 
-    ```
+    ```bash
     spanner deployment zones list
     ```
 
@@ -188,19 +190,19 @@ To interact with your deployment, follow these steps:
 
 1.  Create a database:
 
-    ```
+    ```bash
     spanner --deployment-endpoint=LOAD_BALANCER_IP_OR_SERVER_IP databases create DATABASE_NAME
     ```
 
 2.  Open the SQL shell:
 
-    ```
+    ```bash
     spanner sql --database=DATABASE_NAME
     ```
 
 3.  Create a table and insert data:
 
-    ```
+    ```sql
     CREATE TABLE names (
       nameId INT64 NOT NULL,
       name STRING(100)
@@ -223,7 +225,7 @@ To interact with your deployment, follow these steps:
 
 5.  Run the following SQL commands:
 
-    ```
+    ```sql
     SHOW TABLES;
     SELECT * FROM names;
     ```
@@ -232,7 +234,7 @@ To interact with your deployment, follow these steps:
 
 To scale capacity within a zone, you can add non-root servers. Run the following command on each new server:
 
-```
+```bash
 spanner start --server-address=NON_ROOT_HOSTNAME --join-servers=SERVER1:PORT1,SERVER2:PORT2,SERVER3:PORT3 --zone=ZONE_NAME --base-dir=SPANNER_BASE_DIR
 ```
 
@@ -244,7 +246,7 @@ To monitor the health and performance of your deployment, you can set up metrics
 
 Spanner Omni servers export metrics in Prometheus format on port `15012` . Add the following to your `scrape_configs` in `prometheus.yml` :
 
-```
+```yaml
 scrape_configs:
   - job_name: 'spanner'
     static_configs:
@@ -259,7 +261,7 @@ To view monitoring data in Grafana:
 
 1.  Provision the Prometheus data source by creating a file in `provisioning/datasources` :
 
-    ```
+    ```yaml
     apiVersion: 1
     datasources:
       - name: Prometheus
@@ -291,7 +293,7 @@ Collect distributed tracing information in OTLP format and visualize it with too
 
 1.  Set up an OTLP-compatible trace collector. For Jaeger:
 
-    ```
+    ```bash
     export COLLECTOR_OTLP_ENABLED=true
     jaeger-all-in-one
     ```
@@ -300,7 +302,7 @@ Collect distributed tracing information in OTLP format and visualize it with too
 
 2.  Set the `SPANNER_TRACE_EXPORTER_ENDPOINT` environment variable and start the Spanner Omni servers:
 
-    ```
+    ```bash
     export SPANNER_TRACE_EXPORTER_ENDPOINT=COLLECTOR_HOST:COLLECTOR_PORT
     spanner start --root --server-address=RESOLVABLE_HOSTNAME --zone=ZONE_NAME --base-dir=SPANNER_BASE_DIR
     ```

@@ -28,7 +28,7 @@ To use PGAdapter with Spanner Omni, use PGAdapter version 0.55.2 or later.
 
 If you use Maven without the Bill of Materials (BOM), add the following to the `pom.xml` file dependencies:
 
-```
+```xml
 <dependency>
   <groupId>com.google.cloud</groupId>
   <artifactId>google-cloud-spanner-pgadapter</artifactId>
@@ -55,7 +55,7 @@ Run PGAdapter as a standalone process for non-Java applications and for standard
 
 To start PGAdapter with plain text communication, run the following command:
 
-```
+```bash
 java -jar pgadapter.jar \
      -d DATABASE_ID \
      -e ENDPOINT \
@@ -74,7 +74,7 @@ To configure a PGAdapter connection using TLS, you must add your Spanner Omni CA
 
 To start PGAdapter using TLS, run the following command:
 
-```
+```bash
 java -Djavax.net.ssl.trustStore=$JAVA_HOME/lib/security/cacerts \
      -Djavax.net.ssl.trustStoreType=JKS \
      -jar pgadapter.jar \
@@ -87,7 +87,7 @@ java -Djavax.net.ssl.trustStore=$JAVA_HOME/lib/security/cacerts \
 
 To establish a TLS connection with username and password authentication, use the `-r` parameter to specify the `username` and `password` :
 
-```
+```bash
 java -Djavax.net.ssl.trustStore=$JAVA_HOME/lib/security/cacerts \
      -Djavax.net.ssl.trustStoreType=JKS \
      -jar pgadapter.jar \
@@ -106,7 +106,7 @@ Replace the following:
 
 Before you can start PGAdapter using mTLS, you must ensure that your client key is in PKCS#8 format. To convert an existing key to PKCS#8 format, run the following command:
 
-```
+```bash
 openssl pkcs8 -topk8 -in ~/.spanner/certs/client.key -out ~/.spanner/certs/java-client.key -nocrypt
 ```
 
@@ -114,7 +114,7 @@ Alternatively, when you create your client certificate and key using the Spanner
 
 To start PGAdapter using mTLS, run the following command:
 
-```
+```bash
 java -Djavax.net.ssl.trustStore=$JAVA_HOME/lib/security/cacerts \
     -Djavax.net.ssl.trustStoreType=JKS \
     -jar pgadapter.jar \
@@ -133,7 +133,7 @@ Replace the following:
 
 After you establish a connection using one of the preceding methods, run `psql` to manage your database and execute queries. To connect to `psql` , use the following command:
 
-```
+```bash
 psql -h PG_HOST -p PG_PORT -U USERNAME -d DATABASE_ID
 ```
 
@@ -153,7 +153,7 @@ You can also start PGAdapter in-process with your application. To establish secu
 
 For plain text communication in environments such as local development or testing, use the following configuration:
 
-```
+```java
 OptionsMetadata.Builder builder =
     OptionsMetadata.newBuilder()
         .setEndpoint("ENDPOINT")
@@ -169,7 +169,7 @@ server.awaitRunning();
 
 To establish a TLS connection, add the CA certificate to your Java truststore as described in [Configure the Java truststore](https://docs.cloud.google.com/spanner-omni/java#configure-truststore) , and use the following configuration:
 
-```
+```java
 OptionsMetadata.Builder builder =
     OptionsMetadata.newBuilder()
         .setEndpoint("ENDPOINT")
@@ -184,7 +184,7 @@ server.awaitRunning();
 
 To establish a TLS connection with username and password authentication, use `setProperties()` to specify the username and password:
 
-```
+```java
 OptionsMetadata.Builder builder =
     OptionsMetadata.newBuilder()
         .setEndpoint("ENDPOINT")
@@ -205,7 +205,7 @@ To start PGAdapter in-process with your Java application using mTLS, your client
 
 To establish an mTLS connection in-process, use this configuration:
 
-```
+```java
 OptionsMetadata.Builder builder =
     OptionsMetadata.newBuilder()
         .setEndpoint("ENDPOINT")
@@ -239,7 +239,7 @@ Replace the following placeholder in your connection strings:
 
 You can connect to PGAdapter using the PostgreSQL `JDBC` driver as if you were connecting to a PostgreSQL database. To connect and query a table in a Spanner Omni database, use the following sample code:
 
-```
+```java
 String jdbcUrl =
     "jdbc:postgresql://PG_HOST:PG_PORT/DATABASE_ID";
 
@@ -264,7 +264,7 @@ try (Connection connection = DriverManager.getConnection(jdbcUrl)) {
 
 You can connect to PGAdapter using `pgx` as if you were connecting to a PostgreSQL database. Use the following sample code:
 
-```
+```go
 // Database connection string
 connString := "postgres://USERNAME:PASSWORD@PG_HOST:PG_PORT/DATABASE_ID?sslmode=disable"
 ctx := context.Background()
@@ -299,7 +299,7 @@ for rows.Next() {
 
 You can connect to PGAdapter using `psycopg2` or `psycopg3` as if you were connecting to a PostgreSQL database. To connect and query a table in a Spanner Omni database, use the following sample code:
 
-```
+```python
 # psycopg2
 import psycopg2
 
@@ -331,7 +331,7 @@ with psycopg.connect("host=PG_HOST port=PG_PORT dbname=DATABASE_ID sslmode=disab
 
 You can connect to PGAdapter using [`node-postgres`](https://docs.cloud.google.com/spanner/docs/pg-node-postgres-connect) as if you were connecting to a PostgreSQL database. To connect and query a table in a Spanner Omni database, use the following sample code:
 
-```
+```javascript
 const { Client } = require('pg');
 const client = new Client({
   host: 'PG_HOST',

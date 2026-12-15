@@ -68,7 +68,7 @@ All string comparisons are done byte-by-byte, without regard to Unicode canonica
 
 ## `BYTE_LENGTH`
 
-```
+```googlesql
 BYTE_LENGTH(value)
 ```
 
@@ -82,7 +82,7 @@ Gets the number of `BYTES` in a `STRING` or `BYTES` value, regardless of whether
 
 **Examples**
 
-```
+```googlesql
 SELECT BYTE_LENGTH('абвгд') AS string_example;
 
 /*----------------+
@@ -92,7 +92,7 @@ SELECT BYTE_LENGTH('абвгд') AS string_example;
  +----------------*/
 ```
 
-```
+```googlesql
 SELECT BYTE_LENGTH(b'абвгд') AS bytes_example;
 
 /*----------------+
@@ -104,7 +104,7 @@ SELECT BYTE_LENGTH(b'абвгд') AS bytes_example;
 
 ## `CHAR_LENGTH`
 
-```
+```googlesql
 CHAR_LENGTH(value)
 ```
 
@@ -118,7 +118,7 @@ Gets the number of characters in a `STRING` value.
 
 **Examples**
 
-```
+```googlesql
 SELECT CHAR_LENGTH('абвгд') AS char_length;
 
 /*-------------+
@@ -130,7 +130,7 @@ SELECT CHAR_LENGTH('абвгд') AS char_length;
 
 ## `CHARACTER_LENGTH`
 
-```
+```googlesql
 CHARACTER_LENGTH(value)
 ```
 
@@ -144,7 +144,7 @@ Synonym for [CHAR_LENGTH](https://docs.cloud.google.com/spanner/docs/reference/s
 
 **Examples**
 
-```
+```googlesql
 SELECT
   'абвгд' AS characters,
   CHARACTER_LENGTH('абвгд') AS char_length_example
@@ -158,7 +158,7 @@ SELECT
 
 ## `CODE_POINTS_TO_BYTES`
 
-```
+```googlesql
 CODE_POINTS_TO_BYTES(ascii_code_points)
 ```
 
@@ -176,7 +176,7 @@ To convert from `BYTES` to an array of code points, see [TO_CODE_POINTS](https:/
 
 The following is a basic example using `CODE_POINTS_TO_BYTES` .
 
-```
+```googlesql
 SELECT CODE_POINTS_TO_BYTES([65, 98, 67, 100]) AS bytes;
 
 -- Note that the result of CODE_POINTS_TO_BYTES is of type BYTES, displayed as a base64-encoded string.
@@ -190,7 +190,7 @@ SELECT CODE_POINTS_TO_BYTES([65, 98, 67, 100]) AS bytes;
 
 The following example uses a rotate-by-13 places (ROT13) algorithm to encode a string.
 
-```
+```googlesql
 SELECT CODE_POINTS_TO_BYTES(ARRAY_AGG(
   (SELECT
       CASE
@@ -218,7 +218,7 @@ FROM UNNEST(TO_CODE_POINTS(b'Test String!')) code WITH OFFSET;
 
 ## `CODE_POINTS_TO_STRING`
 
-```
+```googlesql
 CODE_POINTS_TO_STRING(unicode_code_points)
 ```
 
@@ -236,7 +236,7 @@ To convert from a string to an array of code points, see [TO_CODE_POINTS](https:
 
 The following are basic examples using `CODE_POINTS_TO_STRING` .
 
-```
+```googlesql
 SELECT CODE_POINTS_TO_STRING([65, 255, 513, 1024]) AS string;
 
 /*--------+
@@ -246,7 +246,7 @@ SELECT CODE_POINTS_TO_STRING([65, 255, 513, 1024]) AS string;
  +--------*/
 ```
 
-```
+```googlesql
 SELECT CODE_POINTS_TO_STRING([97, 0, 0xF9B5]) AS string;
 
 /*--------+
@@ -256,7 +256,7 @@ SELECT CODE_POINTS_TO_STRING([97, 0, 0xF9B5]) AS string;
  +--------*/
 ```
 
-```
+```googlesql
 SELECT CODE_POINTS_TO_STRING([65, 255, NULL, 1024]) AS string;
 
 /*--------+
@@ -268,7 +268,7 @@ SELECT CODE_POINTS_TO_STRING([65, 255, NULL, 1024]) AS string;
 
 The following example computes the frequency of letters in a set of words.
 
-```
+```googlesql
 WITH Words AS (
   SELECT word
   FROM UNNEST(['foo', 'bar', 'baz', 'giraffe', 'llama']) AS word
@@ -300,7 +300,7 @@ ORDER BY 2 DESC;
 
 ## `CONCAT`
 
-```
+```googlesql
 CONCAT(value1[, ...])
 ```
 
@@ -318,7 +318,7 @@ The function returns `NULL` if any input argument is `NULL` .
 
 **Examples**
 
-```
+```googlesql
 SELECT CONCAT('T.P.', ' ', 'Bar') as author;
 
 /*---------------------+
@@ -328,7 +328,7 @@ SELECT CONCAT('T.P.', ' ', 'Bar') as author;
  +---------------------*/
 ```
 
-```
+```googlesql
 With Employees AS
   (SELECT
     'John' AS first_name,
@@ -358,7 +358,7 @@ FROM Employees;
 
 ## `ENDS_WITH`
 
-```
+```googlesql
 ENDS_WITH(value, suffix)
 ```
 
@@ -372,7 +372,7 @@ Takes two `STRING` or `BYTES` values. Returns `TRUE` if `suffix` is a suffix of 
 
 **Examples**
 
-```
+```googlesql
 SELECT ENDS_WITH('apple', 'e') as example
 
 /*---------+
@@ -384,7 +384,7 @@ SELECT ENDS_WITH('apple', 'e') as example
 
 ## `FORMAT`
 
-```
+```googlesql
 FORMAT(format_string_expression, data_type_expression[, ...])
 ```
 
@@ -416,19 +416,19 @@ The `FORMAT()` function doesn't provide fully customizable formatting for all ty
 
 If custom formatting is necessary for a type, you must first format it using type-specific format functions, such as `FORMAT_DATE()` or `FORMAT_TIMESTAMP()` . For example:
 
-```
+```googlesql
 SELECT FORMAT('date: %s!', FORMAT_DATE('%B %d, %Y', date '2015-01-02'));
 ```
 
 Returns
 
-```
+```googlesql
 date: January 02, 2015!
 ```
 
 #### Supported format specifiers
 
-```
+```googlesql
 %[flags][width][.precision]specifier
 ```
 
@@ -883,10 +883,10 @@ where values are formatted with %T</td>
 <td>JSON</td>
 <td>one-line printable string representing JSON.<br />
 
-<pre data-fenced=""><code>{&quot;name&quot;:&quot;apple&quot;,&quot;stock&quot;:3}</code></pre></td>
+<pre class="json"><code>{&quot;name&quot;:&quot;apple&quot;,&quot;stock&quot;:3}</code></pre></td>
 <td>one-line printable string representing a JSON literal.<br />
 
-<pre data-fenced=""><code>JSON &#39;{&quot;name&quot;:&quot;apple&quot;,&quot;stock&quot;:3}&#39;</code></pre></td>
+<pre class="sql"><code>JSON &#39;{&quot;name&quot;:&quot;apple&quot;,&quot;stock&quot;:3}&#39;</code></pre></td>
 </tr>
 </tbody>
 </table>
@@ -895,11 +895,11 @@ where values are formatted with %T</td>
 
 If a format specifier is invalid, or isn't compatible with the related argument type, or the wrong number or arguments are provided, then an error is produced. For example, the following `<format_string>` expressions are invalid:
 
-```
+```googlesql
 FORMAT('%s', 1)
 ```
 
-```
+```googlesql
 FORMAT('%')
 ```
 
@@ -911,13 +911,13 @@ The function generally produces a `NULL` value if a `NULL` argument is present. 
 
 However, there are some exceptions: if the format specifier is %t or %T (both of which produce `STRING` s that effectively match CAST and literal value semantics), a `NULL` value produces 'NULL' (without the quotes) in the result `STRING` . For example, the function:
 
-```
+```googlesql
 FORMAT('00-%t-00', NULL_expression);
 ```
 
 Returns
 
-```
+```googlesql
 00-NULL-00
 ```
 
@@ -927,7 +927,7 @@ Returns
 
 ## `FROM_BASE32`
 
-```
+```googlesql
 FROM_BASE32(string_expr)
 ```
 
@@ -941,7 +941,7 @@ Converts the base32-encoded input `string_expr` into `BYTES` format. To convert 
 
 **Example**
 
-```
+```googlesql
 SELECT FROM_BASE32('MFRGGZDF74======') AS byte_data;
 
 -- Note that the result of FROM_BASE32 is of type BYTES, displayed as a base64-encoded string.
@@ -954,7 +954,7 @@ SELECT FROM_BASE32('MFRGGZDF74======') AS byte_data;
 
 ## `FROM_BASE64`
 
-```
+```googlesql
 FROM_BASE64(string_expr)
 ```
 
@@ -970,7 +970,7 @@ There are several base64 encodings in common use that vary in exactly which alph
 
 **Example**
 
-```
+```googlesql
 SELECT FROM_BASE64('/+A=') AS byte_data;
 
 -- Note that the result of FROM_BASE64 is of type BYTES, displayed as a base64-encoded string.
@@ -983,7 +983,7 @@ SELECT FROM_BASE64('/+A=') AS byte_data;
 
 To work with an encoding using a different base64 alphabet, you might need to compose `FROM_BASE64` with the `REPLACE` function. For instance, the `base64url` url-safe and filename-safe encoding commonly used in web programming uses `-_=` as the last characters rather than `+/=` . To decode a `base64url` -encoded string, replace `-` and `_` with `+` and `/` respectively.
 
-```
+```googlesql
 SELECT FROM_BASE64(REPLACE(REPLACE('_-A=', '-', '+'), '_', '/')) AS binary;
 
 -- Note that the result of FROM_BASE64 is of type BYTES, displayed as a base64-encoded string.
@@ -996,7 +996,7 @@ SELECT FROM_BASE64(REPLACE(REPLACE('_-A=', '-', '+'), '_', '/')) AS binary;
 
 ## `FROM_HEX`
 
-```
+```googlesql
 FROM_HEX(string)
 ```
 
@@ -1010,7 +1010,7 @@ Converts a hexadecimal-encoded `STRING` into `BYTES` format. Returns an error if
 
 **Example**
 
-```
+```googlesql
 WITH Input AS (
   SELECT '00010203aaeeefff' AS hex_str UNION ALL
   SELECT '0AF' UNION ALL
@@ -1031,7 +1031,7 @@ FROM Input;
 
 ## `LCASE`
 
-```
+```googlesql
 LCASE(val)
 ```
 
@@ -1039,7 +1039,7 @@ Alias for [`LOWER`](https://docs.cloud.google.com/spanner/docs/reference/standar
 
 ## `LENGTH`
 
-```
+```googlesql
 LENGTH(value)
 ```
 
@@ -1053,7 +1053,7 @@ Returns the length of the `STRING` or `BYTES` value. The returned value is in ch
 
 **Examples**
 
-```
+```googlesql
 SELECT
   LENGTH('абвгд') AS string_example,
   LENGTH(CAST('абвгд' AS BYTES)) AS bytes_example;
@@ -1067,7 +1067,7 @@ SELECT
 
 ## `LOWER`
 
-```
+```googlesql
 LOWER(value)
 ```
 
@@ -1083,7 +1083,7 @@ For `BYTES` arguments, the argument is treated as ASCII text, with all bytes gre
 
 **Examples**
 
-```
+```googlesql
 SELECT
   LOWER('FOO BAR BAZ') AS example
 FROM items;
@@ -1097,7 +1097,7 @@ FROM items;
 
 ## `LPAD`
 
-```
+```googlesql
 LPAD(original_value, return_length[, pattern])
 ```
 
@@ -1124,7 +1124,7 @@ This function returns an error if:
 
 **Examples**
 
-```
+```googlesql
 SELECT FORMAT('%T', LPAD('c', 5)) AS results
 
 /*---------+
@@ -1134,7 +1134,7 @@ SELECT FORMAT('%T', LPAD('c', 5)) AS results
  +---------*/
 ```
 
-```
+```googlesql
 SELECT LPAD('b', 5, 'a') AS results
 
 /*---------+
@@ -1144,7 +1144,7 @@ SELECT LPAD('b', 5, 'a') AS results
  +---------*/
 ```
 
-```
+```googlesql
 SELECT LPAD('abc', 10, 'ghd') AS results
 
 /*------------+
@@ -1154,7 +1154,7 @@ SELECT LPAD('abc', 10, 'ghd') AS results
  +------------*/
 ```
 
-```
+```googlesql
 SELECT LPAD('abc', 2, 'd') AS results
 
 /*---------+
@@ -1164,7 +1164,7 @@ SELECT LPAD('abc', 2, 'd') AS results
  +---------*/
 ```
 
-```
+```googlesql
 SELECT FORMAT('%T', LPAD(b'abc', 10, b'ghd')) AS results
 
 /*---------------+
@@ -1176,7 +1176,7 @@ SELECT FORMAT('%T', LPAD(b'abc', 10, b'ghd')) AS results
 
 ## `LTRIM`
 
-```
+```googlesql
 LTRIM(value1[, value2])
 ```
 
@@ -1190,7 +1190,7 @@ Identical to [TRIM](https://docs.cloud.google.com/spanner/docs/reference/standar
 
 **Examples**
 
-```
+```googlesql
 SELECT CONCAT('#', LTRIM('   apple   '), '#') AS example
 
 /*-------------+
@@ -1200,7 +1200,7 @@ SELECT CONCAT('#', LTRIM('   apple   '), '#') AS example
  +-------------*/
 ```
 
-```
+```googlesql
 SELECT LTRIM('***apple***', '*') AS example
 
 /*-----------+
@@ -1210,7 +1210,7 @@ SELECT LTRIM('***apple***', '*') AS example
  +-----------*/
 ```
 
-```
+```googlesql
 SELECT LTRIM('xxxapplexxx', 'xyz') AS example
 
 /*-----------+
@@ -1222,7 +1222,7 @@ SELECT LTRIM('xxxapplexxx', 'xyz') AS example
 
 ## `NORMALIZE`
 
-```
+```googlesql
 NORMALIZE(value[, normalization_mode])
 ```
 
@@ -1249,7 +1249,7 @@ Takes a string value and returns it as a normalized string. If you don't provide
 
 The following example normalizes different language characters:
 
-```
+```googlesql
 SELECT
   NORMALIZE('\u00ea') as a,
   NORMALIZE('\u0065\u0302') as b,
@@ -1264,7 +1264,7 @@ SELECT
 
 The following examples normalize different space characters:
 
-```
+```googlesql
 SELECT NORMALIZE('Raha\u2004Mahan', NFKC) AS normalized_name
 
 /*-----------------+
@@ -1274,7 +1274,7 @@ SELECT NORMALIZE('Raha\u2004Mahan', NFKC) AS normalized_name
  +-----------------*/
 ```
 
-```
+```googlesql
 SELECT NORMALIZE('Raha\u2005Mahan', NFKC) AS normalized_name
 
 /*-----------------+
@@ -1284,7 +1284,7 @@ SELECT NORMALIZE('Raha\u2005Mahan', NFKC) AS normalized_name
  +-----------------*/
 ```
 
-```
+```googlesql
 SELECT NORMALIZE('Raha\u2006Mahan', NFKC) AS normalized_name
 
 /*-----------------+
@@ -1294,7 +1294,7 @@ SELECT NORMALIZE('Raha\u2006Mahan', NFKC) AS normalized_name
  +-----------------*/
 ```
 
-```
+```googlesql
 SELECT NORMALIZE('Raha Mahan', NFKC) AS normalized_name
 
 /*-----------------+
@@ -1306,7 +1306,7 @@ SELECT NORMALIZE('Raha Mahan', NFKC) AS normalized_name
 
 ## `NORMALIZE_AND_CASEFOLD`
 
-```
+```googlesql
 NORMALIZE_AND_CASEFOLD(value[, normalization_mode])
 ```
 
@@ -1333,7 +1333,7 @@ Takes a string value and returns it as a normalized string. If you don't provide
 
 **Examples**
 
-```
+```googlesql
 SELECT
   NORMALIZE('The red barn') = NORMALIZE('The Red Barn') AS normalized,
   NORMALIZE_AND_CASEFOLD('The red barn')
@@ -1346,7 +1346,7 @@ SELECT
  +------------+------------------------------*/
 ```
 
-```
+```googlesql
 SELECT
   '\u2168' AS a,
   'IX' AS b,
@@ -1362,7 +1362,7 @@ SELECT
  +---+----+-------+-------+------+------*/
 ```
 
-```
+```googlesql
 SELECT
   '\u0041\u030A' AS a,
   '\u00C5' AS b,
@@ -1380,7 +1380,7 @@ SELECT
 
 ## `OCTET_LENGTH`
 
-```
+```googlesql
 OCTET_LENGTH(value)
 ```
 
@@ -1388,7 +1388,7 @@ Alias for [`BYTE_LENGTH`](https://docs.cloud.google.com/spanner/docs/reference/s
 
 ## `REGEXP_CONTAINS`
 
-```
+```googlesql
 REGEXP_CONTAINS(value, regexp)
 ```
 
@@ -1410,7 +1410,7 @@ You can search for a full match by using `^` (beginning of text) and `$` (end of
 
 The following queries check to see if an email is valid:
 
-```
+```googlesql
 SELECT
   'foo@example.com' AS email,
   REGEXP_CONTAINS('foo@example.com', r'@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+') AS is_valid
@@ -1422,7 +1422,7 @@ SELECT
  +-----------------+----------*/
 ```
 
-```
+```googlesql
 SELECT
   'www.example.net' AS email,
   REGEXP_CONTAINS('www.example.net', r'@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+') AS is_valid
@@ -1436,7 +1436,7 @@ SELECT
 
 The following queries check to see if an email is valid. They perform a full match, using `^` and `$` . Due to regular expression operator precedence, it's good practice to use parentheses around everything between `^` and `$` .
 
-```
+```googlesql
 SELECT
   'a@foo.com' AS email,
   REGEXP_CONTAINS('a@foo.com', r'^([\w.+-]+@foo\.com|[\w.+-]+@bar\.org)$') AS valid_email_address,
@@ -1449,7 +1449,7 @@ SELECT
  +----------------+---------------------+---------------------*/
 ```
 
-```
+```googlesql
 SELECT
   'a@foo.computer' AS email,
   REGEXP_CONTAINS('a@foo.computer', r'^([\w.+-]+@foo\.com|[\w.+-]+@bar\.org)$') AS valid_email_address,
@@ -1462,7 +1462,7 @@ SELECT
  +----------------+---------------------+---------------------*/
 ```
 
-```
+```googlesql
 SELECT
   'b@bar.org' AS email,
   REGEXP_CONTAINS('b@bar.org', r'^([\w.+-]+@foo\.com|[\w.+-]+@bar\.org)$') AS valid_email_address,
@@ -1475,7 +1475,7 @@ SELECT
  +----------------+---------------------+---------------------*/
 ```
 
-```
+```googlesql
 SELECT
   '!b@bar.org' AS email,
   REGEXP_CONTAINS('!b@bar.org', r'^([\w.+-]+@foo\.com|[\w.+-]+@bar\.org)$') AS valid_email_address,
@@ -1488,7 +1488,7 @@ SELECT
  +----------------+---------------------+---------------------*/
 ```
 
-```
+```googlesql
 SELECT
   'c@buz.net' AS email,
   REGEXP_CONTAINS('c@buz.net', r'^([\w.+-]+@foo\.com|[\w.+-]+@bar\.org)$') AS valid_email_address,
@@ -1503,7 +1503,7 @@ SELECT
 
 ## `REGEXP_EXTRACT`
 
-```
+```googlesql
 REGEXP_EXTRACT(value, regexp)
 ```
 
@@ -1524,7 +1524,7 @@ Returns an error if:
 
 **Examples**
 
-```
+```googlesql
 SELECT REGEXP_EXTRACT('foo@example.com', r'^[a-zA-Z0-9_.+-]+') AS user_name
 
 /*-----------+
@@ -1534,7 +1534,7 @@ SELECT REGEXP_EXTRACT('foo@example.com', r'^[a-zA-Z0-9_.+-]+') AS user_name
  +-----------*/
 ```
 
-```
+```googlesql
 SELECT REGEXP_EXTRACT('foo@example.com', r'^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.([a-zA-Z0-9-.]+$)')
 
 /*------------------+
@@ -1544,7 +1544,7 @@ SELECT REGEXP_EXTRACT('foo@example.com', r'^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.([a-
  +------------------*/
 ```
 
-```
+```googlesql
 SELECT
   REGEXP_EXTRACT('ab', '.b') AS result_a,
   REGEXP_EXTRACT('ab', '(.)b') AS result_b,
@@ -1560,7 +1560,7 @@ SELECT
 
 ## `REGEXP_EXTRACT_ALL`
 
-```
+```googlesql
 REGEXP_EXTRACT_ALL(value, regexp)
 ```
 
@@ -1585,7 +1585,7 @@ Returns an error if:
 
 **Examples**
 
-```
+```googlesql
 SELECT REGEXP_EXTRACT_ALL('Try `func(x)` or `func(y)`', '`(.+?)`') AS example
 
 /*--------------------+
@@ -1597,7 +1597,7 @@ SELECT REGEXP_EXTRACT_ALL('Try `func(x)` or `func(y)`', '`(.+?)`') AS example
 
 The following example demonstrates non-overlapping matches with a capturing group:
 
-```
+```googlesql
 SELECT REGEXP_EXTRACT_ALL('123456', r'\d(\d)\d') AS example;
 
 /*-----------+
@@ -1611,7 +1611,7 @@ The pattern `r'\d(\d)\d'` matches `'123'` and captures `'2'` . The next search s
 
 ## `REGEXP_REPLACE`
 
-```
+```googlesql
 REGEXP_REPLACE(value, regexp, replacement)
 ```
 
@@ -1635,7 +1635,7 @@ If the `regexp` argument isn't a valid regular expression, this function returns
 
 **Examples**
 
-```
+```googlesql
 SELECT REGEXP_REPLACE('Jane Doe', r'^([\p{L}\x27-]+)\s+([\p{L}\x27-]+)$', r'\2, \1') AS formatted_name
 
 /*----------------+
@@ -1647,7 +1647,7 @@ SELECT REGEXP_REPLACE('Jane Doe', r'^([\p{L}\x27-]+)\s+([\p{L}\x27-]+)$', r'\2, 
 
 ## `REPEAT`
 
-```
+```googlesql
 REPEAT(original_value, repetitions)
 ```
 
@@ -1663,7 +1663,7 @@ This function returns an error if the `repetitions` value is negative.
 
 **Examples**
 
-```
+```googlesql
 SELECT REPEAT('abc', 3) AS results
 
 /*-----------+
@@ -1673,7 +1673,7 @@ SELECT REPEAT('abc', 3) AS results
  +-----------*/
 ```
 
-```
+```googlesql
 SELECT REPEAT('abc', NULL) AS results
 
 /*---------+
@@ -1683,7 +1683,7 @@ SELECT REPEAT('abc', NULL) AS results
  +---------*/
 ```
 
-```
+```googlesql
 SELECT REPEAT(NULL, 3) AS results
 
 /*---------+
@@ -1695,7 +1695,7 @@ SELECT REPEAT(NULL, 3) AS results
 
 ## `REPLACE`
 
-```
+```googlesql
 REPLACE(original_value, from_pattern, to_pattern)
 ```
 
@@ -1709,7 +1709,7 @@ Replaces all occurrences of `from_pattern` with `to_pattern` in `original_value`
 
 **Examples**
 
-```
+```googlesql
 WITH desserts AS
   (SELECT 'apple pie' as dessert
   UNION ALL
@@ -1732,7 +1732,7 @@ FROM desserts;
 
 ## `REVERSE`
 
-```
+```googlesql
 REVERSE(value)
 ```
 
@@ -1746,7 +1746,7 @@ Returns the reverse of the input `STRING` or `BYTES` .
 
 **Examples**
 
-```
+```googlesql
 SELECT REVERSE('abc') AS results
 
 /*---------+
@@ -1756,7 +1756,7 @@ SELECT REVERSE('abc') AS results
  +---------*/
 ```
 
-```
+```googlesql
 SELECT FORMAT('%T', REVERSE(b'1a3')) AS results
 
 /*---------+
@@ -1768,7 +1768,7 @@ SELECT FORMAT('%T', REVERSE(b'1a3')) AS results
 
 ## `RPAD`
 
-```
+```googlesql
 RPAD(original_value, return_length[, pattern])
 ```
 
@@ -1795,7 +1795,7 @@ This function returns an error if:
 
 **Examples**
 
-```
+```googlesql
 SELECT FORMAT('%T', RPAD('c', 5)) AS results
 
 /*---------+
@@ -1805,7 +1805,7 @@ SELECT FORMAT('%T', RPAD('c', 5)) AS results
  +---------*/
 ```
 
-```
+```googlesql
 SELECT RPAD('b', 5, 'a') AS results
 
 /*---------+
@@ -1815,7 +1815,7 @@ SELECT RPAD('b', 5, 'a') AS results
  +---------*/
 ```
 
-```
+```googlesql
 SELECT RPAD('abc', 10, 'ghd') AS results
 
 /*------------+
@@ -1825,7 +1825,7 @@ SELECT RPAD('abc', 10, 'ghd') AS results
  +------------*/
 ```
 
-```
+```googlesql
 SELECT RPAD('abc', 2, 'd') AS results
 
 /*---------+
@@ -1835,7 +1835,7 @@ SELECT RPAD('abc', 2, 'd') AS results
  +---------*/
 ```
 
-```
+```googlesql
 SELECT FORMAT('%T', RPAD(b'abc', 10, b'ghd')) AS results
 
 /*---------------+
@@ -1847,7 +1847,7 @@ SELECT FORMAT('%T', RPAD(b'abc', 10, b'ghd')) AS results
 
 ## `RTRIM`
 
-```
+```googlesql
 RTRIM(value1[, value2])
 ```
 
@@ -1861,7 +1861,7 @@ Identical to [TRIM](https://docs.cloud.google.com/spanner/docs/reference/standar
 
 **Examples**
 
-```
+```googlesql
 SELECT RTRIM('***apple***', '*') AS example
 
 /*-----------+
@@ -1871,7 +1871,7 @@ SELECT RTRIM('***apple***', '*') AS example
  +-----------*/
 ```
 
-```
+```googlesql
 SELECT RTRIM('applexxz', 'xyz') AS example
 
 /*---------+
@@ -1883,7 +1883,7 @@ SELECT RTRIM('applexxz', 'xyz') AS example
 
 ## `SAFE_CONVERT_BYTES_TO_STRING`
 
-```
+```googlesql
 SAFE_CONVERT_BYTES_TO_STRING(value)
 ```
 
@@ -1899,13 +1899,13 @@ Converts a sequence of `BYTES` to a `STRING` . Any invalid UTF-8 characters are 
 
 The following statement returns the Unicode replacement character, �.
 
-```
+```googlesql
 SELECT SAFE_CONVERT_BYTES_TO_STRING(b'\xc2') as safe_convert;
 ```
 
 ## `SOUNDEX`
 
-```
+```googlesql
 SOUNDEX(value)
 ```
 
@@ -1923,7 +1923,7 @@ The result of the SOUNDEX consists of a letter followed by 3 digits. Non-latin c
 
 **Examples**
 
-```
+```googlesql
 SELECT 'Ashcraft' AS value, SOUNDEX('Ashcraft') AS soundex
 
 /*----------------------+---------+
@@ -1935,7 +1935,7 @@ SELECT 'Ashcraft' AS value, SOUNDEX('Ashcraft') AS soundex
 
 ## `SPLIT`
 
-```
+```googlesql
 SPLIT(value[, delimiter])
 ```
 
@@ -1957,7 +1957,7 @@ Splitting an empty `STRING` returns an `ARRAY` with a single empty `STRING` .
 
 **Examples**
 
-```
+```googlesql
 WITH letters AS
   (SELECT '' as letter_group
   UNION ALL
@@ -1979,7 +1979,7 @@ FROM letters;
 
 ## `SPLIT_SUBSTR`
 
-```
+```googlesql
 SPLIT_SUBSTR(value, delimiter, start_split[, count])
 ```
 
@@ -2019,7 +2019,7 @@ The optional `count` argument is an integer that specifies the maximum number of
 
 The following example returns an empty string because `count` is `0` :
 
-```
+```googlesql
 SELECT SPLIT_SUBSTR("www.abc.xyz.com", ".", 1, 0) AS example
 
 /*---------+
@@ -2031,7 +2031,7 @@ SELECT SPLIT_SUBSTR("www.abc.xyz.com", ".", 1, 0) AS example
 
 The following example returns two splits starting with the first split:
 
-```
+```googlesql
 SELECT SPLIT_SUBSTR("www.abc.xyz.com", ".", 1, 2) AS example
 
 /*---------+
@@ -2043,7 +2043,7 @@ SELECT SPLIT_SUBSTR("www.abc.xyz.com", ".", 1, 2) AS example
 
 The following example returns one split starting with the first split:
 
-```
+```googlesql
 SELECT SPLIT_SUBSTR("www.abc.xyz.com", ".", 1, 1) AS example
 
 /*---------+
@@ -2055,7 +2055,7 @@ SELECT SPLIT_SUBSTR("www.abc.xyz.com", ".", 1, 1) AS example
 
 The following example returns splits from the right because `start_split` is a negative value:
 
-```
+```googlesql
 SELECT SPLIT_SUBSTR("www.abc.xyz.com", ".", -1, 1) AS example
 
 /*---------+
@@ -2067,7 +2067,7 @@ SELECT SPLIT_SUBSTR("www.abc.xyz.com", ".", -1, 1) AS example
 
 The following example returns a substring with three splits, starting with the first split:
 
-```
+```googlesql
 SELECT SPLIT_SUBSTR("www.abc.xyz.com", ".", 1, 3) AS example
 
 /*-------------+
@@ -2079,7 +2079,7 @@ SELECT SPLIT_SUBSTR("www.abc.xyz.com", ".", 1, 3) AS example
 
 If `start_split` is zero, then it's treated as if it's `1` . The following example returns three substrings starting with the first split:
 
-```
+```googlesql
 SELECT SPLIT_SUBSTR("www.abc.xyz.com", ".", 0, 3) AS example
 
 /*-------------+
@@ -2091,7 +2091,7 @@ SELECT SPLIT_SUBSTR("www.abc.xyz.com", ".", 0, 3) AS example
 
 If `start_split` is greater than the number of splits, then an empty string is returned:
 
-```
+```googlesql
 SELECT SPLIT_SUBSTR("www.abc.xyz.com", ".", 5, 3) AS example
 
 /*---------+
@@ -2103,7 +2103,7 @@ SELECT SPLIT_SUBSTR("www.abc.xyz.com", ".", 5, 3) AS example
 
 In the following example, the `start_split` value ( `-5` ) is less than the negative of the number of splits ( `-4` ), so `start_split` is treated as `1` :
 
-```
+```googlesql
 SELECT SPLIT_SUBSTR("www.abc.xyz.com", ".", -5, 3) AS example
 
 /*-------------+
@@ -2115,7 +2115,7 @@ SELECT SPLIT_SUBSTR("www.abc.xyz.com", ".", -5, 3) AS example
 
 In the following example, the substring from `start_split` to the end of the string is returned because `count` isn't specified:
 
-```
+```googlesql
 SELECT SPLIT_SUBSTR("www.abc.xyz.com", ".", 3) AS example
 
 /*---------+
@@ -2127,7 +2127,7 @@ SELECT SPLIT_SUBSTR("www.abc.xyz.com", ".", 3) AS example
 
 The following two examples demonstrate how `SPLIT_SUBSTR` works with a multi-character delimiter that has overlapping matches in the input string. In each example, the input string contains instances of three asterisks in a row ( `***` ) and the delimiter is two asterisks ( `**` ).
 
-```
+```googlesql
 SELECT SPLIT_SUBSTR('aaa***bbb***ccc', '**', 1, 2) AS example
 
 /*-----------+
@@ -2137,7 +2137,7 @@ SELECT SPLIT_SUBSTR('aaa***bbb***ccc', '**', 1, 2) AS example
  +----------*/
 ```
 
-```
+```googlesql
 SELECT SPLIT_SUBSTR('aaa***bbb***ccc', '**', 2, 2) AS example
 
 /*------------+
@@ -2149,7 +2149,7 @@ SELECT SPLIT_SUBSTR('aaa***bbb***ccc', '**', 2, 2) AS example
 
 ## `STARTS_WITH`
 
-```
+```googlesql
 STARTS_WITH(value, prefix)
 ```
 
@@ -2163,7 +2163,7 @@ Takes two `STRING` or `BYTES` values. Returns `TRUE` if `prefix` is a prefix of 
 
 **Examples**
 
-```
+```googlesql
 SELECT STARTS_WITH('bar', 'b') AS example
 
 /*---------+
@@ -2175,7 +2175,7 @@ SELECT STARTS_WITH('bar', 'b') AS example
 
 ## `STRPOS`
 
-```
+```googlesql
 STRPOS(value, subvalue)
 ```
 
@@ -2189,7 +2189,7 @@ Takes two `STRING` or `BYTES` values. Returns the 1-based position of the first 
 
 **Examples**
 
-```
+```googlesql
 SELECT STRPOS('foo@example.com', '@') AS example
 
 /*---------+
@@ -2201,7 +2201,7 @@ SELECT STRPOS('foo@example.com', '@') AS example
 
 ## `SUBSTR`
 
-```
+```googlesql
 SUBSTR(value, position[, length])
 ```
 
@@ -2229,7 +2229,7 @@ The `length` argument specifies the maximum number of characters or bytes to ret
 
 **Examples**
 
-```
+```googlesql
 SELECT SUBSTR('apple', 2) AS example
 
 /*---------+
@@ -2239,7 +2239,7 @@ SELECT SUBSTR('apple', 2) AS example
  +---------*/
 ```
 
-```
+```googlesql
 SELECT SUBSTR('apple', 2, 2) AS example
 
 /*---------+
@@ -2249,7 +2249,7 @@ SELECT SUBSTR('apple', 2, 2) AS example
  +---------*/
 ```
 
-```
+```googlesql
 SELECT SUBSTR('apple', -2) AS example
 
 /*---------+
@@ -2259,7 +2259,7 @@ SELECT SUBSTR('apple', -2) AS example
  +---------*/
 ```
 
-```
+```googlesql
 SELECT SUBSTR('apple', 1, 123) AS example
 
 /*---------+
@@ -2269,7 +2269,7 @@ SELECT SUBSTR('apple', 1, 123) AS example
  +---------*/
 ```
 
-```
+```googlesql
 SELECT SUBSTR('apple', 123) AS example
 
 /*---------+
@@ -2279,7 +2279,7 @@ SELECT SUBSTR('apple', 123) AS example
  +---------*/
 ```
 
-```
+```googlesql
 SELECT SUBSTR('apple', 123, 5) AS example
 
 /*---------+
@@ -2291,7 +2291,7 @@ SELECT SUBSTR('apple', 123, 5) AS example
 
 ## `SUBSTRING`
 
-```
+```googlesql
 SUBSTRING(value, position[, length])
 ```
 
@@ -2299,7 +2299,7 @@ Alias for [`SUBSTR`](https://docs.cloud.google.com/spanner/docs/reference/standa
 
 ## `TO_BASE32`
 
-```
+```googlesql
 TO_BASE32(bytes_expr)
 ```
 
@@ -2313,7 +2313,7 @@ Converts a sequence of `BYTES` into a base32-encoded `STRING` . To convert a bas
 
 **Example**
 
-```
+```googlesql
 SELECT TO_BASE32(b'abcde\xFF') AS base32_string;
 
 /*------------------+
@@ -2325,7 +2325,7 @@ SELECT TO_BASE32(b'abcde\xFF') AS base32_string;
 
 ## `TO_BASE64`
 
-```
+```googlesql
 TO_BASE64(bytes_expr)
 ```
 
@@ -2341,7 +2341,7 @@ There are several base64 encodings in common use that vary in exactly which alph
 
 **Example**
 
-```
+```googlesql
 SELECT TO_BASE64(b'\377\340') AS base64_string;
 
 /*---------------+
@@ -2353,7 +2353,7 @@ SELECT TO_BASE64(b'\377\340') AS base64_string;
 
 To work with an encoding using a different base64 alphabet, you might need to compose `TO_BASE64` with the `REPLACE` function. For instance, the `base64url` url-safe and filename-safe encoding commonly used in web programming uses `-_=` as the last characters rather than `+/=` . To encode a `base64url` -encoded string, replace `+` and `/` with `-` and `_` respectively.
 
-```
+```googlesql
 SELECT REPLACE(REPLACE(TO_BASE64(b'\377\340'), '+', '-'), '/', '_') as websafe_base64;
 
 /*----------------+
@@ -2365,7 +2365,7 @@ SELECT REPLACE(REPLACE(TO_BASE64(b'\377\340'), '+', '-'), '/', '_') as websafe_b
 
 ## `TO_CODE_POINTS`
 
-```
+```googlesql
 TO_CODE_POINTS(value)
 ```
 
@@ -2386,7 +2386,7 @@ To convert from an array of code points to a `STRING` or `BYTES` , see [CODE_POI
 
 The following examples get the code points for each element in an array of words.
 
-```
+```googlesql
 SELECT
   'foo' AS word,
   TO_CODE_POINTS('foo') AS code_points
@@ -2398,7 +2398,7 @@ SELECT
  +---------+------------------------------------*/
 ```
 
-```
+```googlesql
 SELECT
   'bar' AS word,
   TO_CODE_POINTS('bar') AS code_points
@@ -2410,7 +2410,7 @@ SELECT
  +---------+------------------------------------*/
 ```
 
-```
+```googlesql
 SELECT
   'baz' AS word,
   TO_CODE_POINTS('baz') AS code_points
@@ -2422,7 +2422,7 @@ SELECT
  +---------+------------------------------------*/
 ```
 
-```
+```googlesql
 SELECT
   'giraffe' AS word,
   TO_CODE_POINTS('giraffe') AS code_points
@@ -2434,7 +2434,7 @@ SELECT
  +---------+------------------------------------*/
 ```
 
-```
+```googlesql
 SELECT
   'llama' AS word,
   TO_CODE_POINTS('llama') AS code_points
@@ -2448,7 +2448,7 @@ SELECT
 
 The following examples convert integer representations of `BYTES` to their corresponding ASCII character values.
 
-```
+```googlesql
 SELECT
   b'\x66\x6f\x6f' AS bytes_value,
   TO_CODE_POINTS(b'\x66\x6f\x6f') AS bytes_value_as_integer
@@ -2460,7 +2460,7 @@ SELECT
  +------------------+------------------------*/
 ```
 
-```
+```googlesql
 SELECT
   b'\x00\x01\x10\xff' AS bytes_value,
   TO_CODE_POINTS(b'\x00\x01\x10\xff') AS bytes_value_as_integer
@@ -2474,7 +2474,7 @@ SELECT
 
 The following example demonstrates the difference between a `BYTES` result and a `STRING` result. Notice that the character `Ā` is represented as a two-byte Unicode sequence. As a result, the `BYTES` version of `TO_CODE_POINTS` returns an array with two elements, while the `STRING` version returns an array with a single element.
 
-```
+```googlesql
 SELECT TO_CODE_POINTS(b'Ā') AS b_result, TO_CODE_POINTS('Ā') AS s_result;
 
 /*------------+----------+
@@ -2486,7 +2486,7 @@ SELECT TO_CODE_POINTS(b'Ā') AS b_result, TO_CODE_POINTS('Ā') AS s_result;
 
 ## `TO_HEX`
 
-```
+```googlesql
 TO_HEX(bytes)
 ```
 
@@ -2500,7 +2500,7 @@ Converts a sequence of `BYTES` into a hexadecimal `STRING` . Converts each byte 
 
 **Example**
 
-```
+```googlesql
 SELECT
   b'\x00\x01\x02\x03\xAA\xEE\xEF\xFF' AS byte_string,
   TO_HEX(b'\x00\x01\x02\x03\xAA\xEE\xEF\xFF') AS hex_string
@@ -2514,7 +2514,7 @@ SELECT
 
 ## `TRIM`
 
-```
+```googlesql
 TRIM(value_to_trim[, set_of_characters_to_remove])
 ```
 
@@ -2535,7 +2535,7 @@ If the value to trim is `BYTES` , removes from this value all leading and traili
 
 In the following example, all leading and trailing whitespace characters are removed from `item` because `set_of_characters_to_remove` isn't specified.
 
-```
+```googlesql
 SELECT CONCAT('#', TRIM( '   apple   '), '#') AS example
 
 /*----------+
@@ -2547,7 +2547,7 @@ SELECT CONCAT('#', TRIM( '   apple   '), '#') AS example
 
 In the following example, all leading and trailing `*` characters are removed from ' ***apple*** '.
 
-```
+```googlesql
 SELECT TRIM('***apple***', '*') AS example
 
 /*---------+
@@ -2559,7 +2559,7 @@ SELECT TRIM('***apple***', '*') AS example
 
 In the following example, all leading and trailing `x` , `y` , and `z` characters are removed from 'xzxapplexxy'.
 
-```
+```googlesql
 SELECT TRIM('xzxapplexxy', 'xyz') as example
 
 /*---------+
@@ -2571,7 +2571,7 @@ SELECT TRIM('xzxapplexxy', 'xyz') as example
 
 In the following example, examine how `TRIM` interprets characters as Unicode code-points. If your trailing character set contains a combining diacritic mark over a particular letter, `TRIM` might strip the same diacritic mark from a different letter.
 
-```
+```googlesql
 SELECT
   TRIM('abaW̊', 'Y̊') AS a,
   TRIM('W̊aba', 'Y̊') AS b,
@@ -2587,7 +2587,7 @@ SELECT
 
 In the following example, all leading and trailing `b'n'` , `b'a'` , `b'\xab'` bytes are removed from `item` .
 
-```
+```googlesql
 SELECT b'apple', TRIM(b'apple', b'na\xab') AS example
 
 -- Note that the result of TRIM is of type BYTES, displayed as a base64-encoded string.
@@ -2600,7 +2600,7 @@ SELECT b'apple', TRIM(b'apple', b'na\xab') AS example
 
 ## `UCASE`
 
-```
+```googlesql
 UCASE(val)
 ```
 
@@ -2608,7 +2608,7 @@ Alias for [`UPPER`](https://docs.cloud.google.com/spanner/docs/reference/standar
 
 ## `UPPER`
 
-```
+```googlesql
 UPPER(value)
 ```
 
@@ -2624,7 +2624,7 @@ For `BYTES` arguments, the argument is treated as ASCII text, with all bytes gre
 
 **Examples**
 
-```
+```googlesql
 SELECT UPPER('foo') AS example
 
 /*---------+

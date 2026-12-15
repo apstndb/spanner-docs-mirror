@@ -74,7 +74,7 @@ CREATE TABLE Concerts (
 
 You can use the following Data Manipulation Language (DML) statements to add data to these tables:
 
-```
+```sql
 INSERT INTO Singers (SingerId, FirstName, LastName, BirthDate)
 VALUES (1, "Marc", "Richards", "1970-09-03"),
        (2, "Catalina", "Smith", "1990-08-17"),
@@ -119,7 +119,7 @@ A *distributed union* operator conceptually divides one or more tables into mult
 
 The following query demonstrates this operator:
 
-```
+```googlesql
 SELECT s.songname,
        s.songgenre
 FROM   songs AS s
@@ -204,7 +204,7 @@ Execution statistics
 
 The following query demonstrates this operator:
 
-```
+```googlesql
 SELECT albumtitle
 FROM   songs
        JOIN albums
@@ -235,7 +235,7 @@ A *Distributed outer apply* is a DA with left outer join semantics. See [outer a
 
 The following query demonstrates this operator:
 
-```
+```googlesql
 SELECT lastname,
        concertdate
 FROM   singers LEFT OUTER join@{JOIN_TYPE=APPLY_JOIN} concerts
@@ -317,7 +317,7 @@ A *push broadcast hash join* operator is a distributed hash-join-based implement
 
 *Push broadcast hash join* isn't selected automatically by the optimizer. To use this operator, set the join method to [`PUSH_BROADCAST_HASH_JOIN`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#join-methods) on the query hint, as shown in the following example:
 
-```
+```googlesql
 SELECT a.albumtitle,
        s.songname
 FROM   albums AS a join@{join_method=push_broadcast_hash_join} songs AS s

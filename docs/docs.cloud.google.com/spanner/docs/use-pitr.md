@@ -40,7 +40,7 @@ To update the database schema, run the `ALTER DATABASE` statement ( [GoogleSQL](
 
 ### GoogleSQL
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
     --instance=test-instance \
     --ddl="ALTER DATABASE \`example-db\` \
@@ -51,14 +51,14 @@ If the database name contains a hyphen ( `-` ) or is a reserved keyword, enclose
 
 To view the retention period, get your database's DDL:
 
-```
+```bash
 gcloud spanner databases ddl describe example-db \
     --instance=test-instance
 ```
 
 The output is similar to the following:
 
-```
+```googlesql
 ALTER DATABASE `example-db` SET OPTIONS (
   version_retention_period = '7d'
 );
@@ -67,7 +67,7 @@ ALTER DATABASE `example-db` SET OPTIONS (
 
 ### PostgreSQL
 
-```
+```bash
 gcloud spanner databases ddl update example-db \
     --instance=test-instance \
     --ddl="ALTER DATABASE \"example-db\" \
@@ -78,7 +78,7 @@ If the database name contains a hyphen ( `-` ) or is a reserved keyword, enclose
 
 To view the retention period, get your database's DDL:
 
-```
+```bash
 gcloud spanner databases ddl describe example-db \
     --instance=test-instance
 ```
@@ -557,7 +557,7 @@ The [Database](https://docs.cloud.google.com/spanner/docs/reference/rest/v1/proj
 
 You can get these fields by calling [describe databases](https://docs.cloud.google.com/sdk/gcloud/reference/spanner/databases/describe) or [list databases](https://docs.cloud.google.com/sdk/gcloud/reference/spanner/databases/list) . For example:
 
-```
+```bash
 gcloud spanner databases describe example-db \
     --instance=test-instance
 ```
@@ -580,7 +580,7 @@ versionRetentionPeriod: 3d
 
     Use [execute-sql](https://docs.cloud.google.com/sdk/gcloud/reference/spanner/databases/execute-sql) For example:
 
-    ```
+    ```bash
     gcloud spanner databases execute-sql example-db \
         --instance=test-instance \
         --read-timestamp=2020-09-11T10:19:36.010459-07:00 \
@@ -603,7 +603,7 @@ versionRetentionPeriod: 3d
 
     > **Note:** The `gcloud spanner rows update` command isn't supported for the PostgreSQL interface for Spanner.
 
-    ```
+    ```bash
     gcloud spanner rows update --instance=test-instance \
         --database=example-db --table=Singers \
         --data=SingerId=1,FirstName='Marc'
@@ -646,7 +646,7 @@ You can recover the entire database using either [Backup and Restore](https://do
 
     ### gcloud
 
-    ```
+    ```bash
     gcloud spanner backups create example-db-backup-1 \
         --instance=test-instance \
         --database=example-db \
@@ -1098,7 +1098,7 @@ You can recover the entire database using either [Backup and Restore](https://do
 
     ### gcloud
 
-    ```
+    ```bash
     gcloud spanner databases restore --async \
       --destination-instance=destination-instance --destination-database=example-db-restored \
       --source-instance=test-instance --source-backup=example-db-backup-1
@@ -1485,7 +1485,7 @@ You can recover the entire database using either [Backup and Restore](https://do
 
     Use the [Spanner to Avro](https://docs.cloud.google.com/dataflow/docs/guides/templates/provided-batch#cloud_spanner_to_gcs_avro) Dataflow template to export the database.
 
-    ```
+    ```bash
     gcloud dataflow jobs run JOB_NAME \
        --gcs-location='gs://dataflow-templates/latest/Cloud_Spanner_to_GCS_Avro' \
        --region=DATAFLOW_REGION \
@@ -1515,7 +1515,7 @@ You can recover the entire database using either [Backup and Restore](https://do
 
     Use the [Cloud Storage Avro to Spanner](https://docs.cloud.google.com/dataflow/docs/guides/templates/provided-batch#gcs_avro_to_cloud_spanner) Dataflow template to import the Avro files.
 
-    ```
+    ```bash
     gcloud dataflow jobs run JOB_NAME \
        --gcs-location='gs://dataflow-templates/latest/GCS_Avro_to_Cloud_Spanner' \
        --region=DATAFLOW_REGION \
@@ -1529,7 +1529,7 @@ Before increasing a database's version retention period, you can estimate the ex
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT
   SUM(bytes_per_hour) / (1024 * 1024 * 1024 ) as GiB
 FROM (

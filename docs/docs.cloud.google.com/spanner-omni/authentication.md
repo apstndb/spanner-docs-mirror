@@ -23,7 +23,7 @@ In a secure deployment, accessing Spanner Omni APIs requires a user. You can cre
 
 Create new users so you can assign different roles and audit usage. The following command assigns a new user the `roles/spanner.databaseUser` role so they can read from and write to a Spanner Omni database.
 
-```
+```bash
 spanner users create USER_NAME --roles=roles/spanner.databaseUser
 ```
 
@@ -31,7 +31,7 @@ spanner users create USER_NAME --roles=roles/spanner.databaseUser
 
 Delete obsolete users from the system:
 
-```
+```bash
 spanner users delete USER_NAME
 ```
 
@@ -39,7 +39,7 @@ spanner users delete USER_NAME
 
 Update a user's state and roles. This command overwrites the existing state and roles:
 
-```
+```bash
 spanner users update USER_NAME --roles=NEW_ROLES --state=ACTIVE
 ```
 
@@ -58,7 +58,7 @@ Spanner Omni provides two mechanisms for authenticating users:
 
 Password authentication requires you to enter your username and password. It works only when TLS is enabled on the server.
 
-```
+```bash
 spanner auth login USER_NAME
 ```
 
@@ -77,7 +77,7 @@ For more details, run `spanner auth --help` .
 
 Client certificate authentication requires clients to use certificates signed by the same Certificate Authority (CA) that signed the API server certificates. Include the username of a valid, active user in the `Common Name` field of the certificate. When performing authorization, the roles you assign determine if you have permissions to perform the requested operation. To attach a client certificate to a request, use the `--ca-certificate-file` and `--client-certificate-directory` flags. The following is an example of listing databases:
 
-```
+```bash
 spanner databases list --ca-certificate-file PATH_TO_CA_CERT --client-certificate-directory PATH_TO_CLIENT_CERT_DIR
 ```
 
@@ -87,7 +87,7 @@ Spanner Omni uses most of the same [IAM role and permission names](https://docs.
 
 To list the available roles in Spanner Omni, use the following command:
 
-```
+```bash
 spanner roles list
 ```
 

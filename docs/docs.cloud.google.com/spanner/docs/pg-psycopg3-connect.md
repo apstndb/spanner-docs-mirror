@@ -26,7 +26,7 @@ This page explains how to connect the [PostgreSQL psycopg3 driver](https://www.p
 
 2.  Connect to PGAdapter using TCP.
 
-    ```
+    ```python
     import psycopg
 
     with psycopg.connect("host=APPLICATION_HOST port=PORT dbname=DATABASE_NAME sslmode=disable") as conn:
@@ -49,7 +49,7 @@ To use Unix domain sockets, PGAdapter must be running on the same host as the cl
 
 Verify the PostgreSQL JDBC driver is loaded.
 
-```
+```python
 import psycopg
 
 with psycopg.connect("host=/tmp

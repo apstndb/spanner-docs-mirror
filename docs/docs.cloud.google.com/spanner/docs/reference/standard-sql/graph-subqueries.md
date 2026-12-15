@@ -41,7 +41,7 @@ Subquery expression that produces an array. If the subquery produces zero rows, 
 
 In the following query, an array of transfer amounts is produced for each `Account` owned by each `Person` node:
 
-```
+```googlesql
 GRAPH FinGraph
 MATCH (p:Person)-[:Owns]->(account:Account)
 RETURN
@@ -95,7 +95,7 @@ Checks if the subquery produces at least one row. Returns `TRUE` if at least one
 
 The following query checks whether any person named `"Lee"` owns an account. The subquery contains a graph query expression.
 
-```
+```googlesql
 GRAPH FinGraph
 RETURN EXISTS {
   MATCH (p:Person {Name: "Lee"})-[o:Owns]->(a:Account)
@@ -112,7 +112,7 @@ RETURN EXISTS {
 
 You can include a `MATCH` statement or a graph pattern in an `EXISTS` subquery. The following examples include two ways to construct the subquery and produce similar results:
 
-```
+```googlesql
 GRAPH FinGraph
 RETURN EXISTS {
   MATCH (p:Person {Name: "Lee"})-[o:Owns]->(a:Account)
@@ -125,7 +125,7 @@ RETURN EXISTS {
  +---------*/
 ```
 
-```
+```googlesql
 GRAPH FinGraph
 RETURN EXISTS {
   (p:Person {Name: "Lee"})-[o:Owns]->(a:Account)
@@ -169,7 +169,7 @@ The subquery result must have a single column and that column type must be compa
 
 The following query checks if `'Dana'` is a name of a person who owns an account.
 
-```
+```googlesql
 GRAPH FinGraph
 RETURN 'Dana' IN {
   MATCH (p:Person)-[o:Owns]->(a:Account)
@@ -211,7 +211,7 @@ The same as the column type in the subquery result.
 
 The following query returns the name of any person whose `country` property is `"Australia"` :
 
-```
+```googlesql
 GRAPH FinGraph
 RETURN VALUE {
   MATCH (p:Person {country: "Australia"})

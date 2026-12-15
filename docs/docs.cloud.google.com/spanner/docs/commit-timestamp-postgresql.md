@@ -16,7 +16,7 @@ To insert commit timestamps in your database, complete the following steps:
 
 1.  Create a column of type `SPANNER.COMMIT_TIMESTAMP` . For example:
 
-    ```
+    ```sql
     CREATE TABLE Performances (
         ...
         LastUpdateTime SPANNER.COMMIT_TIMESTAMP NOT NULL,
@@ -75,7 +75,7 @@ Hotspots reduce data performance, even with low write rates. There is no perform
 
 To add a commit timestamp column to an existing table, use the `ALTER TABLE` statement. For example to add a `LastUpdateTime` column to the `Performances` table, use the following statement:
 
-```
+```sql
 ALTER TABLE Performances ADD COLUMN LastUpdateTime SPANNER.COMMIT_TIMESTAMP;
 ```
 
@@ -87,7 +87,7 @@ You use the `SPANNER.PENDING_COMMIT_TIMESTAMP()` function to write the commit ti
 
 The following DML statement updates the `LastUpdateTime` column in the `Performances` table with the commit timestamp:
 
-```
+```sql
 UPDATE Performances SET LastUpdateTime = SPANNER.PENDING_COMMIT_TIMESTAMP()
    WHERE SingerId=1 AND VenueId=2 AND EventDate="2015-10-21"
 ```
@@ -98,7 +98,7 @@ When inserting a row, Spanner writes the commit timestamp value only if you incl
 
 ### C++
 
-```
+```c++
 void InsertDataWithTimestamp(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
   auto commit_result = client.Commit(spanner::Mutations{
@@ -120,7 +120,7 @@ void InsertDataWithTimestamp(google::cloud::spanner::Client client) {
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Collections.Generic;
@@ -171,7 +171,7 @@ public class WriteDataWithTimestampAsyncSample
 
 ### Go
 
-```
+```go
 import (
     "context"
 
@@ -200,7 +200,7 @@ func writeWithTimestamp(db string) error {
 
 ### Java
 
-```
+```java
 static final List<Performance> PERFORMANCES =
     Arrays.asList(
         new Performance(1, 4, "2017-10-05", 11000),
@@ -229,7 +229,7 @@ static void writeExampleDataWithTimestamp(DatabaseClient dbClient) {
 
 ### Node.js
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -292,7 +292,7 @@ try {
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 
 /**
@@ -328,7 +328,7 @@ function insert_data_with_timestamp_column(string $instanceId, string $databaseI
 
 ### Python
 
-```
+```python
 def insert_data_with_timestamp(instance_id, database_id):
     """Inserts data with a COMMIT_TIMESTAMP field into a table."""
 
@@ -353,7 +353,7 @@ def insert_data_with_timestamp(instance_id, database_id):
 
 ### Ruby
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"
@@ -387,7 +387,7 @@ For example, to update a commit timestamp column named `LastUpdateTime` :
 
 ### C++
 
-```
+```c++
 void UpdateDataWithTimestamp(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
   auto commit_result = client.Commit(spanner::Mutations{
@@ -405,7 +405,7 @@ void UpdateDataWithTimestamp(google::cloud::spanner::Client client) {
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Threading.Tasks;
@@ -444,7 +444,7 @@ public class UpdateDataWithTimestampColumnAsyncSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "io"
@@ -471,7 +471,7 @@ func updateWithTimestamp(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 static void updateWithTimestamp(DatabaseClient dbClient) {
   // Mutation can be used to update/insert/delete a single row in a table. Here we use
   // newUpdateBuilder to create update mutations.
@@ -504,7 +504,7 @@ static void updateWithTimestamp(DatabaseClient dbClient) {
 
 ### Node.js
 
-```
+```javascript
 // ...
 
 // Imports the Google Cloud client library
@@ -559,7 +559,7 @@ try {
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 
 /**
@@ -598,7 +598,7 @@ function update_data_with_timestamp_column(string $instanceId, string $databaseI
 
 ### Python
 
-```
+```python
 def update_data_with_timestamp(instance_id, database_id):
     """Updates Performances tables in the database with the COMMIT_TIMESTAMP
     column.
@@ -635,7 +635,7 @@ def update_data_with_timestamp(instance_id, database_id):
 
 ### Ruby
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"
@@ -665,7 +665,7 @@ The following example queries the commit timestamp column of the table.
 
 ### C++
 
-```
+```c++
 void QueryDataWithTimestamp(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
 
@@ -700,7 +700,7 @@ void QueryDataWithTimestamp(google::cloud::spanner::Client client) {
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Collections.Generic;
@@ -742,7 +742,7 @@ public class QueryDataWithTimestampColumnAsyncSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -804,7 +804,7 @@ func queryWithTimestamp(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 static void queryMarketingBudgetWithTimestamp(DatabaseClient dbClient) {
   // Rows without an explicit value for MarketingBudget will have a MarketingBudget equal to
   // null. A try-with-resource block is used to automatically release resources held by
@@ -832,7 +832,7 @@ static void queryMarketingBudgetWithTimestamp(DatabaseClient dbClient) {
 
 ### Node.js
 
-```
+```javascript
 // ...
 
 // Imports the Google Cloud client library
@@ -884,7 +884,7 @@ try {
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 
 /**
@@ -936,7 +936,7 @@ function query_data_with_timestamp_column(string $instanceId, string $databaseId
 
 ### Python
 
-```
+```python
 def query_data_with_timestamp(instance_id, database_id):
     """Queries sample data from the database using SQL.
 
@@ -966,7 +966,7 @@ def query_data_with_timestamp(instance_id, database_id):
 
 ### Ruby
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"

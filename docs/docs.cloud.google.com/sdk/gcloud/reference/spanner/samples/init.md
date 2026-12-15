@@ -22,13 +22,13 @@ EXAMPLES
 
 To initialize the 'finance' sample app using instance 'my-instance', run:
 
-```
+```bash
 gcloud spanner samples init finance --instance-id=my-instance
 ```
 
 To initialize the 'finance-graph' sample app using instance 'my-instance', run:
 
-```
+```bash
 gcloud spanner samples init finance-graph --instance-id=my-instance
 ```
 
@@ -57,10 +57,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner samples init
 ```
 
-```
+```bash
 gcloud beta spanner samples init
 ```

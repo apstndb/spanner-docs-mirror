@@ -15,7 +15,7 @@ The GoogleSQL procedural language lets you execute multiple statements in one qu
 
 **Syntax**
 
-```
+```sql
 CALL procedure_name (procedure_argument[, …])
 ```
 
@@ -29,6 +29,6 @@ The maximum depth of procedure calls is 50 frames.
 
 The following example cancels a query with the query ID `12345` .
 
-```
+```sql
 CALL cancel_query("12345");
 ```

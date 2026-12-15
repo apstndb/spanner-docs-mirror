@@ -22,7 +22,7 @@ EXAMPLES
 
 To list the Cloud Spanner database roles in a database, run:
 
-```
+```bash
 gcloud spanner databases roles list --instance=my-instance-id --database=my-database-id
 ```
 
@@ -83,10 +83,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner databases roles list
 ```
 
-```
+```bash
 gcloud beta spanner databases roles list
 ```

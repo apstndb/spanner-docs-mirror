@@ -48,7 +48,7 @@ gcloud components install spanner-cli
 
 If installation using the Google Cloud CLI command is unsuccessful or not feasible in your shell environment, Spanner provides standalone Debian (.deb) and RPM (.rpm) packages. You can use these packages to manually install on compatible systems. To install, run the following command:
 
-```
+```bash
 apt-get install google-cloud-cli-spanner-cli
 ```
 
@@ -72,7 +72,7 @@ The Spanner CLI supports the following configurable options:
 
 5.  Run the following command to start the Spanner CLI and interact with your Spanner database:
 
-    ```
+    ```bash
     gcloud spanner cli DATABASE_ID --instance=INSTANCE_ID
     ```
 
@@ -89,7 +89,7 @@ You can execute SQL statements in the Spanner CLI by using the [`execute` option
 
 To use the `execute` flag to execute SQL, run the following [`gcloud spanner cli`](https://docs.cloud.google.com/sdk/gcloud/reference/spanner/cli) command:
 
-```
+```bash
 gcloud spanner cli DATABASE_ID --instance INSTANCE_ID \
     --execute "SQL"
 ```
@@ -102,7 +102,7 @@ Replace the following:
 
 For example, to execute a DDL statement:
 
-```
+```bash
 gcloud spanner cli test-database --instance test-instance \
     --execute "CREATE TABLE Singers ( \
         SingerId   INT64 NOT NULL, \
@@ -115,7 +115,7 @@ gcloud spanner cli test-database --instance test-instance \
 
 To execute a DML statement:
 
-```
+```bash
 gcloud spanner cli test-database --instance test-instance \
     --execute "INSERT INTO Singers (SingerId, FirstName, LastName, SingerInfo) \
         VALUES(1, 'Marc', 'Richards', 'nationality: USA'), \
@@ -127,14 +127,14 @@ gcloud spanner cli test-database --instance test-instance \
 
 If you use the file-based input and output method, Spanner reads its input from a file and writes its output to another file. To use the file-based input and output method to execute SQL, run the following command:
 
-```
+```bash
 gcloud spanner cli DATABASE_ID --instance INSTANCE_ID \
     --source INPUT_FILE_PATH --tee OUTPUT_FILE_PATH
 ```
 
 You can also use the file-based redirection input and output method:
 
-```
+```bash
 gcloud spanner cli DATABASE_ID --instance INSTANCE_ID \
     < INPUT_FILE_PATH > OUTPUT_FILE_PATH
 ```
@@ -150,7 +150,7 @@ Replace the following:
 
 You can start an interactive Spanner CLI session, which lets you directly type SQL statements and meta-commands and see results in the CLI. To do so, run the following command:
 
-```
+```bash
 gcloud spanner cli DATABASE_ID --instance=INSTANCE_ID
 ```
 

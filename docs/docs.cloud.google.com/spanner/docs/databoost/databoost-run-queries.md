@@ -95,13 +95,13 @@ To run a federated Data Boost query starting in the Spanner Studio, do the follo
 
     BigQuery Studio opens with the following query:
 
-    ```
+    ```sql
     SELECT * FROM EXTERNAL_QUERY("PROJECT-ID.LOCATION.CONNECTION-ID", "SELECT * FROM INFORMATION_SCHEMA.TABLES;");
     ```
 
     You can replace this with your federated query. For example, you might make a query that's similar to the following example. This example makes a federated query from a table named `orders` in a Spanner database and joins the results with a BigQuery table named `mydataset.customers` .
 
-    ```
+    ```sql
     SELECT c.customer_id, c.name, rq.first_order_date
     FROM mydataset.customers AS c
     LEFT OUTER JOIN EXTERNAL_QUERY(
@@ -137,7 +137,7 @@ To create an external data connection from BigQuery to a Spanner database and us
 
 The following example uses the [`bq mk`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_mk) command to create a new connection named `my_connection` with the two required properties for Data Boost:
 
-```
+```bash
 bq mk --connection --connection_type='CLOUD_SPANNER' --location='us' \
 --properties='{"database":"projects/my-project/instances/my-instance/databases/my-database", "useParallelism":true, "useDataBoost": true}' my_connection
 ```
@@ -194,7 +194,7 @@ Use the [`CREATE CONNECTION` statement](https://docs.cloud.google.com/bigquery/d
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE CONNECTION [IF NOT EXISTS] `CONNECTION_NAME`
     OPTIONS (
       connection_type = "CLOUD_RESOURCE",
@@ -217,7 +217,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 1.  In a command-line environment, create a connection:
 
-    ```
+    ```bash
     bq mk --connection --location=REGION --project_id=PROJECT_ID \
         --connection_type=CLOUD_RESOURCE CONNECTION_ID
     ```
@@ -240,7 +240,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 2.  Retrieve and copy the service account ID for use in a later step:
 
-    ```
+    ```bash
     bq show --connection PROJECT_ID.REGION.CONNECTION_ID
     ```
 
@@ -588,7 +588,7 @@ Use the [`CREATE EXTERNAL SCHEMA` data definition language (DDL) statement](http
 
 2.  In the query editor, enter the following statement:
 
-    ```
+    ```googlesql
     CREATE EXTERNAL SCHEMA DATASET_NAME
       OPTIONS (
         external_source = 'SPANNER_EXTERNAL_SOURCE',
@@ -618,7 +618,7 @@ For more information about how to run queries, see [Run an interactive query](ht
 
 In a command-line environment, create an external dataset by using the [`bq mk` command](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference#mk-dataset) :
 
-```
+```bash
 bq --location=LOCATION mk --dataset \
     --external_source SPANNER_EXTERNAL_SOURCE \
     DATASET_NAME
@@ -626,7 +626,7 @@ bq --location=LOCATION mk --dataset \
 
 Alternatively, create with a connection:
 
-```
+```bash
 bq --location=LOCATION mk --dataset \
     --external_source SPANNER_EXTERNAL_SOURCE \
     --connection_id PROJECT_ID.LOCATION.CONNECTION_NAME \
@@ -749,7 +749,7 @@ Before you proceed, you must create the underlying Spanner external dataset usin
 
 You can create non-incremental materialized views that reference [Spanner external dataset tables](https://docs.cloud.google.com/bigquery/docs/spanner-external-datasets) by using the `allow_non_incremental_definition` option. The following example uses a base Spanner external dataset table:
 
-```
+```googlesql
 /*
   You must create the spanner_external_dataset with a CLOUD_RESOURCE connection.
 */

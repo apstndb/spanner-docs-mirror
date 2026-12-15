@@ -16,13 +16,13 @@ The [Spanner dialect for SQLAlchemy](https://github.com/googleapis/google-cloud-
 
 To set up the Spanner dialect for SQLAlchemy in your application, install the [`sqlalchemy-spanner package`](https://pypi.org/project/sqlalchemy-spanner/) .
 
-```
+```sql
 pip3 install sqlalchemy-spanner
 ```
 
 Alternatively, you can install from source.
 
-```
+```sql
 git clone https://github.com/googleapis/google-cloud-python.git
 cd google-cloud-python/packages/sqlalchemy-spanner
 python setup.py install

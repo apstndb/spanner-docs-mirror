@@ -87,7 +87,7 @@ For optional parameters and template details, see [Spanner to Cloud Storage Text
 
 Run the following command:
 
-```
+```bash
 gcloud dataflow jobs run JOB_NAME \
     --gcs-location=gs://dataflow-templates/latest/Spanner_to_GCS_Text \
     --region=REGION \
@@ -209,7 +209,7 @@ message ImportManifest {
 
 The following example shows a manifest file for importing tables called `Albums` and `Singers` into a GoogleSQL-dialect database. The `Albums` table uses the column schema that the job retrieves from the database, and the `Singers` table uses the schema that the manifest file specifies:
 
-```
+```json
 {
   "tables": [
     {
@@ -270,7 +270,7 @@ For optional parameters and template details, see [Cloud Storage Text to Spanner
 
 Run the following command:
 
-```
+```bash
 gcloud dataflow jobs run JOB_NAME \
     --gcs-location=gs://dataflow-templates/latest/GCS_Text_to_Cloud_Spanner \
     --region=REGION \

@@ -65,7 +65,7 @@ CREATE TABLE Concerts (
 
 You can use the following Data Manipulation Language (DML) statements to add data to these tables:
 
-```
+```sql
 INSERT INTO Singers (SingerId, FirstName, LastName, BirthDate)
 VALUES (1, "Marc", "Richards", "1970-09-03"),
        (2, "Catalina", "Smith", "1990-08-17"),
@@ -102,7 +102,7 @@ A *union all* operator combines all row sets of its children without removing du
 
 The following query demonstrates this operator:
 
-```
+```googlesql
 SELECT 1 a,
        2 b
 UNION ALL
@@ -131,7 +131,7 @@ The union all operator combines its input rows, and in this example it sends the
 
 The following query succeeds because the same set of data types is used for each column, even though the children use different variables for the column names:
 
-```
+```googlesql
 SELECT 1 a,
        2 b
 UNION ALL
@@ -141,7 +141,7 @@ SELECT 3 c,
 
 The following query fails because the children use different data types for the columns:
 
-```
+```googlesql
 SELECT 1 a,
        2 b
 UNION ALL

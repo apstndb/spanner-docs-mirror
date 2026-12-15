@@ -22,13 +22,13 @@ EXAMPLES
 
 To remove an IAM policy binding for the role of 'roles/spanner.backupAdmin' for the user 'test-user@gmail.com' with backup 'example-backup' and instance 'example-instance', run:
 
-```
+```bash
 gcloud spanner backups remove-iam-policy-binding example-backup --instance='example-instance' --member='user:test-user@gmail.com' --role='roles/spanner.backupAdmin'
 ```
 
 To remove an IAM policy binding which expires at the end of the year 2018 for the role of 'roles/spanner.backupAdmin' and the user 'test-user@gmail.com' with backup 'example-backup' and instance 'example-instance', run:
 
-```
+```bash
 gcloud spanner backups remove-iam-policy-binding example-backup --instance='example-instance' --member='user:test-user@gmail.com' --role='roles/spanner.backupAdmin' --condition='expression=request.time <
  timestamp("2019-01-01T00:00:00Z"),title=expires_end_of_2018,descrip\
 tion=Expires at midnight on 2018-12-31'
@@ -121,10 +121,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner backups remove-iam-policy-binding
 ```
 
-```
+```bash
 gcloud beta spanner backups remove-iam-policy-binding
 ```

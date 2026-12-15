@@ -40,7 +40,7 @@ The following sample shows how to get commit statistics using the Spanner client
 
 The following code calls `set_return_stats()` on `CommitOptions` and returns a mutation count of 6, because we are inserting or updating 2 rows and 3 columns in each row.
 
-```
+```c++
 void GetCommitStatistics(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
 
@@ -68,7 +68,7 @@ In C#, commit statistics are not returned directly through the API. Instead, the
 
 The following code enables commit statistics logging for all transactions by setting the `LogCommitStats` property on `SpannerConnectionStringBuilder` to true. The code also implements a sample logger that keeps a reference to the last seen commit response. The `MutationCount` is then retrieved from this response and displayed.
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using Google.Cloud.Spanner.V1;
 using Google.Cloud.Spanner.V1.Internal.Logging;
@@ -145,7 +145,7 @@ public class LogCommitStatsAsyncSample
 
 The following code sets the `ReturnCommitStats` flag and prints out the mutation count when the transaction is successfully committed.
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -184,7 +184,7 @@ func commitStats(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 import com.google.cloud.spanner.CommitResponse;
 import com.google.cloud.spanner.DatabaseClient;
 import com.google.cloud.spanner.DatabaseId;
@@ -240,7 +240,7 @@ public class GetCommitStatsSample {
 
 The following code sets the `returnCommitStats` flag and returns a mutation count of 6, because we are inserting or updating 2 rows and 3 columns in each row.
 
-```
+```javascript
 // Imports the Google Cloud client library.
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -285,7 +285,7 @@ try {
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 use Google\Cloud\Spanner\Transaction;
 
@@ -332,7 +332,7 @@ Instead of returning commit statistics directly through the API, the Python clie
 
 The following code enables commit statistics logging for all transactions by setting `database.log_commit_stats = True` . The code also implements a sample logger that keeps a reference to the last seen commit response. The `mutation_count` is then retrieved from this response and displayed.
 
-```
+```python
 def log_commit_stats(instance_id, database_id):
     """Inserts sample data using DML and displays the commit statistics."""
 
@@ -374,7 +374,7 @@ def log_commit_stats(instance_id, database_id):
 
 The following code sets the `return_commit_stats` flag and returns a mutation count of 6, because we are inserting or updating 2 rows and 3 columns in each row.
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"

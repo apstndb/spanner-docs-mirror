@@ -139,7 +139,7 @@ The following code example updates the `MarketingBudget` column of the `Albums` 
 
 You use the `ExecutePartitionedDml()` function to execute a partitioned DML statement.
 
-```
+```c++
 void DmlPartitionedUpdate(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
   auto result = client.ExecutePartitionedDml(
@@ -155,7 +155,7 @@ void DmlPartitionedUpdate(google::cloud::spanner::Client client) {
 
 You use the `ExecutePartitionedUpdateAsync()` method to execute a partitioned DML statement.
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Threading.Tasks;
@@ -182,7 +182,7 @@ public class UpdateUsingPartitionedDmlCoreAsyncSample
 
 You use the `PartitionedUpdate()` method to execute a partitioned DML statement.
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -213,7 +213,7 @@ func updateUsingPartitionedDML(w io.Writer, db string) error {
 
 You use the `executePartitionedUpdate()` method to execute a partitioned DML statement.
 
-```
+```java
 static void updateUsingPartitionedDml(DatabaseClient dbClient) {
   String sql = "UPDATE Albums SET MarketingBudget = 100000 WHERE SingerId > 1";
   long rowCount = dbClient.executePartitionedUpdate(Statement.of(sql));
@@ -225,7 +225,7 @@ static void updateUsingPartitionedDml(DatabaseClient dbClient) {
 
 You use the `runPartitionedUpdate()` method to execute a partitioned DML statement.
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -262,7 +262,7 @@ try {
 
 You use the `executePartitionedUpdate()` method to execute a partitioned DML statement.
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 
 /**
@@ -300,7 +300,7 @@ function update_data_with_partitioned_dml(string $instanceId, string $databaseId
 
 You use the `execute_partitioned_dml()` method to execute a partitioned DML statement.
 
-```
+```python
 # instance_id = "your-spanner-instance"
 # database_id = "your-spanner-db-id"
 
@@ -319,7 +319,7 @@ print("{} records updated.".format(row_ct))
 
 You use the `execute_partitioned_update()` method to execute a partitioned DML statement.
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"
@@ -340,7 +340,7 @@ The following code example deletes rows from the `Singers` table, based on the `
 
 ### C++
 
-```
+```c++
 void DmlPartitionedDelete(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
   auto result = client.ExecutePartitionedDml(
@@ -353,7 +353,7 @@ void DmlPartitionedDelete(google::cloud::spanner::Client client) {
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Threading.Tasks;
@@ -378,7 +378,7 @@ public class DeleteUsingPartitionedDmlCoreAsyncSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -408,7 +408,7 @@ func deleteUsingPartitionedDML(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 static void deleteUsingPartitionedDml(DatabaseClient dbClient) {
   String sql = "DELETE FROM Singers WHERE SingerId > 10";
   long rowCount = dbClient.executePartitionedUpdate(Statement.of(sql));
@@ -418,7 +418,7 @@ static void deleteUsingPartitionedDml(DatabaseClient dbClient) {
 
 ### Node.js
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -453,7 +453,7 @@ try {
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 
 /**
@@ -489,7 +489,7 @@ function delete_data_with_partitioned_dml(string $instanceId, string $databaseId
 
 ### Python
 
-```
+```python
 # instance_id = "your-spanner-instance"
 # database_id = "your-spanner-db-id"
 spanner_client = spanner.Client()
@@ -503,7 +503,7 @@ print("{} record(s) deleted.".format(row_ct))
 
 ### Ruby
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"

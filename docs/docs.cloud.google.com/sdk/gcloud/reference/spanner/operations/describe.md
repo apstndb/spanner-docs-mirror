@@ -22,25 +22,25 @@ EXAMPLES
 
 To describe a Cloud Spanner instance operation, run:
 
-```
+```bash
 gcloud spanner operations describe _auto_12345 --instance=my-instance-id
 ```
 
 To describe a Cloud Spanner database operation, run:
 
-```
+```bash
 gcloud spanner operations describe _auto_12345 --instance=my-instance-id --database=my-database-id
 ```
 
 To describe a Cloud Spanner backup operation, run:
 
-```
+```bash
 gcloud spanner operations describe _auto_12345 --instance=my-instance-id --backup=my-backup-id
 ```
 
 To describe an instance partition operation, run:
 
-```
+```bash
 gcloud spanner operations describe _auto_12345 --instance=my-instance-id --instance-partition=my-partition-id
 ```
 
@@ -80,10 +80,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner operations describe
 ```
 
-```
+```bash
 gcloud beta spanner operations describe
 ```

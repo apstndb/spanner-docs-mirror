@@ -22,13 +22,13 @@ EXAMPLES
 
 To restore a backup, run:
 
-```
+```bash
 gcloud spanner databases restore --source-backup=BACKUP_ID --source-instance=SOURCE_INSTANCE --destination-database=DATABASE --destination-instance=INSTANCE_NAME
 ```
 
 To restore a backup using relative names, run:
 
-```
+```bash
 gcloud spanner databases restore --source-backup=projects/PROJECT_ID/instances/SOURCE_INSTANCE_ID/backups/BACKUP_ID --destination-database=projects/PROJECT_ID/instances/SOURCE_INSTANCE_ID/databases/DATABASE_ID
 ```
 
@@ -184,10 +184,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner databases restore
 ```
 
-```
+```bash
 gcloud beta spanner databases restore
 ```

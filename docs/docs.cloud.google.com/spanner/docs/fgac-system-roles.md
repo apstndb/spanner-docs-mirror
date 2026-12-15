@@ -38,13 +38,13 @@ This page defines the characteristics, constraints, and intended use of the thre
 
 - System roles can't be members of other database roles. That is, the following GoogleSQL statement is invalid:
 
-  ```
+  ```sql
   GRANT ROLE pii_access TO ROLE spanner_info_reader;
   ```
 
 - You can't grant membership in the `public` role to your database roles. For example, the following GoogleSQL statement is also invalid:
 
-  ```
+  ```sql
   GRANT ROLE public TO ROLE pii_access;
   ```
 
@@ -52,7 +52,7 @@ This page defines the characteristics, constraints, and intended use of the thre
 
   ### GoogleSQL
 
-  ````
+  ```` sql
     GRANT ROLE spanner_info_reader TO ROLE pii_access;
     GRANT ROLE spanner_sys_reader TO ROLE pii_access;
     ```
@@ -60,7 +60,7 @@ This page defines the characteristics, constraints, and intended use of the thre
 
   ### PostgreSQL
 
-  ```
+  ```sql
   GRANT spanner_info_reader TO pii_access;
   GRANT spanner_sys_reader TO pii_access;
   ```

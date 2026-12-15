@@ -64,7 +64,7 @@ To store new properties and edges produced by algorithms in generic child tables
 
 Step 1: Create generic child tables
 
-```
+```googlesql
 -- Create `AccountAlgoProperty` as a child table of `Account`, to store all
 -- properties produced by algorithms for `Account`.
 -- `algo_run_id`: a unique ID for a given algorithm run.
@@ -97,7 +97,7 @@ CREATE TABLE AccountAlgoEdge (
 
 Step 2: Store properties and edges produced by algorithms as child table rows, along with the unique `algo_run_id` that produced them.
 
-```
+```googlesql
 -- Store PageRank score as property in child table.
 EXPORT DATA
  OPTIONS (format = "CLOUD_SPANNER",
@@ -129,7 +129,7 @@ RETURN source_node.id AS id, "shortest_path_456" AS algo_run_id,
 
 Step 3: Access algorithm output using [`GRAPH_TABLE`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-sql-queries#graph_table_operator)
 
-```
+```googlesql
 SELECT acct.id, prop.float_val AS page_rank_score
 FROM GRAPH_TABLE(
   FinGraph
@@ -149,7 +149,7 @@ FROM GRAPH_TABLE(
 
 Step 4: Optionally, create a logical graph augmented with algorithm generated properties and edges to make accessing algorithm output easier.
 
-```
+```googlesql
 -- Create a view that aggregates non-null algorithm properties per node into
 -- name-value pairs in JSON.
 CREATE OR REPLACE VIEW AccountWithAlgoProperties SQL SECURITY INVOKER AS
@@ -196,7 +196,7 @@ CREATE OR REPLACE PROPERTY GRAPH FinGraphAugmented
 
 You can then directly access algorithm properties and navigate through algorithm generated edges in graph query:
 
-```
+```googlesql
 -- Retrieve PageRank score property in graph query.
 GRAPH FinGraphAugmented
 MATCH (a:Account)
@@ -226,7 +226,7 @@ If you are experimenting with different algorithms or different input parameters
 
 If the algorithm output contains multiple element types, you might want to include `ELEMENT_DEFINITION_NAME` in your output to differentiate them. For example:
 
-```
+```googlesql
 EXPORT DATA OPTIONS (
   uri = "gs://bucket-name/page_rank.csv",
   format = "csv",

@@ -38,7 +38,7 @@ Major compactions run as background operations. However, if your instance has co
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
     CALL compact_all();
     ```
 
@@ -56,7 +56,7 @@ Major compactions run as background operations. However, if your instance has co
 
 To trigger compactions programmatically using the C++ client library:
 
-```
+```c++
 void Compact(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
 

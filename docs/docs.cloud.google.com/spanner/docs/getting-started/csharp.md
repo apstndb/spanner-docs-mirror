@@ -36,13 +36,13 @@ In particular, make sure that you run [`gcloud auth application-default login`](
 
     1.  First, set `PROJECT_ID` for the current PowerShell session:
 
-        ```
+        ```bash
         $env:PROJECT_ID = "MY_PROJECT_ID"
         ```
 
     2.  Then, set `PROJECT_ID` for all processes created after this command:
 
-        ```
+        ```bash
         [Environment]::SetEnvironmentVariable("PROJECT_ID", "MY_PROJECT_ID", "User")
         ```
 
@@ -58,19 +58,19 @@ In particular, make sure that you run [`gcloud auth application-default login`](
 
     1.  First, to set `GOOGLE_APPLICATION_CREDENTIALS` for this PowerShell session:
 
-        ```
+        ```bash
         $env:GOOGLE_APPLICATION_CREDENTIALS = "C:\Users\CURRENT_USER\Downloads\FILENAME.json"
         ```
 
     2.  Then, to set `GOOGLE_APPLICATION_CREDENTIALS` for all processes created after this command:
 
-        ```
+        ```bash
         [Environment]::SetEnvironmentVariable("GOOGLE_APPLICATION_CREDENTIALS", "C:\Users\CURRENT_USER\Downloads\FILENAME.json", "User")
         ```
 
 4.  Clone the sample app repository to your local machine:
 
-    ```
+    ```c#
     git clone https://github.com/GoogleCloudPlatform/dotnet-docs-samples
     ```
 
@@ -80,7 +80,7 @@ In particular, make sure that you run [`gcloud auth application-default login`](
 
 6.  Change to the directory within the downloaded repository that contains the compiled application. For example:
 
-    ```
+    ```c#
     cd dotnet-docs-samples\spanner\api\Spanner
     ```
 
@@ -306,13 +306,13 @@ public class WriteUsingDmlCoreAsyncSample
 
 Run the sample using the `writeUsingDml` argument.
 
-```
+```c#
 dotnet run writeUsingDml $env:PROJECT_ID test-instance example-db
 ```
 
 You should see:
 
-```
+```c#
 4 row(s) inserted...
 ```
 
@@ -408,13 +408,13 @@ public class InsertDataAsyncSample
 
 Run the sample using the `insertSampleData` argument.
 
-```
+```c#
 dotnet run insertSampleData $env:PROJECT_ID test-instance example-db
 ```
 
 You should see:
 
-```
+```c#
 Inserted data.
 ```
 
@@ -430,14 +430,14 @@ Execute the following SQL statement to read the values of all columns from the `
 
 ### GoogleSQL
 
-```
+```googlesql
 gcloud spanner databases execute-sql example-db --instance=test-instance \
     --sql='SELECT SingerId, AlbumId, AlbumTitle FROM Albums'
 ```
 
 ### GoogleSQL Pipe syntax
 
-```
+```sql
 gcloud spanner databases execute-sql example-db --instance=test-instance \
     --sql='FROM Albums |> SELECT SingerId, AlbumId, AlbumTitle'
 ```
@@ -446,7 +446,7 @@ gcloud spanner databases execute-sql example-db --instance=test-instance \
 
 The result shows:
 
-```
+```c#
 SingerId AlbumId AlbumTitle
 1        1       Total Junk
 1        2       Go, Go, Go
@@ -500,13 +500,13 @@ public class QuerySampleDataAsyncSample
 
 Here's how to issue the query and access the data:
 
-```
+```c#
 dotnet run querySampleData $env:PROJECT_ID test-instance example-db
 ```
 
 You should see the following result:
 
-```
+```c#
 SingerId: 1 AlbumId: 1 AlbumTitle: Total Junk
 SingerId: 1 AlbumId: 2 AlbumTitle: Go, Go, Go
 SingerId: 2 AlbumId: 1 AlbumTitle: Green
@@ -613,13 +613,13 @@ public class QueryUsingParametersAsyncPostgresSample
 
 Here's how to issue the query with a parameter and access the data:
 
-```
+```c#
 dotnet run queryWithParameter $env:PROJECT_ID test-instance example-db
 ```
 
 You should see the following result:
 
-```
+```c#
 SingerId : 12 FirstName : Melissa LastName : Garcia
 ```
 
@@ -637,7 +637,7 @@ Use the following [`ALTER TABLE`](https://docs.cloud.google.com/spanner/docs/ref
 
 ### GoogleSQL
 
-```
+```googlesql
 gcloud spanner databases ddl update example-db --instance=test-instance \
     --ddl='ALTER TABLE Albums ADD COLUMN MarketingBudget INT64'
 ```
@@ -651,7 +651,7 @@ gcloud spanner databases ddl update example-db --instance=test-instance \
 
 You should see:
 
-```
+```c#
 Schema updating...done.
 ```
 
@@ -707,13 +707,13 @@ public class AddColumnAsyncPostgresSample
 
 Run the sample using the `addColumn` command.
 
-```
+```c#
 dotnet run addColumn $env:PROJECT_ID test-instance example-db
 ```
 
 You should see:
 
-```
+```c#
 Added the MarketingBudget column.
 ```
 
@@ -755,13 +755,13 @@ public class UpdateDataAsyncSample
 
 Run the sample using the `writeDataToNewColumn` command.
 
-```
+```c#
 dotnet run writeDataToNewColumn $env:PROJECT_ID test-instance example-db
 ```
 
 You should see:
 
-```
+```c#
 Updated data.
 ```
 
@@ -807,13 +807,13 @@ public class QueryNewColumnAsyncSample
 
 To execute this query, run the sample using the `queryNewColumn` argument.
 
-```
+```c#
 dotnet run queryNewColumn $env:PROJECT_ID test-instance example-db
 ```
 
 You should see:
 
-```
+```c#
 SingerId : 1 AlbumId : 1 MarketingBudget : 100000
 SingerId : 1 AlbumId : 2 MarketingBudget :
 SingerId : 2 AlbumId : 1 MarketingBudget :
@@ -926,13 +926,13 @@ public class UpdateUsingDmlAsyncPostgresSample
 
 Run the sample using the `writeWithTransactionUsingDml` argument.
 
-```
+```c#
 dotnet run writeWithTransactionUsingDml $env:PROJECT_ID test-instance example-db
 ```
 
 You should see:
 
-```
+```c#
 Transaction complete.
 ```
 
@@ -954,14 +954,14 @@ You can add an index on the command line using the gcloud CLI or programmaticall
 
 Use the following [`CREATE INDEX`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#create_index) command to add an index to the database:
 
-```
+```bash
 gcloud spanner databases ddl update example-db --instance=test-instance \
     --ddl='CREATE INDEX AlbumsByAlbumTitle ON Albums(AlbumTitle)'
 ```
 
 You should see:
 
-```
+```c#
 Schema updating...done.
 ```
 
@@ -991,13 +991,13 @@ public class AddIndexAsyncSample
 
 Run the sample using the `addIndex` command.
 
-```
+```c#
   dotnet run addIndex $env:PROJECT_ID test-instance example-db
 ```
 
 Adding an index can take a few minutes. After the index is added, you should see:
 
-```
+```c#
   Added the AlbumsByAlbumTitle index.
 ```
 
@@ -1011,7 +1011,7 @@ Create an alternate definition of `AlbumsByAlbumTitle` that stores a copy of `Ma
 
 ### GoogleSQL
 
-```
+```googlesql
 gcloud spanner databases ddl update example-db --instance=test-instance \
     --ddl='CREATE INDEX AlbumsByAlbumTitle2 ON Albums(AlbumTitle) STORING (MarketingBudget)
 ```
@@ -1025,7 +1025,7 @@ gcloud spanner databases ddl update example-db --instance=test-instance \
 
 Adding an index can take a few minutes. After the index is added, you should see:
 
-```
+```c#
 Schema updating...done.
 ```
 
@@ -1055,13 +1055,13 @@ public class AddStoringIndexAsyncSample
 
 Run the sample using the `addStoringIndex` command.
 
-```
+```c#
 dotnet run addStoringIndex $env:PROJECT_ID test-instance example-db
 ```
 
 You should see:
 
-```
+```c#
 Added the AlbumsByAlbumTitle2 index.
 ```
 
@@ -1110,13 +1110,13 @@ public class QueryDataWithStoringIndexAsyncSample
 
 Run the sample using the `queryDataWithStoringIndex` command.
 
-```
+```c#
 dotnet run queryDataWithStoringIndex $env:PROJECT_ID test-instance example-db
 ```
 
 You should see output similar to:
 
-```
+```c#
 AlbumId : 2 AlbumTitle : Forever Hold your Peace MarketingBudget : 300000
 AlbumId : 2 AlbumTitle : Go, Go, Go MarketingBudget : 300000
 ```
@@ -1260,13 +1260,13 @@ public class QueryDataWithTransactionCoreAsyncSample
 
 Run the sample using the `queryDataWithTransaction` command.
 
-```
+```c#
 dotnet run queryDataWithTransaction $env:PROJECT_ID test-instance example-db
 ```
 
 You should see output similar to:
 
-```
+```c#
 SingerId : 2 AlbumId : 2 AlbumTitle : Forever Hold your Peace
 SingerId : 1 AlbumId : 2 AlbumTitle : Go, Go, Go
 SingerId : 2 AlbumId : 1 AlbumTitle : Green
@@ -1289,7 +1289,7 @@ If you delete an instance, all databases within it are automatically deleted. Th
 
 #### On the command line
 
-```
+```c#
 gcloud spanner databases delete example-db --instance=test-instance
 ```
 
@@ -1311,7 +1311,7 @@ Deleting an instance automatically drops all databases created in that instance.
 
 #### On the command line
 
-```
+```c#
 gcloud spanner instances delete test-instance
 ```
 

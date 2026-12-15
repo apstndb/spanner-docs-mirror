@@ -55,7 +55,7 @@ Spanner Omni servers can export their own traces in OTLP format to a trace colle
 
 - On Kubernetes, set the `deployment.traceExporterEndpoint` Helm value:
 
-  ```
+  ```bash
   helm upgrade spanner-omni oci://us-docker.pkg.dev/spanner-omni/charts/spanner-omni \
       --version 2.0.0 \
       --namespace NAMESPACE \
@@ -80,7 +80,7 @@ Starting with Spanner Omni release `2026.r4-lts.3` , servers in a deployment wit
 
     - For Jaeger v1 ( `jaeger-all-in-one` ) on a VM:
 
-      ```
+      ```bash
       export COLLECTOR_OTLP_ENABLED=true
       export COLLECTOR_OTLP_GRPC_TLS_ENABLED=true
       export COLLECTOR_OTLP_GRPC_TLS_CERT=otlp-certs/collector.crt
@@ -92,7 +92,7 @@ Starting with Spanner Omni release `2026.r4-lts.3` , servers in a deployment wit
 
     - For the Jaeger collector that the Helm chart installs with `monitoring.enabled=true` , create a TLS secret named `jaeger-tls` in the `monitoring` namespace:
 
-      ```
+      ```bash
       kubectl create secret tls jaeger-tls -n monitoring \
           --cert=otlp-certs/collector.crt --key=otlp-certs/collector.key
       ```
@@ -107,7 +107,7 @@ Starting with Spanner Omni release `2026.r4-lts.3` , servers in a deployment wit
 
     - On Kubernetes, add it to the `tls-certs` secret. For more information, see [Push the certificates, wrapper keyset, and administrator password to the Kubernetes cluster](https://docs.cloud.google.com/spanner-omni/deploy-encryption-kubernetes#push-certs) . To add it to an existing `tls-certs` secret without changing the other keys, run the following command:
 
-      ```
+      ```bash
       kubectl patch secret tls-certs -n NAMESPACE --type=merge \
           -p "{\"data\":{\"ca-otlp.crt\":\"$(base64 -w 0 certs/ca-otlp.crt)\"}}"
       ```
@@ -116,7 +116,7 @@ Starting with Spanner Omni release `2026.r4-lts.3` , servers in a deployment wit
 
     On Kubernetes, adding a key to the `tls-certs` secret doesn't restart the servers. To restart them, run the following command:
 
-    ```
+    ```bash
     kubectl rollout restart statefulset -n NAMESPACE \
         -l app.kubernetes.io/instance=spanner-omni
     ```

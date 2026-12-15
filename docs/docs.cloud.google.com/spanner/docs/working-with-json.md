@@ -28,7 +28,7 @@ JSON `null` values are treated as SQL non-NULL.
 
 For example:
 
-```
+```googlesql
 SELECT (JSON '{"a":null}').a IS NULL; -- Returns FALSE
 SELECT (JSON '{"a":null}').b IS NULL; -- Returns TRUE
 
@@ -44,7 +44,7 @@ JSON documents must be encoded in UTF-8. Transactions or queries with JSON docum
 
 A JSON column can be added to a table when the table is created. JSON type values can be nullable.
 
-```
+```googlesql
 CREATE TABLE Venues (
   VenueId   INT64 NOT NULL,
   VenueName  STRING(1024),
@@ -58,7 +58,7 @@ CREATE TABLE Venues (
 
 A JSON column can also be added to and dropped from existing tables.
 
-```
+```googlesql
 ALTER TABLE Venues ADD COLUMN VenueDetails JSON;
 ALTER TABLE Venues DROP COLUMN VenueDetails;
 ```
@@ -67,7 +67,7 @@ The following sample shows how to add a `JSON` column called `VenueDetails` to t
 
 ### gcloud
 
-```
+```bash
 gcloud spanner databases ddl update DATABASE_ID \ --instance=INSTANCE_ID \
 --ddl="ALTER TABLE Venues ADD COLUMN VenueDetails JSON;"
 ```
@@ -344,7 +344,7 @@ The following sample shows how to update `JSON` data using the gcloud CLI and Sp
 
 ### gcloud
 
-```
+```bash
 gcloud spanner databases execute-sql DATABASE_ID --instance=INSTANCE_ID \
 --sql="UPDATE Venues SET VenueDetails = JSON '{\"rating\": 9, \"open\": true}' WHERE VenueId = 1"
 ```
@@ -874,7 +874,7 @@ Secondary indexes are useful when filtering against scalar values within a JSON 
 
 In the following example, you create a `VenuesByCapacity` index that the database uses to find the venues with capacities greater than 1000. Instead of checking every row, Spanner uses the index to locate the relevant rows, which improves query performance, especially for large tables.
 
-```
+```googlesql
 ALTER TABLE Venues
 ADD COLUMN VenueCapacity INT64 AS (INT64(VenueDetails.capacity));
 
@@ -893,7 +893,7 @@ Search indexes are useful when you query against JSON documents that are dynamic
 
 In the following example, you create a `VenuesByVenueDetails` search index that the database uses to find the venues with specific details such as size and operating schedule. Instead of checking every row, Spanner uses the index to locate the relevant rows, which improves query performance, especially for large tables.
 
-```
+```googlesql
 ALTER TABLE Venues
 ADD COLUMN VenueDetails_Tokens TOKENLIST AS (TOKENIZE_JSON(VenueDetails)) HIDDEN;
 
@@ -918,7 +918,7 @@ The following sample shows how to query `JSON` data using the gcloud CLI and Spa
 
 ### gcloud
 
-```
+```bash
 gcloud spanner databases execute-sql DATABASE_ID --instance=INSTANCE_ID \
 --sql="SELECT VenueId, VenueDetails FROM Venues \
 WHERE JSON_VALUE(VenueDetails, '$.rating') = '9'"

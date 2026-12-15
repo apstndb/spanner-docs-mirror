@@ -26,7 +26,7 @@ To modify data as efficiently as possible, use a `WHERE` clause that enables Spa
 
 For example, suppose that one of the musicians in the `Singers` table changes their first name, and you need to update the name in your database. You could execute the following DML statement, but it forces Spanner to scan the entire table and acquires shared locks that cover the entire table. As a result, Spanner must read more data than necessary, and concurrent transactions cannot modify the data in parallel:
 
-```
+```sql
 -- ANTI-PATTERN: SENDING AN UPDATE WITHOUT THE PRIMARY KEY COLUMN
 -- IN THE WHERE CLAUSE
 
@@ -36,7 +36,7 @@ WHERE FirstName = "Marc" AND LastName = "Richards";
 
 To make the update more efficient, include the `SingerId` column in the `WHERE` clause. The `SingerId` column is the only primary key column for the `Singers` table:
 
-```
+```sql
 -- ANTI-PATTERN: SENDING AN UPDATE THAT MUST SCAN THE ENTIRE TABLE
 
 UPDATE Singers SET FirstName = "Marcel"
@@ -47,7 +47,7 @@ If there is no index on `FirstName` or `LastName` , you need to scan the entire 
 
 The `SingerId` column is the only primary key column for the `Singers` table. To find it, run `SELECT` in a separate, read-only transaction prior to the update transaction:
 
-```
+```bash
   SELECT SingerId
   FROM Singers
   WHERE FirstName = "Marc" AND LastName = "Richards"
@@ -105,7 +105,7 @@ Use the following steps to execute a DML statement in the Google Cloud console.
 
 To execute DML statements, use the `gcloud spanner databases execute-sql` command. The following example adds a new row to the `Singers` table.
 
-```
+```bash
 gcloud spanner databases execute-sql example-db --instance=test-instance \
     --sql="INSERT Singers (SingerId, FirstName, LastName) VALUES (1, 'Marc', 'Richards')"
 ```
@@ -124,7 +124,7 @@ The following code example inserts a new row into the `Singers` table.
 
 You use the `ExecuteDml()` function to execute a DML statement.
 
-```
+```c++
 void DmlStandardInsert(google::cloud::spanner::Client client) {
   using ::google::cloud::StatusOr;
   namespace spanner = ::google::cloud::spanner;
@@ -151,7 +151,7 @@ void DmlStandardInsert(google::cloud::spanner::Client client) {
 
 You use the `ExecuteNonQueryAsync()` method to execute a DML statement.
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Threading.Tasks;
@@ -178,7 +178,7 @@ public class InsertUsingDmlCoreAsyncSample
 
 You use the `Update()` method to execute a DML statement.
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -215,7 +215,7 @@ func insertUsingDML(w io.Writer, db string) error {
 
 You use the `executeUpdate()` method to execute a DML statement.
 
-```
+```java
 static void insertUsingDml(DatabaseClient dbClient) {
   dbClient
       .readWriteTransaction()
@@ -234,7 +234,7 @@ static void insertUsingDml(DatabaseClient dbClient) {
 
 You use the `runUpdate()` method to execute a DML statement.
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -286,7 +286,7 @@ database.runTransaction(async (err, transaction) => {
 
 You use the `executeUpdate()` method to execute a DML statement.
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 use Google\Cloud\Spanner\Transaction;
 
@@ -323,7 +323,7 @@ function insert_data_with_dml(string $instanceId, string $databaseId): void
 
 You use the `execute_update()` method to execute a DML statement.
 
-```
+```python
 # instance_id = "your-spanner-instance"
 # database_id = "your-spanner-db-id"
 
@@ -346,7 +346,7 @@ database.run_in_transaction(insert_singers)
 
 You use the `execute_update()` method to execute a DML statement.
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"
@@ -370,7 +370,7 @@ The following code example updates the `MarketingBudget` column of the `Albums` 
 
 ### C++
 
-```
+```c++
 void DmlStandardUpdate(google::cloud::spanner::Client client) {
   using ::google::cloud::StatusOr;
   namespace spanner = ::google::cloud::spanner;
@@ -391,7 +391,7 @@ void DmlStandardUpdate(google::cloud::spanner::Client client) {
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Threading.Tasks;
@@ -416,7 +416,7 @@ public class UpdateUsingDmlCoreAsyncSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -452,7 +452,7 @@ func updateUsingDML(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 static void updateUsingDml(DatabaseClient dbClient) {
   dbClient
       .readWriteTransaction()
@@ -470,7 +470,7 @@ static void updateUsingDml(DatabaseClient dbClient) {
 
 ### Node.js
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -514,7 +514,7 @@ database.runTransaction(async (err, transaction) => {
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 use Google\Cloud\Spanner\Transaction;
 
@@ -554,7 +554,7 @@ function update_data_with_dml(string $instanceId, string $databaseId): void
 
 ### Python
 
-```
+```python
 # instance_id = "your-spanner-instance"
 # database_id = "your-spanner-db-id"
 
@@ -576,7 +576,7 @@ database.run_in_transaction(update_albums)
 
 ### Ruby
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"
@@ -602,7 +602,7 @@ The following code example deletes all the rows in the `Singers` table where the
 
 ### C++
 
-```
+```c++
 void DmlStandardDelete(google::cloud::spanner::Client client) {
   using ::google::cloud::StatusOr;
   namespace spanner = ::google::cloud::spanner;
@@ -621,7 +621,7 @@ void DmlStandardDelete(google::cloud::spanner::Client client) {
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Threading.Tasks;
@@ -646,7 +646,7 @@ public class DeleteUsingDmlCoreAsyncSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -678,7 +678,7 @@ func deleteUsingDML(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 static void deleteUsingDml(DatabaseClient dbClient) {
   dbClient
       .readWriteTransaction()
@@ -693,7 +693,7 @@ static void deleteUsingDml(DatabaseClient dbClient) {
 
 ### Node.js
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -736,7 +736,7 @@ database.runTransaction(async (err, transaction) => {
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 use Google\Cloud\Spanner\Transaction;
 
@@ -763,7 +763,7 @@ function delete_data_with_dml(string $instanceId, string $databaseId): void
 
 ### Python
 
-```
+```python
 # instance_id = "your-spanner-instance"
 # database_id = "your-spanner-db-id"
 
@@ -783,7 +783,7 @@ database.run_in_transaction(delete_singers)
 
 ### Ruby
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"
@@ -809,7 +809,7 @@ The following example, for GoogleSQL-dialect databases only, uses a [`STRUCT` wi
 
 ### C++
 
-```
+```c++
 void DmlStructs(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
   std::int64_t rows_modified = 0;
@@ -835,7 +835,7 @@ void DmlStructs(google::cloud::spanner::Client client) {
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Threading.Tasks;
@@ -866,7 +866,7 @@ public class UpdateUsingDmlWithStructCoreAsyncSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -908,7 +908,7 @@ func updateUsingDMLStruct(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 static void updateUsingDmlWithStruct(DatabaseClient dbClient) {
   Struct name =
       Struct.newBuilder().set("FirstName").to("Timothy").set("LastName").to("Campbell").build();
@@ -932,7 +932,7 @@ static void updateUsingDmlWithStruct(DatabaseClient dbClient) {
 
 ### Node.js
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -984,7 +984,7 @@ database.runTransaction(async (err, transaction) => {
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 use Google\Cloud\Spanner\Database;
 use Google\Cloud\Spanner\Transaction;
@@ -1038,7 +1038,7 @@ function update_data_with_dml_structs(string $instanceId, string $databaseId): v
 
 ### Python
 
-```
+```python
 # instance_id = "your-spanner-instance"
 # database_id = "your-spanner-db-id"
 
@@ -1069,7 +1069,7 @@ database.run_in_transaction(write_with_struct)
 
 ### Ruby
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"
@@ -1107,7 +1107,7 @@ The following code example inserts a new row into the `Singers` table, and it re
 
 ### C++
 
-```
+```c++
 void InsertUsingDmlReturning(google::cloud::spanner::Client client) {
   // Insert records into SINGERS table and return the generated column
   // FullName of the inserted records using `THEN RETURN FullName`.
@@ -1140,7 +1140,7 @@ void InsertUsingDmlReturning(google::cloud::spanner::Client client) {
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Collections.Generic;
@@ -1182,7 +1182,7 @@ public class InsertUsingDmlReturningAsyncSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -1239,7 +1239,7 @@ func insertUsingDMLReturning(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 import com.google.cloud.spanner.DatabaseClient;
 import com.google.cloud.spanner.DatabaseId;
 import com.google.cloud.spanner.ResultSet;
@@ -1299,7 +1299,7 @@ public class InsertUsingDmlReturningSample {
 
 ### Node.js
 
-```
+```javascript
 // Imports the Google Cloud client library.
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -1357,7 +1357,7 @@ insertUsingDmlReturning(instanceId, databaseId);
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 
 /**
@@ -1402,7 +1402,7 @@ function insert_dml_returning(string $instanceId, string $databaseId): void
 
 ### Python
 
-```
+```python
 # instance_id = "your-spanner-instance"
 # database_id = "your-spanner-db-id"
 
@@ -1433,7 +1433,7 @@ database.run_in_transaction(insert_singers)
 
 ### Ruby
 
-```
+```ruby
 require "google/cloud/spanner"
 
 ##
@@ -1468,7 +1468,7 @@ end
 
 ### C++
 
-```
+```c++
 void InsertUsingDmlReturning(google::cloud::spanner::Client client) {
   // Insert records into SINGERS table and return the generated column
   // FullName of the inserted records using `RETURNING FullName`.
@@ -1498,7 +1498,7 @@ void InsertUsingDmlReturning(google::cloud::spanner::Client client) {
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Collections.Generic;
@@ -1540,7 +1540,7 @@ public class InsertUsingDmlReturningAsyncPostgresSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -1597,7 +1597,7 @@ func pgInsertUsingDMLReturning(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 import com.google.cloud.spanner.DatabaseClient;
 import com.google.cloud.spanner.DatabaseId;
 import com.google.cloud.spanner.ResultSet;
@@ -1657,7 +1657,7 @@ public class PgInsertUsingDmlReturningSample {
 
 ### Node.js
 
-```
+```javascript
 // Imports the Google Cloud client library.
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -1715,7 +1715,7 @@ pgInsertUsingDmlReturning(instanceId, databaseId);
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 
 /**
@@ -1760,7 +1760,7 @@ function pg_insert_dml_returning(string $instanceId, string $databaseId): void
 
 ### Python
 
-```
+```python
 # instance_id = "your-spanner-instance"
 # database_id = "your-spanner-db-id"
 
@@ -1791,7 +1791,7 @@ database.run_in_transaction(insert_singers)
 
 ### Ruby
 
-```
+```ruby
 require "google/cloud/spanner"
 
 ##
@@ -1828,7 +1828,7 @@ The following code example updates the `MarketingBudget` column of the `Albums` 
 
 ### C++
 
-```
+```c++
 void UpdateUsingDmlReturning(google::cloud::spanner::Client client) {
   // Update MarketingBudget column for records satisfying a particular
   // condition and return the modified MarketingBudget column of the
@@ -1865,7 +1865,7 @@ void UpdateUsingDmlReturning(google::cloud::spanner::Client client) {
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Collections.Generic;
@@ -1902,7 +1902,7 @@ public class UpdateUsingDmlReturningAsyncSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -1958,7 +1958,7 @@ func updateUsingDMLReturning(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 import com.google.cloud.spanner.DatabaseClient;
 import com.google.cloud.spanner.DatabaseId;
 import com.google.cloud.spanner.ResultSet;
@@ -2018,7 +2018,7 @@ public class UpdateUsingDmlReturningSample {
 
 ### Node.js
 
-```
+```javascript
 // Imports the Google Cloud client library.
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -2071,7 +2071,7 @@ updateUsingDmlReturning(instanceId, databaseId);
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 
 /**
@@ -2112,7 +2112,7 @@ function update_dml_returning(string $instanceId, string $databaseId): void
 
 ### Python
 
-```
+```python
 # instance_id = "your-spanner-instance"
 # database_id = "your-spanner-db-id"
 
@@ -2142,7 +2142,7 @@ database.run_in_transaction(update_albums)
 
 ### Ruby
 
-```
+```ruby
 require "google/cloud/spanner"
 
 ##
@@ -2179,7 +2179,7 @@ end
 
 ### C++
 
-```
+```c++
 void UpdateUsingDmlReturning(google::cloud::spanner::Client client) {
   // Update MarketingBudget column for records satisfying a particular
   // condition and return the modified MarketingBudget column of the
@@ -2213,7 +2213,7 @@ void UpdateUsingDmlReturning(google::cloud::spanner::Client client) {
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Collections.Generic;
@@ -2251,7 +2251,7 @@ public class UpdateUsingDmlReturningAsyncPostgresSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -2307,7 +2307,7 @@ func pgUpdateUsingDMLReturning(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 import com.google.cloud.spanner.DatabaseClient;
 import com.google.cloud.spanner.DatabaseId;
 import com.google.cloud.spanner.ResultSet;
@@ -2367,7 +2367,7 @@ public class PgUpdateUsingDmlReturningSample {
 
 ### Node.js
 
-```
+```javascript
 // Imports the Google Cloud client library.
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -2425,7 +2425,7 @@ pgUpdateUsingDmlReturning(instanceId, databaseId);
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 
 /**
@@ -2466,7 +2466,7 @@ function pg_update_dml_returning(string $instanceId, string $databaseId): void
 
 ### Python
 
-```
+```python
 # instance_id = "your-spanner-instance"
 # database_id = "your-spanner-db-id"
 
@@ -2496,7 +2496,7 @@ database.run_in_transaction(update_albums)
 
 ### Ruby
 
-```
+```ruby
 require "google/cloud/spanner"
 
 ##
@@ -2534,7 +2534,7 @@ The following code example deletes all the rows in the `Singers` table where the
 
 ### C++
 
-```
+```c++
 void DeleteUsingDmlReturning(google::cloud::spanner::Client client) {
   // Delete records from SINGERS table satisfying a particular condition
   // and return the SingerId and FullName column of the deleted records
@@ -2566,7 +2566,7 @@ void DeleteUsingDmlReturning(google::cloud::spanner::Client client) {
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Collections.Generic;
@@ -2604,7 +2604,7 @@ public class DeleteUsingDmlReturningAsyncSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -2661,7 +2661,7 @@ func deleteUsingDMLReturning(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 import com.google.cloud.spanner.DatabaseClient;
 import com.google.cloud.spanner.DatabaseId;
 import com.google.cloud.spanner.ResultSet;
@@ -2719,7 +2719,7 @@ public class DeleteUsingDmlReturningSample {
 
 ### Node.js
 
-```
+```javascript
 // Imports the Google Cloud client library.
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -2772,7 +2772,7 @@ deleteUsingDmlReturning(instanceId, databaseId);
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 
 /**
@@ -2815,7 +2815,7 @@ function delete_dml_returning(string $instanceId, string $databaseId): void
 
 ### Python
 
-```
+```python
 # instance_id = "your-spanner-instance"
 # database_id = "your-spanner-db-id"
 
@@ -2843,7 +2843,7 @@ database.run_in_transaction(delete_singers)
 
 ### Ruby
 
-```
+```ruby
 require "google/cloud/spanner"
 
 ##
@@ -2877,7 +2877,7 @@ end
 
 ### C++
 
-```
+```c++
 void DeleteUsingDmlReturning(google::cloud::spanner::Client client) {
   // Delete records from SINGERS table satisfying a particular condition
   // and return the SingerId and FullName column of the deleted records
@@ -2906,7 +2906,7 @@ void DeleteUsingDmlReturning(google::cloud::spanner::Client client) {
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Collections.Generic;
@@ -2943,7 +2943,7 @@ public class DeleteUsingDmlReturningAsyncPostgresSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -3000,7 +3000,7 @@ func pgDeleteUsingDMLReturning(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 import com.google.cloud.spanner.DatabaseClient;
 import com.google.cloud.spanner.DatabaseId;
 import com.google.cloud.spanner.ResultSet;
@@ -3058,7 +3058,7 @@ public class PgDeleteUsingDmlReturningSample {
 
 ### Node.js
 
-```
+```javascript
 // Imports the Google Cloud client library.
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -3111,7 +3111,7 @@ pgDeleteUsingDmlReturning(instanceId, databaseId);
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 
 /**
@@ -3154,7 +3154,7 @@ function pg_delete_dml_returning(string $instanceId, string $databaseId): void
 
 ### Python
 
-```
+```python
 # instance_id = "your-spanner-instance"
 # database_id = "your-spanner-db-id"
 
@@ -3182,7 +3182,7 @@ database.run_in_transaction(delete_singers)
 
 ### Ruby
 
-```
+```ruby
 require "google/cloud/spanner"
 
 ##
@@ -3222,7 +3222,7 @@ The following example updates a row in the `Singers` table, then executes a `SEL
 
 ### C++
 
-```
+```c++
 void DmlWriteThenRead(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
   using ::google::cloud::StatusOr;
@@ -3256,7 +3256,7 @@ void DmlWriteThenRead(google::cloud::spanner::Client client) {
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Threading.Tasks;
@@ -3288,7 +3288,7 @@ public class WriteAndReadUsingDmlCoreAsyncSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -3345,7 +3345,7 @@ func writeAndReadUsingDML(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 static void writeAndReadUsingDml(DatabaseClient dbClient) {
   dbClient
       .readWriteTransaction()
@@ -3374,7 +3374,7 @@ static void writeAndReadUsingDml(DatabaseClient dbClient) {
 
 ### Node.js
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -3425,7 +3425,7 @@ database.runTransaction(async (err, transaction) => {
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 use Google\Cloud\Spanner\Transaction;
 
@@ -3468,7 +3468,7 @@ function write_read_with_dml(string $instanceId, string $databaseId): void
 
 ### Python
 
-```
+```python
 # instance_id = "your-spanner-instance"
 # database_id = "your-spanner-db-id"
 
@@ -3496,7 +3496,7 @@ database.run_in_transaction(write_then_read)
 
 ### Ruby
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"
@@ -3530,7 +3530,7 @@ You can [retrieve a query plan](https://docs.cloud.google.com/spanner/docs/sql-b
 
 To execute a Partitioned DML statement, use the `gcloud spanner databases execute-sql` command with the `--enable-partitioned-dml` option. The following example updates rows in the `Albums` table.
 
-```
+```bash
 gcloud spanner databases execute-sql example-db \
     --instance=test-instance --enable-partitioned-dml \
     --sql='UPDATE Albums SET MarketingBudget = 0 WHERE MarketingBudget IS NULL'
@@ -3546,7 +3546,7 @@ The following code example updates the `MarketingBudget` column of the `Albums` 
 
 You use the `ExecutePartitionedDml()` function to execute a Partitioned DML statement.
 
-```
+```c++
 void DmlPartitionedUpdate(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
   auto result = client.ExecutePartitionedDml(
@@ -3562,7 +3562,7 @@ void DmlPartitionedUpdate(google::cloud::spanner::Client client) {
 
 You use the `ExecutePartitionedUpdateAsync()` method to execute a Partitioned DML statement.
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Threading.Tasks;
@@ -3589,7 +3589,7 @@ public class UpdateUsingPartitionedDmlCoreAsyncSample
 
 You use the `PartitionedUpdate()` method to execute a Partitioned DML statement.
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -3620,7 +3620,7 @@ func updateUsingPartitionedDML(w io.Writer, db string) error {
 
 You use the `executePartitionedUpdate()` method to execute a Partitioned DML statement.
 
-```
+```java
 static void updateUsingPartitionedDml(DatabaseClient dbClient) {
   String sql = "UPDATE Albums SET MarketingBudget = 100000 WHERE SingerId > 1";
   long rowCount = dbClient.executePartitionedUpdate(Statement.of(sql));
@@ -3632,7 +3632,7 @@ static void updateUsingPartitionedDml(DatabaseClient dbClient) {
 
 You use the `runPartitionedUpdate()` method to execute a Partitioned DML statement.
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -3669,7 +3669,7 @@ try {
 
 You use the `executePartitionedUpdate()` method to execute a Partitioned DML statement.
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 
 /**
@@ -3707,7 +3707,7 @@ function update_data_with_partitioned_dml(string $instanceId, string $databaseId
 
 You use the `execute_partitioned_dml()` method to execute a Partitioned DML statement.
 
-```
+```python
 # instance_id = "your-spanner-instance"
 # database_id = "your-spanner-db-id"
 
@@ -3726,7 +3726,7 @@ print("{} records updated.".format(row_ct))
 
 You use the `execute_partitioned_update()` method to execute a Partitioned DML statement.
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"
@@ -3747,7 +3747,7 @@ The following code example deletes rows from the `Singers` table, based on the `
 
 ### C++
 
-```
+```c++
 void DmlPartitionedDelete(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
   auto result = client.ExecutePartitionedDml(
@@ -3760,7 +3760,7 @@ void DmlPartitionedDelete(google::cloud::spanner::Client client) {
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Threading.Tasks;
@@ -3785,7 +3785,7 @@ public class DeleteUsingPartitionedDmlCoreAsyncSample
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -3815,7 +3815,7 @@ func deleteUsingPartitionedDML(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 static void deleteUsingPartitionedDml(DatabaseClient dbClient) {
   String sql = "DELETE FROM Singers WHERE SingerId > 10";
   long rowCount = dbClient.executePartitionedUpdate(Statement.of(sql));
@@ -3825,7 +3825,7 @@ static void deleteUsingPartitionedDml(DatabaseClient dbClient) {
 
 ### Node.js
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -3860,7 +3860,7 @@ try {
 
 ### PHP
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 
 /**
@@ -3896,7 +3896,7 @@ function delete_data_with_partitioned_dml(string $instanceId, string $databaseId
 
 ### Python
 
-```
+```python
 # instance_id = "your-spanner-instance"
 # database_id = "your-spanner-db-id"
 spanner_client = spanner.Client()
@@ -3910,7 +3910,7 @@ print("{} record(s) deleted.".format(row_ct))
 
 ### Ruby
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"
@@ -3935,7 +3935,7 @@ If you need to avoid the extra latency incurred from multiple serial requests, u
 
 Use the `ExecuteBatchDml()` function to execute a list of DML statements.
 
-```
+```c++
 void DmlBatchUpdate(google::cloud::spanner::Client client) {
   namespace spanner = ::google::cloud::spanner;
 
@@ -3974,7 +3974,7 @@ void DmlBatchUpdate(google::cloud::spanner::Client client) {
 
 Use the `connection.CreateBatchDmlCommand()` method to create your batch command, use the `Add` method to add DML statements, and execute the statements with the `ExecuteNonQueryAsync()` method.
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Collections.Generic;
@@ -4008,7 +4008,7 @@ public class UpdateUsingBatchDmlCoreAsyncSample
 
 Use the `BatchUpdate()` method to execute an array of DML `Statement` objects.
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -4049,7 +4049,7 @@ func updateUsingBatchDML(w io.Writer, db string) error {
 
 Use the `transaction.batchUpdate()` method to execute an `ArrayList` of multiple DML `Statement` objects.
 
-```
+```java
 static void updateUsingBatchDml(DatabaseClient dbClient) {
   dbClient
       .readWriteTransaction()
@@ -4083,7 +4083,7 @@ static void updateUsingBatchDml(DatabaseClient dbClient) {
 
 Use `transaction.batchUpdate()` to execute a list of DML statements.
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -4136,7 +4136,7 @@ try {
 
 Use `executeUpdateBatch()` to create a list of DML statements, then use `commit()` to execute the statements.
 
-```
+```php
 use Google\Cloud\Spanner\SpannerClient;
 use Google\Cloud\Spanner\Transaction;
 
@@ -4188,7 +4188,7 @@ function update_data_with_batch_dml(string $instanceId, string $databaseId): voi
 
 Use `transaction.batch_update()` to execute multiple DML statement strings.
 
-```
+```python
 from google.rpc.code_pb2 import OK
 
 # instance_id = "your-spanner-instance"
@@ -4228,7 +4228,7 @@ database.run_in_transaction(update_albums)
 
 Use `transaction.batch_update` to execute multiple DML statement strings.
 
-```
+```ruby
 # project_id  = "Your Google Cloud project ID"
 # instance_id = "Your Spanner instance ID"
 # database_id = "Your Spanner database ID"

@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command reads an IAM policy defined in a JSON file `policy.json` and sets it for a spanner database with the ID `my-database-id` :
 
-```
+```bash
 gcloud spanner databases set-iam-policy my-database-id --instance=my-instance-id policy.json
 ```
 
@@ -72,10 +72,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner databases set-iam-policy
 ```
 
-```
+```bash
 gcloud beta spanner databases set-iam-policy
 ```

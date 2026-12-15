@@ -36,7 +36,7 @@ In particular, make sure that you run [`gcloud auth application-default login`](
 
 2.  Clone the sample app repository to your local machine:
 
-    ```
+    ```javascript
     git clone https://github.com/GoogleCloudPlatform/nodejs-docs-samples.git
     ```
 
@@ -44,13 +44,13 @@ In particular, make sure that you run [`gcloud auth application-default login`](
 
 3.  Change to the directory that contains the Spanner sample code:
 
-    ```
+    ```javascript
     cd nodejs-docs-samples/spanner/
     ```
 
 4.  Install dependencies using `npm` :
 
-    ```
+    ```javascript
     npm install
     ```
 
@@ -74,19 +74,19 @@ Take a look through the `samples/schema.js` file, which shows how to create a da
 
 ### GoogleSQL
 
-```
+```bash
 node schema.js createDatabase test-instance example-db MY_PROJECT_ID
 ```
 
 ### PostgreSQL
 
-```
+```bash
 node schema.js createPgDatabase test-instance example-db MY_PROJECT_ID
 ```
 
 You should see:
 
-```
+```javascript
 Created database example-db on instance test-instance.
 ```
 
@@ -96,7 +96,7 @@ The following code creates a database and two tables in the database.
 
 ### GoogleSQL
 
-```
+```javascript
 /**
  * TODO(developer): Uncomment the following lines before running the sample.
  */
@@ -152,7 +152,7 @@ try {
 
 ### PostgreSQL
 
-```
+```javascript
 /**
  * TODO(developer): Uncomment these variables before running the sample.
  */
@@ -227,7 +227,7 @@ The next step is to write data to your database.
 
 Before you can do reads or writes, you must create a [`Database`](https://googleapis.dev/nodejs/spanner/latest/Database.html) :
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -261,7 +261,7 @@ You can insert data using Data Manipulation Language (DML) in a read-write trans
 
 You use the `runUpdate()` method to execute a DML statement.
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -307,13 +307,13 @@ database.runTransaction(async (err, transaction) => {
 
 Run the sample using the `writeUsingDml` argument.
 
-```
+```bash
 node dml.js writeUsingDml test-instance example-db MY_PROJECT_ID
 ```
 
 You should see:
 
-```
+```javascript
 4 records inserted.
 ```
 
@@ -327,7 +327,7 @@ You write data using a [`Table`](https://googleapis.dev/nodejs/spanner/latest/Ta
 
 This code shows how to write the data using mutations:
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -381,13 +381,13 @@ try {
 
 Run the sample using the `insert` argument.
 
-```
+```bash
 node crud.js insert test-instance example-db MY_PROJECT_ID
 ```
 
 You should see:
 
-```
+```javascript
 Inserted data.
 ```
 
@@ -403,14 +403,14 @@ Execute the following SQL statement to read the values of all columns from the `
 
 ### GoogleSQL
 
-```
+```googlesql
 gcloud spanner databases execute-sql example-db --instance=test-instance \
     --sql='SELECT SingerId, AlbumId, AlbumTitle FROM Albums'
 ```
 
 ### GoogleSQL Pipe syntax
 
-```
+```sql
 gcloud spanner databases execute-sql example-db --instance=test-instance \
     --sql='FROM Albums |> SELECT SingerId, AlbumId, AlbumTitle'
 ```
@@ -419,7 +419,7 @@ gcloud spanner databases execute-sql example-db --instance=test-instance \
 
 The result shows:
 
-```
+```javascript
 SingerId AlbumId AlbumTitle
 1        1       Total Junk
 1        2       Go, Go, Go
@@ -434,7 +434,7 @@ In addition to executing a SQL statement on the command line, you can issue the 
 
 Use [`Database.run()`](https://googleapis.dev/nodejs/spanner/latest/Database.html#run) to run the SQL query.
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -478,13 +478,13 @@ try {
 
 Here's how to issue the query and access the data:
 
-```
+```bash
 node crud.js query test-instance example-db MY_PROJECT_ID
 ```
 
 You should see the following result:
 
-```
+```javascript
 SingerId: 1, AlbumId: 1, AlbumTitle: Total Junk
 SingerId: 1, AlbumId: 2, AlbumTitle: Go, Go, Go
 SingerId: 2, AlbumId: 1, AlbumTitle: Green
@@ -500,7 +500,7 @@ Here is an example of using a parameter in the `WHERE` clause to query records c
 
 ### GoogleSQL
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -548,7 +548,7 @@ try {
 
 ### PostgreSQL
 
-```
+```javascript
 /**
  * TODO(developer): Uncomment these variables before running the sample.
  */
@@ -607,13 +607,13 @@ queryWithPgParameter();
 
 Here's how to issue the query and access the data:
 
-```
+```javascript
 node dml.js queryWithParameter test-instance example-db MY_PROJECT_ID
 ```
 
 You should see the following result:
 
-```
+```javascript
 SingerId: 12, FirstName: Melissa, LastName: Garcia
 ```
 
@@ -625,7 +625,7 @@ Use [`Table.read()`](https://googleapis.dev/nodejs/spanner/latest/Table.html#rea
 
 Here's how to read the data:
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -674,13 +674,13 @@ try {
 
 Run the sample using the `read` argument.
 
-```
+```bash
 node crud.js read test-instance example-db MY_PROJECT_ID
 ```
 
 You should see output similar to:
 
-```
+```javascript
 SingerId: 1, AlbumId: 1, AlbumTitle: Total Junk
 SingerId: 1, AlbumId: 2, AlbumTitle: Go, Go, Go
 SingerId: 2, AlbumId: 1, AlbumTitle: Green
@@ -702,7 +702,7 @@ Use the following [`ALTER TABLE`](https://docs.cloud.google.com/spanner/docs/ref
 
 ### GoogleSQL
 
-```
+```googlesql
 gcloud spanner databases ddl update example-db --instance=test-instance \
     --ddl='ALTER TABLE Albums ADD COLUMN MarketingBudget INT64'
 ```
@@ -716,7 +716,7 @@ gcloud spanner databases ddl update example-db --instance=test-instance \
 
 You should see:
 
-```
+```javascript
 Schema updating...done.
 ```
 
@@ -726,7 +726,7 @@ Use [`Database.updateSchema`](https://googleapis.dev/nodejs/spanner/latest/Datab
 
 ### GoogleSQL
 
-```
+```javascript
 /**
  * TODO(developer): Uncomment the following lines before running the sample.
  */
@@ -770,7 +770,7 @@ try {
 
 ### PostgreSQL
 
-```
+```javascript
 /**
  * TODO(developer): Uncomment these variables before running the sample.
  */
@@ -814,13 +814,13 @@ pgAddColumn();
 
 Run the sample using the `addColumn` argument.
 
-```
+```bash
 node schema.js addColumn test-instance example-db MY_PROJECT_ID
 ```
 
 You should see:
 
-```
+```javascript
 Added the MarketingBudget column.
 ```
 
@@ -828,7 +828,7 @@ Added the MarketingBudget column.
 
 The following code writes data to the new column. It sets `MarketingBudget` to `100000` for the row keyed by `Albums(1, 1)` and to `500000` for the row keyed by `Albums(2, 2)` .
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -869,13 +869,13 @@ try {
 
 Run the sample using the `update` argument.
 
-```
+```bash
 node crud.js update test-instance example-db MY_PROJECT_ID
 ```
 
 You should see:
 
-```
+```javascript
 Updated data.
 ```
 
@@ -883,7 +883,7 @@ You can also execute a SQL query or a read call to fetch the values that you jus
 
 Here's the code to execute the query:
 
-```
+```javascript
 // This sample uses the `MarketingBudget` column. You can add the column
 // by running the `add_column` sample or by running this DDL statement against
 // your database:
@@ -937,13 +937,13 @@ try {
 
 To execute this query, run the sample using the `queryNewColumn` argument.
 
-```
+```bash
 node schema.js queryNewColumn test-instance example-db MY_PROJECT_ID
 ```
 
 You should see:
 
-```
+```javascript
 SingerId: 1, AlbumId: 1, MarketingBudget: 100000
 SingerId: 1, AlbumId: 2, MarketingBudget: null
 SingerId: 2, AlbumId: 1, MarketingBudget: null
@@ -959,7 +959,7 @@ You use the `runUpdate()` method to execute a DML statement.
 
 ### GoogleSQL
 
-```
+```javascript
 // This sample transfers 200,000 from the MarketingBudget field
 // of the second Album to the first Album, as long as the second
 // Album has enough money in its budget. Make sure to run the
@@ -1070,7 +1070,7 @@ database.runTransaction((err, transaction) => {
 
 ### PostgreSQL
 
-```
+```javascript
 /**
  * TODO(developer): Uncomment these variables before running the sample.
  */
@@ -1122,13 +1122,13 @@ updateUsingDml();
 
 Run the sample using the `writeWithTransactionUsingDml` argument.
 
-```
+```javascript
 node dml.js writeWithTransactionUsingDml test-instance example-db MY_PROJECT_ID
 ```
 
 You should see:
 
-```
+```javascript
 Successfully executed read-write transaction using DML to transfer $200000 from Album 2 to Album 1.
 ```
 
@@ -1150,14 +1150,14 @@ You can add an index on the command line using the gcloud CLI or programmaticall
 
 Use the following [`CREATE INDEX`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#create_index) command to add an index to the database:
 
-```
+```bash
 gcloud spanner databases ddl update example-db --instance=test-instance \
     --ddl='CREATE INDEX AlbumsByAlbumTitle ON Albums(AlbumTitle)'
 ```
 
 You should see:
 
-```
+```javascript
 Schema updating...done.
 ```
 
@@ -1165,7 +1165,7 @@ Schema updating...done.
 
 Use [`Database.updateSchema()`](https://googleapis.dev/nodejs/spanner/latest/Database.html#updateSchema) to add an index:
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -1211,13 +1211,13 @@ try {
 
 Run the sample using the `createIndex` argument.
 
-```
+```bash
 node indexing.js createIndex test-instance example-db MY_PROJECT_ID
 ```
 
 Adding an index can take a few minutes. After the index is added, you should see:
 
-```
+```javascript
 Added the AlbumsByAlbumTitle index.
 ```
 
@@ -1227,7 +1227,7 @@ For SQL queries, Spanner automatically uses an appropriate index. In the read in
 
 To use the index in the read interface, use the [`Table.read()`](https://googleapis.dev/nodejs/spanner/latest/Table.html#read) method.
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -1275,13 +1275,13 @@ try {
 
 Run the sample using the `readIndex` argument.
 
-```
+```bash
 node indexing.js readIndex test-instance example-db MY_PROJECT_ID
 ```
 
 You should see:
 
-```
+```javascript
 AlbumId: 2, AlbumTitle: Forever Hold your Peace
 AlbumId: 2, AlbumTitle: Go, Go, Go
 AlbumId: 1, AlbumTitle: Green
@@ -1299,7 +1299,7 @@ Create an alternate definition of `AlbumsByAlbumTitle` that stores a copy of `Ma
 
 ### GoogleSQL
 
-```
+```googlesql
 gcloud spanner databases ddl update example-db --instance=test-instance \
     --ddl='CREATE INDEX AlbumsByAlbumTitle2 ON Albums(AlbumTitle) STORING (MarketingBudget)
 ```
@@ -1313,7 +1313,7 @@ gcloud spanner databases ddl update example-db --instance=test-instance \
 
 Adding an index can take a few minutes. After the index is added, you should see:
 
-```
+```javascript
 Schema updating...done.
 ```
 
@@ -1321,7 +1321,7 @@ Schema updating...done.
 
 Use [`Database.updateSchema()`](https://googleapis.dev/nodejs/spanner/latest/Database.html#updateSchema) to add an index with a `STORING` clause:
 
-```
+```javascript
 // "Storing" indexes store copies of the columns they index
 // This speeds up queries, but takes more space compared to normal indexes
 // See the link below for more information:
@@ -1374,19 +1374,19 @@ try {
 
 Run the sample using the `createStoringIndex` argument.
 
-```
+```bash
 node indexing.js createStoringIndex test-instance example-db MY_PROJECT_ID
 ```
 
 You should see:
 
-```
+```javascript
 Added the AlbumsByAlbumTitle2 index.
 ```
 
 Now you can execute a read that fetches all `AlbumId` , `AlbumTitle` , and `MarketingBudget` columns from the `AlbumsByAlbumTitle2` index:
 
-```
+```javascript
 // "Storing" indexes store copies of the columns they index
 // This speeds up queries, but takes more space compared to normal indexes
 // See the link below for more information:
@@ -1444,13 +1444,13 @@ try {
 
 Run the sample using the `readStoringIndex` argument.
 
-```
+```bash
 node indexing.js readStoringIndex test-instance example-db MY_PROJECT_ID
 ```
 
 You should see output similar to:
 
-```
+```javascript
 AlbumId: 2, AlbumTitle: Forever Hold your Peace, MarketingBudget: 300000
 AlbumId: 2, AlbumTitle: Go, Go, Go, MarketingBudget: null
 AlbumId: 1, AlbumTitle: Green, MarketingBudget: null
@@ -1464,7 +1464,7 @@ Suppose you want to execute more than one read at the same timestamp. [Read-only
 
 The following shows how to run a query and perform a read in the same read-only transaction:
 
-```
+```javascript
 // Imports the Google Cloud client library
 const {Spanner} = require('@google-cloud/spanner');
 
@@ -1533,13 +1533,13 @@ database.getSnapshot(async (err, transaction) => {
 
 Run the sample using the `readOnly` argument.
 
-```
+```bash
 node transaction.js readOnly test-instance example-db MY_PROJECT_ID
 ```
 
 You should see output similar to:
 
-```
+```javascript
 SingerId: 2, AlbumId: 2, AlbumTitle: Forever Hold your Peace
 SingerId: 1, AlbumId: 2, AlbumTitle: Go, Go, Go
 SingerId: 2, AlbumId: 1, AlbumTitle: Green
@@ -1563,7 +1563,7 @@ If you delete an instance, all databases within it are automatically deleted. Th
 
 #### On the command line
 
-```
+```javascript
 gcloud spanner databases delete example-db --instance=test-instance
 ```
 
@@ -1585,7 +1585,7 @@ Deleting an instance automatically drops all databases created in that instance.
 
 #### On the command line
 
-```
+```javascript
 gcloud spanner instances delete test-instance
 ```
 

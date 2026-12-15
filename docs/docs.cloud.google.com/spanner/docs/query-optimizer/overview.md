@@ -40,7 +40,7 @@ By default, databases automatically use the latest generated statistics package.
 
 ### Construct a new statistics package
 
-Spanner automatically generates a new statistics packages every three days. To construct a new statistics package manually, use the GoogleSQL [`ANALYZE`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#analyze-statistics) DDL statement or the PostgreSQL [`ANALYZE`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/data-definition-language#analyze-statistics) DDL statement.
+Spanner automatically generates a new statistics package every three days. To construct a new statistics package manually, use the GoogleSQL [`ANALYZE`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#analyze-statistics) DDL statement or the PostgreSQL [`ANALYZE`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/data-definition-language#analyze-statistics) DDL statement.
 
 After significant changes to your database's data or schema, constructing a new statistics package can benefit query performance. As a best practice, construct a new statistics package if the following occurs:
 

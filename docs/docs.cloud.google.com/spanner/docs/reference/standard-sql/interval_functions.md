@@ -20,7 +20,7 @@ GoogleSQL for Spanner supports the following interval functions.
 
 ## `EXTRACT`
 
-```
+```googlesql
 EXTRACT(part FROM interval_expression)
 ```
 
@@ -36,7 +36,7 @@ Returns the value corresponding to the specified date part. The `part` must be o
 
 In the following example, different parts of two intervals are extracted.
 
-```
+```googlesql
 SELECT
   EXTRACT(YEAR FROM i) AS year,
   EXTRACT(MONTH FROM i) AS month,
@@ -60,7 +60,7 @@ FROM
 
 When a negative sign precedes the time part in an interval, the negative sign distributes over the hours, minutes, and seconds. For example:
 
-```
+```googlesql
 SELECT
   EXTRACT(HOUR FROM i) AS hour,
   EXTRACT(MINUTE FROM i) AS minute
@@ -76,7 +76,7 @@ FROM
 
 When a negative sign precedes the year and month part in an interval, the negative sign distributes over the years and months. For example:
 
-```
+```googlesql
 SELECT
   EXTRACT(YEAR FROM i) AS year,
   EXTRACT(MONTH FROM i) AS month
@@ -92,7 +92,7 @@ FROM
 
 ## `JUSTIFY_DAYS`
 
-```
+```googlesql
 JUSTIFY_DAYS(interval_expression)
 ```
 
@@ -106,7 +106,7 @@ Normalizes the day part of the interval to the range from -29 to 29 by increment
 
 **Example**
 
-```
+```googlesql
 SELECT
   JUSTIFY_DAYS(INTERVAL 29 DAY) AS i1,
   JUSTIFY_DAYS(INTERVAL -30 DAY) AS i2,
@@ -123,7 +123,7 @@ SELECT
 
 ## `JUSTIFY_HOURS`
 
-```
+```googlesql
 JUSTIFY_HOURS(interval_expression)
 ```
 
@@ -137,7 +137,7 @@ Normalizes the time part of the interval to the range from -23:59:59.999999 to 2
 
 **Example**
 
-```
+```googlesql
 SELECT
   JUSTIFY_HOURS(INTERVAL 23 HOUR) AS i1,
   JUSTIFY_HOURS(INTERVAL -24 HOUR) AS i2,
@@ -153,7 +153,7 @@ SELECT
 
 ## `JUSTIFY_INTERVAL`
 
-```
+```googlesql
 JUSTIFY_INTERVAL(interval_expression)
 ```
 
@@ -167,7 +167,7 @@ Normalizes the days and time parts of the interval.
 
 **Example**
 
-```
+```googlesql
 SELECT JUSTIFY_INTERVAL(INTERVAL '29 49:00:00' DAY TO SECOND) AS i
 
 /*-------------*
@@ -179,7 +179,7 @@ SELECT JUSTIFY_INTERVAL(INTERVAL '29 49:00:00' DAY TO SECOND) AS i
 
 ## `MAKE_INTERVAL`
 
-```
+```googlesql
 MAKE_INTERVAL(
   [ [ year => ] value ]
   [, [ month => ] value ]
@@ -200,7 +200,7 @@ Constructs an [`INTERVAL`](https://docs.cloud.google.com/spanner/docs/reference/
 
 **Example**
 
-```
+```googlesql
 SELECT
   MAKE_INTERVAL(1, 6, 15) AS i1,
   MAKE_INTERVAL(hour => 10, second => 20) AS i2,

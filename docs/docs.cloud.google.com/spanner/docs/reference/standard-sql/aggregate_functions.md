@@ -35,7 +35,7 @@ GoogleSQL for Spanner supports the following general aggregate functions. To lea
 
 ## `ANY_VALUE`
 
-```
+```googlesql
 ANY_VALUE(
   expression
   [ HAVING { MAX | MIN } having_expression ]
@@ -60,7 +60,7 @@ Matches the input data type.
 
 **Examples**
 
-```
+```googlesql
 SELECT ANY_VALUE(fruit) as any_value
 FROM UNNEST(["apple", "banana", "pear"]) as fruit;
 
@@ -71,7 +71,7 @@ FROM UNNEST(["apple", "banana", "pear"]) as fruit;
  +-----------*/
 ```
 
-```
+```googlesql
 WITH
   Store AS (
     SELECT 20 AS sold, "apples" AS fruit
@@ -91,7 +91,7 @@ SELECT ANY_VALUE(fruit HAVING MAX sold) AS a_highest_selling_fruit FROM Store;
  +-------------------------*/
 ```
 
-```
+```googlesql
 WITH
   Store AS (
     SELECT 20 AS sold, "apples" AS fruit
@@ -113,7 +113,7 @@ SELECT ANY_VALUE(fruit HAVING MIN sold) AS a_lowest_selling_fruit FROM Store;
 
 ## `ARRAY_AGG`
 
-```
+```googlesql
 ARRAY_AGG(
   [ DISTINCT ]
   expression
@@ -142,7 +142,7 @@ If there are zero input rows, this function returns `NULL` .
 
 **Examples**
 
-```
+```googlesql
 SELECT ARRAY_AGG(x) AS array_agg FROM UNNEST([2, 1,-2, 3, -2, 1, 2]) AS x;
 
 /*-------------------------+
@@ -152,7 +152,7 @@ SELECT ARRAY_AGG(x) AS array_agg FROM UNNEST([2, 1,-2, 3, -2, 1, 2]) AS x;
  +-------------------------*/
 ```
 
-```
+```googlesql
 SELECT ARRAY_AGG(DISTINCT x) AS array_agg
 FROM UNNEST([2, 1, -2, 3, -2, 1, 2]) AS x;
 
@@ -163,7 +163,7 @@ FROM UNNEST([2, 1, -2, 3, -2, 1, 2]) AS x;
  +---------------*/
 ```
 
-```
+```googlesql
 SELECT ARRAY_AGG(x IGNORE NULLS) AS array_agg
 FROM UNNEST([NULL, 1, -2, 3, -2, 1, NULL]) AS x;
 
@@ -174,7 +174,7 @@ FROM UNNEST([NULL, 1, -2, 3, -2, 1, NULL]) AS x;
  +-------------------*/
 ```
 
-```
+```googlesql
 SELECT ARRAY_AGG(x ORDER BY ABS(x)) AS array_agg
 FROM UNNEST([2, 1, -2, 3, -2, 1, 2]) AS x;
 
@@ -185,7 +185,7 @@ FROM UNNEST([2, 1, -2, 3, -2, 1, 2]) AS x;
  +-------------------------*/
 ```
 
-```
+```googlesql
 SELECT ARRAY_AGG(x LIMIT 5) AS array_agg
 FROM UNNEST([2, 1, -2, 3, -2, 1, 2]) AS x;
 
@@ -196,7 +196,7 @@ FROM UNNEST([2, 1, -2, 3, -2, 1, 2]) AS x;
  +-------------------*/
 ```
 
-```
+```googlesql
 WITH vals AS
   (
     SELECT 1 x UNION ALL
@@ -215,7 +215,7 @@ FROM vals;
  +------------*/
 ```
 
-```
+```googlesql
 WITH vals AS
   (
     SELECT 1 x, 'a' y UNION ALL
@@ -237,7 +237,7 @@ GROUP BY x;
 
 ## `ARRAY_CONCAT_AGG`
 
-```
+```googlesql
 ARRAY_CONCAT_AGG(
   expression
   [ HAVING { MAX | MIN } having_expression ]
@@ -264,7 +264,7 @@ To learn more about the optional aggregate clauses that you can pass into this f
 
 **Examples**
 
-```
+```googlesql
 SELECT ARRAY_CONCAT_AGG(x) AS array_concat_agg FROM (
   SELECT [NULL, 1, 2, 3, 4] AS x
   UNION ALL SELECT NULL
@@ -279,7 +279,7 @@ SELECT ARRAY_CONCAT_AGG(x) AS array_concat_agg FROM (
  +-----------------------------------*/
 ```
 
-```
+```googlesql
 SELECT ARRAY_CONCAT_AGG(x ORDER BY ARRAY_LENGTH(x)) AS array_concat_agg FROM (
   SELECT [1, 2, 3, 4] AS x
   UNION ALL SELECT [5, 6]
@@ -293,7 +293,7 @@ SELECT ARRAY_CONCAT_AGG(x ORDER BY ARRAY_LENGTH(x)) AS array_concat_agg FROM (
  +-----------------------------------*/
 ```
 
-```
+```googlesql
 SELECT ARRAY_CONCAT_AGG(x LIMIT 2) AS array_concat_agg FROM (
   SELECT [1, 2, 3, 4] AS x
   UNION ALL SELECT [5, 6]
@@ -307,7 +307,7 @@ SELECT ARRAY_CONCAT_AGG(x LIMIT 2) AS array_concat_agg FROM (
  +--------------------------*/
 ```
 
-```
+```googlesql
 SELECT ARRAY_CONCAT_AGG(x ORDER BY ARRAY_LENGTH(x) LIMIT 2) AS array_concat_agg FROM (
   SELECT [1, 2, 3, 4] AS x
   UNION ALL SELECT [5, 6]
@@ -323,7 +323,7 @@ SELECT ARRAY_CONCAT_AGG(x ORDER BY ARRAY_LENGTH(x) LIMIT 2) AS array_concat_agg 
 
 ## `AVG`
 
-```
+```googlesql
 AVG(
   [ DISTINCT ]
   expression
@@ -358,7 +358,7 @@ Caveats:
 
 **Examples**
 
-```
+```googlesql
 SELECT AVG(x) as avg
 FROM UNNEST([0, 2, 4, 4, 5]) as x;
 
@@ -369,7 +369,7 @@ FROM UNNEST([0, 2, 4, 4, 5]) as x;
  +-----*/
 ```
 
-```
+```googlesql
 SELECT AVG(DISTINCT x) AS avg
 FROM UNNEST([0, 2, 4, 4, 5]) AS x;
 
@@ -382,7 +382,7 @@ FROM UNNEST([0, 2, 4, 4, 5]) AS x;
 
 ## `BIT_AND`
 
-```
+```googlesql
 BIT_AND(
   [ DISTINCT ]
   expression
@@ -406,7 +406,7 @@ INT64
 
 **Examples**
 
-```
+```googlesql
 SELECT BIT_AND(x) as bit_and FROM UNNEST([0xF001, 0x00A1]) as x;
 
 /*---------+
@@ -418,7 +418,7 @@ SELECT BIT_AND(x) as bit_and FROM UNNEST([0xF001, 0x00A1]) as x;
 
 ## `BIT_OR`
 
-```
+```googlesql
 BIT_OR(
   [ DISTINCT ]
   expression
@@ -442,7 +442,7 @@ INT64
 
 **Examples**
 
-```
+```googlesql
 SELECT BIT_OR(x) as bit_or FROM UNNEST([0xF001, 0x00A1]) as x;
 
 /*--------+
@@ -454,7 +454,7 @@ SELECT BIT_OR(x) as bit_or FROM UNNEST([0xF001, 0x00A1]) as x;
 
 ## `BIT_XOR`
 
-```
+```googlesql
 BIT_XOR(
   [ DISTINCT ]
   expression
@@ -478,7 +478,7 @@ INT64
 
 **Examples**
 
-```
+```googlesql
 SELECT BIT_XOR(x) AS bit_xor FROM UNNEST([5678, 1234]) AS x;
 
 /*---------+
@@ -488,7 +488,7 @@ SELECT BIT_XOR(x) AS bit_xor FROM UNNEST([5678, 1234]) AS x;
  +---------*/
 ```
 
-```
+```googlesql
 SELECT BIT_XOR(x) AS bit_xor FROM UNNEST([1234, 5678, 1234]) AS x;
 
 /*---------+
@@ -498,7 +498,7 @@ SELECT BIT_XOR(x) AS bit_xor FROM UNNEST([1234, 5678, 1234]) AS x;
  +---------*/
 ```
 
-```
+```googlesql
 SELECT BIT_XOR(DISTINCT x) AS bit_xor FROM UNNEST([1234, 5678, 1234]) AS x;
 
 /*---------+
@@ -510,11 +510,11 @@ SELECT BIT_XOR(DISTINCT x) AS bit_xor FROM UNNEST([1234, 5678, 1234]) AS x;
 
 ## `COUNT`
 
-```
+```googlesql
 COUNT(*)
 ```
 
-```
+```googlesql
 COUNT(
   [ DISTINCT ]
   expression
@@ -538,7 +538,7 @@ Gets the number of rows in the input or the number of rows with an expression ev
 
 To count the number of distinct values of an expression for which a certain condition is satisfied, you can use the following recipe:
 
-```
+```googlesql
 COUNT(DISTINCT IF(condition, expression, NULL))
 ```
 
@@ -554,7 +554,7 @@ To count the number of non-distinct values of an expression for which a certain 
 
 You can use the `COUNT` function to return the number of rows in a table or the number of distinct values of an expression. For example:
 
-```
+```googlesql
 SELECT
   COUNT(*) AS count_star,
   COUNT(DISTINCT x) AS count_dist_x
@@ -567,7 +567,7 @@ FROM UNNEST([1, 4, 4, 5]) AS x;
  +------------+--------------*/
 ```
 
-```
+```googlesql
 SELECT COUNT(*) AS count_star, COUNT(x) AS count_x
 FROM UNNEST([1, 4, NULL, 4, 5]) AS x;
 
@@ -580,7 +580,7 @@ FROM UNNEST([1, 4, NULL, 4, 5]) AS x;
 
 The following query counts the number of distinct positive values of `x` :
 
-```
+```googlesql
 SELECT COUNT(DISTINCT IF(x > 0, x, NULL)) AS distinct_positive
 FROM UNNEST([1, -2, 4, 1, -5, 4, 1, 3, -6, 1]) AS x;
 
@@ -593,7 +593,7 @@ FROM UNNEST([1, -2, 4, 1, -5, 4, 1, 3, -6, 1]) AS x;
 
 The following query counts the number of distinct dates on which a certain kind of event occurred:
 
-```
+```googlesql
 WITH Events AS (
   SELECT DATE '2021-01-01' AS event_date, 'SUCCESS' AS event_type
   UNION ALL
@@ -621,7 +621,7 @@ FROM Events;
 
 The following query counts the number of distinct `id` s that exist in both the `customers` and `vendor` tables:
 
-```
+```googlesql
 WITH
   customers AS (
     SELECT 1934 AS id, 'a' AS team UNION ALL
@@ -644,7 +644,7 @@ FROM vendors;
 
 ## `COUNTIF`
 
-```
+```googlesql
 COUNTIF(
   [ DISTINCT ]
   expression
@@ -671,7 +671,7 @@ The function signature `COUNTIF(DISTINCT ...)` is generally not useful. If you w
 
 **Examples**
 
-```
+```googlesql
 SELECT COUNTIF(x<0) AS num_negative, COUNTIF(x>0) AS num_positive
 FROM UNNEST([5, -2, 3, 6, -10, -7, 4, 0]) AS x;
 
@@ -684,7 +684,7 @@ FROM UNNEST([5, -2, 3, 6, -10, -7, 4, 0]) AS x;
 
 ## `LOGICAL_AND`
 
-```
+```googlesql
 LOGICAL_AND(
   expression
   [ HAVING { MAX | MIN } having_expression ]
@@ -709,7 +709,7 @@ To learn more about the optional aggregate clauses that you can pass into this f
 
 `LOGICAL_AND` returns `FALSE` because not all of the values in the array are less than 3.
 
-```
+```googlesql
 SELECT LOGICAL_AND(x < 3) AS logical_and FROM UNNEST([1, 2, 4]) AS x;
 
 /*-------------+
@@ -721,7 +721,7 @@ SELECT LOGICAL_AND(x < 3) AS logical_and FROM UNNEST([1, 2, 4]) AS x;
 
 ## `LOGICAL_OR`
 
-```
+```googlesql
 LOGICAL_OR(
   expression
   [ HAVING { MAX | MIN } having_expression ]
@@ -746,7 +746,7 @@ To learn more about the optional aggregate clauses that you can pass into this f
 
 `LOGICAL_OR` returns `TRUE` because at least one of the values in the array is less than 3.
 
-```
+```googlesql
 SELECT LOGICAL_OR(x < 3) AS logical_or FROM UNNEST([1, 2, 4]) AS x;
 
 /*------------+
@@ -758,7 +758,7 @@ SELECT LOGICAL_OR(x < 3) AS logical_or FROM UNNEST([1, 2, 4]) AS x;
 
 ## `MAX`
 
-```
+```googlesql
 MAX(
   expression
   [ HAVING { MAX | MIN } having_expression ]
@@ -786,7 +786,7 @@ The data type of the input values.
 
 **Examples**
 
-```
+```googlesql
 SELECT MAX(x) AS max
 FROM UNNEST([8, 37, 55, 4]) AS x;
 
@@ -799,7 +799,7 @@ FROM UNNEST([8, 37, 55, 4]) AS x;
 
 ## `MIN`
 
-```
+```googlesql
 MIN(
   expression
   [ HAVING { MAX | MIN } having_expression ]
@@ -827,7 +827,7 @@ The data type of the input values.
 
 **Examples**
 
-```
+```googlesql
 SELECT MIN(x) AS min
 FROM UNNEST([8, 37, 4, 55]) AS x;
 
@@ -840,7 +840,7 @@ FROM UNNEST([8, 37, 4, 55]) AS x;
 
 ## `STRING_AGG`
 
-```
+```googlesql
 STRING_AGG(
   [ DISTINCT ]
   expression [, delimiter]
@@ -868,7 +868,7 @@ Either `STRING` or `BYTES` .
 
 **Examples**
 
-```
+```googlesql
 SELECT STRING_AGG(fruit) AS string_agg
 FROM UNNEST(["apple", NULL, "pear", "banana", "pear"]) AS fruit;
 
@@ -879,7 +879,7 @@ FROM UNNEST(["apple", NULL, "pear", "banana", "pear"]) AS fruit;
  +------------------------*/
 ```
 
-```
+```googlesql
 SELECT STRING_AGG(fruit, " & ") AS string_agg
 FROM UNNEST(["apple", "pear", "banana", "pear"]) AS fruit;
 
@@ -890,7 +890,7 @@ FROM UNNEST(["apple", "pear", "banana", "pear"]) AS fruit;
  +------------------------------*/
 ```
 
-```
+```googlesql
 SELECT STRING_AGG(DISTINCT fruit, " & ") AS string_agg
 FROM UNNEST(["apple", "pear", "banana", "pear"]) AS fruit;
 
@@ -901,7 +901,7 @@ FROM UNNEST(["apple", "pear", "banana", "pear"]) AS fruit;
  +-----------------------*/
 ```
 
-```
+```googlesql
 SELECT STRING_AGG(fruit, " & " ORDER BY LENGTH(fruit)) AS string_agg
 FROM UNNEST(["apple", "pear", "banana", "pear"]) AS fruit;
 
@@ -912,7 +912,7 @@ FROM UNNEST(["apple", "pear", "banana", "pear"]) AS fruit;
  +------------------------------*/
 ```
 
-```
+```googlesql
 SELECT STRING_AGG(fruit, " & " LIMIT 2) AS string_agg
 FROM UNNEST(["apple", "pear", "banana", "pear"]) AS fruit;
 
@@ -923,7 +923,7 @@ FROM UNNEST(["apple", "pear", "banana", "pear"]) AS fruit;
  +--------------*/
 ```
 
-```
+```googlesql
 SELECT STRING_AGG(DISTINCT fruit, " & " ORDER BY fruit DESC LIMIT 2) AS string_agg
 FROM UNNEST(["apple", "pear", "banana", "pear"]) AS fruit;
 
@@ -936,7 +936,7 @@ FROM UNNEST(["apple", "pear", "banana", "pear"]) AS fruit;
 
 ## `SUM`
 
-```
+```googlesql
 SUM(
   [ DISTINCT ]
   expression
@@ -971,7 +971,7 @@ Caveats:
 
 **Examples**
 
-```
+```googlesql
 SELECT SUM(x) AS sum
 FROM UNNEST([1, 2, 3, 4, 5, 4, 3, 2, 1]) AS x;
 
@@ -982,7 +982,7 @@ FROM UNNEST([1, 2, 3, 4, 5, 4, 3, 2, 1]) AS x;
  +-----*/
 ```
 
-```
+```googlesql
 SELECT SUM(DISTINCT x) AS sum
 FROM UNNEST([1, 2, 3, 4, 5, 4, 3, 2, 1]) AS x;
 
@@ -993,7 +993,7 @@ FROM UNNEST([1, 2, 3, 4, 5, 4, 3, 2, 1]) AS x;
  +-----*/
 ```
 
-```
+```googlesql
 SELECT SUM(x) AS sum
 FROM UNNEST([]) AS x;
 

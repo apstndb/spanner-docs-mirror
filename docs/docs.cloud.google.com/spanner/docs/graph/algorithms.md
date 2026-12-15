@@ -53,7 +53,7 @@ Function yields:
 
 #### Example
 
-```
+```googlesql
 EXPORT DATA OPTIONS (
   uri = "gs://my-bucket-name/my-output.csv",
   format = "csv"
@@ -96,7 +96,7 @@ Function yields:
 
 #### Example
 
-```
+```googlesql
 EXPORT DATA OPTIONS (
   uri = "gs://my-bucket-name/my-output.csv",
   format = "csv"
@@ -138,7 +138,7 @@ Function yields:
 
 #### Example
 
-```
+```googlesql
 EXPORT DATA OPTIONS (
   uri = "gs://my-bucket-name/my-output.csv",
   format = "csv"
@@ -178,7 +178,7 @@ Function yields:
 
 #### Example
 
-```
+```googlesql
 EXPORT DATA OPTIONS (
   uri = "gs://my-bucket-name/wcc-output.csv",
   format = "csv"
@@ -219,7 +219,7 @@ Function yields:
 
 #### Example
 
-```
+```googlesql
 EXPORT DATA OPTIONS (
   uri = "gs://my-bucket-name/modularity-output.csv",
   format = "csv"
@@ -261,7 +261,7 @@ Function yields:
 
 #### Example
 
-```
+```googlesql
 EXPORT DATA OPTIONS (
   uri = "gs://my-bucket-name/correlation-output.csv",
   format = "csv"
@@ -302,7 +302,7 @@ Function yields:
 
 #### Example
 
-```
+```googlesql
 EXPORT DATA OPTIONS (
   uri = "gs://my-bucket-name/lp-output.csv",
   format = "csv"
@@ -344,7 +344,7 @@ Function yields:
 
 #### Example
 
-```
+```googlesql
 EXPORT DATA OPTIONS (
   uri = "gs://my-bucket-name/clique-output.csv",
   format = "csv"
@@ -397,7 +397,7 @@ Function yields:
 
 #### Example
 
-```
+```googlesql
 EXPORT DATA OPTIONS (
   uri = "gs://my-bucket-name/jaccard-output.csv",
   format = "csv"
@@ -451,7 +451,7 @@ Function yields:
 
 #### Example
 
-```
+```googlesql
 EXPORT DATA OPTIONS (
   uri = "gs://my-bucket-name/shortest-path-output.csv",
   format = "csv"

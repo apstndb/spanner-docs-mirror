@@ -39,7 +39,7 @@ To deploy workers on a virtual machine (VM), start the worker process using eith
 
 To start a worker using the deployment endpoint, run the `spanner workers start` command:
 
-```
+```bash
 spanner workers start \
   --location=LOCATION_NAME \
   --address=WORKER_HOSTNAME:WORKER_PORT_BASE \
@@ -61,7 +61,7 @@ Replace the following:
 
 To start a worker using a list of root servers, run the `spanner workers start` command:
 
-```
+```bash
 spanner workers start \
   --location=LOCATION_NAME \
   --address=WORKER_HOSTNAME:WORKER_PORT_BASE \
@@ -91,7 +91,7 @@ If your Spanner Omni deployment uses TLS or mTLS encryption, configure encryptio
 
 3.  Add the `--certificate-directory` flag when running `spanner workers start` :
 
-    ```
+    ```bash
     spanner workers start \
       --location=LOCATION_NAME \
       --address=WORKER_HOSTNAME:WORKER_PORT_BASE \
@@ -113,7 +113,7 @@ By default, the Helm chart schedules worker pods only on nodes labeled `spanner-
 
 To enable workers in your existing deployment, run the `helm upgrade` command:
 
-```
+```bash
 helm upgrade spanner-omni HELM_CHART_PATH \
   --reuse-values \
   --set workers.enabled=true \
@@ -127,7 +127,7 @@ Replace the following:
 
 To let workers run on any node that has enough allocatable CPU and memory, set `workers.nodeLabelKey` to an empty string. This removes both the node label requirement and the taint toleration:
 
-```
+```bash
 helm upgrade spanner-omni HELM_CHART_PATH \
   --reuse-values \
   --set workers.enabled=true \
@@ -163,7 +163,7 @@ Optional configuration settings include:
 
 To verify that the worker pods are running and ready, run the following command:
 
-```
+```bash
 kubectl get pods --namespace NAMESPACE -l app.kubernetes.io/component=spanner-worker
 ```
 
@@ -179,7 +179,7 @@ To automate creating and scaling workers, monitor the `spanner_box_compute_heavy
 
 To stop a worker process running on a VM, press <span class="kbd"> Control </span> + ` C ` in the terminal running the worker process, or stop the process by using its process ID (PID):
 
-```
+```bash
 kill -TERM PID
 ```
 
@@ -191,7 +191,7 @@ To decommission workers on Kubernetes, disable workers in your Helm release or s
 
 - **Disable workers** : To remove the worker `StatefulSet` and service from your cluster while preserving the rest of your deployment, run the `helm upgrade` command with `workers.enabled=false` :
 
-  ```
+  ```bash
   helm upgrade spanner-omni HELM_CHART_PATH \
     --reuse-values \
     --set workers.enabled=false \
@@ -205,7 +205,7 @@ To decommission workers on Kubernetes, disable workers in your Helm release or s
 
 - **Scale down worker replicas** : To scale down worker pods to zero replicas while keeping the worker configuration active in your cluster, run the `kubectl scale` command:
 
-  ```
+  ```bash
   kubectl scale statefulset spanner-worker \
     --replicas=0 \
     --namespace NAMESPACE
@@ -219,7 +219,7 @@ If your deployment has monitoring enabled, you can monitor workers using Prometh
 
 Workers write log files to the `logs` subdirectory within the base directory specified by `--base-dir` :
 
-```
+```bash
 BASE_DIR/logs
 ```
 

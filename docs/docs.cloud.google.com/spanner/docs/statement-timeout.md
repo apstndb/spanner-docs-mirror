@@ -14,7 +14,7 @@ These samples show how to set a timeout for a single statement execution in the 
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -62,7 +62,7 @@ func setStatementTimeout(w io.Writer, db string) error {
 
 ### Java
 
-```
+```java
 static void executeSqlWithTimeout() {
   // TODO(developer): Replace these variables before running the sample.
   String projectId = "my-project";
@@ -112,7 +112,7 @@ static void executeSqlWithTimeout(DatabaseClient client) {
 
 ### Node.js
 
-```
+```javascript
 /**
  * TODO(developer): Uncomment the following lines before running the sample.
  */
@@ -160,7 +160,7 @@ executeSqlWithTimeout();
 
 ### Python
 
-```
+```python
 # instance_id = "your-spanner-instance"
 # database_id = "your-spanner-db-id"
 spanner_client = spanner.Client()

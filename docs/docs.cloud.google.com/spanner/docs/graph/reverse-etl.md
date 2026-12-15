@@ -83,7 +83,7 @@ Spanner Graph schema design best practices recommend using interleaved tables an
 
 The following example graph input table schema uses an interleaved table and a foreign key constraint to model the relationship between a person and their accounts:
 
-```
+```sql
 CREATE TABLE Person (
   id    INT64 NOT NULL,
   name  STRING(MAX)
@@ -128,7 +128,7 @@ Spanner enforces the referential integrity constraints in the example schema. If
 
 This example reverse ETL pipeline uses [`EXPORTDATA`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/export-statements) statements in BigQuery to export data from the `Person` , `Account` , and `PersonOwnAccount` tables in a dataset to meet load order dependencies:
 
-```
+```sql
 BEGIN
 EXPORT DATA OPTIONS (
     uri="https://spanner.googleapis.com/projects/PROJECT_ID/instances/INSTANCE_ID/databases/DATABASE_ID",
@@ -225,7 +225,7 @@ One option to avoid referential integrity errors when loading data is to relax t
 
 For example, to create the edge input table without referential integrity checks, you can use this DDL:
 
-```
+```sql
 CREATE TABLE PersonOwnAccount (
   id          INT64 NOT NULL,
   account_id  INT64 NOT NULL,
@@ -239,7 +239,7 @@ INTERLEAVE IN Person;
 
 To ensure the pipeline loads only rows that satisfy the referential integrity checks, include only `PersonOwnAccount` rows that have matching rows in the `Person` and `Account` tables. Then, preserve the load order, so Spanner loads `Person` and `Account` rows before the `PersonOwnAccount` rows that refer to them.
 
-```
+```sql
 EXPORT DATA OPTIONS (
   uri="https://spanner.googleapis.com/projects/PROJECT_ID/instances/INSTANCE_ID/databases/DATABASE_ID",
   format='CLOUD_SPANNER',
@@ -274,7 +274,7 @@ To logically mark rows for deletion, use a deleted flag in BigQuery. Then create
 
 This example adds an `is_deleted` column to the `PersonOwnAccount` table in Spanner. It then adds an `expired_ts_generated` column that depends on the `is_deleted` value. The TTL policy schedules affected rows for deletion because the date in the generated column is earlier than the `DELETION POLICY` threshold.
 
-```
+```sql
 ALTER TABLE PersonOwnAccount
   ADD COLUMN is_deleted BOOL DEFAULT (FALSE);
 
@@ -307,7 +307,7 @@ For example, you could add a column to a Spanner input table to store each row's
 
 The following example shows how to add a column to store the expiration dates of the table's rows.
 
-```
+```sql
 ALTER TABLE PersonOwnAccount ADD COLUMN expired_ts TIMESTAMP;
 
 ALTER TABLE PersonOwnAccount
@@ -316,14 +316,14 @@ ALTER TABLE PersonOwnAccount
 
 To use the `CHANGES` function on a table in BigQuery, set the table's [`enable_change_history` option](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#table_option_list) to `TRUE` :
 
-```
+```sql
 ALTER TABLE `PROJECT_ID.DATASET_NAME.PersonOwnAccount`
   SET OPTIONS (enable_change_history=TRUE);
 ```
 
 The following example shows how you can use reverse ETL to update new or changed rows and set the expiration date for rows marked for deletion. A left join with the `PersonOwnAccount` table gives the query information about each row's current status.
 
-```
+```sql
 EXPORT DATA OPTIONS (
   uri="https://spanner.googleapis.com/projects/PROJECT_ID/instances/INSTANCE_ID/databases/DATABASE_ID",
     format='CLOUD_SPANNER',
@@ -406,7 +406,7 @@ There are [several methods](https://docs.cloud.google.com/bigquery/docs/continuo
 
 2.  Use the *bq* CLI and provide the option `--continuous=true` .
 
-```
+```sql
 EXPORT DATA OPTIONS ( uri="https://spanner.googleapis.com/projects/PROJECT_ID/instances/INSTANCE_ID/databases/DATABASE_ID",
   format="CLOUD_SPANNER",
   spanner_options="""{

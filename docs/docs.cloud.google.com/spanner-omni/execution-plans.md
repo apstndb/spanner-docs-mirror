@@ -10,7 +10,7 @@ This document describes how to view Spanner Omni query execution plans. Query ex
 
 To view a Spanner Omni execution plan, use the following command:
 
-```
+```bash
   spanner sql --database DATABASE_ID \
   --execute "EXPLAIN QUERY"
 ```
@@ -23,7 +23,7 @@ Replace the following:
 
 To view a Spanner Omni execution plan that includes runtime statistics, use the following command:
 
-```
+```bash
   spanner sql --database DATABASE_ID \
   --execute "EXPLAIN ANALYZE QUERY"
 ```

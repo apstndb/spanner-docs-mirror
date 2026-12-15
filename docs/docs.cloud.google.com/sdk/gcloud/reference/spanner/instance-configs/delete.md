@@ -22,7 +22,7 @@ EXAMPLES
 
 To delete a custom Cloud Spanner instance configuration, run:
 
-```
+```bash
 gcloud spanner instance-configs delete custom-instance-config
 ```
 
@@ -49,10 +49,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner instance-configs delete
 ```
 
-```
+```bash
 gcloud beta spanner instance-configs delete
 ```

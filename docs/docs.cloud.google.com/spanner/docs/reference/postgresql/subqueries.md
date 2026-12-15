@@ -12,7 +12,7 @@ A subquery is a [query](https://docs.cloud.google.com/spanner/docs/reference/pos
 
 The `WITH` clause is not supported on a subquery. The following query returns an error:
 
-```
+```sql
 SELECT username
 FROM (
   WITH result AS (SELECT * FROM Players)
@@ -24,7 +24,7 @@ FROM (
 
 The following are tables that are used in the sample queries on this page:
 
-```
+```sql
 Players
 +-----------------------------+
 | username  | level   | team  |
@@ -35,7 +35,7 @@ Players
 +-----------------------------+
 ```
 
-```
+```sql
 Mascots
 +-------------------+
 | mascot   | team   |
@@ -67,7 +67,7 @@ A scalar subquery is an ordinary SELECT query in parentheses that returns exactl
 
 In this example, a correlated scalar subquery returns the mascots for a list of players, using the [`Players`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/subqueries#example_tables) and [`Mascots`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/subqueries#example_tables) tables:
 
-```
+```sql
 SELECT
   username,
   (SELECT mascot FROM Mascots WHERE Players.team = Mascots.team) AS player_mascot
@@ -85,7 +85,7 @@ FROM
 
 In this example, an aggregate scalar subquery calculates `avg_level` , the average level of a user in the [`Players`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/subqueries#example_tables) table.
 
-```
+```sql
 SELECT
   username,
   level,
@@ -132,7 +132,7 @@ Operators other than `=` are not supported for ANY/SOME expressions.
 
 In this example, the `IN` operator that checks to see if a username called `corba` exists within the [`Players`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/subqueries#example_tables) table:
 
-```
+```sql
 SELECT
   'corba' IN (SELECT username FROM Players) AS result;
 
@@ -182,7 +182,7 @@ Returns TRUE if the subquery produces one or more rows. Returns FALSE if the sub
 
 In this example, the `EXISTS` operator checks to see if any rows are produced, using the [`Players`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/subqueries#example_tables) table:
 
-```
+```sql
 SELECT
   EXISTS(SELECT username FROM Players WHERE team = 'yellow') AS result;
 
@@ -207,7 +207,7 @@ With table subqueries, the outer query treats the result of the subquery as a ta
 
 In this example, a subquery returns a table of usernames from the [`Players`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/subqueries#example_tables) table:
 
-```
+```sql
 SELECT results.username
 FROM (SELECT * FROM Players) AS results;
 
@@ -228,7 +228,7 @@ A correlated subquery is a subquery that references a column from outside that s
 
 In this example, a list of mascots that don't have any players assigned to them is returned. The [`Mascots`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/subqueries#example_tables) and [`Players`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/subqueries#example_tables) tables are referenced.
 
-```
+```sql
 SELECT mascot
 FROM Mascots
 WHERE
@@ -243,7 +243,7 @@ WHERE
 
 In this example, a correlated scalar subquery returns the mascots for a list of players, using the [`Players`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/subqueries#example_tables) and [`Mascots`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/subqueries#example_tables) tables:
 
-```
+```sql
 SELECT
   username,
   (SELECT mascot FROM Mascots WHERE Players.team = Mascots.team) AS player_mascot

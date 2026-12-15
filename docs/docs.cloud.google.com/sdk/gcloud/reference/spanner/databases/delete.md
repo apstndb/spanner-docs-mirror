@@ -24,7 +24,7 @@ EXAMPLES
 
 To delete a Cloud Spanner database, run:
 
-```
+```bash
 gcloud spanner databases delete my-database-id --instance=my-instance-id
 ```
 
@@ -68,10 +68,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner databases delete
 ```
 
-```
+```bash
 gcloud beta spanner databases delete
 ```

@@ -40,7 +40,7 @@ The following example demonstrates the benefit of using repeatable read isolatio
 
 ### GoogleSQL
 
-```
+```googlesql
 -- Transaction 1
 BEGIN;
 
@@ -84,7 +84,7 @@ Then, `Transaction 2` establishes a snapshot timestamp after `Transaction 1` beg
 
 ### GoogleSQL
 
-```
+```googlesql
 -- Transaction 2
 BEGIN;
 
@@ -118,7 +118,7 @@ COMMIT;
 
 ### GoogleSQL
 
-```
+```googlesql
 -- Transaction 1 continues
 SELECT SUM(MarketingBudget) as UsedBudget
 FROM Albums
@@ -156,7 +156,7 @@ For example, assume there is a total budget of `400,000` . Based on the result f
 
 ### GoogleSQL
 
-```
+```googlesql
 -- Transaction 1 continues..
 UPDATE Albums
 SET MarketingBudget = MarketingBudget + 100000
@@ -182,7 +182,7 @@ You can use the `SELECT...FOR UPDATE` syntax to validate that certain reads of a
 
 ### GoogleSQL
 
-```
+```googlesql
 -- Transaction 1 continues..
 SELECT SUM(MarketingBudget) AS TotalBudget
 FROM Albums
@@ -230,7 +230,7 @@ In the following example, `Transaction 1` establishes a snapshot timestamp at th
 
 ### GoogleSQL
 
-```
+```googlesql
 -- Transaction 1
 BEGIN;
 
@@ -256,7 +256,7 @@ The following `Transaction 2` reads the same data as `Transaction 1` and inserts
 
 ### GoogleSQL
 
-```
+```googlesql
 -- Transaction 2
 BEGIN;
 
@@ -290,7 +290,7 @@ COMMIT;
 
 ### GoogleSQL
 
-```
+```googlesql
 -- Transaction 1 continues
 INSERT INTO Albums (SingerId, AlbumId, MarketingBudget) VALUES (1, 5, 30000);
 -- Transaction aborts

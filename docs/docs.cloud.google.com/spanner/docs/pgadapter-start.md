@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/spanner/docs/pgadapter-start
 uri: https://docs.cloud.google.com/spanner/docs/pgadapter-start
 title: Start PGAdapter
-description: Start PGAdapter to connect PostgreSQL clients, drivers, and ORMs to your Spanner PostgreSQL interface for Spanner databases.
+description: Start PGAdapter to connect PostgreSQL clients, drivers, and ORMs to your Spanner PostgreSQL interface databases.
 data_source: docs.cloud.google.com
 ---
 
@@ -34,14 +34,14 @@ You can start PGAdapter as a standalone process, within a Docker container, on C
 
 Download PGAdapter with the following command.
 
-```
+```bash
 wget https://storage.googleapis.com/pgadapter-jar-releases/pgadapter.tar.gz \
     && tar -xzvf pgadapter.tar.gz
 ```
 
 Start PGAdapter with the following command.
 
-```
+```bash
 java -jar pgadapter.jar -p PROJECT_ID -i INSTANCE_ID -d DATABASE_ID \
     -c CREDENTIALS_FILE_PATH \
     ADDITIONAL_OPTIONS
@@ -103,7 +103,7 @@ java -jar pgadapter.jar \
 
 Start PGAdapter with the following command.
 
-```
+```bash
 docker run -d -p HOST-PORT:DOCKER-PORT \
 -v CREDENTIALS_FILE_PATH:/acct_credentials.json \
 gcr.io/cloud-spanner-pg-adapter/pgadapter:latest \
@@ -135,7 +135,7 @@ Database role to use for the session. For more information, see [Authorization w
 
 In the following example, the Docker port and host port are both set to the PostgreSQL database service default port 5432.
 
-```
+```bash
 docker run -d -p 127.0.0.1:5432:5432 \
 -v /tmp/credentials.json:/acct_credentials.json \
 gcr.io/cloud-spanner-pg-adapter/pgadapter:latest \
@@ -152,76 +152,72 @@ Running PGAdapter in a sidecar pattern is recommended over running it as a separ
 - Prevents a single point of failure. Each application's access to your database is independent of the others, making them more resilient.
 - The number of PGAdapter instances automatically scales linearly with the number of application instances.
 
-The PGAdapter GitHub repository contains several [working sample applications using Cloud Run and PGAdapter as a sidecar proxy](https://github.com/GoogleCloudPlatform/pgadapter/tree/postgresql-dialect/samples/cloud-run) for various programming languages.
+The PGAdapter GitHub repository contains several [working sample applications using Cloud Run and PGAdapter as a sidecar proxy](https://github.com/GoogleCloudPlatform/pgadapter/tree/postgresql-dialect/samples/cloud-run) for various programming languages. For a walkthrough of deploying PGAdapter as a sidecar proxy on Cloud Run, see the Google Cloud blog post [Use standard PostgreSQL drivers to connect to Spanner](https://cloud.google.com/blog/products/databases/use-standard-postgresql-drivers-to-connect-to-spanner) .
 
 The following configuration file shows how to add PGAdapter as a sidecar proxy to Cloud Run:
 
-```
+```yaml
 apiVersion: serving.knative.dev/v1
   kind: Service
   metadata:
-  annotations:
-    # This example uses an in-memory volume for Unix domain sockets.
-    # This is a Cloud Run beta feature.
-    run.googleapis.com/launch-stage: BETA
-  name: pgadapter-sidecar-example
+    name: pgadapter-sidecar-example
   spec:
-  template:
-    metadata:
-      annotations:
-        run.googleapis.com/execution-environment: gen1
-        # This registers 'pgadapter' as a dependency of 'app' and ensures that pgadapter starts
-        # before the app container.
-        run.googleapis.com/container-dependencies: '{"app":["pgadapter"]}'
-    spec:
-      # Create an in-memory volume that can be used for Unix domain sockets.
-      volumes:
-        - name: sockets-dir
-          emptyDir:
-            # This directory contains the virtual socket files that are used to
-            # communicate between your application and PGAdapter.
-            sizeLimit: 50Mi
-            medium: Memory
-      containers:
-        # This is the main application container.
-        - name: app
-          # Example: europe-north1-docker.pkg.dev/my-test-project/cloud-run-source-deploy/pgadapter-sidecar-example
-          image: MY-REGION.pkg.dev/MY-PROJECT/cloud-run-source-deploy/pgadapter-sidecar-example
-          # The PGADAPTER_HOST variable is set to point to /sockets, which is the shared in-memory
-          # volume that is used for Unix domain sockets.
-          env:
-            - name: SPANNER_PROJECT
-              value: my-project
-            - name: SPANNER_INSTANCE
-              value: my-instance
-            - name: SPANNER_DATABASE
-              value: my-database
-            - name: PGADAPTER_HOST
-              value: /sockets
-            - name: PGADAPTER_PORT
-              value: "5432"
-          ports:
-            - containerPort: 8080
-          volumeMounts:
-            - mountPath: /sockets
-              name: sockets-dir
-        # This is the PGAdapter sidecar container.
-        - name: pgadapter
-          image: gcr.io/cloud-spanner-pg-adapter/pgadapter
-          volumeMounts:
-            - mountPath: /sockets
-              name: sockets-dir
-          args:
-            - -dir /sockets
-            - -x
-          # Add a startup probe that checks that PGAdapter is listening on port 5432.
-          startupProbe:
-            initialDelaySeconds: 10
-            timeoutSeconds: 10
-            periodSeconds: 10
-            failureThreshold: 3
-            tcpSocket:
-              port: 5432
+    template:
+      metadata:
+        annotations:
+          run.googleapis.com/execution-environment: gen1
+          # This registers 'pgadapter' as a dependency of 'app' and ensures that pgadapter starts
+          # before the app container.
+          run.googleapis.com/container-dependencies: '{"app":["pgadapter"]}'
+      spec:
+        # Create an in-memory volume that can be used for Unix domain sockets.
+        volumes:
+          - name: sockets-dir
+            emptyDir:
+              # This directory contains the virtual socket files that are used to
+              # communicate between your application and PGAdapter.
+              sizeLimit: 50Mi
+              medium: Memory
+        containers:
+          # This is the main application container.
+          - name: app
+            # Example: europe-north1-docker.pkg.dev/my-test-project/cloud-run-source-deploy/pgadapter-sidecar-example
+            image: MY-REGION.pkg.dev/MY-PROJECT/cloud-run-source-deploy/pgadapter-sidecar-example
+            # The PGADAPTER_HOST variable is set to point to /sockets, which is the shared in-memory
+            # volume that is used for Unix domain sockets.
+            env:
+              - name: SPANNER_PROJECT
+                value: my-project
+              - name: SPANNER_INSTANCE
+                value: my-instance
+              - name: SPANNER_DATABASE
+                value: my-database
+              - name: PGADAPTER_HOST
+                value: /sockets
+              - name: PGADAPTER_PORT
+                value: "5432"
+            ports:
+              - containerPort: 8080
+            volumeMounts:
+              - mountPath: /sockets
+                name: sockets-dir
+          # This is the PGAdapter sidecar container.
+          - name: pgadapter
+            image: gcr.io/cloud-spanner-pg-adapter/pgadapter
+            volumeMounts:
+              - mountPath: /sockets
+                name: sockets-dir
+            args:
+              - -dir /sockets
+              - -x
+            # Add a startup probe that checks that PGAdapter is listening on port 5432.
+            startupProbe:
+              initialDelaySeconds: 10
+              timeoutSeconds: 10
+              periodSeconds: 10
+              failureThreshold: 3
+              tcpSocket:
+                port: 5432
 ```
 
 ### Sidecar Proxy
@@ -235,7 +231,7 @@ Running PGAdapter in a sidecar pattern is recommended over running it as a separ
 
 The following configuration file shows how to add PGAdapter as a sidecar proxy to your Kubernetes cluster:
 
-```
+```yaml
 containers:
 - name: pgadapter
 image: gcr.io/cloud-spanner-pg-adapter/pgadapter
@@ -269,7 +265,7 @@ If you are using a service account for authentication, ensure that the `GOOGLE_A
 1.  Add `google-cloud-spanner-pgadapter` as a dependency to your project. For details, see [Get PGAdapter](https://docs.cloud.google.com/spanner/docs/pgadapter-get) .
 2.  Build a server using the `com.google.cloud.spanner.pgadapter.ProxyServer` class.
 
-```
+```java
 /**
 * Starts PGAdapter in-process and returns a reference to the server. Use this reference to
 * gracefully shut down the server when your application shuts down.
@@ -311,26 +307,26 @@ By default, the installer downloads the latest release into `~/.spanner-pg-conne
 
 To install `spgc` on Linux ( `x86_64` ) or macOS ( `aarch64` or `x86_64` ), run the following command:
 
-```
+```bash
 curl -fsSL https://raw.githubusercontent.com/GoogleCloudPlatform/pgadapter/postgresql-dialect/spanner-pg-connector/install.sh | sh
 ```
 
 To install `spgc` on Windows ( `x86_64` , PowerShell), run the following command:
 
-```
+```powershell
 irm https://raw.githubusercontent.com/GoogleCloudPlatform/pgadapter/postgresql-dialect/spanner-pg-connector/install.ps1 | iex
 ```
 
 To customize the installation on Linux or macOS with `VERSION` and `INSTALL_DIR` , run the following command:
 
-```
+```bash
 curl -fsSL https://raw.githubusercontent.com/GoogleCloudPlatform/pgadapter/postgresql-dialect/spanner-pg-connector/install.sh \
   | VERSION=VERSION INSTALL_DIR="INSTALL_DIR" sh
 ```
 
 To customize the installation on Windows (PowerShell) with `VERSION` and `INSTALL_DIR` , run the following command:
 
-```
+```powershell
 $env:VERSION = "VERSION"; $env:INSTALL_DIR = "INSTALL_DIR"; irm https://raw.githubusercontent.com/GoogleCloudPlatform/pgadapter/postgresql-dialect/spanner-pg-connector/install.ps1 | iex
 ```
 
@@ -340,7 +336,7 @@ You can also download and extract the release archive directly from Artifact Reg
 
 To install `spgc` manually on Linux or macOS, run the following commands (set `PLATFORM` to `linux-x64` , `mac-aarch64` , or `mac-x64` ):
 
-```
+```bash
 VERSION=VERSION
 PLATFORM=PLATFORM # linux-x64, mac-aarch64, or mac-x64
 INSTALL_DIR="INSTALL_DIR"
@@ -352,7 +348,7 @@ export PATH="${INSTALL_DIR}:$PATH"
 
 To install `spgc` manually on Windows (PowerShell), run the following commands:
 
-```
+```powershell
 $Version = "VERSION"
 $InstallDir = "INSTALL_DIR"
 $ZipPath = Join-Path $env:TEMP "spanner-pg-connector-windows-x64.zip"
@@ -366,7 +362,7 @@ To keep `spgc` on your `PATH` across terminal sessions, add the installation dir
 
 To verify the installation, check the `spgc` version:
 
-```
+```bash
 spgc --version
 ```
 
@@ -375,7 +371,7 @@ spgc --version
 `spgc` doesn't require a PostgreSQL username or password between the client tool and the local PGAdapter proxy. To authenticate with Spanner, `spgc` uses Google Cloud [Application Default Credentials (ADC)](https://docs.cloud.google.com/docs/authentication/application-default-credentials) in the following order:
 
 1.  **`GOOGLE_APPLICATION_CREDENTIALS` environment variable** : points to a service account key or credentials JSON file.
-2.  **User credentials from the Google Cloud CLI** : run `gcloud auth application-default login` to set up these credentials.
+2.  **User credentials from the gcloud CLI** : run `gcloud auth application-default login` to set up these credentials.
 3.  **Attached service account** : `spgc` uses the attached service account when you run it on Google Cloud environments such as Compute Engine, Cloud Shell, Cloud Workstations, Cloud Run, or Workload Identity Federation for GKE.
 
 When you connect to the [Spanner emulator](https://docs.cloud.google.com/spanner/docs/emulator) ( `SPANNER_EMULATOR_HOST` ), `spgc` disables authentication.
@@ -384,7 +380,7 @@ When you connect to the [Spanner emulator](https://docs.cloud.google.com/spanner
 
 Pass the client command and its arguments directly to `spgc` (or `spanner-pg-connector` ):
 
-```
+```bash
 spgc psql -d "projects/PROJECT_ID/instances/INSTANCE_ID/databases/DATABASE_ID"
 ```
 
@@ -407,7 +403,7 @@ Optional path to a Google Cloud credentials JSON file.
 
 The following examples show how to run `spgc` with environment variables:
 
-```
+```bash
 export GOOGLE_CLOUD_PROJECT=PROJECT_ID
 export SPANNER_INSTANCE=INSTANCE_ID
 

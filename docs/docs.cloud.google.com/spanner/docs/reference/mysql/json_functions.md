@@ -17,7 +17,7 @@ Spanner supports the following JSON MySQL functions. You need to implement the M
 
 ## `mysql.JSON_QUOTE`
 
-```
+```googlesql
 mysql.JSON_QUOTE(string_expression)
 ```
 
@@ -37,7 +37,7 @@ This function supports the following argument:
 
 The following example quotes an input string to make it a valid JSON string literal:
 
-```
+```googlesql
   SELECT mysql.JSON_QUOTE('test') as json_quoted;
 
 /*
@@ -51,7 +51,7 @@ The following example quotes an input string to make it a valid JSON string lite
 
 ## `mysql.JSON_UNQUOTE`
 
-```
+```googlesql
 mysql.JSON_UNQUOTE(json_string_expression)
 ```
 
@@ -75,7 +75,7 @@ If the input string is not a valid JSON string literal (for example, it is not e
 
 The following example unquotes a JSON string literal:
 
-```
+```googlesql
 SELECT mysql.JSON_UNQUOTE('\"test\"') as json_unquoted;
 
 /*

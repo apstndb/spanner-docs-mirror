@@ -40,7 +40,7 @@ For most use cases, we recommend the unified deployment model.
 
 The Autoscaler tool manages Spanner instances through the configuration defined in a [Kubernetes `ConfigMap`](https://kubernetes.io/docs/concepts/configuration/configmap) . If multiple Spanner instances need to be polled with the same interval, we recommend that you configure them in the same `ConfigMap` . The following is an example of a configuration where two Spanner instances are managed with one configuration:
 
-```
+```yaml
 apiVersion: v1
 kind: ConfigMap
 metadata:

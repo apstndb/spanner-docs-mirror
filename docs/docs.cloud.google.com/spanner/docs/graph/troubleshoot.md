@@ -24,7 +24,7 @@ Schema results are based on the dataset used in [Set up and query Spanner Graph]
 
 #### Example error
 
-```
+```sql
 CREATE OR REPLACE PROPERTY GRAPH FinGraph
   NODE TABLES (
     Person KEY (name)
@@ -35,7 +35,7 @@ CREATE OR REPLACE PROPERTY GRAPH FinGraph
 
 Create a unique index on the element key columns and redefine the element key columns based on the source table primary keys.
 
-```
+```sql
 CREATE OR REPLACE PROPERTY GRAPH FinGraph
   NODE TABLES (
     Person KEY (id)
@@ -44,7 +44,7 @@ CREATE OR REPLACE PROPERTY GRAPH FinGraph
 
 Alternatively, create a unique index on the element key columns.
 
-```
+```sql
 CREATE UNIQUE INDEX PersonNameIndex ON Person(name);
 CREATE OR REPLACE PROPERTY GRAPH FinGraph
   NODE TABLES (
@@ -60,7 +60,7 @@ CREATE OR REPLACE PROPERTY GRAPH FinGraph
 
 #### Example error
 
-```
+```sql
 CREATE OR REPLACE PROPERTY GRAPH FinGraph
   NODE TABLES (
     Account,
@@ -77,7 +77,7 @@ CREATE OR REPLACE PROPERTY GRAPH FinGraph
 
 Use a unique name for the edge definition.
 
-```
+```sql
 CREATE OR REPLACE PROPERTY GRAPH FinGraph
   NODE TABLES (
     Account,
@@ -98,7 +98,7 @@ CREATE OR REPLACE PROPERTY GRAPH FinGraph
 
 #### Example error
 
-```
+```sql
 CREATE OR REPLACE PROPERTY GRAPH FinGraph
   NODE TABLES (
     Person LABEL Entity PROPERTIES (name),
@@ -110,7 +110,7 @@ CREATE OR REPLACE PROPERTY GRAPH FinGraph
 
 You must use the same set of property names under the same label.
 
-```
+```sql
 CREATE OR REPLACE PROPERTY GRAPH FinGraph
   NODE TABLES (
     Person LABEL Entity PROPERTIES (id, name),
@@ -126,7 +126,7 @@ CREATE OR REPLACE PROPERTY GRAPH FinGraph
 
 #### Example error
 
-```
+```sql
 CREATE OR REPLACE PROPERTY GRAPH FinGraph
   NODE TABLES (
     Person PROPERTIES (name),
@@ -136,7 +136,7 @@ CREATE OR REPLACE PROPERTY GRAPH FinGraph
 
 #### Recommended fix
 
-```
+```sql
 CREATE OR REPLACE PROPERTY GRAPH FinGraph
   NODE TABLES (
     Person PROPERTIES (name),
@@ -152,7 +152,7 @@ CREATE OR REPLACE PROPERTY GRAPH FinGraph
 
 #### Example error
 
-```
+```sql
 CREATE OR REPLACE PROPERTY GRAPH FinGraph
   NODE TABLES (
     Person PROPERTIES ((SELECT COUNT(*) FROM Person) AS count)
@@ -171,7 +171,7 @@ N/A. This condition is disallowed.
 
 #### Example error
 
-```
+```sql
 CREATE OR REPLACE PROPERTY GRAPH FinGraph
   NODE TABLES (
     Person
@@ -184,7 +184,7 @@ CREATE OR REPLACE PROPERTY GRAPH FinGraph
 
 Use the same property definition.
 
-```
+```sql
 CREATE OR REPLACE PROPERTY GRAPH FinGraph
   NODE TABLES (
     Person
@@ -195,7 +195,7 @@ CREATE OR REPLACE PROPERTY GRAPH FinGraph
 
 Alternatively, assign different property names.
 
-```
+```sql
 CREATE OR REPLACE PROPERTY GRAPH FinGraph
   NODE TABLES (
     Person
@@ -216,7 +216,7 @@ Query results are based on the dataset used in [Set up and query Spanner Graph](
 
 #### Example error
 
-```
+```sql
 GRAPH FinGraph
 MATCH (n:Account)
 RETURN n;
@@ -224,7 +224,7 @@ RETURN n;
 
 #### Recommended fix
 
-```
+```sql
 GRAPH FinGraph
 MATCH (n:Account)
 RETURN TO_JSON(n) AS n;
@@ -238,7 +238,7 @@ RETURN TO_JSON(n) AS n;
 
 #### Example error
 
-```
+```sql
 GRAPH FinGraph
 MATCH (n:Account {id: 1} WHERE n.is_blocked)
 RETURN n.id;
@@ -248,20 +248,20 @@ RETURN n.id;
 
 You can use one of the following suggested fixes.
 
-```
+```sql
 GRAPH FinGraph
 MATCH (n:Account {id: 1})
 WHERE n.is_blocked
 RETURN n.id;
 ```
 
-```
+```sql
 GRAPH FinGraph
 MATCH (n:Account WHERE n.id = 1 AND n.is_blocked )
 RETURN n.id;
 ```
 
-```
+```sql
 GRAPH FinGraph
 MATCH (n:Account {id: 1, is_blocked: TRUE})
 RETURN n.id;
@@ -279,7 +279,7 @@ Reference to variables defined in previous statements is not allowed within the 
 
 ##### Example error
 
-```
+```sql
 GRAPH FinGraph
 LET account_id = 1
 MATCH (n:Account {id: account_id})
@@ -288,7 +288,7 @@ RETURN n.id;
 
 ##### Recommended fix
 
-```
+```sql
 GRAPH FinGraph
 LET account_id = 1
 MATCH (n:Account)
@@ -308,7 +308,7 @@ In the graph query, graph element names cannot be redefined in an inner graph su
 
 #### Example error
 
-```
+```sql
 GRAPH FinGraph
 MATCH (account:Account)
 RETURN account.id AS account_id, VALUE {
@@ -319,7 +319,7 @@ RETURN account.id AS account_id, VALUE {
 
 #### Recommended fix
 
-```
+```sql
 GRAPH FinGraph
 MATCH (account:Account)
 RETURN account.id AS account_id, VALUE {
@@ -349,7 +349,7 @@ The following examples have different outputs because `WHERE` and `FILTER` are d
 
 **Example 1**
 
-```
+```sql
 GRAPH FinGraph
 MATCH (n:Account {id: 7})
 OPTIONAL MATCH (m:Account)
@@ -363,7 +363,7 @@ RETURN n.id AS n_id, m.id AS m_id;
 
 **Example 2**
 
-```
+```sql
 GRAPH FinGraph
 MATCH (n:Account {id: 7})
 OPTIONAL MATCH (m:Account)
@@ -389,7 +389,7 @@ The following examples have different outputs because different variables are pr
 
 **Example 1**
 
-```
+```sql
 GRAPH FinGraph
 MATCH (n:Account {id: 7})
 RETURN n
@@ -404,7 +404,7 @@ Empty results.
 
 **Example 2**
 
-```
+```sql
 GRAPH FinGraph
 MATCH (n:Account {id: 7})
 RETURN n.id AS id
@@ -438,7 +438,7 @@ The following examples have different outputs because the `ORDER BY` statement i
 
 **Example 1**
 
-```
+```sql
 GRAPH FinGraph
 MATCH (n:Account)
 ORDER BY n.id DESC
@@ -452,7 +452,7 @@ LIMIT 3;
 
 **Example 2**
 
-```
+```sql
 GRAPH FinGraph
 MATCH (n:Account)
 ORDER BY n.id DESC
@@ -485,7 +485,7 @@ The following examples have different outputs because different edge patterns ar
 
 **Example 1**
 
-```
+```sql
 GRAPH FinGraph
 MATCH (n:Account)-[:Transfers]-(m:Account)
 RETURN COUNT(*) AS num_transfer_edges;
@@ -497,7 +497,7 @@ RETURN COUNT(*) AS num_transfer_edges;
 
 **Example 2**
 
-```
+```sql
 GRAPH FinGraph
 MATCH (n:Account)-[:Transfers]->(m:Account)
 RETURN COUNT(*) AS num_transfer_edges;
@@ -523,7 +523,7 @@ Mutation results are based on the dataset used in [Set up and query Spanner Grap
 
 #### Example error
 
-```
+```sql
 INSERT INTO AccountTransferAccount (id, to_id, create_time, amount)
 VALUES (100, 1, PENDING_COMMIT_TIMESTAMP(), 200);
 ```
@@ -544,7 +544,7 @@ The `AccountTransferAccount` table refers to `Accounttable` through a `ForeignKe
 
 #### Example error
 
-```
+```sql
 INSERT INTO AccountTransferAccount (id, to_id, create_time, amount)
 VALUES (1, 100, PENDING_COMMIT_TIMESTAMP(), 200);
 ```
@@ -565,7 +565,7 @@ Create the tailing Account node first, then create the `Transfer` edge.
 
 #### Example error
 
-```
+```sql
 DELETE FROM Account WHERE id = 1;
 ```
 
@@ -585,7 +585,7 @@ Delete all outgoing `Transfer` edges first, then delete the `Account` node. Alte
 
 #### Example error
 
-```
+```sql
 DELETE FROM Account WHERE id = 1;
 ```
 

@@ -22,7 +22,7 @@ You can capture client round-trip latency using the following code:
 
 ### Java
 
-```
+```java
 static void captureGrpcMetric(DatabaseClient dbClient) {
   // Add io.grpc:grpc-census and io.opencensus:opencensus-exporter-stats-stackdriver
   //  dependencies to enable gRPC metrics.
@@ -54,7 +54,7 @@ static void captureGrpcMetric(DatabaseClient dbClient) {
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -143,7 +143,7 @@ You can capture GFE latency using the following code:
 
 ### Java
 
-```
+```java
 static void captureGfeMetric(DatabaseClient dbClient) {
   // Capture GFE Latency.
   SpannerRpcViews.registerGfeLatencyView();
@@ -178,7 +178,7 @@ static void captureGfeMetric(DatabaseClient dbClient) {
 
 ### Go
 
-```
+```go
 // We are in the process of adding support in the Cloud Spanner Go Client Library
 // to capture the gfe_latency metric.
 
@@ -307,7 +307,7 @@ You can capture query latency using the following code:
 
 ### Java
 
-```
+```java
 private static final String MILLISECOND = "ms";
 static final List<Double> RPC_MILLIS_BUCKET_BOUNDARIES =
     Collections.unmodifiableList(
@@ -370,7 +370,7 @@ static void captureQueryStatsMetric(DatabaseClient dbClient) {
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"

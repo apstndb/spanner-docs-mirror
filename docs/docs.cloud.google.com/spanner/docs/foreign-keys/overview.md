@@ -174,7 +174,7 @@ The following example creates a new table with an informational foreign key usin
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE Customers (
   CustomerId INT64 NOT NULL,
   CustomerName STRING(MAX) NOT NULL,
@@ -208,7 +208,7 @@ If you enable the query optimizer to utilize informational foreign keys informat
 
 By default, the query optimizer uses `NOT ENFORCED` foreign keys. To change this, set the database option `use_unenforced_foreign_key_for_query_optimization` to false. The following is a GoogleSQL example that demonstrates this (informational foreign keys aren't available in PostgreSQL):
 
-```
+```sql
 SET DATABASE OPTIONS (
     use_unenforced_foreign_key_for_query_optimization = false
 );
@@ -216,7 +216,7 @@ SET DATABASE OPTIONS (
 
 The boolean query statement hint `@{use_unenforced_foreign_key}` overrides the database option on a per-query basis that controls whether the optimizer uses `NOT ENFORCED` foreign keys. Disabling this hint or the database option can be useful when troubleshooting unexpected query results. The following shows how to use `@{use_unenforced_foreign_key}` :
 
-```
+```sql
 @{use_unenforced_foreign_key=false} SELECT Orders.CustomerId
     FROM Orders
     INNER JOIN Customers ON Customers.CustomerId = Orders.CustomerId;
@@ -239,7 +239,7 @@ The following is an example of creating a new table with an enforced foreign key
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE Customers (
 CustomerId INT64 NOT NULL,
 CustomerName STRING(MAX) NOT NULL,
@@ -293,7 +293,7 @@ You can add a foreign key with an action when you create your database using DDL
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE ShoppingCarts (
 CartId INT64 NOT NULL,
 CustomerId INT64 NOT NULL,
@@ -385,7 +385,7 @@ Here's how you define the `OrderItems` table, interleaved with `Orders` .
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE Products (
 ProductId INT64 NOT NULL,
 Name STRING(256) NOT NULL,

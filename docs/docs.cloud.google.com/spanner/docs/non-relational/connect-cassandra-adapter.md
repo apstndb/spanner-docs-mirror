@@ -44,7 +44,7 @@ If you use Docker, you need the path for a JSON-formatted credentials file (key 
 
 For Maven, add the following new dependency under the `<dependencies>` section:
 
-```
+```java
 <dependency>
     <groupId>com.google.cloud</groupId>
     <artifactId>google-cloud-spanner-cassandra</artifactId>
@@ -54,7 +54,7 @@ For Maven, add the following new dependency under the `<dependencies>` section:
 
 For Gradle, add the following:
 
-```
+```java
 dependencies {
     implementation 'com.google.cloud:google-cloud-spanner-cassandra:2.0.1'
 }
@@ -145,7 +145,7 @@ For Go applications, you need to make a one-line change to the cluster initializ
 
 1.  Import the adapter's `spanner` package from the Spanner Cassandra Go client in your Go application.
 
-```
+```go
 import spanner "github.com/googleapis/go-spanner-cassandra/cassandra/gocql"
 ```
 
@@ -218,14 +218,14 @@ You can configure your cluster as usual after connecting to your Spanner databas
 
 1.  Clone the repository:
 
-```
+```go
 git clone https://github.com/googleapis/go-spanner-cassandra.git
 cd go-spanner-cassandra
 ```
 
 1.  Run the `cassandra_launcher.go` with the required `-db` flag:
 
-```
+```go
 go run cassandra_launcher.go \
 -db "projects/my_project/instances/my_instance/databases/my_database"
 ```
@@ -278,7 +278,7 @@ The following recommendations help you to improve your experience with Cassandra
 
 A request timeout of five seconds or longer provides a better experience with the Cassandra Adapter than the default value of two seconds.
 
-```
+```bash
 # Sample application.conf: increases request timeout to five seconds
 datastax-java-driver {
   basic {
@@ -295,7 +295,7 @@ The default configurations for maximum connection count and maximum concurrent r
 
 Increasing these values enables more concurrent connections between the client and the Cassandra interface. This can prevent connection pool exhaustion under heavy load.
 
-```
+```bash
 # Sample application.conf: increases maximum number of requests that can be
 # executed concurrently on a connection
 advanced.connection {
@@ -314,7 +314,7 @@ gRPC channels are used by the Spanner client for communication. One gRPC channel
 
 Drivers that use token-aware load balancing might print a warning or might not work when using the Cassandra Adapter. Because the Cassandra Adapter masquerades as a single node, the Cassandra Adapter doesn't always work well with token-aware drivers that expect there to be at least a replication factor number of nodes in the cluster. Some drivers might print a warning (which can be ignored) and fallback to something like round-robin balancing policy, while other drivers might fail with an error. For the drivers that fail with an error, you must disable token-aware or configure the round-robin load balancing policy.
 
-```
+```bash
 # Sample application.conf: disables token-aware routing
 metadata {
   token-map {
@@ -327,7 +327,7 @@ metadata {
 
 The Cassandra Adapter is compatible with any [CQL Binary v4 wire protocol](https://github.com/apache/cassandra/blob/trunk/doc/native_protocol_v4.spec) compliant, open-source Apache Cassandra client driver. Make sure to pin `PROTOCOL_VERSION` to `V4` , otherwise you might see connection errors.
 
-```
+```bash
 # Sample application.conf: overrides protocol version to V4
 datastax-java-driver {
   advanced.protocol.version = V4

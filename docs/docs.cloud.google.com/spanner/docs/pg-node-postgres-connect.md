@@ -14,7 +14,7 @@ This page explains how to connect the PostgreSQL node-postgres driver to a Postg
 
 2.  Specify the database server host and port in the node-postgres connection properties:
 
-    ```
+    ```typescript
     const { Client } = require('pg');
     const client = new Client({
       host: 'APPLICATION_HOST',
@@ -40,7 +40,7 @@ To use Unix domain sockets, PGAdapter must be running on the same host as the cl
 
 The following example connects to PGAdapter by using a Unix domain socket and runs a query:
 
-```
+```typescript
 const client = new Client({
   host: '/tmp',
   port: PORT,

@@ -60,7 +60,7 @@ To run Dataflow exports with Data Boost, select one of the following options:
 
     The following example runs the Spanner to Cloud Storage Avro template and specifies the use of Data Boost.
 
-    ```
+    ```bash
     gcloud dataflow jobs run my_export_job \
     --gcs-location gs://dataflow-templates/latest/Cloud_Spanner_to_GCS_Avro \
     --region us-central1 \

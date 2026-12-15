@@ -18,7 +18,7 @@ To use the Go client library with Spanner Omni, use the Go client library [versi
 
 To add the Spanner Go module to your `go.mod` file, run the following command:
 
-```
+```bash
 go get cloud.google.com/go/spanner@v1.94.0
 ```
 
@@ -32,7 +32,7 @@ The following examples show how to configure the `ClientConfig` object for each 
 
 To establish a plain-text connection, set `UsePlainText` to `true` in `spanner.ClientConfig` :
 
-```
+```go
 clientConfig := spanner.ClientConfig{
   Type:         spanner.OMNI,
   UsePlainText: true,
@@ -59,7 +59,7 @@ defer databaseClient.Close()
 
 To establish a TLS connection, specify the path to your CA certificate using `CaCertificateFile` :
 
-```
+```go
 clientConfig := spanner.ClientConfig{
   Type:              spanner.OMNI,
   CaCertificateFile: "PATH_TO_CA_CERT",
@@ -86,7 +86,7 @@ defer databaseClient.Close()
 
 To establish a TLS connection with username and password authentication, specify `CaCertificateFile` , `Username` , and `Password` :
 
-```
+```go
 clientConfig := spanner.ClientConfig{
   Type:              spanner.OMNI,
   CaCertificateFile: "PATH_TO_CA_CERT",
@@ -115,7 +115,7 @@ defer databaseClient.Close()
 
 To establish a mutual TLS (mTLS) connection, specify `CaCertificateFile` , `ClientCertificateFile` , and `ClientKeyFile` :
 
-```
+```go
 clientConfig := spanner.ClientConfig{
   Type:                  spanner.OMNI,
   CaCertificateFile:     "PATH_TO_CA_CERT",

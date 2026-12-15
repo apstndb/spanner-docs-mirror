@@ -69,7 +69,7 @@ To Check the progress of the long-running instance operation:
 
 2.  For **name** , enter the long-running instance operation name as shown in the response to `projects.instances.create` or `projects.instances.patch` . For example:
 
-    ```
+    ```bash
     projects/PROJECT-ID/instances/INSTANCE-NAME/operations/OPERATION-ID
     ```
 
@@ -93,7 +93,7 @@ Use [`projects.instances.operations.list`](https://docs.cloud.google.com/spanner
 
 2.  For **name** , enter:
 
-    ```
+    ```bash
     projects/PROJECT-ID/instances/INSTANCE-NAME/operationsOPERATION-ID
     ```
 
@@ -113,7 +113,7 @@ Use [`projects.instances.operations.cancel`](https://docs.cloud.google.com/spann
 
 2.  For **name** , enter the long-running instance operation name as shown in the long-running instance operation response.
 
-    ```
+    ```bash
     projects/PROJECT-ID/instances/INSTANCE-NAME/operations/OPERATION-ID
     ```
 
@@ -182,7 +182,7 @@ To check the progress of the long-running database operation:
 
 2.  For **name** , enter the long-running database operation name as shown in the response to `projects.instances.databases.create` or `projects.instances.databases.updateDdl` .
 
-    ```
+    ```bash
     projects/PROJECT-ID/instances/INSTANCE-NAME/databases/example-db/operations/OPERATION-ID
     ```
 
@@ -206,7 +206,7 @@ Use [`projects.instances.databases.operations.list`](https://docs.cloud.google.c
 
 2.  For **name** , enter:
 
-    ```
+    ```bash
     projects/PROJECT-ID/instances/INSTANCE-NAME/databases/example-db/OPERATION-ID
     ```
 
@@ -226,7 +226,7 @@ Use [`projects.instances.databases.operations.cancel`](https://docs.cloud.google
 
 2.  For **name** , enter the long-running database operation name as shown in the long-running database operation response.
 
-    ```
+    ```bash
     projects/PROJECT-ID/instances/INSTANCE-NAME/databases/example-db/OPERATION-ID
     ```
 
@@ -262,7 +262,7 @@ Use [`gcloud spanner operations describe`](https://docs.cloud.google.com/sdk/gcl
 
 1.  Get the operation ID:
 
-    ```
+    ```bash
     gcloud spanner operations list \
     --instance=INSTANCE-NAME \
     --database=DATABASE-NAME \
@@ -277,7 +277,7 @@ Use [`gcloud spanner operations describe`](https://docs.cloud.google.com/sdk/gcl
 
 2.  Run `gcloud spanner operations describe` :
 
-    ```
+    ```bash
     gcloud spanner operations describe OPERATION-ID \
     --instance=INSTANCE-NAME \
     --database=DATABASE-NAME
@@ -309,7 +309,7 @@ Use [`gcloud spanner operations describe`](https://docs.cloud.google.com/sdk/gcl
 
 Get the operation ID:
 
-```
+```bash
 gcloud spanner operations list \
 --instance=INSTANCE-NAME \
 --database=DATABASE-NAME \
@@ -395,7 +395,7 @@ If the operation takes too long, you can cancel it. For more information, see [C
 
 ### gcloud
 
-```
+```bash
 gcloud spanner operations list \
  --instance=INSTANCE-NAME \
  --database=DATABASE-NAME \
@@ -421,7 +421,7 @@ _auto_op_234567  CREATE INDEX SongsBySingerAlbumSongName ON Songs(SingerId, Albu
 
 1.  Get the operation ID:
 
-    ```
+    ```bash
     gcloud spanner operations list \
     --instance=INSTANCE-NAME \
     --database=DATABASE-NAME \
@@ -435,7 +435,7 @@ _auto_op_234567  CREATE INDEX SongsBySingerAlbumSongName ON Songs(SingerId, Albu
 
 2.  Use the [`gcloud spanner operations cancel`](https://docs.cloud.google.com/sdk/gcloud/reference/spanner/operations/cancel) to cancel a long-running schema update operation.
 
-    ```
+    ```bash
     gcloud spanner operations cancel OPERATION-ID \
      --instance=INSTANCE-NAME
     ```
@@ -451,7 +451,7 @@ Use [`projects.instances.databases.operations.cancel`](https://docs.cloud.google
 
 1.  Get the operation ID:
 
-    ```
+    ```bash
     gcloud spanner operations list \
     --instance=INSTANCE-NAME \
     --database=DATABASE-NAME \
@@ -467,7 +467,7 @@ Use [`projects.instances.databases.operations.cancel`](https://docs.cloud.google
 
 3.  For **name** , enter the long-running schema update operation name as shown in the long-running schema update operation response.
 
-    ```
+    ```bash
     projects/PROJECT-ID/instances/INSTANCE-NAME/databases/example-db/operations/OPERATION-ID
     ```
 
@@ -514,7 +514,7 @@ Use [`gcloud spanner operations describe`](https://docs.cloud.google.com/sdk/gcl
 
 1.  Get the operation ID:
 
-    ```
+    ```bash
     gcloud spanner operations list \
     --instance=INSTANCE-NAME \
     --database=DATABASE-NAME \
@@ -529,7 +529,7 @@ Use [`gcloud spanner operations describe`](https://docs.cloud.google.com/sdk/gcl
 
 2.  Run `gcloud spanner operations describe` :
 
-    ```
+    ```bash
     gcloud spanner operations describe OPERATION-ID \
     --instance=INSTANCE-NAME \
     --database=DATABASE-NAME
@@ -561,7 +561,7 @@ Use [`gcloud spanner operations describe`](https://docs.cloud.google.com/sdk/gcl
 
 Get the operation ID:
 
-```
+```bash
 gcloud spanner operations list 
 
    --instance=INSTANCE-NAME 
@@ -654,7 +654,7 @@ Use [`projects.instances.backups.operations.list`](https://docs.cloud.google.com
 
 2.  For **name** , enter:
 
-    ```
+    ```bash
     projects/PROJECT-ID/instances/INSTANCE-NAME/backups/BACKUP-NAME/OPERATION-ID
     ```
 
@@ -675,7 +675,7 @@ Use [`projects.instances.backups.operations.cancel`](https://docs.cloud.google.c
 
 2.  For **name** , enter the long-running backup operation name as shown in the long-running backup operation response.
 
-    ```
+    ```bash
     projects/PROJECT-ID/instances/INSTANCE-NAME/backups/BACKUP-NAME/operations/OPERATION-ID
     ```
 

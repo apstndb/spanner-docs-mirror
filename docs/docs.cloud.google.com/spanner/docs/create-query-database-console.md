@@ -72,7 +72,7 @@ When you first use Spanner, you must create an instance, which is an allocation 
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
     CREATE TABLE Singers (
       SingerId   INT64 NOT NULL,
       FirstName  STRING(1024),
@@ -112,7 +112,7 @@ Insert three rows into the `Singers` table, one `INSERT` statement at a time. Ea
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
       -- Add new values in the VALUES clause in order of the column list.
       -- Each value must be type compatible with its associated column.
     INSERT INTO
@@ -168,7 +168,7 @@ Insert three rows into the `Singers` table, one `INSERT` statement at a time. Ea
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
       -- Add new values in the VALUES clause in order of the column list.
       -- Each value must be type compatible with its associated column.
     INSERT INTO
@@ -222,7 +222,7 @@ Insert three rows into the `Singers` table, one `INSERT` statement at a time. Ea
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
       -- Add new values in the VALUES clause in order of the column list.
       -- Each value must be type compatible with its associated column.
     INSERT INTO
@@ -284,7 +284,7 @@ Insert three rows into the `Singers` table, one `INSERT` statement at a time. Ea
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
     UPDATE
       Singers
     SET
@@ -330,7 +330,7 @@ Insert three rows into the `Singers` table, one `INSERT` statement at a time. Ea
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
     DELETE FROM Singers
     WHERE SingerId = 2;
     ```
@@ -352,7 +352,7 @@ Insert three rows into the `Singers` table, one `INSERT` statement at a time. Ea
 
     ### GoogleSQL
 
-    ```
+    ```googlesql
     SELECT * FROM Singers;
     ```
 

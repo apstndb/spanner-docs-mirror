@@ -317,7 +317,7 @@ After you update your DDL statements to conform to Spanner schema requirements, 
 
 2.  Use the `gcloud spanner databases create` command to [create the database](https://docs.cloud.google.com/spanner/docs/gcloud-spanner#create_databases) :
 
-    ```
+    ```bash
     gcloud spanner databases create DATABASE_NAME --instance=INSTANCE_NAME
     --ddl='DDL1' --ddl='DDL2'
     ```
@@ -390,7 +390,7 @@ These examples show the `CREATE TABLE` statements for several tables in the [Mus
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE artist_credit (
  hashed_id STRING(4),
  id INT64,
@@ -419,7 +419,7 @@ CREATE TABLE artist_credit (
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE recording (
   hashed_id STRING(36),
   id INT64,
@@ -457,7 +457,7 @@ CREATE TABLE recording (
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE TABLE recording_alias (
   hashed_id STRING(36)  NOT NULL,
   id INT64  NOT NULL,

@@ -22,7 +22,7 @@ EXAMPLES
 
 To execute a SQL SELECT statement against example-database under example-instance, run:
 
-```
+```bash
 gcloud spanner databases execute-sql example-database --instance=example-instance --sql='SELECT * FROM MyTable WHERE MyKey = 1'
 ```
 
@@ -118,10 +118,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner databases execute-sql
 ```
 
-```
+```bash
 gcloud beta spanner databases execute-sql
 ```

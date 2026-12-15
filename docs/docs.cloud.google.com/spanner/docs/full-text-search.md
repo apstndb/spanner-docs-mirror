@@ -93,6 +93,7 @@ For more information, see [Spanner pricing](https://cloud.google.com/spanner/pri
 
 ## What's next
 
+- Try the [full-text search quickstart](https://docs.cloud.google.com/spanner/docs/full-text-search/create-query-index) .
 - Learn about [tokenization and Spanner tokenizers](https://docs.cloud.google.com/spanner/docs/full-text-search/tokenization) .
 - Learn about [search indexes](https://docs.cloud.google.com/spanner/docs/full-text-search/search-indexes) .
 - Learn about [full-text search queries](https://docs.cloud.google.com/spanner/docs/full-text-search/query-overview) .

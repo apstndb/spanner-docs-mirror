@@ -24,7 +24,7 @@ For example, a new user signup triggers a welcome email:
 
 ### GoogleSQL
 
-```
+```googlesql
 -- Inside your application transaction:
 -- 1. Insert into Users table
 INSERT INTO Users (UserId, UserName) VALUES (124, 'New User');
@@ -58,7 +58,7 @@ After the transaction commits, the receiver for `UserTasks` streams the message,
 
 ### GoogleSQL
 
-```
+```googlesql
 -- 1. In the receiver process, stream messages from the queue
 SELECT
   UserId,
@@ -129,7 +129,7 @@ For example, a trial expiration reminder:
 
 ### GoogleSQL
 
-```
+```googlesql
 -- 1. Insert into Users table
 INSERT INTO Users (UserId, UserName) VALUES (125, 'Trial User');
 
@@ -157,7 +157,7 @@ For example, image processing:
 
 ### GoogleSQL
 
-```
+```googlesql
 -- Schema
 CREATE TABLE ImageUploads (
   UserId    INT64 NOT NULL,
@@ -238,7 +238,7 @@ For example, hourly data aggregation:
 
 ### GoogleSQL
 
-```
+```googlesql
 -- Inside your application transaction:
 -- 1. Acknowledge current message
 DELETE FROM AggregationQueue
@@ -268,7 +268,7 @@ Alternatively, use the client library `Ack` and `Send` mutations. These examples
 
 ### Java
 
-```
+```java
 // Receiver logic for AggregationQueue
 public void process(DatabaseClient dbClient, Message msg) {
   // ... do aggregation ...
@@ -291,7 +291,7 @@ public void process(DatabaseClient dbClient, Message msg) {
 
 ### Go
 
-```
+```go
 // Receiver logic for AggregationQueue
 func process(msg) {
     // ... do aggregation ...
@@ -312,7 +312,7 @@ func process(msg) {
 
 ### Python
 
-```
+```python
 # Receiver logic for AggregationQueue
 def process(database: spanner.Database, msg: Message):
   # ... do aggregation ...
@@ -335,7 +335,7 @@ def process(database: spanner.Database, msg: Message):
 
 ### Node.js
 
-```
+```typescript
 /**
  * Receiver logic for AggregationQueue
  * @param {import('@google-cloud/spanner').Database} database
@@ -376,7 +376,7 @@ For example, with a 10-second window, messages enqueued between 09:05:00 and 09:
 
 ### GoogleSQL
 
-```
+```googlesql
 -- Calculate delivery time rounded to the next 10-second interval.
 -- Use DIV(..., 10) * 10 to perform the RoundDown in SQL:
 INSERT INTO OrderProcessingQueue (OrderId, DeliverTime, Payload)
@@ -403,7 +403,7 @@ Receivers then pull these co-timed messages in batches using `max_batch_size` :
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT OrderId, Payload, DeliverTime, SpannerLeaseToken
 FROM RECEIVE_OrderProcessingQueue(max_duration=>'20m', max_batch_size=>50);
 ```
@@ -428,7 +428,7 @@ For example, when a customer makes a profile or settings change:
 
 ### GoogleSQL
 
-```
+```googlesql
 -- Inside user profile update transaction:
 -- 1. Update the primary entity table
 UPDATE UserProfiles
@@ -472,7 +472,7 @@ To implement health checking:
 
 ### GoogleSQL
 
-```
+```googlesql
 -- Inside the worker heartbeat transaction (executed every 10 seconds):
 -- 1. Acknowledge the existing heartbeat message
 DELETE FROM WorkerHealthQueue
@@ -506,7 +506,7 @@ VALUES (
 
 When using client library mutations, ensure `Ack` precedes `Send` in the mutation slice, as in this Go example:
 
-```
+```go
 // Worker heartbeat loop
 func sendHeartbeat(ctx context.Context, client *spanner.Client, workerID string) error {
     newDeadline := time.Now().Add(60 * time.Second)
@@ -525,7 +525,7 @@ func sendHeartbeat(ctx context.Context, client *spanner.Client, workerID string)
 
 When a worker shuts down gracefully, it explicitly deletes its heartbeat message so no false alert is triggered:
 
-```
+```googlesql
 DELETE FROM WorkerHealthQueue WHERE WorkerId = 'worker-node-42' ASSERT_ROWS_MODIFIED 1;
 ```
 
@@ -539,7 +539,7 @@ To consolidate operations, combine different task types into a single queue, whi
 
 ### GoogleSQL
 
-```
+```googlesql
 CREATE QUEUE ApplicationTasks (
   TaskType   STRING(50) NOT NULL,
   TaskId     STRING(36) NOT NULL,
@@ -580,7 +580,7 @@ The receiver inspects `TaskType` and dispatches the payload to the corresponding
 
 Alternatively, use a JSON payload containing an action or type discriminator field:
 
-```
+```json
 {
   "action": "SYNC_INVENTORY",
   "data": { "item_id": 987, "delta": -1 }
@@ -601,7 +601,7 @@ To implement a custom retry delay:
 
 ### GoogleSQL
 
-```
+```googlesql
 -- Inside failure-handling transaction:
 -- 1. Acknowledge the failed message
 DELETE FROM OutboundNotificationQueue

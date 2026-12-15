@@ -54,7 +54,7 @@ To pass the path of the license key to the server, use the `--license-file-path`
 
 For example:
 
-```
+```bash
 spanner start --root \
   --license-file-path=LICENSE_KEY_FILE_PATH \
   --server-address=RESOLVABLE_HOSTNAME \
@@ -64,7 +64,7 @@ spanner start --root \
 
 Or, use the environment variable to supply the license path:
 
-```
+```bash
 SPANNER_LICENSE_FILE_PATH=LICENSE_KEY_FILE_PATH \
   spanner start --root \
     --server-address=RESOLVABLE_HOSTNAME \
@@ -95,7 +95,7 @@ If you deploy using the Google-provided Helm chart, you can pass the path to the
 
 Because Helm's `--set-file` flag requires a physical path on disk, don't save the license key to a permanent file. Instead, fetch the key from your secret manager into an ephemeral temporary file or an in-memory path (for example, `/dev/shm` on Linux). Pass this path to Helm, and immediately delete or shred the file afterward. This ensures the system doesn't leave the plaintext credential on disk, preventing it from persisting locally or being accidentally committed to version control.
 
-```
+```bash
 helm upgrade --install spanner-omni \
   --set-file licenseKey=LICENSE_KEY_FILE_PATH
 ```
@@ -108,7 +108,7 @@ Replace the following:
 
 Because you install the license key on every active server node in a cluster, you can verify the installation by inspecting the status of one of the server nodes that handles your requests. Use the `describe` command for the endpoint:
 
-```
+```bash
 spanner deployment describe --deployment-endpoint=SERVER_ADDRESS
 ```
 
@@ -120,7 +120,7 @@ Replace the following:
 
 To verify that all nodes across your VM cluster or Kubernetes StatefulSet have the correct license key installed, run the cluster-wide audit command:
 
-```
+```bash
 spanner admin license check
 ```
 
@@ -141,7 +141,7 @@ If you use a Spanner Omni [commercial license](https://docs.cloud.google.com/spa
 
 1.  Run the Spanner Omni Usage Tool at the end of each billing cycle to collect cluster vCPU usage metrics:
 
-    ```
+    ```bash
     spanner admin license report --row-format=CSV
     ```
 

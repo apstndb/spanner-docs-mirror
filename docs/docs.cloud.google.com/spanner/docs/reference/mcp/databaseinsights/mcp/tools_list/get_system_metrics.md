@@ -14,7 +14,7 @@ The following sample demonstrate how to use `curl` to invoke the `get_system_met
 
 **Curl Request**
 
-```
+```bash
 curl --location 'https://databaseinsights.googleapis.com/mcp' \
 --header 'content-type: application/json' \
 --header 'accept: application/json, text/event-stream' \

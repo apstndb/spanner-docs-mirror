@@ -30,7 +30,7 @@ You can create a schemaless property graph using the guided **Create schemaless 
 
 You can create a single `GraphNode` table and a single `GraphEdge` table to store schemaless data, as shown in the following example. Table names are for illustrative purposes—you can choose your own.
 
-```
+```sql
 CREATE TABLE GraphNode (
   id INT64 NOT NULL,
   label STRING(MAX) NOT NULL,
@@ -66,7 +66,7 @@ The [CREATE PROPERTY GRAPH](https://docs.cloud.google.com/spanner/docs/reference
 
 The following example shows how to create a graph using these clauses:
 
-```
+```sql
 CREATE PROPERTY GRAPH FinGraph
   NODE TABLES (
     GraphNode
@@ -124,7 +124,7 @@ You can match nodes and edges by using the label expression in GQL.
 
 The following query matches connected nodes and edges that have the values `account` and `transfers` in their label column.
 
-```
+```sql
 GRAPH FinGraph
 MATCH (a:Account {id: 1})-[t:Transfers]->(d:Account)
 RETURN COUNT(*) AS result_count;
@@ -160,7 +160,7 @@ Spanner models top-level keys and values of the `JSON` data type as properties, 
 
 The following example shows how to access the property `name` from the `Person` node.
 
-```
+```sql
 GRAPH FinGraph
 MATCH (person:Person {id: 1})
 RETURN person.name;
@@ -168,7 +168,7 @@ RETURN person.name;
 
 The query returns results similar to the following:
 
-```
+```sql
 "Tom"
 ```
 
@@ -178,7 +178,7 @@ You can use dynamic properties directly in Spanner Graph [property filters](http
 
 For example, the following query filters on the boolean property `is_blocked` and the string property `order_number_str` in the `WHERE` clause:
 
-```
+```sql
 GRAPH FinGraph
 MATCH (a:Account)-[t:Transfers]->()
 WHERE a.is_blocked = false AND t.order_number_str = "302290001255747"
@@ -187,7 +187,7 @@ RETURN a.id AS account_id;
 
 This returns results similar to the following:
 
-```
+```sql
 +------------+
 | account_id |
 +------------+
@@ -197,7 +197,7 @@ This returns results similar to the following:
 
 You can express the same equality conditions using element pattern [property filters](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-patterns#property_filters) :
 
-```
+```sql
 GRAPH FinGraph
 MATCH (a:Account {is_blocked: false})-[t:Transfers {order_number_str: "302290001255747"}]->()
 RETURN a.id AS account_id;
@@ -207,7 +207,7 @@ You can also use dynamic properties directly in `GROUP BY` , `ORDER BY` , and `R
 
 - **`GROUP BY` example** :
 
-  ```
+  ```sql
   GRAPH FinGraph
   MATCH (person:Person {country: "South Korea"})
   RETURN person.city AS person_city, COUNT(*) AS cnt
@@ -216,7 +216,7 @@ You can also use dynamic properties directly in `GROUP BY` , `ORDER BY` , and `R
 
 - **`ORDER BY` example** :
 
-  ```
+  ```sql
   GRAPH FinGraph
   MATCH (a:Account)-[t:Transfers]->(b:Account)
   RETURN a.id AS from_account, b.id AS to_account, t.amount
@@ -226,7 +226,7 @@ You can also use dynamic properties directly in `GROUP BY` , `ORDER BY` , and `R
 
 - **`RETURN DISTINCT` example** :
 
-  ```
+  ```sql
   GRAPH FinGraph
   MATCH -[t:Transfers]->
   RETURN DISTINCT t.order_number_str AS order_number_str;
@@ -236,7 +236,7 @@ When filtering, comparing, or sorting dynamic properties, the following rules ap
 
 - The compared value must match both the JSON type and value of the property. For example, because `order_number_str` is stored as a JSON `string` , comparing it with an integer literal finds no match:
 
-  ```
+  ```sql
   GRAPH FinGraph
   MATCH (a:Account {is_blocked: false})-[t:Transfers {order_number_str: 302290001255747}]->()
   RETURN t.order_number_str;
@@ -256,7 +256,7 @@ Convert dynamic properties to SQL data types in the following scenarios:
 
 In the following example, `order_number_str` is stored as a JSON `string` , and the query uses the [`LAX_INT64`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/json_functions#lax_int64) function to convert it to an `INT64` integer for comparison and return:
 
-```
+```sql
 GRAPH FinGraph
 MATCH (a:Account)-[t:Transfers]->()
 WHERE a.is_blocked = true AND LAX_INT64(t.order_number_str) = 302290001255747
@@ -265,7 +265,7 @@ RETURN LAX_INT64(t.order_number_str) AS order_number_as_int64;
 
 This returns results similar to the following:
 
-```
+```sql
 +-----------------------+
 | order_number_as_int64 |
 +-----------------------+
@@ -316,7 +316,7 @@ Spanner doesn't model nested JSON keys and values as properties. In the followin
 
 The following example shows how to access nested properties with the JSON field [access operator](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/operators#field_access_operator) .
 
-```
+```sql
 GRAPH FinGraph
 MATCH (person:Person {id: 1})
 RETURN person.location.city;
@@ -324,7 +324,7 @@ RETURN person.location.city;
 
 This returns results similar to the following:
 
-```
+```sql
 "New York"
 ```
 
@@ -340,7 +340,7 @@ This section provides examples that show how to create, update, and delete graph
 
 The following example inserts a `person` node. Label and property names must [use lowercase](https://docs.cloud.google.com/spanner/docs/graph/manage-schemaless-data#labels-must-be-lowercase) .
 
-```
+```sql
 INSERT INTO GraphNode (id, label, properties)
 VALUES (4, "person", JSON'{"name": "David", "age": 43}');
 ```
@@ -349,7 +349,7 @@ VALUES (4, "person", JSON'{"name": "David", "age": 43}');
 
 The following example updates an `Account` node and uses the [`JSON_SET`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/json_functions#json_set) function to set its `is_blocked` property.
 
-```
+```sql
 UPDATE GraphNode
 SET properties = JSON_SET(
   properties,
@@ -360,7 +360,7 @@ WHERE label = "account" AND id = 16;
 
 The following example updates a `person` node with a new set of properties.
 
-```
+```sql
 UPDATE GraphNode
 SET properties = JSON'{"name": "David", "age": 43}'
 WHERE label = "person" AND id = 4;
@@ -368,7 +368,7 @@ WHERE label = "person" AND id = 4;
 
 The following example uses the [`JSON_REMOVE`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/json_functions#json_remove) function to remove the `is_blocked` property from an `Account` node. After execution, all other existing properties remain unchanged.
 
-```
+```sql
 UPDATE GraphNode
 SET properties = JSON_REMOVE(
   properties,
@@ -381,7 +381,7 @@ WHERE label = "account" AND id = 16;
 
 The following example deletes the `Transfers` edge on `Account` nodes that transferred to blocked accounts.
 
-```
+```sql
 DELETE FROM GraphEdge
 WHERE label = "transfers" AND id IN {
   GRAPH FinGraph
@@ -404,7 +404,7 @@ You can only have one node table if a dynamic label is used in its definition. T
 
 For example, the following code fails when it tries to create multiple graph node with dynamic labels.
 
-```
+```sql
 CREATE OR REPLACE PROPERTY GRAPH FinGraph
   NODE TABLES (
     GraphNodeOne
@@ -429,14 +429,14 @@ While label string values must be stored as lowercase, they aren't case sensitiv
 
 The following example shows how to insert labels in lowercase values:
 
-```
+```sql
 INSERT INTO GraphNode (id, label) VALUES (1, "account");
 INSERT INTO GraphNode (id, label) VALUES (2, "account");
 ```
 
 You can use case-insensitive labels to match the `GraphNode` or `GraphEdge` .
 
-```
+```sql
 GRAPH FinGraph
 MATCH (accnt:Account {id: 1})-[:Transfers]->(dest_accnt:Account)
 RETURN dest_accnt.id;
@@ -450,14 +450,14 @@ While property names must be stored as lowercase, they aren't case sensitive whe
 
 The following example inserts the `name` and `age` properties using lowercase.
 
-```
+```sql
 INSERT INTO GraphNode (id, label, properties)
 VALUES (25, "person", JSON '{"name": "Kim", "age": 27}');
 ```
 
 In query text, property names are case insensitive. For example, you can use either `Age` or `age` to access the property.
 
-```
+```sql
 GRAPH FinGraph
 MATCH (n:Person {Age: 27})
 RETURN n.id;
@@ -490,7 +490,7 @@ To boost query performance for a property frequently used in filters, create a s
 
 The following example shows how to add a generated `age` column to the `GraphNode` table for a `person` node. The value is `NULL` for nodes without the `person` label.
 
-```
+```sql
 ALTER TABLE GraphNode
 ADD COLUMN person_age INT64 AS
 (IF (label = "person", LAX_INT64(properties.age), NULL));
@@ -498,7 +498,7 @@ ADD COLUMN person_age INT64 AS
 
 The following DDL statement then creates a `NULL FILTERED INDEX` for `person_age` and interleaves it into the `GraphNode` table for local access.
 
-```
+```sql
 CREATE NULL_FILTERED INDEX IdxPersonAge
 ON GraphNode(id, label, person_age), INTERLEAVE IN GraphNode;
 ```
@@ -509,7 +509,7 @@ For more information, see [updating existing node or edge definitions](https://d
 
 The following statement recompiles the definition and includes the new `person_age` column as a property.
 
-```
+```sql
 CREATE OR REPLACE PROPERTY GRAPH FinGraph
   NODE TABLES (
     GraphNode
@@ -527,7 +527,7 @@ CREATE OR REPLACE PROPERTY GRAPH FinGraph
 
 The following example runs a query with the indexed property.
 
-```
+```sql
 GRAPH FinGraph
 MATCH (person:Person {person_age: 43})
 RETURN person.id, person.name;
@@ -543,7 +543,7 @@ Spanner supports schema objects such as [check constraints](https://docs.cloud.g
 
 We recommend that you use `NOT NULL` in the label column definition to avoid undefined label values.
 
-```
+```sql
 CREATE TABLE GraphNode (
   id INT64 NOT NULL,
   label STRING(MAX) NOT NULL,
@@ -564,14 +564,14 @@ At query time, the label and property name are case insensitive.
 
 The following example shows how to add a node label constraint to the `GraphNode` table to ensure the label is in lowercase.
 
-```
+```sql
 ALTER TABLE GraphNode ADD CONSTRAINT NodeLabelLowerCaseCheck
 CHECK(LOWER(label) = label);
 ```
 
 The following example shows how to add a check constraint to the edge property name. The check uses [`JSON_KEYS`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/json_functions#json_keys) to access the top-level keys. [`COALESCE`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/conditional_expressions#coalesce) converts the output to an empty array if `JSON_KEYS` returns `NULL` and then checks that each key is lowercase.
 
-```
+```sql
 ALTER TABLE GraphEdge ADD CONSTRAINT EdgePropertiesLowerCaseCheck
 CHECK(NOT array_includes(COALESCE(JSON_KEYS(properties, 1), []), key->key<>LOWER(key)));
 ```
@@ -582,7 +582,7 @@ Create a [constraint](https://docs.cloud.google.com/spanner/docs/check-constrain
 
 In the following example, the constraint checks if a `person` node has a `name` property.
 
-```
+```sql
 ALTER TABLE GraphNode
 ADD CONSTRAINT NameMustExistForPersonConstraint
 CHECK (IF(label = 'person', properties.name IS NOT NULL, TRUE));
@@ -596,7 +596,7 @@ In the following example, the unique index checks that the `name` and `country` 
 
 1.  Add a generated column for `PersonName` .
 
-    ```
+    ```sql
     ALTER TABLE GraphNode
     ADD COLUMN person_name STRING(MAX)
     AS (IF(label = 'person', STRING(properties.name), NULL)) Hidden;
@@ -604,7 +604,7 @@ In the following example, the unique index checks that the `name` and `country` 
 
 2.  Add a generated column for `PersonCountry` .
 
-    ```
+    ```sql
     ALTER TABLE GraphNode
     ADD COLUMN person_country STRING(MAX)
     AS (IF(label = 'person', STRING(properties.country), NULL)) Hidden;
@@ -612,7 +612,7 @@ In the following example, the unique index checks that the `name` and `country` 
 
 3.  Create a `NULL_FILTERED` unique index against the `PersonName` and `PersonCountry` properties.
 
-    ```
+    ```sql
     CREATE UNIQUE NULL_FILTERED INDEX NameAndCountryMustBeUniqueForPerson
     ON GraphNode (person_name, person_country);
     ```
@@ -621,7 +621,7 @@ In the following example, the unique index checks that the `name` and `country` 
 
 Enforce a property data type using a data type constraint on a property value for a label, as shown in the following example. This example uses the [`JSON_TYPE`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/json_functions#json_type) function to check that the `name` property of the `person` label uses the `STRING` type.
 
-```
+```sql
 ALTER TABLE GraphNode
 ADD CONSTRAINT PersonNameMustBeStringTypeConstraint
 CHECK (IF(label = 'person', JSON_TYPE(properties.name) = 'string', TRUE));
@@ -635,7 +635,7 @@ Spanner allows nodes in the property graph to have both defined labels (defined 
 
 Consider the following schema that shows the creation of the `GraphNode` table:
 
-```
+```sql
 CREATE OR REPLACE PROPERTY GRAPH FinGraph
   NODE TABLES (
     GraphNode
@@ -649,7 +649,7 @@ Here, every node created from `GraphNode` has the *defined* label `Entity` . In 
 
 Then, write queries that match nodes based on either label type. For example, the following query finds nodes using the defined `Entity` label:
 
-```
+```sql
 GRAPH FinGraph
 MATCH (node:Entity {id: 1}) -- Querying by the defined label
 RETURN node.name;
@@ -669,7 +669,7 @@ Use the schema examples in this section as templates to create your own schemas.
 
 The following example shows how to create input tables and a property graph:
 
-```
+```sql
 CREATE TABLE GraphNode (
   id INT64 NOT NULL,
   label STRING(MAX) NOT NULL,
@@ -702,20 +702,20 @@ CREATE PROPERTY GRAPH FinGraph
 
 The following example uses an index to improve reverse edge traversal. The `STORING (properties)` clause includes a copy of edge properties, which speeds up queries that filter on these properties. You can omit the `STORING (properties)` clause if your queries don't benefit from it.
 
-```
+```sql
 CREATE INDEX R_EDGE ON GraphEdge (dest_id, id, edge_id) STORING (properties),
 INTERLEAVE IN GraphNode;
 ```
 
 The following example uses a label index to speed up matching nodes by labels.
 
-```
+```sql
 CREATE INDEX IDX_NODE_LABEL ON GraphNode (label);
 ```
 
 The following example adds constraints that enforce lowercase labels and properties. The last two examples use the [`JSON_KEYS`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/json_functions#json_keys) function. Optionally, you can enforce the lowercase check in application logic.
 
-```
+```sql
 ALTER TABLE GraphNode ADD CONSTRAINT node_label_lower_case
 CHECK(LOWER(label) = label);
 
@@ -751,7 +751,7 @@ Based on these suggestions, the following example shows how to update the `is_bl
 
 2.  `@is_blocked_values` : The corresponding values to be updated, stored in an `ARRAY` parameter.
 
-```
+```sql
 UPDATE GraphNode
 SET properties = JSON_SET(
   properties,
@@ -776,7 +776,7 @@ This section describes how to troubleshoot issues with schemaless data.
 
 The following node models the `birthday` and `name` properties as dynamic properties in its `JSON` column. Duplicate `birthday` and `name` properties appear in the graph element JSON result.
 
-```
+```sql
 GRAPH FinGraph
 MATCH (n: Person {id: 14})
 RETURN SAFE_TO_JSON(n) AS n;
@@ -784,7 +784,7 @@ RETURN SAFE_TO_JSON(n) AS n;
 
 This returns results similar to the following:
 
-```
+```sql
 {
   …,
   "properties": {
@@ -809,7 +809,7 @@ By default, all columns of the base table are defined as properties. Using [`TO_
 
 To avoid this behavior, use the [`PROPERTIES ALL COLUMNS EXCEPT`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-schema-statements#label_property_definition) clause to exclude the `properties` column when you define properties in the schema, as shown in the following example:
 
-```
+```sql
 CREATE OR REPLACE PROPERTY GRAPH FinGraph
   NODE TABLES (
     GraphNode
@@ -821,7 +821,7 @@ CREATE OR REPLACE PROPERTY GRAPH FinGraph
 
 After the schema change, the returned graph elements of the `JSON` data type don't have duplicates.
 
-```
+```sql
 GRAPH FinGraph
 MATCH (n: Person {id: 1})
 RETURN TO_JSON(n) AS n;
@@ -829,7 +829,7 @@ RETURN TO_JSON(n) AS n;
 
 This query returns the following:
 
-```
+```sql
 {
   …
   "properties": {

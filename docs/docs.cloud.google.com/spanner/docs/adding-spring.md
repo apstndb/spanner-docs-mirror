@@ -20,7 +20,7 @@ This page explains how to add Spring Data Spanner to a Java application. For det
 
 If you use Maven, add the [Spring Cloud GCP Bill of Materials (BOM)](https://googlecloudplatform.github.io/spring-cloud-gcp/reference/html/index.html#bill-of-materials) and Spring Data Spanner to your `pom.xml` file. These dependencies provide the Spring Data Spanner components to your Spring [`ApplicationContext`](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/context/ApplicationContext.html) :
 
-```
+```xml
 <dependencyManagement>
   <dependencies>
     <dependency>
@@ -90,7 +90,7 @@ The following examples show one way to model the `Singers` and `Albums` tables f
 - For `Singer` entities, the example includes an `albums` property, with an `@Interleaved` annotation. This property contains a list of albums that are interleaved with the `Singer` entity. Spring Data Spanner populates this property automatically.
 - For `Album` entities, the example includes a `relatedAlbums` property that is not stored in Spanner.
 
-```
+```java
 import com.google.cloud.spring.data.spanner.core.mapping.Interleaved;
 import com.google.cloud.spring.data.spanner.core.mapping.PrimaryKey;
 import com.google.cloud.spring.data.spanner.core.mapping.Table;
@@ -117,7 +117,7 @@ public class Singer {
 }
 ```
 
-```
+```java
 import com.google.cloud.spring.data.spanner.core.mapping.NotMapped;
 import com.google.cloud.spring.data.spanner.core.mapping.PrimaryKey;
 import com.google.cloud.spring.data.spanner.core.mapping.Table;
@@ -165,7 +165,7 @@ Use the `@Autowired` annotation to acquire a `SpannerTemplate` bean automaticall
 
 The following example shows a class that acquires and uses the bean:
 
-```
+```java
 import com.google.cloud.spanner.KeySet;
 import com.google.cloud.spanner.Statement;
 import com.google.cloud.spring.data.spanner.core.SpannerQueryOptions;
@@ -208,7 +208,7 @@ If you use a `SpannerRepository` , you can use the `@Autowired` annotation to ac
 
 The following examples show the interface for a repository and a class that acquires and uses the bean:
 
-```
+```java
 import com.google.cloud.spanner.Key;
 import com.google.cloud.spring.data.spanner.repository.SpannerRepository;
 import com.google.cloud.spring.data.spanner.repository.query.Query;
@@ -236,7 +236,7 @@ public interface SingerRepository extends SpannerRepository<Singer, Key> {
 }
 ```
 
-```
+```java
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -272,7 +272,7 @@ Use the `@Autowired` annotation to acquire the bean automatically. You can then 
 
 The following example shows a class that acquires and uses the bean:
 
-```
+```java
 import com.google.cloud.spring.data.spanner.core.admin.SpannerDatabaseAdminTemplate;
 import com.google.cloud.spring.data.spanner.core.admin.SpannerSchemaUtils;
 import org.springframework.beans.factory.annotation.Autowired;

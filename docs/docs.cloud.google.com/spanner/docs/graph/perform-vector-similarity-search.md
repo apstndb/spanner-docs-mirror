@@ -42,14 +42,14 @@ To make the required updates to your graph database, do the following:
 
 1.  Add a new column, `nick_name_embeddings` , to the `Account` input table.
 
-    ```
+    ```sql
     ALTER TABLE Account
     ADD COLUMN nick_name_embeddings ARRAY<FLOAT32>(vector_length=>4);
     ```
 
 2.  Add data to the `nick_name` column.
 
-    ```
+    ```sql
     UPDATE Account SET nick_name = "Fund for a refreshing tropical vacation" WHERE id = 7;
     UPDATE Account SET nick_name = "Fund for a rainy day!" WHERE id = 16;
     UPDATE Account SET nick_name = "Saving up for travel" WHERE id = 20;
@@ -61,7 +61,7 @@ To make the required updates to your graph database, do the following:
 
     For illustrative purposes, our examples use artificial, low-dimensional vector values.
 
-    ```
+    ```sql
     UPDATE Account SET nick_name_embeddings = ARRAY<FLOAT32>[0.3, 0.5, 0.8, 0.7] WHERE id = 7;
     UPDATE Account SET nick_name_embeddings = ARRAY<FLOAT32>[0.4, 0.9, 0.7, 0.1] WHERE id = 16;
     UPDATE Account SET nick_name_embeddings = ARRAY<FLOAT32>[0.2, 0.5, 0.6, 0.6] WHERE id = 20;
@@ -69,7 +69,7 @@ To make the required updates to your graph database, do the following:
 
 4.  Add two new columns to the `AccountTransferAccount` input table: `notes` and `notes_embeddings` .
 
-    ```
+    ```sql
     ALTER TABLE AccountTransferAccount
     ADD COLUMN notes STRING(MAX);
     ALTER TABLE AccountTransferAccount
@@ -82,7 +82,7 @@ To make the required updates to your graph database, do the following:
 
     For illustrative purposes, our examples use artificial, low-dimensional vector values.
 
-    ```
+    ```sql
     UPDATE AccountTransferAccount
     SET notes = "for shared cost of dinner",
       notes_embeddings = ARRAY<FLOAT32>[0.3, 0.5, 0.8, 0.7]
@@ -99,7 +99,7 @@ To make the required updates to your graph database, do the following:
 
 6.  After adding new columns to the `Account` and `AccountTransferAccount` input tables, update the property graph definition using the following statements. For more information, see [Update existing node or edge definitions](https://docs.cloud.google.com/spanner/docs/graph/create-update-drop-schema#update-existing-node-or-edge) .
 
-    ```
+    ```sql
     CREATE OR REPLACE PROPERTY GRAPH FinGraph
     NODE TABLES (Account, Person)
     EDGE TABLES (
@@ -122,7 +122,7 @@ In the following example, use the `EUCLIDEAN_DISTANCE()` function to perform KNN
 
 You can perform a KNN vector search on the `nick_name_embeddings` property of the `Account` node. This KNN vector search returns the account owner's `name` and the account's `nick_name` . In the following example, the result shows the top two K-nearest neighbors for *accounts for leisure travel and vacation* , which is represented by the `[0.2, 0.4, 0.9, 0.6]` vector embedding.
 
-```
+```sql
 GRAPH FinGraph
 MATCH (p:Person)-[:Owns]->(a:Account)
 RETURN p.name, a.nick_name
@@ -143,7 +143,7 @@ LIMIT 2;
 
 You can perform a KNN vector search on the `notes_embeddings` property of the `Owns` edge. This KNN vector search returns the account owner's `name` and the transfer's `notes` . In the following example, the result shows the top two K-nearest neighbors for *food expenses* , which is represented by the `[0.2, 0.4, 0.9, 0.6]` vector embedding.
 
-```
+```sql
 GRAPH FinGraph
 MATCH (p:Person)-[:Owns]->(:Account)-[t:Transfers]->(:Account)
 WHERE t.notes_embeddings IS NOT NULL
@@ -169,7 +169,7 @@ To perform an ANN search, you must create a [specialized vector index](https://d
 
 In the following example, you create a vector index using the euclidean distance type on the `nick_name_embedding` column of the `Account` input table:
 
-```
+```sql
 CREATE VECTOR INDEX NickNameEmbeddingIndex
 ON Account(nick_name_embeddings)
 WHERE nick_name_embeddings IS NOT NULL
@@ -182,7 +182,7 @@ After you create a vector index, you can perform a ANN vector search on the `nic
 
 The [graph hint](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-query-statements#graph_hints) forces the query optimizer to use the specified, vector index in the query execution plan.
 
-```
+```sql
 GRAPH FinGraph
 MATCH (@{FORCE_INDEX=NickNameEmbeddingIndex} a:Account)
 WHERE a.nick_name_embeddings IS NOT NULL

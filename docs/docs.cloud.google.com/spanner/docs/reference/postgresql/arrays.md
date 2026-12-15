@@ -12,7 +12,7 @@ This page describes syntax and behavior for performing essential array managemen
 
 The following is an example of how to create a table that declares arrays:
 
-```
+```sql
 CREATE TABLE lawn_care_business (
     client_name           text PRIMARY KEY,
     quarterly_fee         integer[],
@@ -24,7 +24,7 @@ You name an array by adding square brackets ( `[]` ) to the data type name of th
 
 You can also specify the size of arrays when creating them:
 
-```
+```sql
 CREATE TABLE lawn_care_business (
     client_name           text PRIMARY KEY,
     quarterly_fee         integer[4],
@@ -42,7 +42,7 @@ The [native PostgreSQL array constructor syntax documentation](https://www.postg
 
 The following command creates a simple table using the ARRAY syntax:
 
-```
+```sql
 CREATE TABLE student_id_numbers (
     id                       integer PRIMARY KEY,
     student_phone_numbers    integer ARRAY[]
@@ -77,7 +77,7 @@ You can also use the `ARRAY` constructor syntax to input values into an array:
 
 You can run queries on arrays in a table. Continuing the previous example, the following query returns the names of clients who were charged a different fee between the first and second quarters of the year:
 
-```
+```sql
 SELECT client_name FROM lawn_care_business WHERE quarterly_fee[1] <> quarterly_fee[2];
 ```
 
@@ -93,7 +93,7 @@ PostgreSQL arrays are 1-based, meaning that for an array of size **n** , the fir
 
 The following query gets the third quarter fee for all clients:
 
-```
+```sql
 SELECT quarterly_fee[3] FROM lawn_care_business;
 ```
 
@@ -110,28 +110,28 @@ Result:
 
 To modify the values of an array, you must provide the values for each element in the array. For example:
 
-```
+```sql
 UPDATE lawn_care_business SET quarterly_fee = '{2500,2500,2800,2800}'
     WHERE client_name = 'Esmae';
 ```
 
 The following example updates the same information using `ARRAY` expression syntax:
 
-```
+```sql
 UPDATE lawn_care_business SET quarterly_fee = ARRAY[2500,2500,2800,2800]
     WHERE client_name = 'Esmae';
 ```
 
 You cannot currently update specific values of an array. This includes appending elements to an array at an unused index. For example, the following command is not supported:
 
-```
+```sql
 UPDATE lawn_care_business SET services_rendered[4] = 'reseeding'
     WHERE client_name = 'Bagdan';
 ```
 
 Instead, if you wish to add, remove, or the modify contents of an array, include the entire array in the query:
 
-```
+```sql
 UPDATE lawn_care_business SET services_rendered = '{"mowing", "fertilizing", "weeding", "reseeding"}'
     WHERE client_name = 'Bagdan';
 ```
@@ -140,7 +140,7 @@ UPDATE lawn_care_business SET services_rendered = '{"mowing", "fertilizing", "we
 
 Each value must be checked when searching for a value in an array. If you know the size of the array, you can do this manually:
 
-```
+```sql
 SELECT * FROM lawn_care_business WHERE quarterly_fee[1] = 1000 OR
                                        quarterly_fee[2] = 1000 OR
                                        quarterly_fee[3] = 1000 OR
@@ -153,7 +153,7 @@ SELECT * FROM lawn_care_business WHERE quarterly_fee[1] = 1000 OR
 
 The `array_length` function returns the length of an array.
 
-```
+```sql
 SELECT some_numbers,
 array_length(some_numbers, 1) AS len
 FROM
@@ -178,7 +178,7 @@ Because `UNNEST` rearranges the order of the `ARRAY` elements, you might want to
 
 #### Example
 
-```
+```sql
 SELECT *
 FROM UNNEST(ARRAY['foo', 'bar', 'baz', 'qux', 'corge', 'garply', 'waldo', 'fred'])
 WITH ORDINALITY AS my_table(element, ordinality)
@@ -204,7 +204,7 @@ You can convert a subquery result into an array using the [`ARRAY()`](https://do
 
 #### Example
 
-```
+```sql
   SELECT some_numbers,
     ARRAY(SELECT x * 2
       FROM UNNEST(some_numbers) AS X) AS doubled
@@ -228,7 +228,7 @@ The suquery called sequences in the example contains a column, `some_numbers` , 
 
 The following examples use subqueries and the `WHERE` clause to filter an array in the query.
 
-```
+```sql
 SELECT
   ARRAY(SELECT x * 2
         FROM UNNEST(some_numbers) AS x
@@ -250,7 +250,7 @@ Notice that the third row contains an empty array, because the elements in the c
 
 You can also filter arrays by using `SELECT DISTINCT` to return only unique elements within an array.
 
-```
+```sql
 SELECT ARRAY(
     SELECT DISTINCT x
       FROM UNNEST(some_numbers) AS x) AS unique_numbers
@@ -274,7 +274,7 @@ To scan an array for a specific value, use the `ANY` / `SOME` clause.
 
 The following example returns `true` if the array contains the number `2` .
 
-```
+```sql
 SELECT 2 = ANY(ARRAY[0, 1, 1, 2, 3, 5]) AS contains_value;
 
 /*----------------*
@@ -290,7 +290,7 @@ To return the rows of a table where the array column contains a specific value, 
 
 The following example returns the `id` value for the rows where the array column contains the value `2` .
 
-```
+```sql
 SELECT id AS matching_rows
 FROM  (
     SELECT 1 AS id, ARRAY[0, 1, 1, 2, 3, 5] AS some_numbers
@@ -316,7 +316,7 @@ To scan an array for values that match a condition, use `UNNEST` with subqueries
 
 The following example returns the `id` value for rows where the array contains values greater than `5` .
 
-```
+```sql
 SELECT id AS matching_rows
 FROM (
     SELECT 1 AS id, ARRAY[0, 1, 1, 2, 3, 5] AS some_numbers
@@ -339,7 +339,7 @@ WHERE EXISTS(SELECT * FROM UNNEST(some_numbers) AS x WHERE x > 5);
 
 You can aggregate values into an array using `ARRAY_AGG()` .
 
-```
+```sql
 SELECT ARRAY_AGG(fruit) AS fruit_basket
 FROM (
   SELECT 'apple' AS fruit
@@ -357,7 +357,7 @@ The array returned by `ARRAY_AGG()` is in an arbitrary order, since the order in
 
 You can also apply aggregate functions such as `SUM()` to the elements in an array. For example, the following query returns the sum of elements for each row of the subquery result.
 
-```
+```sql
 SELECT some_numbers,
   (SELECT SUM(x)
    FROM UNNEST(s.some_numbers) AS x) AS sums
@@ -383,7 +383,7 @@ The second argument is the separator that the function inserts between inputs to
 
 #### Example
 
-```
+```sql
 SELECT ARRAY_TO_STRING(greeting, ' ') AS greetings
 FROM (
   SELECT ARRAY['Hello', 'World'] AS greeting
@@ -403,7 +403,7 @@ The optional third argument takes the place of `NULL` values in the input array.
 
 #### Example
 
-```
+```sql
 SELECT
   ARRAY_TO_STRING(arr, '.', 'N') AS non_empty_string,
   ARRAY_TO_STRING(arr, '.', '') AS empty_string,
@@ -421,7 +421,7 @@ FROM (SELECT ARRAY['a', NULL, 'b', NULL, 'c', NULL] AS arr) AS subquery;
 
 In some cases, you might want to combine multiple arrays into a single array. You can accomplish this using the `||` operator.
 
-```
+```sql
 SELECT ARRAY[1, 2] || ARRAY[3, 4] || ARRAY[5, 6] AS count_to_six;
 
 /*--------------------------------------------------*

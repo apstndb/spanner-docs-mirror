@@ -58,7 +58,7 @@ You must create two separate certificate authorities (CAs) to isolate internal i
 
 1.  Create the internal server CA for inter-server communication:
 
-    ```
+    ```bash
     spanner certificates create-ca --ca-certificate-directory=certs
     ```
 
@@ -66,7 +66,7 @@ You must create two separate certificate authorities (CAs) to isolate internal i
 
 2.  Create a separate CA for the API and client certificates, and copy its CA certificate to `certs/ca-api.crt` :
 
-    ```
+    ```bash
     spanner certificates create-ca \
         --ca-certificate-directory=api-certs \
         --ca-private-key-directory=$HOME/.spanner/api-private-keys
@@ -77,7 +77,7 @@ You must create two separate certificate authorities (CAs) to isolate internal i
 
 3.  Optional: If you export traces to a remote trace collector, create a separate CA for the trace collector, and copy its CA certificate to `certs/ca-otlp.crt` :
 
-    ```
+    ```bash
     spanner certificates create-ca \
         --ca-certificate-directory=otlp-certs \
         --ca-private-key-directory=$HOME/.spanner/otlp-private-keys
@@ -106,7 +106,7 @@ Spanner Omni servers use server certificates to encrypt communication with each 
 
 Create the server certificate:
 
-```
+```bash
 SERVER_NAMES=SERVER_LIST
 spanner certificates create-server --hostnames=${SERVER_NAMES} --ca-certificate-directory certs --output-directory certs
 ```
@@ -121,7 +121,7 @@ API certificates encrypt communication from systems interacting with the deploym
 
 Create the API certificate using the API CA:
 
-```
+```bash
 SERVER_NAMES=LB_DNS
 spanner certificates create-server \
     --filename-prefix=api \
@@ -139,7 +139,7 @@ This command creates two more files, `api.crt` and `api.key` , in the `certs` di
 
 If you created a trace collector CA, create the collector's TLS certificate using the trace collector CA:
 
-```
+```bash
 spanner certificates create-server \
     --filename-prefix=collector \
     --hostnames=COLLECTOR_HOST \
@@ -156,7 +156,7 @@ This command creates `collector.crt` and `collector.key` in the `otlp-certs` dir
 
 Copy the `certs` directory to all other servers in the deployment to start them with network security features.
 
-```
+```bash
 scp -r certs REMOTE_HOST:SPANNER_DIR/certs
 ```
 
@@ -168,7 +168,7 @@ Sign client certificates with the API and client CA ( `api-certs/ca.crt` , which
 
 Create the client certificate:
 
-```
+```bash
 USERNAME=admin
 spanner certificates create-client $USERNAME \
     --output-directory=clientcerts \
@@ -180,7 +180,7 @@ This command creates `client.crt` and `client.key` files in the `clientcerts` di
 
 If you plan to use the client certificates with the Java client library, you must generate the certificate key in PKCS#8 format. Use the following command:
 
-```
+```bash
 USERNAME=admin
 spanner certificates create-client $USERNAME \
     --output-directory=clientcerts \
@@ -195,7 +195,7 @@ Spanner Omni uses a Key Encryption Key (KEK) wrapper keyset to encrypt internal 
 
 To generate a new wrapper keyset file using `spanner keys create-keyset` , run the following command:
 
-```
+```bash
 spanner keys create-keyset --output-file=kms/wrapper_key
 ```
 
@@ -205,7 +205,7 @@ By default, `spanner keys create-keyset` generates an `AES256_GCM` key. To gener
 
 Copy the `kms` directory into the base directory on all servers in the deployment before starting them:
 
-```
+```bash
 scp -r kms REMOTE_HOST:BASE_DIR/kms
 ```
 
@@ -223,7 +223,7 @@ To start a single-server deployment with encryption, create a password file for 
 
 1.  Create the password file with permissions set to 600 so that it's readable by only its owner:
 
-    ```
+    ```bash
     printf '%s' 'PASSWORD' > admin_password.txt
     chmod 600 admin_password.txt
     ```
@@ -238,7 +238,7 @@ To start a single-server deployment with encryption, create a password file for 
 
 2.  Start the single server with TLS and authentication configured:
 
-    ```
+    ```bash
     nohup spanner start-single-server \
         --base-dir=BASE_DIR \
         --certificate-directory=${HOME}/.spanner/certs \
@@ -255,7 +255,7 @@ For information about interacting with your deployment, see [Step 8: Interact wi
 
 For scale-out deployments, start the server on each machine. The values for `server-address` and `zone` must match the values in the deployment configuration. The network must resolve `server-address` . Servers use `server-address` for internal communication. Run the following to start the root server:
 
-```
+```bash
 nohup spanner start \
     --root \
     --server-address=HOST_NAME \
@@ -266,7 +266,7 @@ nohup spanner start \
 
 The following command shows an example with specific values:
 
-```
+```bash
 nohup spanner start \
     --root \
     --server-address=rootserver1 \
@@ -283,7 +283,7 @@ To create the deployment, follow these steps:
 
 1.  Create a password file containing the password for the default `admin` user with its permissions set to 600 (readable by only its owner):
 
-    ```
+    ```bash
     printf '%s' 'PASSWORD' > admin_password.txt
     chmod 600 admin_password.txt
     ```
@@ -298,7 +298,7 @@ To create the deployment, follow these steps:
 
 2.  Ensure that `deployment.yaml` includes your selected authentication methods and password protocol:
 
-    ```
+    ```yaml
     deployment_settings:
       security_settings:
         authentication_methods:
@@ -318,7 +318,7 @@ To create the deployment, follow these steps:
 
 3.  Run the `spanner deployment create` command from one of the root servers to create the deployment. Specify the base directory with the `--base-dir` flag (using the same ` BASE_DIR ` specified when starting the root server), and provide the administrator password file with the `--admin-password-file` flag:
 
-    ```
+    ```bash
     spanner deployment create \
         --config-file=deployment.yaml \
         --base-dir=BASE_DIR \
@@ -357,7 +357,7 @@ To sign in and interact with your deployment, follow these steps:
 
     Sign in to Spanner Omni
 
-    ```
+    ```bash
     spanner auth login admin \
         --ca-certificate-file=certs/ca-api.crt \
         --deployment-endpoint=ENDPOINT
@@ -365,7 +365,7 @@ To sign in and interact with your deployment, follow these steps:
 
     When prompted, enter the password configured in `admin_password.txt` .
 
-    ```
+    ```bash
     Successfully logged in as "admin"
     ```
 
@@ -375,11 +375,11 @@ To sign in and interact with your deployment, follow these steps:
 
     Create a database
 
-    ```
+    ```bash
     spanner --deployment-endpoint=ENDPOINT databases create mydb --ca-certificate-file=certs/ca-api.crt
     ```
 
-    ```
+    ```bash
     Creating database...done.
     ```
 
@@ -389,11 +389,11 @@ To sign in and interact with your deployment, follow these steps:
 
     Open the SQL Shell
 
-    ```
+    ```bash
     spanner sql --database=mydb --ca-certificate-file=certs/ca-api.crt
     ```
 
-    ```
+    ```bash
     Connected.
     spanner>
     ```
@@ -404,7 +404,7 @@ To sign in and interact with your deployment, follow these steps:
 
     Create a table and add data
 
-    ```
+    ```sql
     spanner> create table names (nameId INT64 NOT NULL, name String(100)) Primary Key (nameId);
     Query OK, 0 rows affected (4.62 sec)
 
@@ -420,22 +420,22 @@ To sign in and interact with your deployment, follow these steps:
 
     List the databases:
 
-    ```
+    ```bash
     spanner databases list --ca-certificate-file=certs/ca-api.crt
     ```
 
-    ```
+    ```bash
     NAME  STATE  VERSION_RETENTION_PERIOD  EARLIEST_VERSION_TIME  KMS_KEY_NAME  ENABLE_DROP_PROTECTION
     mydb  READY  1h                        2025-02-07T12:25:30Z                 false
     ```
 
     Get the data from the table:
 
-    ```
+    ```bash
     spanner sql --database=mydb --ca-certificate-file=certs/ca-api.crt
     ```
 
-    ```
+    ```bash
     Connected.
     spanner> show tables;
     +----------------+
@@ -466,7 +466,7 @@ You can add non-root servers to a zone to scale its capacity. To add a non-root 
 
 3.  Start the non-root server:
 
-    ```
+    ```bash
     spanner start \
         --server-address=NON_ROOT_MACHINE \
         --join-servers=ROOT_SERVER1,ROOT_SERVER2,ROOT_SERVER3 \

@@ -134,7 +134,7 @@ Use the `ALTER DATABASE` statement ( [GoogleSQL DDL](https://docs.cloud.google.c
 
 #### GoogleSQL
 
-```
+```googlesql
 ALTER DATABASE my-database SET OPTIONS (
   default_read_lock_mode = 'optimistic'
 );
@@ -152,7 +152,7 @@ Query `INFORMATION_SCHEMA.DATABASE_OPTIONS` to see the current database defaults
 
 ##### GoogleSQL
 
-```
+```googlesql
 SELECT
   s.option_name,
   s.option_value
@@ -426,7 +426,7 @@ database.run_in_transaction(
 
 ### C#
 
-```
+```c#
 using Google.Cloud.Spanner.Data;
 using System;
 using System.Threading;

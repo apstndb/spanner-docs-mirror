@@ -22,7 +22,7 @@ EXAMPLES
 
 To create a Cloud Spanner backup schedule, run:
 
-```
+```bash
 gcloud spanner backup-schedules create backup-schedule-id --instance=instance-id --database=database-id --cron="0 2 * * *" --retention-duration=2w --backup-type=full-backup
 ```
 
@@ -173,10 +173,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner backup-schedules create
 ```
 
-```
+```bash
 gcloud beta spanner backup-schedules create
 ```

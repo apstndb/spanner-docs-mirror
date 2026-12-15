@@ -22,7 +22,7 @@ EXAMPLES
 
 To delete a Spanner instance partition, run:
 
-```
+```bash
 gcloud spanner instance-partitions delete my-instance-partition-id --instance=my-instance-id
 ```
 
@@ -66,10 +66,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner instance-partitions delete
 ```
 
-```
+```bash
 gcloud beta spanner instance-partitions delete
 ```

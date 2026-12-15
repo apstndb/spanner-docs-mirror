@@ -578,7 +578,7 @@ It would be easier to analyze logs and queries by determining the tenant for a g
 
 The following query selects all employee data for the tenant identified by `TENANT 356` . To avoid parsing the SQL syntax and extracting the tenant ID from the predicate, the tenant ID is added as a comment. A comment can be extracted without having to parse the SQL syntax.
 
-```
+```sql
 SELECT * FROM EMPLOYEE
   -- TENANT 356
   WHERE TENANT = 'T356';
@@ -586,7 +586,7 @@ SELECT * FROM EMPLOYEE
 
 or
 
-```
+```sql
 SELECT * FROM T356_EMPLOYEE;
   -- TENANT 356
 ```
@@ -595,7 +595,7 @@ With this design, every query run for a tenant is attributed to that tenant inde
 
 The preceding code sample is only one method. Another method is to insert a [JSON](https://www.json.org/) object as a comment instead of a label and value:
 
-```
+```sql
 SELECT * FROM T356_EMPLOYEE;
   -- {"TENANT": 356}
 ```

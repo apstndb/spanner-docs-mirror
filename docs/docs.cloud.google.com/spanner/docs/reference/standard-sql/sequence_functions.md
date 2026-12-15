@@ -17,7 +17,7 @@ GoogleSQL for Spanner supports the following sequence functions.
 
 ## `GET_INTERNAL_SEQUENCE_STATE`
 
-```
+```googlesql
 GET_INTERNAL_SEQUENCE_STATE(SEQUENCE sequence_identifier)
 ```
 
@@ -35,7 +35,7 @@ Gets the current sequence internal counter before bit reversal. This function is
 
 **Example**
 
-```
+```googlesql
 SELECT GET_NEXT_SEQUENCE_VALUE(SEQUENCE MySequence) AS next_value;
 
 /*---------------------+
@@ -45,7 +45,7 @@ SELECT GET_NEXT_SEQUENCE_VALUE(SEQUENCE MySequence) AS next_value;
  +---------------------*/
 ```
 
-```
+```googlesql
 SELECT GET_INTERNAL_SEQUENCE_STATE(SEQUENCE MySequence) AS sequence_state;
 
 /*----------------+
@@ -57,7 +57,7 @@ SELECT GET_INTERNAL_SEQUENCE_STATE(SEQUENCE MySequence) AS sequence_state;
 
 ## `GET_NEXT_SEQUENCE_VALUE`
 
-```
+```googlesql
 GET_NEXT_SEQUENCE_VALUE(SEQUENCE sequence_identifier)
 ```
 
@@ -77,7 +77,7 @@ Gets the next integer in a sequence.
 
 Create a table where its key column uses the sequence as a default value.
 
-```
+```googlesql
 CREATE TABLE Singers (
   SingerId INT64 DEFAULT (GET_NEXT_SEQUENCE_VALUE(SEQUENCE MySequence)),
   a STRING(MAX),
@@ -86,13 +86,13 @@ CREATE TABLE Singers (
 
 Obtain a sequence value in a read-write transaction and use it in an INSERT statement.
 
-```
+```googlesql
 SELECT GET_NEXT_SEQUENCE_VALUE(SEQUENCE MySequence) as next_id;
 INSERT INTO Singers(SingerId, a) VALUES (next_id, 1);
 ```
 
 Use the sequence functions independently in the GoogleSQL DML.
 
-```
+```googlesql
 INSERT INTO Singers (SingerId) VALUES (GET_NEXT_SEQUENCE_VALUE(SEQUENCE MySequence);
 ```

@@ -64,7 +64,7 @@ CREATE TABLE Concerts (
 
 You can use the following Data Manipulation Language (DML) statements to add data to these tables:
 
-```
+```sql
 INSERT INTO Singers (SingerId, FirstName, LastName, BirthDate)
 VALUES (1, "Marc", "Richards", "1970-09-03"),
        (2, "Catalina", "Smith", "1990-08-17"),
@@ -121,7 +121,7 @@ You can also view the cumulative latency values in the operator summary panel.
 
 When a query filters on multiple indexed columns using `OR` or `AND` conditions, Spanner can sometimes combine multiple secondary indexes to avoid scanning the full base table. The examples in this section extend the `Albums` table from the preceding example schema by adding a `ReleaseDate` column and an `AlbumsByReleaseDate` secondary index:
 
-```
+```sql
 CREATE TABLE Albums (
   SingerId        INT64 NOT NULL,
   AlbumId         INT64 NOT NULL,
@@ -138,7 +138,7 @@ CREATE INDEX AlbumsByReleaseDate ON Albums(ReleaseDate);
 
 Consider the following query, which uses an `OR` condition to filter on predicates from two separate secondary indexes ( `AlbumsByAlbumTitle` and `AlbumsByReleaseDate` ):
 
-```
+```sql
 SELECT a.AlbumId, a.AlbumTitle, a.ReleaseDate
 FROM Albums AS a
 WHERE a.AlbumTitle = 'Play' OR a.ReleaseDate = '2023-09-07';
@@ -146,7 +146,7 @@ WHERE a.AlbumTitle = 'Play' OR a.ReleaseDate = '2023-09-07';
 
 When a query has an `OR` condition on predicates from two separate indexes, Spanner might use cost-based optimization to read both indexes and combine the results (an index union). You can also force this optimization by adding the `INDEX_STRATEGY=FORCE_INDEX_UNION` table hint to the query:
 
-```
+```sql
 SELECT a.AlbumId, a.AlbumTitle, a.ReleaseDate
 FROM Albums@{INDEX_STRATEGY=FORCE_INDEX_UNION} AS a
 WHERE a.AlbumTitle = 'Play' OR a.ReleaseDate = '2023-09-07';
@@ -160,7 +160,7 @@ The following execution plan diagram shows how Spanner evaluates this `OR` condi
 
 Next, consider a query that uses an `AND` condition to filter on both indexed columns:
 
-```
+```sql
 SELECT a.AlbumId, a.ReleaseDate, a.AlbumTitle
 FROM Albums AS a
 WHERE a.AlbumTitle = 'Aardvark' AND a.ReleaseDate = '2023-09-07';
@@ -170,7 +170,7 @@ With an `AND` condition, Spanner picks a single index by default and then joins 
 
 If the base table back-join is the bottleneck for the query, the recommended solution is to add the extra column in the `AND` condition to the `STORING` clause of the secondary index so Spanner can evaluate both conditions directly from the index without reading the base table:
 
-```
+```sql
 CREATE INDEX AlbumsByAlbumTitleStoringReleaseDate
   ON Albums(AlbumTitle)
   STORING (ReleaseDate);
@@ -178,7 +178,7 @@ CREATE INDEX AlbumsByAlbumTitleStoringReleaseDate
 
 If modifying the index isn't viable, an alternative is to rewrite the query to perform an intersection of both indexes using `INTERSECT DISTINCT` , and then join the matching primary keys back to the `Albums` base table:
 
-```
+```sql
 SELECT union_a.AlbumId, a.ReleaseDate, a.AlbumTitle FROM
   (SELECT a1.SingerId, a1.AlbumId
   FROM Albums @{force_index=AlbumsByReleaseDate} AS a1
@@ -205,7 +205,7 @@ When Spanner executes a query that joins multiple tables, the query optimizer ch
 
 Force join order:
 
-```
+```googlesql
 SELECT *
 FROM Singers AS s JOIN@{FORCE_JOIN_ORDER=TRUE} Albums AS a
 ON s.SingerId = a.SingerId
@@ -214,7 +214,7 @@ WHERE s.LastName LIKE '%x%' AND a.AlbumTitle LIKE '%love%';
 
 Change join method:
 
-```
+```googlesql
 SELECT *
 FROM Singers AS s JOIN@{JOIN_METHOD=HASH_JOIN} Albums AS a
 ON s.SingerId = a.SingerId;
@@ -251,7 +251,7 @@ Spanner supports several join methods, and your choice of join method directly a
 
 For example, consider the following query that joins `Singers` and `Albums` :
 
-```
+```sql
 SELECT s.*, a.AlbumTitle
 FROM Singers AS s
 JOIN Albums AS a ON s.SingerId = a.SingerId
@@ -288,7 +288,7 @@ The following techniques can help you reduce the number of rows scanned and sort
 
 A common aggregation pattern is to retrieve one row per key prefix (for example, the row with the highest version number or timestamp). In GoogleSQL, the most efficient way to do this is to use `ANY_VALUE` with `HAVING MAX` , which finds the row with the maximum value and returns the requested column in a single aggregation pass without requiring a self-join or full sort. For example, the following query groups the `Concerts` table by `ConcertDate` and returns the `BeginTime` of the concert with the latest `EndTime` for each date:
 
-```
+```googlesql
 SELECT ConcertDate, ANY_VALUE(BeginTime HAVING MAX(EndTime))
 FROM Concerts
 GROUP BY ConcertDate;
@@ -298,7 +298,7 @@ GROUP BY ConcertDate;
 
 To check whether a table has any rows, or rows that match a specific condition, use `LIMIT` rather than `COUNT` . For example:
 
-```
+```sql
 SELECT 1 FROM Albums LIMIT 1;
 ```
 
@@ -310,7 +310,7 @@ For queries with limits or large scans, you can set the `USE_ADDITIONAL_PARALLEL
 
 ### GoogleSQL
 
-```
+```googlesql
 @{USE_ADDITIONAL_PARALLELISM=TRUE}
 SELECT *
 FROM Singers
@@ -349,7 +349,7 @@ To avoid a full sort, specify the columns in your `CREATE INDEX` statement in th
 
 For example, suppose you have a `Users` table (not shown in the preceding example schema) and want to optimize the following query:
 
-```
+```sql
 SELECT * FROM Users
 WHERE Name='Alex'
 ORDER BY LastLogin DESC
@@ -358,7 +358,7 @@ LIMIT 10;
 
 Create an index on `(Name, LastLogin DESC)` so Spanner can read the top 10 rows directly in index order without sorting:
 
-```
+```sql
 CREATE INDEX UsersByNameLastLogin ON Users(Name, LastLogin DESC);
 ```
 
@@ -368,7 +368,7 @@ Even when an index includes the `ORDER BY` column as a suffix of the index key, 
 
 For example, consider the following query that uses the `(Name, LastLogin DESC)` index from the preceding full sort example, which isn't part of the example schema:
 
-```
+```sql
 SELECT *
 FROM Users
 WHERE Name IN ('Alex','Amal')
@@ -378,7 +378,7 @@ LIMIT 10;
 
 Because `Name` matches multiple values, the matching rows aren't stored in a single globally sorted range by `LastLogin DESC` . You can restructure the query using `UNNEST` and a join so Spanner retrieves the top rows for each `Name` value separately and then combines them:
 
-```
+```sql
 SELECT *
 FROM UNNEST(['Alex','Amal']) AS Name
 JOIN Users AS u ON u.Name = Name
@@ -390,7 +390,7 @@ This rewrite results in more efficient scans by reading the minimum number of ro
 
 A common special case of this pattern is a shard prefix, where a `ShardId` column is added as the leading key column to distribute writes across splits. For example, the following query scans across 32 shards ( `0` through `31` ):
 
-```
+```sql
 SELECT *
 FROM Users
 WHERE ShardId BETWEEN 0 AND 31
@@ -402,7 +402,7 @@ To optimize this query, explicitly enumerate the shard IDs ( `0` through `31` ) 
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT *
 FROM GENERATE_ARRAY(0, 31) AS id
 JOIN Users AS u ON u.ShardId = id
@@ -447,7 +447,7 @@ For queries on narrower sets of rows, if a table has both large columns and smal
 
 For example, suppose a `Documents` table (not part of the preceding example schema) stores a small `Metadata` string alongside a large `Content` JSON object. You can create a secondary index that stores only `Metadata` so queries that don't need `Content` can scan the smaller index instead of the base table:
 
-```
+```sql
 CREATE TABLE Documents (
   Id INT64,
   Metadata STRING(MAX),
@@ -463,7 +463,7 @@ When tables are interleaved, Spanner physically stores each parent row together 
 
 For example, consider the following schema (not part of the preceding example schema), in which both `Transaction` and `AuthorizedPerson` are interleaved in `Account` :
 
-```
+```sql
 CREATE TABLE Account (
   AccountId INT64,
   -- Additional columns omitted
@@ -489,7 +489,7 @@ If every `Account` row has thousands of `Transaction` rows and only a few `Autho
 
 To optimize range scans on the sparser table ( `Account` or `AuthorizedPerson` ), create a non-interleaved secondary index that duplicates the columns needed by your query, similar to the approach for large rows:
 
-```
+```sql
 CREATE INDEX AuthorizedPersonByAccount
   ON AuthorizedPerson(AccountId, SignerId)
   STORING (Name);
@@ -565,7 +565,7 @@ To enforce the batch-oriented scan method at the table level, use a table hint i
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT *
 FROM (Singers@{SCAN_METHOD=BATCH} AS s
   JOIN Albums AS a ON s.SingerId = a.SingerId);
@@ -583,7 +583,7 @@ To enforce the batch-oriented scan method at the statement level, use a statemen
 
 ### GoogleSQL
 
-```
+```googlesql
 @{SCAN_METHOD=BATCH}
 SELECT *
 FROM Singers;
@@ -607,7 +607,7 @@ To disable the automatic scan method selection and enforce row processing at the
 
 ### GoogleSQL
 
-```
+```googlesql
 SELECT *
 FROM (Singers@{SCAN_METHOD=ROW} AS s
   JOIN Albums AS a ON s.SingerId = a.SingerId);
@@ -625,7 +625,7 @@ To disable the automatic scan method and enforce row processing at the statement
 
 ### GoogleSQL
 
-```
+```googlesql
 @{SCAN_METHOD=ROW}
 SELECT *
 FROM Singers;
@@ -661,7 +661,7 @@ To enforce the batch-oriented execution method at the statement level, use a sta
 
 ### GoogleSQL
 
-```
+```googlesql
 @{EXECUTION_METHOD=BATCH}
 SELECT *
 FROM Singers;
@@ -681,7 +681,7 @@ To disable the automatic execution method and enforce the row-oriented execution
 
 ### GoogleSQL
 
-```
+```googlesql
 @{EXECUTION_METHOD=ROW}
 SELECT *
 FROM Singers;

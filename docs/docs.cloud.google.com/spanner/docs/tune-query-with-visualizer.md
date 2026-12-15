@@ -6,43 +6,25 @@ description: Optimize Spanner query performance using the query plan visualizer 
 data_source: docs.cloud.google.com
 ---
 
-The query plan visualizer lets you quickly understand the structure of the [query plan](https://docs.cloud.google.com/spanner/docs/query-execution-plans) chosen by Spanner to evaluate a query. This guide describes how you can use a query plan to help you understand the execution of your queries.
+The query plan visualizer lets you quickly understand the structure of the [query plan](https://docs.cloud.google.com/spanner/docs/query-execution-plans) chosen by Spanner to evaluate a query. This guide describes how to use a visual query plan to diagnose inefficiencies and tune slow queries.
+
+For a detailed reference of the visualizer UI, metrics, and visual cues, see [Query plan visualizer overview](https://docs.cloud.google.com/spanner/docs/query-plan-visualizer-overview) .
 
 ## Before you begin
 
 > **Note:** Spanner Studio (formerly labeled **Query** in the Google Cloud console) supports SQL, DML, and DDL operations in a single editor. For more information, see [Manage your data using the Google Cloud console](https://docs.cloud.google.com/spanner/docs/manage-data-using-console) .
 
-To familiarize yourself with the parts of the Google Cloud console user interface mentioned in this guide, read the following:
+To familiarize yourself with the parts of the Google Cloud console user interface mentioned in this guide, review the following sections:
 
 ### Run a query in Google Cloud console
 
-1.  Go to the Spanner **Instances** page in Google Cloud console.
-
-2.  Select the name of the instance containing the database you want to query.
-
-    Google Cloud console displays the instance's **Overview** page.
-
-3.  Select the name of the database you want to query.
-
-    Google Cloud console displays the database's **Overview** page.
-
-4.  In the side menu, click **Spanner Studio** .
-
-    Google Cloud console displays the database's **Spanner Studio** page.
-
-5.  Enter the SQL query in the editor pane.
-
-6.  Click **Run** .
-
-    Spanner runs the query.
-
-7.  Click the **Explanation** tab to see the query plan visualization.
+You can run SQL queries on demand and open their visual execution plans from the **Explanation** tab in Spanner Studio. For step-by-step instructions, see [View an on-demand plan in Spanner Studio](https://docs.cloud.google.com/spanner/docs/query-plan-visualizer-overview#access-spanner-studio) .
 
 ### A tour of the query editor
 
 The Spanner Studio page provides query tabs that let you type or paste SQL query and DML statements, run them against your database, and view their results and query execution plans. The key components of the Spanner Studio page are numbered in the following screenshot.
 
-![**Figure 7.** Annotated query editor page.](https://docs.cloud.google.com/static/spanner/docs/images/console/annotated-query-editor.png)
+![**Figure 1.** Annotated query editor page.](https://docs.cloud.google.com/static/spanner/docs/images/console/annotated-query-editor.png)
 
 1.  The *tab bar* shows the query tabs you have open. To create a new tab, click **New tab** .
 
@@ -84,226 +66,187 @@ The Spanner Studio page provides query tabs that let you type or paste SQL query
 
 ### View sampled query plans
 
-In some cases, you might want to view [sampled query plans](https://docs.cloud.google.com/spanner/docs/query-execution-plans#sampled-plans) and compare the performance of a query over time. For queries that consume higher CPU, Spanner retains sampled query plans for 30 days on the [Query insights](https://docs.cloud.google.com/spanner/docs/using-query-insights) page of the Google Cloud console. To view sampled query plans:
+To compare the performance of a query over time, you can view [sampled query plans](https://docs.cloud.google.com/spanner/docs/query-execution-plans#sampled-plans) . For queries that consume higher CPU, Spanner retains sampled query plans for 30 days on the [Query insights](https://docs.cloud.google.com/spanner/docs/using-query-insights) page. Query plans aren't supported for queries with `partitionTokens` obtained from the `PartitionQuery` API or for [Partitioned DML](https://docs.cloud.google.com/spanner/docs/dml-partitioned) queries.
 
-1.  Go to the Spanner **Instances** page in Google Cloud console.
-
-2.  Click the name of the instance with the queries that you want to investigate.
-
-    Google Cloud console displays the instance's **Overview** page.
-
-3.  In the **Navigation** menu and under the Observability heading, click **Query insights** .
-
-    Google Cloud console displays the Instance's **Query insights** page.
-
-4.  In the **Database drop-down** menu, select the database with the queries you want to investigate.
-
-    Google Cloud console displays the query load information for the database. The TopN queries and tags table displays the list of top queries and request tags sorted by CPU utilization.
-
-5.  Find the query with high CPU utilization for which you want to view sampled query plans. Click the **FPRINT** value of that query.
-
-    The **Query details** page shows a **Query plans samples** graph for your query over time. You can zoom out to a maximum of seven days prior to the current time. Note: Query plans are not supported for queries with partitionTokens obtained from the PartitionQuery API and [Partitioned DML](https://docs.cloud.google.com/spanner/docs/dml-partitioned) queries.
-
-6.  Click one of the dots in the graph to see an older query plan and visualize the steps taken during the query execution. You can also click any operator to see expanded information about the operator.
-
-    ![**Figure 8.** Query plan samples graph.](https://docs.cloud.google.com/static/spanner/docs/images/sampled-query-plan-1.png)
+For step-by-step instructions, see [View a sampled plan in Query insights](https://docs.cloud.google.com/spanner/docs/query-plan-visualizer-overview#access-query-insights) .
 
 ### Take a tour of the query plan visualizer
 
-The key components of the visualizer are annotated in the following screenshot and described in more detail. After running a query in a query tab, select the **EXPLANATION** tab below the query editor to open the query execution plan visualizer.
+After running a query in a query tab, click the **Explanation** tab below the query editor to open the query plan visualizer. Data flows from the bottom up, with tables and indexes at the bottom and the final output at the top. Use the **Expanded/Compact** view selector, zoom controls, and the mini-map in the upper-right corner of the graph to inspect large plans, or click an operator card to view its details.
 
-The data flow in the following diagram is bottom-up, that is, all the tables and indexes are at the bottom of the diagram and the final output is at the top.
+![**Figure 2.** Example query plan visualization in Spanner Studio ( **Click to zoom in** ).](https://docs.cloud.google.com/static/spanner/docs/images/query-plan-visualizer-color.png)
 
-![**Figure 9.** Annotated query plan visualizer.](https://docs.cloud.google.com/static/spanner/docs/images/console/query-plan-visualizer-with-callouts.png)
+![Visual query plan in Spanner Studio showing color-coded machine groups, Query summary, and Query execution timeline.](https://docs.cloud.google.com/static/spanner/docs/images/query-plan-visualizer-color.png)
 
-1.  The visualization of your plan can be large, depending on the query you executed. To hide and show details toggle the **EXPANDED/COMPACT** view selector. You can customize how much of the plan you see at any one time using the zoom control.
+For full details about the directed acyclic graph, visual performance cues, color-coded machine groups, [Query summary](https://docs.cloud.google.com/spanner/docs/query-plan-visualizer-overview#query-summary) , and [Query execution timeline](https://docs.cloud.google.com/spanner/docs/query-plan-visualizer-overview#query-execution-timeline) , see [Navigate the visualizer](https://docs.cloud.google.com/spanner/docs/query-plan-visualizer-overview#navigate-visualizer) .
 
-2.  The algebra that explains how Spanner runs the query is drawn as an acyclic graph, where each node corresponds to an iterator that consumes rows from its inputs and produces rows to its parent. A sample plan is shown in **Figure 9** . Click the diagram to see an expanded view of some of the details of the plan.
+To download a JSON version of an execution plan for troubleshooting and reload it in Spanner Studio later:
 
-    ![**Figure 9.** Sample visual plan ( **Click to zoom in** ).](https://docs.cloud.google.com/static/spanner/docs/images/console/plan-thumb.png)
+1.  In Spanner Studio, run a query.
 
-    ![Visual plan zoomed-in screenshot](https://docs.cloud.google.com/static/spanner/docs/images/console/plan-large.png)
+2.  Click the **Explanation** tab.
 
-    Each node, or *card* , on the graph represents an iterator and contains the following information:
+3.  Click **Download JSON** . Saving the JSON doesn't save the query results. You can also share the file when contacting the Spanner team for [support](https://docs.cloud.google.com/spanner/docs/getting-support) .
 
-    - The iterator name. An iterator consumes rows from its input and produces rows.
-    - Runtime statistics telling you how many rows were returned, what the latency was, and how much CPU was consumed.
-    - We provide the following **visual cues** to help you identify potential issues within the query execution plan.
-    - Red bars in a node are visual indicators of the percentage of latency or CPU time for this iterator compared to the total for the query.
-    - The thickness of lines connecting each node represents the row count. The thicker the line, the larger the number of rows passed to the next node. The actual number of rows is displayed in each card and when you hold the pointer over a connector.
-    - A warning triangle is displayed on a node where a full table scan was performed. More details in the information panel include recommendations such as adding an index, or revising the query or schema in other ways if possible in order to avoid a full scan.
-    - Select a card in the plan to see details in the information panel on the right ( **5** ).
+4.  Save and copy the contents of the JSON file.
 
-3.  The execution plan mini-map shows a zoomed-out view of the full plan and is useful for determining the overall shape of the execution plan and for navigating to different parts of the plan quickly. Drag directly on the mini-map or click where you'd like to focus, in order to go to another part of the visual plan.
+5.  Open a new query editor tab and enter:
 
-4.  Select **DOWNLOAD JSON** to download a JSON version of the execution plan, which is useful for troubleshooting. You can also share it when contacting the Spanner team for [support](https://docs.cloud.google.com/spanner/docs/getting-support) . Saving the JSON doesn't save the result of the query.
+    ```
+    PROTO:
+    CONTENT_OF_JSON
+    ```
 
-    To download and save a JSON version of the execution plan to visualize later:
+6.  Click **Run** .
 
-    1.  In Spanner Studio, run a query.
-
-    2.  Select the **Explanation** tab.
-
-    3.  Click **DOWNLOAD JSON** to download the JSON version of the execution plan.
-
-    4.  Save and copy the content of the JSON file.
-
-    5.  Open a new query editor tab.
-
-    6.  In the editor tab, enter:
-
-        ```
-          PROTO:
-          CONTENT_OF_JSON
-        ```
-
-    7.  Click **Run** .
-
-    8.  Select the **Explanation** tab below the query editor to view a visual representation of the downloaded execution plan.
-
-5.  The information panel shows detailed contextual information about the selected node in the query plan diagram. The information is organized into the following categories.
-    - **Iterator information** provides details, as well as runtime statistics, for the iterator card you selected in the graph.
-    - **Query summary** provides details about the number of rows returned and the time it took to run the query. Prominent operators are those that exhibit significant latency, consume significant CPU relative to other operators, and return significant numbers of data rows. If present, automatic parameters are SQL literals converted into auto-generated parameter names during query compilation.
-    - **Query execution timeline** is a time-based graph that shows how long each machine group was running its portion of the query. A machine group might not necessarily be running for the entire duration of the query's running time. It's also possible that a machine group ran multiple times during the course of running the query, but the timeline here only represents the start of the first time it ran and the end of the last time it ran.
+7.  Click the **Explanation** tab below the query editor to view the downloaded execution plan.
 
 ## Tune a query that exhibits poor performance
 
-Imagine your company runs an online movie database that contains information about movies such as cast, production companies, movie details, and more. The service runs on Spanner, but has been experiencing some performance issues lately.
+> **PostgreSQL interface note:** The examples in this topic are intended for GoogleSQL-dialect databases.
 
-As lead developer for the service, you are asked to investigate these performance issues because they are causing poor ratings for the service. You open the Google Cloud console, go to your database instance and then open the [query editor](https://docs.cloud.google.com/spanner/docs/tune-query-with-visualizer#query-editor-tour) . You enter the following query into the editor and run it.
+This walkthrough illustrates how to inspect a slow join query in the query plan visualizer and test an optimization using a join hint. The SQL examples use the following `Singers` and `Concerts` tables:
 
+```googlesql
+CREATE TABLE Singers (
+  SingerId   INT64 NOT NULL,
+  FirstName  STRING(1024),
+  LastName   STRING(1024),
+  SingerInfo BYTES(MAX),
+  BirthDate  DATE
+) PRIMARY KEY(SingerId);
+
+CREATE TABLE Concerts (
+  VenueId      INT64 NOT NULL,
+  SingerId     INT64 NOT NULL,
+  ConcertDate  DATE NOT NULL,
+  BeginTime    TIMESTAMP,
+  EndTime      TIMESTAMP,
+  TicketPrices ARRAY<INT64>
+) PRIMARY KEY(VenueId, SingerId, ConcertDate);
 ```
+
+This walkthrough assumes a production-scale dataset with millions of rows across the `Singers` and `Concerts` tables. Because `Concerts` is a separate top-level table (not interleaved in `Singers` ), joining the two tables on `SingerId` can span multiple database splits and servers.
+
+To investigate why a reporting query that counts recent concerts per singer runs slowly, open the Google Cloud console, navigate to your database, and open the [query editor](https://docs.cloud.google.com/spanner/docs/tune-query-with-visualizer#query-editor-tour) . Enter the following query into the editor:
+
+```sql
 SELECT
-  t.title,
-  MIN(t.production_year) AS year,
-  ANY_VALUE(mc.note HAVING MIN t.production_year) AS note
+  s.SingerId,
+  s.LastName,
+  COUNT(*) AS concert_count
 FROM
-  title AS t
+  Concerts AS c
 JOIN
-  movie_companies AS mc
+  Singers AS s
 ON
-  t.id = mc.movie_id
+  c.SingerId = s.SingerId
 WHERE
-  t.title LIKE '% the %'
+  c.ConcertDate >= DATE '2024-01-01'
 GROUP BY
-  title;
+  s.SingerId,
+  s.LastName;
 ```
 
-The result of running this query is shown in the following screenshot. We formatted the query in the editor by selecting **FORMAT QUERY** . There is also a note in the top right of the screen telling us that the query is valid.
+You can click **Format** to format the query for readability. Confirm that the editor commands bar shows **Valid** , and then click **Run** .
 
-![**Figure 1.** Query editor displaying the original query.](https://docs.cloud.google.com/static/spanner/docs/images/console/query-plan-visualizer-demo-original-query.png)
-
-The **RESULTS** tab below the query editor shows that the query completed in just over two minutes. You decide to look closer at the query to see whether the query is efficient.
+The **Results** tab displays the returned rows; view the statement header or the **Explanation** tab for the total elapsed time. If the query takes longer than expected on a large dataset, open the execution plan to inspect whether the query is executing efficiently.
 
 ### Analyze slow query with the query plan visualizer
 
-At this point, we know that the query in the preceding step takes over two minutes, but we don't know whether the query is as efficient as possible and, therefore, whether this duration is expected.
+To examine how Spanner executed the query, click the **Explanation** tab below the query editor. Even on a large plan, look for the following indicators (see **Figure 2** in [Take a tour of the query plan visualizer](https://docs.cloud.google.com/spanner/docs/tune-query-with-visualizer#visual-plan-tour) for an example layout from another query, and [Query plan visualizer overview](https://docs.cloud.google.com/spanner/docs/query-plan-visualizer-overview) for full panel descriptions):
 
-You select the **EXPLANATION** tab just below the query editor to view a visual representation of the execution plan that Spanner created to run the query and return results.
+- **Query summary** : Review **Total elapsed time** , **CPU time** , and **Remote calls** . When a broad predicate such as `c.ConcertDate >= DATE '2024-01-01'` qualifies a large proportion of the `Concerts` table, high **Remote calls** alongside high row volume entering a distributed apply join signals expensive cross-split lookups.
+- **Query execution timeline** : Review how many machine groups were involved in running the query and how long each ran. A machine group runs a contiguous set of operators sequentially for a set of splits. Different machine groups run in parallel, and transitions between color-coded machine groups require remote procedure calls (RPCs). Clicking a machine group in the timeline highlights the corresponding operators in the graph.
+- **Graph visual cues and Prominent operators** : Look for thick connector lines (high row counts passed into the join), latency and CPU time bars, and entries in **Prominent operators** (highest latency, CPU time, or row count) on the map side of the join. A warning triangle on `Concerts` indicates a full table scan, which is expected here because `ConcertDate` isn't indexed (and a secondary index offers little benefit when most rows qualify).
 
-The plan shown in the following screenshot is relatively large but, even at this zoom level, you can make the following observations.
-
-- Based on the **Query summary** in the information panel on the right, we learn that nearly 3 million rows were scanned and under 64K were ultimately returned.
-
-- We can also see from the **Query execution timeline** panel that 4 machine groups were involved in the query. A machine group is responsible for the execution of a portion of the query. Operators may execute on one or more machines. Selecting a machine group in the timeline highlights on the visual plan what part of the query was executed on that group.
-
-![**Figure 2.** Query plan visualizer showing the visual plan of the original query.](https://docs.cloud.google.com/static/spanner/docs/images/console/query-plan-visualizer-demo-original-query-explain.png)
-
-Because of these factors, you decide that an improvement in performance may be possible by changing the join from an apply join, which Spanner chose by default, to a [hash join](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#join-methods) .
+If the visualizer shows that Spanner chose a distributed apply join ( `Distributed cross apply` ) when a large number of rows qualify the filter on `Concerts` , Spanner sends batches of qualifying rows across splits to perform scattered seeks into `Singers` . Because total seeks and batched remote calls scale with the qualifying row count, switching to a [hash join](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#join_methods) can improve performance.
 
 ### Improve the query
 
-To improve the performance of the query, you use a [join hint](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#join-hints) to change the join method to a hash join. This join implementation executes set-based processing.
+To test a hash join instead of an apply join, add a [join hint](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#join_hints) ( `JOIN@{JOIN_METHOD=HASH_JOIN}` ). A hash join uses set-based processing by building a hash table from one input and probing it with the other, rather than performing repeated batched lookups (scattered seeks) across splits. (For PostgreSQL-dialect databases, see [PostgreSQL join hints](https://docs.cloud.google.com/spanner/docs/reference/postgresql/query-syntax#join-hints) .)
 
-Here's the updated query:
+Here is the updated query:
 
-```
+```sql
 SELECT
-  t.title,
-  MIN(t.production_year) AS year,
-  ANY_VALUE(mc.note HAVING MIN t.production_year) AS note
+  s.SingerId,
+  s.LastName,
+  COUNT(*) AS concert_count
 FROM
-  title AS t
-JOIN
-  @{join_method=hash_join} movie_companies AS mc
+  Concerts AS c
+JOIN@{JOIN_METHOD=HASH_JOIN}
+  Singers AS s
 ON
-  t.id = mc.movie_id
+  c.SingerId = s.SingerId
 WHERE
-  t.title LIKE '% the %'
+  c.ConcertDate >= DATE '2024-01-01'
 GROUP BY
-  title;
+  s.SingerId,
+  s.LastName;
 ```
 
-The following screenshot illustrates the updated query. As shown in the screenshot, the query completed in less than 5 seconds, a significant improvement over 120 seconds runtime before this change.
+Run the updated query and compare the **Results** and **Explanation** tabs against the original execution (use the **Expanded/Compact** selector to compare overall plan shapes):
 
-![**Figure 3.** Query editor displaying the improved query.](https://docs.cloud.google.com/static/spanner/docs/images/console/query-plan-visualizer-demo-improved-query.png)
-
-Examine the new visual plan, shown in the following diagram, to see what it tells us about this improvement.
-
-![**Figure 4.** Query plan visualization after the query improvements ( **Click to zoom in** ).](https://docs.cloud.google.com/static/spanner/docs/images/console/query-plan-visualizer-demo-improved-query-explain.png)
-
-![Visual plan zoomed-in screenshot](https://docs.cloud.google.com/static/spanner/docs/images/console/plan-visual-after-expanded.png)
-
-Immediately, you notice some differences:
-
-- Only one machine group was involved in this query execution.
-
-- The number of aggregations has been reduced dramatically.
+- Review **Total elapsed time** , **CPU time** , and **Remote calls** in **Query summary** to see whether execution cost dropped.
+- Inspect the **Query execution timeline** to compare the time spent in each machine group.
+- Verify that the join operator switched to `Hash join` and that scattered seeks from `Distributed cross apply` are replaced by table scans feeding the hash join.
 
 ### Conclusion
 
-In this scenario, we ran a slow query and looked at its visual plan to look for inefficiencies. The following is a summary of the queries and plans before and after any changes were made. Each tab shows the query that was run and a compact view of the full query execution plan visualization.
+In this scenario, you ran a slow join query and used the query plan visualizer to inspect its execution plan for inefficiencies. The following tabs summarize the query and plan behavior before and after adding the join hint:
 
 ### Before
 
-```
+```sql
 SELECT
-  t.title,
-  MIN(t.production_year) AS year,
-  ANY_VALUE(mc.note
-  HAVING
-    MIN t.production_year) AS note
+  s.SingerId,
+  s.LastName,
+  COUNT(*) AS concert_count
 FROM
-  title AS t
+  Concerts AS c
 JOIN
-  movie_companies AS mc
+  Singers AS s
 ON
-  t.id = mc.movie_id
+  c.SingerId = s.SingerId
 WHERE
-  t.title LIKE '% the %'
+  c.ConcertDate >= DATE '2024-01-01'
 GROUP BY
-  title;
+  s.SingerId,
+  s.LastName;
 ```
 
-![**Figure 5.** Compact view of the visual plan before improvements.](https://docs.cloud.google.com/static/spanner/docs/images/console/plan-visual-compact-before.png)
+When the optimizer chooses a distributed apply join and a large percentage of rows from `Concerts` match the filter, Spanner sends batches of qualifying rows across splits to perform scattered seeks into `Singers` , which can increase **Remote calls** and **Total elapsed time** .
 
 ### After
 
-```
+```sql
 SELECT
-  t.title,
-  MIN(t.production_year) AS year,
-  ANY_VALUE(mc.note
-  HAVING
-    MIN t.production_year) AS note
+  s.SingerId,
+  s.LastName,
+  COUNT(*) AS concert_count
 FROM
-  title AS t
-JOIN
-  @{join_method=hash_join} movie_companies AS mc
+  Concerts AS c
+JOIN@{JOIN_METHOD=HASH_JOIN}
+  Singers AS s
 ON
-  t.id = mc.movie_id
+  c.SingerId = s.SingerId
 WHERE
-  t.title LIKE '% the %'
+  c.ConcertDate >= DATE '2024-01-01'
 GROUP BY
-  title;
+  s.SingerId,
+  s.LastName;
 ```
 
-![**Figure 6.** Compact view of the visual plan after improvements.](https://docs.cloud.google.com/static/spanner/docs/images/console/plan-visual-compact-after.png)
+Adding `@{JOIN_METHOD=HASH_JOIN}` switches execution to a set-based hash join, replacing scattered seeks into `Singers` with sequential scans and reducing batched lookup RPCs ( **Remote calls** ) on large, low-selectivity joins.
 
-An indicator that something could be improved in this scenario was that a large proportion of the rows from the table **title** qualified the filter `LIKE '% the %'` . Seeking into another table with so many rows is likely to be expensive. Changing our join implementation to a hash join improved performance significantly.
+A key indicator that a join might benefit from tuning is when a large proportion of rows from the outer table qualify the `WHERE` filter ( `c.ConcertDate >= DATE '2024-01-01'` in this example). Performing scattered seeks across splits for so many rows is often expensive; switching to a hash join—and comparing the plans in the query plan visualizer—can significantly improve performance.
+
+> **Note:** Avoid relying on Spanner Studio for performance benchmarking. Always validate query hints against representative production-scale load tests. For details, see [Benchmark recommendations](https://docs.cloud.google.com/spanner/docs/query-tuning#benchmarking) .
 
 ## What's next
 
+- Review the [Query plan visualizer overview](https://docs.cloud.google.com/spanner/docs/query-plan-visualizer-overview) for full UI and metric definitions.
+- Learn additional optimization techniques in [Tune query performance](https://docs.cloud.google.com/spanner/docs/query-tuning) .
 - For the complete query plan reference, refer to [Query execution plans](https://docs.cloud.google.com/spanner/docs/query-execution-plans) .
-
 - For the complete operator reference, refer to [Query execution operators](https://docs.cloud.google.com/spanner/docs/query-execution-operators) .

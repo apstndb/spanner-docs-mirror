@@ -22,7 +22,7 @@ EXAMPLES
 
 To create a Cloud Spanner instance, run:
 
-```
+```bash
 gcloud spanner instances create my-instance-id --config=regional-us-east1 --description=my-instance-display-name --nodes=3
 ```
 
@@ -174,10 +174,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha spanner instances create
 ```
 
-```
+```bash
 gcloud beta spanner instances create
 ```

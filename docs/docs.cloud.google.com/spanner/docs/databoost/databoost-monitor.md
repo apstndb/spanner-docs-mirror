@@ -62,7 +62,7 @@ To query the audit logs to view Data Boost usage by user, follow these steps:
 
 3.  To show usage by user and database over the past 7 days, run the following query. To change the timespan for which usage is shown, modify the `timestamp` expression in the `WHERE` clause.
 
-    ```
+    ```sql
     SELECT
       SUM(CAST(JSON_VALUE(labels.data_boost_usage) AS INT64)) AS usage,
       REGEXP_EXTRACT(
@@ -93,7 +93,7 @@ To query the audit logs to view Data Boost usage broken down by database, user, 
 
 3.  Run the following query:
 
-    ```
+    ```sql
     SELECT
       SUM(CAST(JSON_VALUE(labels.data_boost_usage) AS INT64)) AS usage,
       REGEXP_EXTRACT(
@@ -125,7 +125,7 @@ To view Data Boost usage for multiple BigQuery jobs aggregated by the SQL text o
 
 3.  Run the following query:
 
-    ```
+    ```sql
     SELECT
       SUM(
         CAST(

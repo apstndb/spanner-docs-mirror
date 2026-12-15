@@ -22,7 +22,7 @@ EXAMPLES
 
 To start an interactive shell with your Spanner example database, run the following command:
 
-```
+```bash
 gcloud spanner cli example-database --instance=example-instance
 ```
 
@@ -125,6 +125,6 @@ NOTES
 
 This variant is also available:
 
-```
+```bash
 gcloud alpha spanner cli
 ```

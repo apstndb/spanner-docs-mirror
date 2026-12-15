@@ -29,7 +29,7 @@ The deletion policy information is returned per table for your database.
 
 You can query this data with a SQL query similar to the following:
 
-```
+```sql
 SELECT TABLE_NAME, UNDELETABLE_ROWS
 FROM SPANNER_SYS.ROW_DELETION_POLICIES
 WHERE UNDELETABLE_ROWS > 0
@@ -61,7 +61,7 @@ You can also monitor other TTL activities.
 
 You can find the last snapshot time at which Spanner completed a scan of the table looking for expired rows. To do so as a SQL query:
 
-```
+```sql
 SELECT PROCESSED_WATERMARK
 FROM SPANNER_SYS.ROW_DELETION_POLICIES
 WHERE TABLE_NAME = $name
@@ -87,7 +87,7 @@ You can [set an alert](https://docs.cloud.google.com/monitoring/alerts/using-ale
 
 If you find a non-zero count, you can create a query to break down the count by table:
 
-```
+```sql
 SELECT TABLE_NAME, UNDELETABLE_ROWS, MIN_UNDELETABLE_TIMESTAMP
 FROM SPANNER_SYS.ROW_DELETION_POLICIES
 WHERE UNDELETABLE_ROWS > 0
@@ -95,7 +95,7 @@ WHERE UNDELETABLE_ROWS > 0
 
 To look up the contents of the undeletable row:
 
-```
+```sql
 SELECT *
 FROM $TABLE_NAME
 WHERE $EXPIRE_COL >= $MIN_UNDELETABLE_TIMESTAMP
