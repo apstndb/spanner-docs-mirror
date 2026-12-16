@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 This page describes how to insert, update, and delete Spanner data using Data Manipulation Language (DML) statements. You can run DML statements using the [client libraries](https://docs.cloud.google.com/spanner/docs/dml-tasks#client-library-dml) , the [Google Cloud console](https://docs.cloud.google.com/spanner/docs/modify-data) , and the [Google Cloud CLI](https://docs.cloud.google.com/spanner/docs/modify-gcloud) . You can run [Partitioned DML](https://docs.cloud.google.com/spanner/docs/dml-partitioned) statements using the client libraries and the [gcloud CLI](https://docs.cloud.google.com/spanner/docs/modify-gcloud) .
 
-For the complete DML syntax reference, see [Data Manipulation Language syntax](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/dml-syntax) for GoogleSQL-dialect databases or [PostgreSQL data manipulation language](https://docs.cloud.google.com/spanner/docs/reference/postgresql/dml-syntax) for PostgreSQL-dialect databases
+For the complete DML syntax reference, see [Data Manipulation Language syntax](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/dml-syntax) for GoogleSQL-dialect databases or [PostgreSQL data manipulation language](https://docs.cloud.google.com/spanner/docs/reference/postgresql/dml-syntax) for PostgreSQL-dialect databases.
 
 > **Note:** To explore Spanner using a 90-day free trial instance, see [Create a Spanner free trial instance](https://docs.cloud.google.com/spanner/docs/free-trial-quickstart) .
 
@@ -93,7 +93,7 @@ Use the following steps to execute a DML statement in the Google Cloud console.
 6.  Enter a DML statement. For example, the following statement adds a new row to the `Singers` table.
 
     ```
-    INSERT Singers (SingerId, FirstName, LastName)
+    INSERT INTO Singers (SingerId, FirstName, LastName)
     VALUES (1, 'Marc', 'Richards')
     ```
 
@@ -107,7 +107,7 @@ To execute DML statements, use the `gcloud spanner databases execute-sql` comman
 
 ```bash
 gcloud spanner databases execute-sql example-db --instance=test-instance \
-    --sql="INSERT Singers (SingerId, FirstName, LastName) VALUES (1, 'Marc', 'Richards')"
+    --sql="INSERT INTO Singers (SingerId, FirstName, LastName) VALUES (1, 'Marc', 'Richards')"
 ```
 
 ### Modify data using the client library
@@ -117,6 +117,12 @@ To execute DML statements using the client library:
 - Create a [read-write transaction](https://docs.cloud.google.com/spanner/docs/transactions#read-write_transactions) .
 - Call the client library method for DML execution and pass in the DML statement.
 - Use the return value of the DML execution method to get the number of rows inserted, updated, or deleted.
+
+Most client library samples on this page that don't have dialect tabs also work with PostgreSQL-dialect databases. If you use a PostgreSQL-dialect database, make the following changes to the samples that need them:
+
+- Add the `INTO` keyword to `INSERT` statements that omit it, such as `INSERT Singers (...)` .
+- Replace named query parameters, such as `@firstName` , with positional parameters, such as `$1` , and bind each value to `p` followed by the parameter's position, such as `p1` . For more information, see [Use parameters in DML statements](https://docs.cloud.google.com/spanner/docs/dml-tasks#client-library-dml-parameters) .
+- Because PostgreSQL-dialect databases [convert unquoted identifiers to lowercase](https://docs.cloud.google.com/spanner/docs/reference/postgresql/lexical#case-sensitivity) , read result columns by their lowercase names, such as `firstname` , or alias them in the query, such as `SELECT firstname AS "FirstName"` .
 
 The following code example inserts a new row into the `Singers` table.
 
@@ -803,7 +809,7 @@ end
 puts "#{row_count} record deleted."
 ```
 
-The following example, for GoogleSQL-dialect databases only, uses a [`STRUCT` with bound parameters](https://docs.cloud.google.com/spanner/docs/structs#using_struct_objects_as_bound_parameters_in_sql_queries) to update the `LastName` in rows filtered by `FirstName` and `LastName` .
+The following example uses a [`STRUCT` with bound parameters](https://docs.cloud.google.com/spanner/docs/structs#using_struct_objects_as_bound_parameters_in_sql_queries) to update the `LastName` in rows filtered by `FirstName` and `LastName` . PostgreSQL-dialect databases don't support the `STRUCT` data type, so this example doesn't have a PostgreSQL version.
 
 ### GoogleSQL
 
@@ -1090,6 +1096,1005 @@ client.transaction do |transaction|
 end
 
 puts "#{row_count} record updated."
+```
+
+### Use parameters in DML statements
+
+To improve query cache hit rates and lower latency and CPU usage, bind values to query parameters instead of writing literal values in your DML statements. The parameter syntax depends on the database dialect:
+
+- GoogleSQL-dialect databases use [named query parameters](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/lexical#query_parameters) , such as `@AlbumBudget` .
+- PostgreSQL-dialect databases use [positional parameters](https://docs.cloud.google.com/spanner/docs/reference/postgresql/lexical#special-characters) , such as `$1` . In your client library code, bind each value to `p` followed by the parameter's position, such as `p1` for `$1` and `p2` for `$2` .
+
+The following code examples run `UPDATE` statements that bind values as parameters. The PostgreSQL C# and Ruby samples update a `Rating` column of type `numeric` in the `Singers` table. Before you run these samples, add the column by running a statement such as `ALTER TABLE Singers ADD COLUMN Rating numeric` .
+
+### GoogleSQL
+
+### C++
+
+```c++
+void DmlGettingStartedUpdate(google::cloud::spanner::Client client) {
+  using ::google::cloud::StatusOr;
+  namespace spanner = ::google::cloud::spanner;
+
+  // A helper to read the budget for the given album and singer.
+  auto get_budget = [&](spanner::Transaction txn, std::int64_t album_id,
+                        std::int64_t singer_id) -> StatusOr<std::int64_t> {
+    auto key = spanner::KeySet().AddKey(spanner::MakeKey(album_id, singer_id));
+    auto rows = client.Read(std::move(txn), "Albums", key, {"MarketingBudget"});
+    using RowType = std::tuple<std::optional<std::int64_t>>;
+    auto row = spanner::GetSingularRow(spanner::StreamOf<RowType>(rows));
+    if (!row) return std::move(row).status();
+    auto const budget = std::get<0>(*row);
+    return budget ? *budget : 0;
+  };
+
+  // A helper to update the budget for the given album and singer.
+  auto update_budget = [&](spanner::Transaction txn, std::int64_t album_id,
+                           std::int64_t singer_id, std::int64_t budget) {
+    auto sql = spanner::SqlStatement(
+        "UPDATE Albums SET MarketingBudget = @AlbumBudget"
+        "  WHERE SingerId = @SingerId AND AlbumId = @AlbumId",
+        {{"AlbumBudget", spanner::Value(budget)},
+         {"AlbumId", spanner::Value(album_id)},
+         {"SingerId", spanner::Value(singer_id)}});
+    return client.ExecuteDml(std::move(txn), std::move(sql));
+  };
+
+  auto const transfer_amount = 20000;
+  auto commit_result = client.Commit(
+      [&](spanner::Transaction const& txn) -> StatusOr<spanner::Mutations> {
+        auto budget1 = get_budget(txn, 1, 1);
+        if (!budget1) return std::move(budget1).status();
+        if (*budget1 < transfer_amount) {
+          return google::cloud::Status(
+              google::cloud::StatusCode::kUnknown,
+              "cannot transfer " + std::to_string(transfer_amount) +
+                  " from budget of " + std::to_string(*budget1));
+        }
+        auto budget2 = get_budget(txn, 2, 2);
+        if (!budget2) return std::move(budget2).status();
+        auto update = update_budget(txn, 1, 1, *budget1 - transfer_amount);
+        if (!update) return std::move(update).status();
+        update = update_budget(txn, 2, 2, *budget2 + transfer_amount);
+        if (!update) return std::move(update).status();
+        return spanner::Mutations{};
+      });
+  if (!commit_result) throw std::move(commit_result).status();
+  std::cout << "Update was successful [spanner_dml_getting_started_update]\n";
+}
+```
+
+### C#
+
+```c#
+using Google.Cloud.Spanner.Data;
+using System;
+using System.Threading.Tasks;
+
+public class WriteWithTransactionUsingDmlCoreAsyncSample
+{
+    public async Task<int> WriteWithTransactionUsingDmlCoreAsync(string projectId, string instanceId, string databaseId)
+    {
+        // This sample transfers 200,000 from the MarketingBudget
+        // field of the second Album to the first Album. Make sure to run
+        // the AddColumnAsyncSample and WriteDataToNewColumnAsyncSample first,
+        // in that order.
+        string connectionString = $"Data Source=projects/{projectId}/instances/{instanceId}/databases/{databaseId}";
+
+        decimal transferAmount = 200000;
+        decimal secondBudget = 0;
+
+        // Create connection to Cloud Spanner.
+        using var connection = new SpannerConnection(connectionString);
+        await connection.OpenAsync();
+
+        // Create a readwrite transaction that we'll assign
+        // to each SpannerCommand.
+        using var transaction = await connection.BeginTransactionAsync();
+        // Create statement to select the second album's data.
+        var cmdLookup = connection.CreateSelectCommand("SELECT * FROM Albums WHERE SingerId = 2 AND AlbumId = 2");
+        cmdLookup.Transaction = transaction;
+        // Execute the select query.
+        using var reader1 = await cmdLookup.ExecuteReaderAsync();
+        while (await reader1.ReadAsync())
+        {
+            // Read the second album's budget.
+            secondBudget = reader1.GetFieldValue<decimal>("MarketingBudget");
+            // Confirm second Album's budget is sufficient and
+            // if not raise an exception. Raising an exception
+            // will automatically roll back the transaction.
+            if (secondBudget < transferAmount)
+            {
+                throw new Exception($"The second album's budget {secondBudget} is less than the amount to transfer.");
+            }
+        }
+
+        // Update second album to remove the transfer amount.
+        secondBudget -= transferAmount;
+        SpannerCommand cmd = connection.CreateDmlCommand("UPDATE Albums SET MarketingBudget = @MarketingBudget  WHERE SingerId = 2 and AlbumId = 2");
+        cmd.Parameters.Add("MarketingBudget", SpannerDbType.Int64, secondBudget);
+        cmd.Transaction = transaction;
+        var rowCount = await cmd.ExecuteNonQueryAsync();
+
+        // Update first album to add the transfer amount.
+        cmd = connection.CreateDmlCommand("UPDATE Albums SET MarketingBudget = MarketingBudget + @MarketingBudgetIncrement WHERE SingerId = 1 and AlbumId = 1");
+        cmd.Parameters.Add("MarketingBudgetIncrement", SpannerDbType.Int64, transferAmount);
+        cmd.Transaction = transaction;
+        rowCount += await cmd.ExecuteNonQueryAsync();
+
+        await transaction.CommitAsync();
+
+        Console.WriteLine("Transaction complete.");
+        return rowCount;
+    }
+}
+```
+
+### Go
+
+```go
+import (
+    "context"
+    "fmt"
+    "io"
+
+    "cloud.google.com/go/spanner"
+)
+
+func writeWithTransactionUsingDML(w io.Writer, db string) error {
+    ctx := context.Background()
+    client, err := spanner.NewClient(ctx, db)
+    if err != nil {
+        return err
+    }
+    defer client.Close()
+
+    _, err = client.ReadWriteTransaction(ctx, func(ctx context.Context, txn *spanner.ReadWriteTransaction) error {
+        // getBudget returns the budget for a record with a given albumId and singerId.
+        getBudget := func(albumID, singerID int64) (int64, error) {
+            key := spanner.Key{albumID, singerID}
+            row, err := txn.ReadRow(ctx, "Albums", key, []string{"MarketingBudget"})
+            if err != nil {
+                return 0, err
+            }
+            var budget int64
+            if err := row.Column(0, &budget); err != nil {
+                return 0, err
+            }
+            return budget, nil
+        }
+        // updateBudget updates the budget for a record with a given albumId and singerId.
+        updateBudget := func(singerID, albumID, albumBudget int64) error {
+            stmt := spanner.Statement{
+                SQL: `UPDATE Albums
+                    SET MarketingBudget = @AlbumBudget
+                    WHERE SingerId = @SingerId and AlbumId = @AlbumId`,
+                Params: map[string]interface{}{
+                    "SingerId":    singerID,
+                    "AlbumId":     albumID,
+                    "AlbumBudget": albumBudget,
+                },
+            }
+            _, err := txn.Update(ctx, stmt)
+            return err
+        }
+
+        // Transfer the marketing budget from one album to another. By keeping the actions
+        // in a single transaction, it ensures the movement is atomic.
+        const transferAmt = 200000
+        album2Budget, err := getBudget(2, 2)
+        if err != nil {
+            return err
+        }
+        // The transaction will only be committed if this condition still holds at the time
+        // of commit. Otherwise it will be aborted and the callable will be rerun by the
+        // client library.
+        if album2Budget >= transferAmt {
+            album1Budget, err := getBudget(1, 1)
+            if err != nil {
+                return err
+            }
+            if err = updateBudget(1, 1, album1Budget+transferAmt); err != nil {
+                return err
+            }
+            if err = updateBudget(2, 2, album2Budget-transferAmt); err != nil {
+                return err
+            }
+            fmt.Fprintf(w, "Moved %d from Album2's MarketingBudget to Album1's.", transferAmt)
+        }
+        return nil
+    })
+    return err
+}
+```
+
+### Java
+
+```java
+static void writeWithTransactionUsingDml(DatabaseClient dbClient) {
+  dbClient
+      .readWriteTransaction()
+      .run(transaction -> {
+        // Transfer marketing budget from one album to another. We do it in a transaction to
+        // ensure that the transfer is atomic.
+        String sql1 =
+            "SELECT MarketingBudget from Albums WHERE SingerId = 2 and AlbumId = 2";
+        ResultSet resultSet = transaction.executeQuery(Statement.of(sql1));
+        long album2Budget = 0;
+        while (resultSet.next()) {
+          album2Budget = resultSet.getLong("MarketingBudget");
+        }
+        // Transaction will only be committed if this condition still holds at the time of
+        // commit. Otherwise it will be aborted and the callable will be rerun by the
+        // client library.
+        long transfer = 200000;
+        if (album2Budget >= transfer) {
+          String sql2 =
+              "SELECT MarketingBudget from Albums WHERE SingerId = 1 and AlbumId = 1";
+          ResultSet resultSet2 = transaction.executeQuery(Statement.of(sql2));
+          long album1Budget = 0;
+          while (resultSet2.next()) {
+            album1Budget = resultSet2.getLong("MarketingBudget");
+          }
+          album1Budget += transfer;
+          album2Budget -= transfer;
+          Statement updateStatement =
+              Statement.newBuilder(
+                      "UPDATE Albums "
+                          + "SET MarketingBudget = @AlbumBudget "
+                          + "WHERE SingerId = 1 and AlbumId = 1")
+                  .bind("AlbumBudget")
+                  .to(album1Budget)
+                  .build();
+          transaction.executeUpdate(updateStatement);
+          Statement updateStatement2 =
+              Statement.newBuilder(
+                      "UPDATE Albums "
+                          + "SET MarketingBudget = @AlbumBudget "
+                          + "WHERE SingerId = 2 and AlbumId = 2")
+                  .bind("AlbumBudget")
+                  .to(album2Budget)
+                  .build();
+          transaction.executeUpdate(updateStatement2);
+        }
+        return null;
+      });
+}
+```
+
+### Node.js
+
+```javascript
+// This sample transfers 200,000 from the MarketingBudget field
+// of the second Album to the first Album, as long as the second
+// Album has enough money in its budget. Make sure to run the
+// addColumn and updateData samples first (in that order).
+
+// Imports the Google Cloud client library
+const {Spanner} = require('@google-cloud/spanner');
+
+/**
+ * TODO(developer): Uncomment the following lines before running the sample.
+ */
+// const projectId = 'my-project-id';
+// const instanceId = 'my-instance';
+// const databaseId = 'my-database';
+
+// Creates a client
+const spanner = new Spanner({
+  projectId: projectId,
+});
+
+// Gets a reference to a Cloud Spanner instance and database
+const instance = spanner.instance(instanceId);
+const database = instance.database(databaseId);
+
+const transferAmount = 200000;
+
+database.runTransaction((err, transaction) => {
+  if (err) {
+    console.error(err);
+    return;
+  }
+  let firstBudget, secondBudget;
+  const queryOne = `SELECT MarketingBudget FROM Albums
+    WHERE SingerId = 2 AND AlbumId = 2`;
+
+  const queryTwo = `SELECT MarketingBudget FROM Albums
+  WHERE SingerId = 1 AND AlbumId = 1`;
+
+  Promise.all([
+    // Reads the second album's budget
+    transaction.run(queryOne).then(results => {
+      // Gets second album's budget
+      const rows = results[0].map(row => row.toJSON());
+      secondBudget = rows[0].MarketingBudget;
+      console.log(`The second album's marketing budget: ${secondBudget}`);
+
+      // Makes sure the second album's budget is large enough
+      if (secondBudget < transferAmount) {
+        throw new Error(
+          `The second album's budget (${secondBudget}) is less than the transfer amount (${transferAmount}).`,
+        );
+      }
+    }),
+
+    // Reads the first album's budget
+    transaction.run(queryTwo).then(results => {
+      // Gets first album's budget
+      const rows = results[0].map(row => row.toJSON());
+      firstBudget = rows[0].MarketingBudget;
+      console.log(`The first album's marketing budget: ${firstBudget}`);
+    }),
+  ])
+    .then(() => {
+      // Transfers the budgets between the albums
+      console.log(firstBudget, secondBudget);
+      firstBudget += transferAmount;
+      secondBudget -= transferAmount;
+
+      console.log(firstBudget, secondBudget);
+
+      // Updates the database
+      // Note: Cloud Spanner interprets Node.js numbers as FLOAT64s, so they
+      // must be converted (back) to strings before being inserted as INT64s.
+
+      return transaction
+        .runUpdate({
+          sql: `UPDATE Albums SET MarketingBudget = @Budget
+              WHERE SingerId = 1 and AlbumId = 1`,
+          params: {
+            Budget: firstBudget,
+          },
+        })
+        .then(() =>
+          transaction.runUpdate({
+            sql: `UPDATE Albums SET MarketingBudget = @Budget
+                  WHERE SingerId = 2 and AlbumId = 2`,
+            params: {
+              Budget: secondBudget,
+            },
+          }),
+        );
+    })
+    .then(() => {
+      // Commits the transaction and send the changes to the database
+      return transaction.commit();
+    })
+    .then(() => {
+      console.log(
+        `Successfully executed read-write transaction using DML to transfer ${transferAmount} from Album 2 to Album 1.`,
+      );
+    })
+    .then(() => {
+      // Closes the database when finished
+      database.close();
+    });
+});
+```
+
+### PHP
+
+```php
+use Google\Cloud\Spanner\SpannerClient;
+use Google\Cloud\Spanner\Transaction;
+
+/**
+ * Performs a read-write transaction to update two sample records in the
+ * database.
+ *
+ * This will transfer 200,000 from the `MarketingBudget` field for the second
+ * Album to the first Album. If the `MarketingBudget` for the second Album is
+ * too low, it will raise an exception.
+ *
+ * Before running this sample, you will need to run the `update_data` sample
+ * to populate the fields.
+ * Example:
+ * ```
+ * write_data_with_dml_transaction($instanceId, $databaseId);
+ * ```
+ *
+ * @param string $instanceId The Spanner instance ID.
+ * @param string $databaseId The Spanner database ID.
+ */
+function write_data_with_dml_transaction(string $instanceId, string $databaseId): void
+{
+    $spanner = new SpannerClient();
+    $instance = $spanner->instance($instanceId);
+    $database = $instance->database($databaseId);
+
+    $database->runTransaction(function (Transaction $t) {
+        // Transfer marketing budget from one album to another. We do it in a transaction to
+        // ensure that the transfer is atomic.
+        $transferAmount = 200000;
+
+        $results = $t->execute(
+            'SELECT MarketingBudget from Albums WHERE SingerId = 2 and AlbumId = 2'
+        );
+        $resultsRow = $results->rows()->current();
+        $album2budget = $resultsRow['MarketingBudget'];
+
+        // Transaction will only be committed if this condition still holds at the time of
+        // commit. Otherwise it will be aborted and the callable will be rerun by the
+        // client library.
+        if ($album2budget >= $transferAmount) {
+            $results = $t->execute(
+                'SELECT MarketingBudget from Albums WHERE SingerId = 1 and AlbumId = 1'
+            );
+            $resultsRow = $results->rows()->current();
+            $album1budget = $resultsRow['MarketingBudget'];
+
+            $album2budget -= $transferAmount;
+            $album1budget += $transferAmount;
+
+            // Update the albums
+            $t->executeUpdate(
+                'UPDATE Albums '
+                . 'SET MarketingBudget = @AlbumBudget '
+                . 'WHERE SingerId = 1 and AlbumId = 1',
+                [
+                    'parameters' => [
+                        'AlbumBudget' => $album1budget
+                    ]
+                ]
+            );
+            $t->executeUpdate(
+                'UPDATE Albums '
+                . 'SET MarketingBudget = @AlbumBudget '
+                . 'WHERE SingerId = 2 and AlbumId = 2',
+                [
+                    'parameters' => [
+                        'AlbumBudget' => $album2budget
+                    ]
+                ]
+            );
+
+            $t->commit();
+
+            print('Transaction complete.' . PHP_EOL);
+        }
+    });
+}
+```
+
+### Python
+
+```python
+# instance_id = "your-spanner-instance"
+# database_id = "your-spanner-db-id"
+
+spanner_client = spanner.Client()
+instance = spanner_client.instance(instance_id)
+database = instance.database(database_id)
+
+def transfer_budget(transaction):
+    # Transfer marketing budget from one album to another. Performed in a
+    # single transaction to ensure that the transfer is atomic.
+    second_album_result = transaction.execute_sql(
+        "SELECT MarketingBudget from Albums " "WHERE SingerId = 2 and AlbumId = 2"
+    )
+    second_album_row = list(second_album_result)[0]
+    second_album_budget = second_album_row[0]
+
+    transfer_amount = 200000
+
+    # Transaction will only be committed if this condition still holds at
+    # the time of commit. Otherwise it will be aborted and the callable
+    # will be rerun by the client library
+    if second_album_budget >= transfer_amount:
+        first_album_result = transaction.execute_sql(
+            "SELECT MarketingBudget from Albums "
+            "WHERE SingerId = 1 and AlbumId = 1"
+        )
+        first_album_row = list(first_album_result)[0]
+        first_album_budget = first_album_row[0]
+
+        second_album_budget -= transfer_amount
+        first_album_budget += transfer_amount
+
+        # Update first album
+        transaction.execute_update(
+            "UPDATE Albums "
+            "SET MarketingBudget = @AlbumBudget "
+            "WHERE SingerId = 1 and AlbumId = 1",
+            params={"AlbumBudget": first_album_budget},
+            param_types={"AlbumBudget": spanner.param_types.INT64},
+        )
+
+        # Update second album
+        transaction.execute_update(
+            "UPDATE Albums "
+            "SET MarketingBudget = @AlbumBudget "
+            "WHERE SingerId = 2 and AlbumId = 2",
+            params={"AlbumBudget": second_album_budget},
+            param_types={"AlbumBudget": spanner.param_types.INT64},
+        )
+
+        print(
+            "Transferred {} from Album2's budget to Album1's".format(
+                transfer_amount
+            )
+        )
+
+database.run_in_transaction(transfer_budget)
+```
+
+### Ruby
+
+```ruby
+# project_id  = "Your Google Cloud project ID"
+# instance_id = "Your Spanner instance ID"
+# database_id = "Your Spanner database ID"
+
+require "google/cloud/spanner"
+
+spanner         = Google::Cloud::Spanner.new project: project_id
+client          = spanner.client instance_id, database_id
+transfer_amount = 200_000
+
+client.transaction do |transaction|
+  first_album = transaction.execute(
+    "SELECT MarketingBudget from Albums
+     WHERE SingerId = 1 and AlbumId = 1"
+  ).rows.first
+  second_album = transaction.execute(
+    "SELECT MarketingBudget from Albums
+    WHERE SingerId = 2 and AlbumId = 2"
+  ).rows.first
+  raise "The second album does not have enough funds to transfer" if second_album[:MarketingBudget] < transfer_amount
+
+  new_first_album_budget  = first_album[:MarketingBudget] + transfer_amount
+  new_second_album_budget = second_album[:MarketingBudget] - transfer_amount
+
+  transaction.execute_update(
+    "UPDATE Albums SET MarketingBudget = @albumBudget WHERE SingerId = 1 and AlbumId = 1",
+    params: { albumBudget: new_first_album_budget }
+  )
+  transaction.execute_update(
+    "UPDATE Albums SET MarketingBudget = @albumBudget WHERE SingerId = 2 and AlbumId = 2",
+    params: { albumBudget: new_second_album_budget }
+  )
+end
+
+puts "Transaction complete"
+```
+
+### PostgreSQL
+
+### C++
+
+```c++
+void DmlGettingStartedUpdate(google::cloud::spanner::Client client) {
+  // A helper to read the budget for the given album and singer.
+  auto get_budget =
+      [&](google::cloud::spanner::Transaction txn, std::int64_t album_id,
+          std::int64_t singer_id) -> google::cloud::StatusOr<std::int64_t> {
+    auto key = google::cloud::spanner::KeySet().AddKey(
+        google::cloud::spanner::MakeKey(album_id, singer_id));
+    auto rows = client.Read(std::move(txn), "Albums", key, {"MarketingBudget"});
+    using RowType = std::tuple<std::optional<std::int64_t>>;
+    auto row = google::cloud::spanner::GetSingularRow(
+        google::cloud::spanner::StreamOf<RowType>(rows));
+    if (!row) return std::move(row).status();
+    auto const budget = std::get<0>(*row);
+    return budget ? *budget : 0;
+  };
+
+  // A helper to update the budget for the given album and singer.
+  auto update_budget = [&](google::cloud::spanner::Transaction txn,
+                           std::int64_t singer_id, std::int64_t album_id,
+                           std::int64_t budget) {
+    auto sql = google::cloud::spanner::SqlStatement(
+        "UPDATE Albums SET MarketingBudget = $1"
+        "  WHERE SingerId = $2 AND AlbumId = $3",
+        {{"p1", google::cloud::spanner::Value(budget)},
+         {"p2", google::cloud::spanner::Value(singer_id)},
+         {"p3", google::cloud::spanner::Value(album_id)}});
+    return client.ExecuteDml(std::move(txn), std::move(sql));
+  };
+
+  auto const transfer_amount = 20000;
+  auto commit = client.Commit(
+      [&](google::cloud::spanner::Transaction const& txn)
+          -> google::cloud::StatusOr<google::cloud::spanner::Mutations> {
+        auto budget1 = get_budget(txn, 1, 1);
+        if (!budget1) return std::move(budget1).status();
+        if (*budget1 < transfer_amount) {
+          return google::cloud::Status(
+              google::cloud::StatusCode::kUnknown,
+              "cannot transfer " + std::to_string(transfer_amount) +
+                  " from budget of " + std::to_string(*budget1));
+        }
+        auto budget2 = get_budget(txn, 2, 2);
+        if (!budget2) return std::move(budget2).status();
+        auto update = update_budget(txn, 1, 1, *budget1 - transfer_amount);
+        if (!update) return std::move(update).status();
+        update = update_budget(txn, 2, 2, *budget2 + transfer_amount);
+        if (!update) return std::move(update).status();
+        return google::cloud::spanner::Mutations{};
+      });
+  if (!commit) throw std::move(commit).status();
+  std::cout << "Update was successful.\n";
+}
+```
+
+### C#
+
+```c#
+using Google.Cloud.Spanner.Data;
+using Google.Cloud.Spanner.V1;
+using System;
+using System.Threading.Tasks;
+
+public class UpdateUsingDmlAsyncPostgresSample
+{
+    public async Task<int> UpdateUsingDmlAsyncPostgres(string projectId, string instanceId, string databaseId)
+    {
+        string connectionString = $"Data Source=projects/{projectId}/instances/{instanceId}/databases/{databaseId}";
+
+        using var connection = new SpannerConnection(connectionString);
+        await connection.OpenAsync();
+
+        using var cmd = connection.CreateDmlCommand("UPDATE Singers SET Rating = $1 WHERE SingerId = 11", 
+            new SpannerParameterCollection 
+            {
+                { "p1", SpannerDbType.PgNumeric, PgNumeric.Parse("4.0") }
+            });
+
+        var rowCount = await cmd.ExecuteNonQueryAsync();
+
+        Console.WriteLine($"{rowCount} row(s) updated...");
+        return rowCount;
+    }
+}
+```
+
+### Go
+
+```go
+import (
+    "context"
+    "fmt"
+    "io"
+
+    "cloud.google.com/go/spanner"
+)
+
+func pgWriteWithTransactionUsingDML(w io.Writer, db string) error {
+    ctx := context.Background()
+    client, err := spanner.NewClient(ctx, db)
+    if err != nil {
+        return err
+    }
+    defer client.Close()
+
+    _, err = client.ReadWriteTransaction(ctx, func(ctx context.Context, txn *spanner.ReadWriteTransaction) error {
+        // getBudget returns the budget for a record with a given albumId and singerId.
+        getBudget := func(albumID, singerID int64) (int64, error) {
+            key := spanner.Key{albumID, singerID}
+            row, err := txn.ReadRow(ctx, "Albums", key, []string{"MarketingBudget"})
+            if err != nil {
+                return 0, fmt.Errorf("error reading marketing budget for album_id=%v,singer_id=%v: %w",
+                    albumID, singerID, err)
+            }
+            var budget int64
+            if err := row.Column(0, &budget); err != nil {
+                return 0, fmt.Errorf("error decoding marketing budget for album_id=%v,singer_id=%v: %w",
+                    albumID, singerID, err)
+            }
+            return budget, nil
+        }
+        // updateBudget updates the budget for a record with a given albumId and singerId.
+        updateBudget := func(singerID, albumID, albumBudget int64) error {
+            stmt := spanner.Statement{
+                SQL: `UPDATE Albums
+                    SET MarketingBudget = $1
+                    WHERE SingerId = $2 and AlbumId = $3`,
+                Params: map[string]interface{}{
+                    "p1": albumBudget,
+                    "p2": singerID,
+                    "p3": albumID,
+                },
+            }
+            _, err := txn.Update(ctx, stmt)
+            return err
+        }
+
+        // Transfer the marketing budget from one album to another. By keeping the actions
+        // in a single transaction, it ensures the movement is atomic.
+        const transferAmt = 200000
+        album2Budget, err := getBudget(2, 2)
+        if err != nil {
+            return err
+        }
+        // The transaction will only be committed if this condition still holds at the time
+        // of commit. Otherwise it will be aborted and the callable will be rerun by the
+        // client library.
+        if album2Budget >= transferAmt {
+            album1Budget, err := getBudget(1, 1)
+            if err != nil {
+                return err
+            }
+            if err = updateBudget(1, 1, album1Budget+transferAmt); err != nil {
+                return err
+            }
+            if err = updateBudget(2, 2, album2Budget-transferAmt); err != nil {
+                return err
+            }
+            fmt.Fprintf(w, "Moved %d from Album2's MarketingBudget to Album1's.", transferAmt)
+        }
+        return nil
+    })
+    return err
+}
+```
+
+### Java
+
+```java
+static void writeWithTransactionUsingDml(DatabaseClient dbClient) {
+  dbClient
+      .readWriteTransaction()
+      .run(transaction -> {
+        // Transfer marketing budget from one album to another. We do it in a transaction to
+        // ensure that the transfer is atomic.
+        String sql1 =
+            "SELECT marketingbudget as \"MarketingBudget\" from Albums WHERE "
+                + "SingerId = 2 and AlbumId = 2";
+        ResultSet resultSet = transaction.executeQuery(Statement.of(sql1));
+        long album2Budget = 0;
+        while (resultSet.next()) {
+          album2Budget = resultSet.getLong("MarketingBudget");
+        }
+        // Transaction will only be committed if this condition still holds at the time of
+        // commit. Otherwise it will be aborted and the callable will be rerun by the
+        // client library.
+        long transfer = 200000;
+        if (album2Budget >= transfer) {
+          String sql2 =
+              "SELECT marketingbudget as \"MarketingBudget\" from Albums WHERE "
+                  + "SingerId = 1 and AlbumId = 1";
+          ResultSet resultSet2 = transaction.executeQuery(Statement.of(sql2));
+          long album1Budget = 0;
+          while (resultSet2.next()) {
+            album1Budget = resultSet2.getLong("MarketingBudget");
+          }
+          album1Budget += transfer;
+          album2Budget -= transfer;
+          Statement updateStatement =
+              Statement.newBuilder(
+                      "UPDATE Albums "
+                          + "SET MarketingBudget = $1 "
+                          + "WHERE SingerId = 1 and AlbumId = 1")
+                  .bind("p1")
+                  .to(album1Budget)
+                  .build();
+          transaction.executeUpdate(updateStatement);
+          Statement updateStatement2 =
+              Statement.newBuilder(
+                      "UPDATE Albums "
+                          + "SET MarketingBudget = $1 "
+                          + "WHERE SingerId = 2 and AlbumId = 2")
+                  .bind("p1")
+                  .to(album2Budget)
+                  .build();
+          transaction.executeUpdate(updateStatement2);
+        }
+        return null;
+      });
+}
+```
+
+### Node.js
+
+```javascript
+/**
+ * TODO(developer): Uncomment these variables before running the sample.
+ */
+// const instanceId = 'my-instance';
+// const databaseId = 'my-database';
+// const projectId = 'my-project-id';
+
+// Imports the Google Cloud Spanner client library
+const {Spanner} = require('@google-cloud/spanner');
+
+// Instantiates a client
+const spanner = new Spanner({
+  projectId: projectId,
+});
+
+function updateUsingDml() {
+  // Gets a reference to a Cloud Spanner instance and database
+  const instance = spanner.instance(instanceId);
+  const database = instance.database(databaseId);
+
+  database.runTransaction(async (err, transaction) => {
+    if (err) {
+      console.error(err);
+      return;
+    }
+    try {
+      const [rowCount] = await transaction.runUpdate({
+        sql: 'UPDATE singers SET FirstName = $1 WHERE singerid = 1',
+        params: {
+          p1: 'Virginia',
+        },
+      });
+
+      console.log(
+        `Successfully updated ${rowCount} record in the Singers table.`,
+      );
+
+      await transaction.commit();
+    } catch (err) {
+      console.error('ERROR:', err);
+    } finally {
+      // Close the database when finished.
+      await database.close();
+    }
+  });
+}
+updateUsingDml();
+```
+
+### PHP
+
+```php
+use Google\Cloud\Spanner\SpannerClient;
+use Google\Cloud\Spanner\Transaction;
+
+/**
+ *
+ *
+ * @param string $instanceId The Spanner instance ID.
+ * @param string $databaseId The Spanner database ID.
+ */
+function pg_dml_getting_started_update(string $instanceId, string $databaseId): void
+{
+    $spanner = new SpannerClient();
+    $instance = $spanner->instance($instanceId);
+    $database = $instance->database($databaseId);
+
+    // Transfer marketing budget from one album to another. We do it in a transaction to
+    // ensure that the transfer is atomic.
+    $database->runTransaction(function (Transaction $t) {
+        $sql = 'SELECT marketingbudget as "MarketingBudget" from Albums WHERE '
+        . 'SingerId = 2 and AlbumId = 2';
+
+        $result = $t->execute($sql);
+        $row = $result->rows()->current();
+        $budgetAlbum2 = $row['MarketingBudget'];
+        $transfer = 200000;
+
+        // Transaction will only be committed if this condition still holds at the time of
+        // commit. Otherwise it will be aborted.
+        if ($budgetAlbum2 > $transfer) {
+            $sql = 'SELECT marketingbudget as "MarketingBudget" from Albums WHERE '
+            . 'SingerId = 1 and AlbumId = 1';
+            $result = $t->execute($sql);
+            $row = $result->rows()->current();
+            $budgetAlbum1 = $row['MarketingBudget'];
+
+            $budgetAlbum1 += $transfer;
+            $budgetAlbum2 -= $transfer;
+
+            $t->executeUpdateBatch([
+                [
+                    'sql' => 'UPDATE Albums '
+                    . 'SET MarketingBudget = $1 '
+                    . 'WHERE SingerId = 1 and AlbumId = 1',
+                    [
+                        'parameters' => [
+                            'p1' => $budgetAlbum1
+                        ]
+                    ]
+                ],
+                [
+                    'sql' => 'UPDATE Albums '
+                    . 'SET MarketingBudget = $1 '
+                    . 'WHERE SingerId = 2 and AlbumId = 2',
+                    [
+                        'parameters' => [
+                            'p1' => $budgetAlbum2
+                        ]
+                    ]
+                ],
+            ]);
+            $t->commit();
+
+            print('Marketing budget updated.' . PHP_EOL);
+        } else {
+            $t->rollback();
+        }
+    });
+}
+```
+
+### Python
+
+```python
+# instance_id = "your-spanner-instance"
+# database_id = "your-spanner-db-id"
+
+spanner_client = spanner.Client()
+instance = spanner_client.instance(instance_id)
+database = instance.database(database_id)
+
+def transfer_budget(transaction):
+    # Transfer marketing budget from one album to another. Performed in a
+    # single transaction to ensure that the transfer is atomic.
+    second_album_result = transaction.execute_sql(
+        "SELECT MarketingBudget from Albums " "WHERE SingerId = 2 and AlbumId = 2"
+    )
+    second_album_row = list(second_album_result)[0]
+    second_album_budget = second_album_row[0]
+
+    transfer_amount = 200000
+
+    # Transaction will only be committed if this condition still holds at
+    # the time of commit. Otherwise it will be aborted and the callable
+    # will be rerun by the client library
+    if second_album_budget >= transfer_amount:
+        first_album_result = transaction.execute_sql(
+            "SELECT MarketingBudget from Albums "
+            "WHERE SingerId = 1 and AlbumId = 1"
+        )
+        first_album_row = list(first_album_result)[0]
+        first_album_budget = first_album_row[0]
+
+        second_album_budget -= transfer_amount
+        first_album_budget += transfer_amount
+
+        # Update first album
+        transaction.execute_update(
+            "UPDATE Albums "
+            "SET MarketingBudget = $1 "
+            "WHERE SingerId = 1 and AlbumId = 1",
+            params={"p1": first_album_budget},
+            param_types={"p1": spanner.param_types.INT64},
+        )
+
+        # Update second album
+        transaction.execute_update(
+            "UPDATE Albums "
+            "SET MarketingBudget = $1 "
+            "WHERE SingerId = 2 and AlbumId = 2",
+            params={"p1": second_album_budget},
+            param_types={"p1": spanner.param_types.INT64},
+        )
+
+        print(
+            "Transferred {} from Album2's budget to Album1's".format(
+                transfer_amount
+            )
+        )
+
+database.run_in_transaction(transfer_budget)
+```
+
+### Ruby
+
+```ruby
+def spanner_postgresql_dml_getting_started_update project_id:, instance_id:, database_id:
+  # project_id  = "Your Google Cloud project ID"
+  # instance_id = "Your Spanner instance ID"
+  # database_id = "Your Spanner database ID"
+
+  require "google/cloud/spanner"
+
+  spanner = Google::Cloud::Spanner.new project: project_id
+  client = spanner.client instance_id, database_id
+
+  client.transaction do |transaction|
+    transaction.execute_update(
+      "UPDATE Singers SET Rating = $1 WHERE SingerId = 1",
+      params: { p1: BigDecimal(4) },
+      types: { p1: :PG_NUMERIC }
+    )
+  end
+
+  puts "Transaction complete"
+end
 ```
 
 ### Modify data with the returning DML statements
@@ -3929,7 +4934,9 @@ puts "#{row_count} records deleted."
 
 ## Use batch DML
 
-If you need to avoid the extra latency incurred from multiple serial requests, use batch DML to send multiple `INSERT` , `UPDATE` , or `DELETE` statements in a single transaction:
+If you need to avoid the extra latency incurred from multiple serial requests, use batch DML to send multiple `INSERT` , `UPDATE` , or `DELETE` statements in a single request:
+
+### GoogleSQL
 
 ### C++
 
@@ -4006,7 +5013,7 @@ public class UpdateUsingBatchDmlCoreAsyncSample
 
 ### Go
 
-Use the `BatchUpdate()` method to execute an array of DML `Statement` objects.
+Use the `BatchUpdate()` method to execute a slice of DML `Statement` objects.
 
 ```go
 import (
@@ -4047,7 +5054,7 @@ func updateUsingBatchDML(w io.Writer, db string) error {
 
 ### Java
 
-Use the `transaction.batchUpdate()` method to execute an `ArrayList` of multiple DML `Statement` objects.
+Use the `transaction.batchUpdate()` method to execute a list of DML `Statement` objects.
 
 ```java
 static void updateUsingBatchDml(DatabaseClient dbClient) {
@@ -4081,7 +5088,7 @@ static void updateUsingBatchDml(DatabaseClient dbClient) {
 
 ### Node.js
 
-Use `transaction.batchUpdate()` to execute a list of DML statements.
+Use the `transaction.batchUpdate()` method to execute a list of DML statements.
 
 ```javascript
 // Imports the Google Cloud client library
@@ -4134,7 +5141,7 @@ try {
 
 ### PHP
 
-Use `executeUpdateBatch()` to create a list of DML statements, then use `commit()` to execute the statements.
+Use the `executeUpdateBatch()` method to execute a list of DML statements, and then use the `commit()` method to commit the transaction.
 
 ```php
 use Google\Cloud\Spanner\SpannerClient;
@@ -4186,7 +5193,7 @@ function update_data_with_batch_dml(string $instanceId, string $databaseId): voi
 
 ### Python
 
-Use `transaction.batch_update()` to execute multiple DML statement strings.
+Use the `transaction.batch_update()` method to execute multiple DML statement strings.
 
 ```python
 from google.rpc.code_pb2 import OK
@@ -4226,7 +5233,7 @@ database.run_in_transaction(update_albums)
 
 ### Ruby
 
-Use `transaction.batch_update` to execute multiple DML statement strings.
+Use the `transaction.batch_update` method to execute multiple DML statement strings.
 
 ```ruby
 # project_id  = "Your Google Cloud project ID"
@@ -4257,4 +5264,426 @@ end
 statement_count = row_counts.count
 
 puts "Executed #{statement_count} SQL statements using Batch DML."
+```
+
+### PostgreSQL
+
+### C++
+
+Use the `ExecuteBatchDml()` function to execute a list of DML statements.
+
+```c++
+void BatchDml(google::cloud::spanner::Client client) {
+  auto commit = client.Commit(
+      [&client](google::cloud::spanner::Transaction const& txn)
+          -> google::cloud::StatusOr<google::cloud::spanner::Mutations> {
+        std::vector<google::cloud::spanner::SqlStatement> sql = {
+            google::cloud::spanner::SqlStatement(
+                "INSERT INTO Singers (SingerId, FirstName, LastName)"
+                "    VALUES ($1, $2, $3)",
+                {{"p1", google::cloud::spanner::Value(3)},
+                 {"p2", google::cloud::spanner::Value("Alice")},
+                 {"p3", google::cloud::spanner::Value("Trentor")}}),
+            google::cloud::spanner::SqlStatement(
+                "INSERT INTO Singers (SingerId, FirstName, LastName)"
+                "    VALUES ($1, $2, $3)",
+                {{"p1", google::cloud::spanner::Value(4)},
+                 {"p2", google::cloud::spanner::Value("Lea")},
+                 {"p3", google::cloud::spanner::Value("Martin")}}),
+        };
+        auto result = client.ExecuteBatchDml(txn, std::move(sql));
+        if (!result) return std::move(result).status();
+        for (std::size_t i = 0; i < result->stats.size(); ++i) {
+          std::cout << result->stats[i].row_count << " row(s) affected"
+                    << " for statement " << (i + 1) << ".\n";
+        }
+        // Batch operations may have partial failures, in which case
+        // ExecuteBatchDml() returns with success, but the application
+        // should verify that all statements completed successfully.
+        if (!result->status.ok()) return result->status;
+        return google::cloud::spanner::Mutations{};
+      });
+  if (!commit) throw std::move(commit).status();
+  std::cout << "Update was successful.\n";
+}
+```
+
+### C#
+
+Use the `connection.CreateBatchDmlCommand()` method to create your batch command, use the `Add` method to add DML statements, and execute the statements with the `ExecuteNonQueryAsync()` method.
+
+```c#
+using Google.Cloud.Spanner.Data;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+
+public class InsertUsingBatchDmlAsyncPostgresSample
+{
+    public async Task<int> InsertUsingBatchDmlAsyncPostgres(string projectId, string instanceId, string databaseId)
+    {
+        string connectionString = $"Data Source=projects/{projectId}/instances/{instanceId}/databases/{databaseId}";
+
+        using var connection = new SpannerConnection(connectionString);
+        await connection.OpenAsync();
+
+        SpannerBatchCommand batchCommand = connection.CreateBatchDmlCommand();
+
+        // Simple PostgreSQL DML statement.
+        batchCommand.Add("INSERT INTO Singers (SingerId, FirstName, LastName) VALUES (1, 'Alice', 'Henderson')");
+        batchCommand.Add("INSERT INTO Singers (SingerId, FirstName, LastName) VALUES (2, 'Bruce', 'Allison')");
+
+        // Example of parameterized PostgreSQL DML statement. Named parameters are not supported in current Spanner PostgreSQL implementation.
+        batchCommand.Add("INSERT INTO Singers (SingerId, FirstName, LastName) VALUES ($1, $2, $3)",
+            new SpannerParameterCollection
+            {
+                    { "p1", SpannerDbType.Int64, 3L },
+                    { "p2", SpannerDbType.String, "Olivia" },
+                    { "p3", SpannerDbType.String, "Garcia" }
+            });
+
+        IEnumerable<long> affectedRows = await batchCommand.ExecuteNonQueryAsync();
+
+        int count = affectedRows.Count();
+        Console.WriteLine($"Executed {count} PostgreSQL statements using Batch DML.");
+        return count;
+    }
+}
+```
+
+### Go
+
+Use the `BatchUpdate()` method to execute a slice of DML `Statement` objects.
+
+```go
+import (
+    "context"
+    "fmt"
+    "io"
+
+    "cloud.google.com/go/spanner"
+)
+
+// pgBatchDml shows how to execute a batch of DML statements on a Spanner PostgreSQL database.
+func pgBatchDml(w io.Writer, db string) error {
+    // db := "projects/my-project/instances/my-instance/databases/my-database"
+    ctx := context.Background()
+    client, err := spanner.NewClient(ctx, db)
+    if err != nil {
+        return err
+    }
+    defer client.Close()
+
+    // Spanner PostgreSQL supports BatchDML statements. This will batch multiple DML statements
+    // into one request, which reduces the number of round trips that is needed for multiple DML
+    // statements.
+    insertSQL := `INSERT INTO Singers (SingerId, FirstName, LastName) 
+            VALUES ($1, $2, $3)`
+    stmts := []spanner.Statement{
+        {
+            SQL: insertSQL,
+            Params: map[string]interface{}{
+                "p1": 1,
+                "p2": "Alice",
+                "p3": "Henderson",
+            },
+        },
+        {
+            SQL: insertSQL,
+            Params: map[string]interface{}{
+                "p1": 2,
+                "p2": "Bruce",
+                "p3": "Allison",
+            },
+        },
+    }
+    var updateCounts []int64
+    _, err = client.ReadWriteTransaction(context.Background(), func(ctx context.Context, transaction *spanner.ReadWriteTransaction) error {
+        updateCounts, err = transaction.BatchUpdate(ctx, stmts)
+        return err
+    })
+    if err != nil {
+        return err
+    }
+    fmt.Fprintf(w, "Inserted %v singers\n", updateCounts)
+    return nil
+}
+```
+
+### Java
+
+Use the `transaction.batchUpdate()` method to execute a list of DML `Statement` objects.
+
+```java
+import com.google.cloud.spanner.DatabaseClient;
+import com.google.cloud.spanner.DatabaseId;
+import com.google.cloud.spanner.Spanner;
+import com.google.cloud.spanner.SpannerOptions;
+import com.google.cloud.spanner.Statement;
+import java.util.Arrays;
+
+class PgBatchDmlSample {
+
+  static void batchDml() {
+    // TODO(developer): Replace these variables before running the sample.
+    String projectId = "my-project";
+    String instanceId = "my-instance";
+    String databaseId = "my-database";
+
+    batchDml(projectId, instanceId, databaseId);
+  }
+
+  static void batchDml(String projectId, String instanceId, String databaseId) {
+    try (Spanner spanner =
+        SpannerOptions.newBuilder()
+            .setProjectId(projectId)
+            .build()
+            .getService()) {
+      DatabaseClient client =
+          spanner.getDatabaseClient(DatabaseId.of(projectId, instanceId, databaseId));
+
+      // Spanner PostgreSQL supports BatchDML statements. This will batch multiple DML statements
+      // into one request, which reduces the number of round trips that is needed for multiple DML
+      // statements.
+      long[] updateCounts =
+          client
+              .readWriteTransaction()
+              .run(
+                  transaction ->
+                      transaction.batchUpdate(
+                          Arrays.asList(
+                              Statement.newBuilder(
+                                      "INSERT INTO Singers (SingerId, FirstName, LastName) "
+                                          + "VALUES ($1, $2, $3)")
+                                  // Use 'p1' to bind to the parameter with index 1 etc.
+                                  .bind("p1")
+                                  .to(1L)
+                                  .bind("p2")
+                                  .to("Alice")
+                                  .bind("p3")
+                                  .to("Henderson")
+                                  .build(),
+                              Statement.newBuilder(
+                                      "INSERT INTO Singers (SingerId, FirstName, LastName) "
+                                          + "VALUES ($1, $2, $3)")
+                                  // Use 'p1' to bind to the parameter with index 1 etc.
+                                  .bind("p1")
+                                  .to(2L)
+                                  .bind("p2")
+                                  .to("Bruce")
+                                  .bind("p3")
+                                  .to("Allison")
+                                  .build())));
+      long totalUpdateCount = Arrays.stream(updateCounts).sum();
+      System.out.printf("Inserted %d singers\n", totalUpdateCount);
+    }
+  }
+}
+```
+
+### Node.js
+
+Use the `transaction.batchUpdate()` method to execute a list of DML statements.
+
+```javascript
+/**
+ * TODO(developer): Uncomment these variables before running the sample.
+ */
+// const instanceId = 'my-instance';
+// const databaseId = 'my-database';
+// const projectId = 'my-project-id';
+
+// Imports the Google Cloud Spanner client library
+const {Spanner} = require('@google-cloud/spanner');
+
+// Instantiates a client
+const spanner = new Spanner({
+  projectId: projectId,
+});
+
+async function pgBatchDml() {
+  // Gets a reference to a Cloud Spanner instance and database
+  const instance = spanner.instance(instanceId);
+  const database = instance.database(databaseId);
+
+  const insert1 = {
+    sql: `INSERT INTO singers (singerid, firstname, lastname)
+    VALUES ($1, $2, $3)`,
+    params: {
+      p1: 1,
+      p2: 'Alice',
+      p3: 'Henderson',
+    },
+    types: {
+      p1: 'int64',
+      p2: 'string',
+      p3: 'string',
+    },
+  };
+
+  const insert2 = {
+    sql: `INSERT INTO singers (singerid, firstname, lastname)
+          VALUES (2, 'Shruti', 'Hassan')`,
+  };
+
+  const insert3 = {
+    sql: `INSERT INTO singers (singerid, firstname, lastname)
+    VALUES ($1, $2, $3)`,
+    params: {
+      p1: 3,
+      p2: 'Olivia',
+      p3: 'Garcia',
+    },
+  };
+
+  const dmlStatements = [insert1, insert2, insert3];
+
+  // Batches multiple DML statements into one request, which reduces the number of round trips that is needed for
+  // multiple DML statements.
+  try {
+    await database.runTransactionAsync(async transaction => {
+      const [rowCounts] = await transaction.batchUpdate(dmlStatements);
+      await transaction.commit();
+      console.log(
+        `Successfully executed ${rowCounts.length} postgreSQL statements using Batch DML.`,
+      );
+    });
+  } catch (err) {
+    console.error('ERROR:', err);
+    throw err;
+  } finally {
+    // Close the database when finished.
+    await database.close();
+  }
+}
+pgBatchDml();
+```
+
+### PHP
+
+Use the `executeUpdateBatch()` method to execute a list of DML statements, and then use the `commit()` method to commit the transaction.
+
+```php
+use Google\Cloud\Spanner\SpannerClient;
+use Google\Cloud\Spanner\Transaction;
+use Google\Cloud\Spanner\Database;
+
+/**
+ * Execute a batch of DML statements on a Spanner PostgreSQL database
+ *
+ * @param string $instanceId The Spanner instance ID.
+ * @param string $databaseId The Spanner database ID.
+ */
+function pg_batch_dml(string $instanceId, string $databaseId): void
+{
+    $spanner = new SpannerClient();
+    $instance = $spanner->instance($instanceId);
+    $database = $instance->database($databaseId);
+
+    $sql = 'INSERT INTO Singers (SingerId, FirstName, LastName) VALUES ($1, $2, $3)';
+
+    $database->runTransaction(function (Transaction $t) use ($sql) {
+        $result = $t->executeUpdateBatch([
+            [
+                'sql' => $sql,
+                'parameters' => [
+                    'p1' => 1,
+                    'p2' => 'Alice',
+                    'p3' => 'Henderson',
+                ],
+                'types' => [
+                    'p1' => Database::TYPE_INT64,
+                    'p2' => Database::TYPE_STRING,
+                    'p3' => Database::TYPE_STRING,
+                ]
+            ],
+            [
+                'sql' => $sql,
+                'parameters' => [
+                    'p1' => 2,
+                    'p2' => 'Bruce',
+                    'p3' => 'Allison',
+                ],
+                // you can omit types(provided the value isn't null)
+            ]
+        ]);
+        $t->commit();
+
+        if ($result->error()) {
+            printf('An error occurred: %s' . PHP_EOL, $result->error()['status']['message']);
+        } else {
+            printf('Inserted %s singers using Batch DML.' . PHP_EOL, count($result->rowCounts()));
+        }
+    });
+}
+```
+
+### Python
+
+Use the `transaction.batch_update()` method to execute multiple DML statement strings.
+
+```python
+from google.rpc.code_pb2 import OK
+
+# instance_id = "your-spanner-instance"
+# database_id = "your-spanner-db-id"
+
+spanner_client = spanner.Client()
+instance = spanner_client.instance(instance_id)
+database = instance.database(database_id)
+
+insert_statement = (
+    "INSERT INTO Albums "
+    "(SingerId, AlbumId, AlbumTitle, MarketingBudget) "
+    "VALUES (1, 3, 'Test Album Title', 10000)"
+)
+
+update_statement = (
+    "UPDATE Albums "
+    "SET MarketingBudget = MarketingBudget * 2 "
+    "WHERE SingerId = 1 and AlbumId = 3"
+)
+
+def update_albums(transaction):
+    status, row_cts = transaction.batch_update([insert_statement, update_statement])
+
+    if status.code != OK:
+        # Do handling here.
+        # Note: the exception will still be raised when
+        # `commit` is called by `run_in_transaction`.
+        return
+
+    print("Executed {} SQL statements using Batch DML.".format(len(row_cts)))
+
+database.run_in_transaction(update_albums)
+```
+
+### Ruby
+
+Use the `transaction.batch_update` method to execute multiple DML statement strings.
+
+```ruby
+require "google/cloud/spanner"
+
+def postgresql_batch_dml project_id:, instance_id:, database_id:
+  # project_id  = "Your Google Cloud project ID"
+  # instance_id = "Your Spanner instance ID"
+  # database_id = "Your Spanner database ID"
+
+  spanner = Google::Cloud::Spanner.new project: project_id
+  client  = spanner.client instance_id, database_id
+
+  row_counts = nil
+  client.transaction do |transaction|
+    row_counts = transaction.batch_update do |b|
+      b.batch_update "INSERT INTO Singers (SingerId, FirstName, LastName) VALUES ($1, $2, $3)",
+                     params: { p1: 3, p2: "Olivia", p3: "Garcia" }
+    end
+  end
+
+  statement_count = row_counts.count
+
+  puts "Executed #{statement_count} SQL statements using Batch DML."
+end
 ```

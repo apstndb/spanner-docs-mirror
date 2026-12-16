@@ -107,7 +107,7 @@ To customize the pool, set the fields of the `DynamicChannelPoolConfig` struct, 
 
 Multiplexed sessions are enabled by default in version 6.98.0 or later of the Java client library and require no configuration. For more information, see [Multiplexed sessions](https://docs.cloud.google.com/spanner/docs/sessions#multiplexed_sessions) .
 
-Dynamic channel pooling is disabled by default for the Java client library and must be enabled using [`SpannerOptions`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.SpannerOptions) . If dynamic channel pooling isn't enabled, the Java client library uses 4 gRPC channels (8 channels when the gRPC-GCP extension is enabled). When dynamic channel pooling is enabled, the client library resizes the gRPC channel pool to adapt to changing workloads, which helps prevent performance issues from under-provisioned or over-provisioned channels.
+Dynamic channel pooling is disabled by default for the Java client library and must be enabled using [`SpannerOptions`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.SpannerOptions) . If dynamic channel pooling isn't enabled, the Java client library uses 8 gRPC channels because the `grpc-gcp` extension is enabled by default. If you disable the extension by calling the `SpannerOptions.Builder.disableGrpcGcpExtension()` method, the client library uses 4 gRPC channels. When dynamic channel pooling is enabled, the client library resizes the gRPC channel pool to adapt to changing workloads, which helps prevent performance issues from under-provisioned or over-provisioned channels.
 
 To enable dynamic channel pooling, include `enableDynamicChannelPool` in `SpannerOptions` :
 
@@ -304,6 +304,27 @@ These best practices only apply if you are *developing* a client library, or if 
 ### Create and size the session pool
 
 To determine an optimal size of the session pool for a client process, set the lower bound to the number of expected concurrent transactions, and set the upper bound to an initial test number, such as 100. If the upper bound is not adequate, increase it. Increasing the number of active sessions uses additional resources on the Spanner database service, so failing to clean up unused sessions can degrade performance. For users working with the RPC API, we recommend having no more than 100 sessions per gRPC channel.
+
+### Create sessions efficiently
+
+To avoid managing a pool of regular sessions, create a [multiplexed session](https://docs.cloud.google.com/spanner/docs/sessions#multiplexed_sessions) by calling the [`CreateSession` RPC](https://docs.cloud.google.com/spanner/docs/reference/rpc/google.spanner.v1#google.spanner.v1.Spanner.CreateSession) (or the [`sessions.create` REST method](https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.databases.sessions/create) ) with the `session.multiplexed` field set to `true` . A single multiplexed session supports concurrent transactions of all types. Don't use the [`BatchCreateSessions` RPC](https://docs.cloud.google.com/spanner/docs/reference/rpc/google.spanner.v1#google.spanner.v1.Spanner.BatchCreateSessions) to create a multiplexed session. The `BatchCreateSessions` RPC ignores the `session_template.multiplexed` field and creates regular sessions. You can't delete multiplexed sessions, so you don't need to clean them up. The `ListSessions` RPC also doesn't return multiplexed sessions.
+
+If you manage a pool of regular sessions, follow these practices when creating sessions:
+
+- To initialize or expand a session pool, use the `BatchCreateSessions` RPC (or the [`sessions.batchCreate` REST method](https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.databases.sessions/batchCreate) ) instead of repeated `CreateSession` calls.
+- Account for partial batches. Each `BatchCreateSessions` call creates at most 100 sessions and might return fewer than the number that you request in the `session_count` field. If the response contains fewer sessions than you need, make additional calls, setting `session_count` to the number of sessions that you still need, until you reach your target pool size.
+
+### Configure session API timeouts and retries
+
+When you call the RPC or REST API directly, set timeouts that match the values in the [`spanner_grpc_service_config.json` configuration file on GitHub](https://github.com/googleapis/googleapis/blob/master/google/spanner/v1/spanner_grpc_service_config.json) :
+
+- `CreateSession` , `GetSession` , and `DeleteSession` : 30 seconds
+- `BatchCreateSessions` : 60 seconds
+- `ListSessions` : 3,600 seconds
+
+Retry `UNAVAILABLE` and `RESOURCE_EXHAUSTED` errors with exponential backoff, such as the policy in that file: a 250-millisecond initial backoff, a backoff multiplier of 1.3, and a 32-second maximum backoff.
+
+If you use a different timeout, set it to the amount of time that your application is configured to wait for the result. Shorter timeouts cause unnecessary retries. Don't configure a retry policy that's more aggressive than the policy in that file, because too many retries can overload the backend and throttle your requests. For more information, see [Configure custom timeouts and retries](https://docs.cloud.google.com/spanner/docs/custom-timeout-and-retry) .
 
 ### Handle deleted sessions
 

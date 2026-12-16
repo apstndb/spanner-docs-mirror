@@ -22,6 +22,8 @@ Ensure that you meet the following requirements:
 
 - Verify your environment meets [Spanner Omni system requirements](https://docs.cloud.google.com/spanner-omni/system-requirements) .
 
+- Verify that your cluster enforces Kubernetes `NetworkPolicy` resources (for example, using GKE Dataplane V2 or Calico), or configure equivalent virtual private cloud (VPC) firewall rules or cloud security groups. Starting with Helm chart version 3.0.0, the chart installs a default `spanner-ingress` `NetworkPolicy` to help restrict access to status and internal server ports on `spanner` pods. These ports are `15012` TCP, `15001` through `15011` and `15013` through `15031` TCP, and `15011` UDP.
+
 ## Step 1: Generate the certificates
 
 You must create three sets of certificates:
@@ -278,6 +280,8 @@ deployment:
   adminPasswordSecret: spanner-admin-password
 ```
 
+Starting with Helm chart version 3.0.0, the chart exposes port `15012` only on a `ClusterIP` service by default and installs `spanner-ingress` to help restrict access to status and internal ports on enforcing clusters. To customize `networkPolicy` values before you install the chart, see [Restrict access to status and internal ports](https://docs.cloud.google.com/spanner-omni/deploy-encryption-kubernetes#restrict-network-access) .
+
 ### 2. Create the deployment
 
 Run the following command to create the deployment:
@@ -420,7 +424,7 @@ Alternatively, you can follow the instructions in [Using PGAdapter with Spanner 
 
 ## Step 5: Monitor the deployment
 
-If you installed Spanner Omni with `monitoring.enabled=true` , Prometheus scrapes metrics. You can use Grafana to visualize these metrics.
+Starting with Helm chart version 3.0.0, if you installed Spanner Omni with `monitoring.enabled=true` , Prometheus discovers scrape targets through the cluster-internal `spanner-debug-console` service on port `15012` and scrapes metrics on port `15012` (or `workers.port + 12` for compute workers). You can use Grafana to visualize these metrics. For more information about restricting port `15012` and customizing `networkPolicy` , see [Restrict access to status and internal ports](https://docs.cloud.google.com/spanner-omni/deploy-encryption-kubernetes#restrict-network-access) .
 
 ### 1. Get the service details
 
@@ -435,6 +439,82 @@ kubectl get service grafana -n monitoring
 ```
 
 > **Caution:** In a deployment with TLS encryption, servers export traces to remote collectors, including the Jaeger collector that the Helm chart installs with `monitoring.enabled=true` , only over TLS. To keep receiving traces, follow the steps in [Export traces over TLS](https://docs.cloud.google.com/spanner-omni/monitoring-overview#export-traces-tls) .
+
+## Restrict access to status and internal ports
+
+With the default `deployment.basePort` of `15000` , Spanner Omni server pods listen on the following ports: `15000` TCP for the client gRPC API, `15001` through `15011` and `15013` through `15031` TCP plus `15011` UDP for internal cluster traffic, and `15012` TCP for status, `/healthz` probes, and Prometheus metrics.
+
+Starting with Helm chart version 3.0.0, on clusters that enforce `NetworkPolicy` resources, the chart helps restrict access to status and internal ports on `app.kubernetes.io/component: spanner` pods:
+
+- The client-facing `spanner` service exposes only port `15000` .
+
+- A separate `ClusterIP` service named `spanner-debug-console` exposes port `15012` only on a cluster-internal IP address by default. This service is distinct from the interactive Spanner Omni console ( `spanner-omni-console` , port `15026` ).
+
+- The default `spanner-ingress` `NetworkPolicy` ( `networkPolicy.enabled: true` ) enforces the following ingress rules:
+
+  - Allows port `15000` from all sources unless you set `networkPolicy.clientCIDRs` .
+  - Allows ports `15001` through `15031` TCP (which includes port `15012` ) and `15011` UDP from matching component pods and remote peer cluster CIDRs in `networkPolicy.peerCIDRs` .
+  - Allows port `15012` TCP from bundled Prometheus and `networkPolicy.monitoringCIDRs` .
+  - Appends any `networkPolicy.extraIngress` rules.
+
+  For full service, selector, and `spanner-worker` ( `workers.port + 12` ) details, see [Network and port configuration](https://docs.cloud.google.com/spanner-omni/create-helm-configuration#network-port-configuration) .
+
+To restrict client source CIDRs or allow trusted external Prometheus scrapers and health-check probes, customize the default `NetworkPolicy` rules in your Helm values file:
+
+```yaml
+networkPolicy:
+  enabled: true
+  # Optional: replace with trusted application CIDRs for client port 15000.
+  clientCIDRs:
+    - 192.0.2.0/24
+  # Optional: replace with trusted external Prometheus scraper or external
+  # health-check probe CIDRs for port 15012.
+  monitoringCIDRs:
+    - 198.51.100.0/24
+```
+
+Replace the following:
+
+- `192.0.2.0/24` : your trusted client application CIDR ranges for port `15000`
+- `198.51.100.0/24` : your trusted external Prometheus scraper or health-check probe CIDR ranges for port `15012`
+
+If you update an existing release, run `helm upgrade` using your updated values file. Keep these details in mind:
+
+- Setting `networkPolicy.clientCIDRs` replaces the allow-all rule on port `15000` with only IP-block rules. Include the pod CIDR of any in-cluster clients (such as the Spanner Omni console, if enabled), or allow them using `networkPolicy.extraIngress` .
+
+- `spanner-debug-console` defaults to `ClusterIP` and omits `spec.externalTrafficPolicy` . If you set `statusService.type` to `NodePort` or `LoadBalancer` , Kubernetes defaults `externalTrafficPolicy` to `Cluster` . Sources in `networkPolicy.monitoringCIDRs` match external CIDRs only when traffic reaches pods without node-level source network address translation (SNAT), such as from directly routable pod IP addresses or an IP-target internal load balancer.
+
+  With `NodePort` or a node-routed `LoadBalancer` , node SNAT can replace the scraper's source IP address with a node IP address, so `monitoringCIDRs` matches only if you include node CIDRs. Because adding node CIDRs permits traffic originating from or translated through SNAT on those nodes, pair this configuration with VPC firewall rules or cloud security groups on port `15012` . Node-local kubelet probes don't require entries in `monitoringCIDRs` .
+
+- To allow an in-cluster Prometheus server outside `monitoring.namespace` using pod and namespace selectors, add a `NetworkPolicyIngressRule` entry to `networkPolicy.extraIngress` .
+
+Verify that `spanner-debug-console` uses type `ClusterIP` and that `spanner-ingress` is present in your namespace:
+
+```bash
+kubectl get service spanner spanner-debug-console -n NAMESPACE
+kubectl get networkpolicy spanner-ingress -n NAMESPACE
+```
+
+Replace ` NAMESPACE ` with the Kubernetes namespace of your Spanner Omni deployment. The output lists `spanner` on port `15000` , `spanner-debug-console` as type `ClusterIP` on port `15012` , and the `spanner-ingress` policy.
+
+To access the diagnostic status endpoints from an operator workstation without exposing `spanner-debug-console` externally, forward port `15012` :
+
+```bash
+kubectl port-forward service/spanner-debug-console 15012:15012 \
+    -n NAMESPACE
+```
+
+Keep the command running and open `https://localhost:15012` (or `http://localhost:15012` when `global.insecureMode` is `true` ) from your workstation. When `global.insecureMode` is `false` , browsers display a TLS hostname warning unless `api.crt` includes `localhost` as a subject alternative name (SAN).
+
+### `NetworkPolicy` enforcement and upgrades
+
+Your cluster enforces Kubernetes `NetworkPolicy` resources only when it uses a supported networking plugin, such as GKE Dataplane V2 or Calico. Otherwise, use VPC firewall rules or cloud security groups to restrict untrusted client access to the status and internal ports listed earlier in this section.
+
+If you run Helm chart version 2.0.0 or earlier, upgrade to version 3.0.0 or later, or apply firewall rules to restrict access to port `15012` . Before you upgrade from version 2.0.0 or earlier, plan for these changes:
+
+- Update Prometheus scrapers, health-check probes, and scripts that connect to port `15012` to target `spanner-debug-console` instead of `spanner` .
+- If a custom Prometheus server runs outside `monitoring.namespace` (or doesn't use the `app: prometheus-server` label), configure `networkPolicy.monitoringCIDRs` or `networkPolicy.extraIngress` before you upgrade.
+- For multi-cluster deployments ( `deployment.multiCluster: true` ), set `networkPolicy.peerCIDRs` or `networkPolicy.extraIngress` (or set `networkPolicy.enabled` to `false` only if you enforce equivalent VPC firewall rules or cloud security groups) before you upgrade so Helm validation succeeds.
 
 ## What's next
 

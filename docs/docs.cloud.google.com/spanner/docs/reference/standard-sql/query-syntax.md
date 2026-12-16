@@ -230,7 +230,7 @@ A `SELECT DISTINCT` statement discards duplicate rows and returns only the remai
 
 A `SELECT ALL` statement returns all rows, including duplicate rows. `SELECT ALL` is the default behavior of `SELECT` .
 
-### Using STRUCTs with SELECT
+### `STRUCT` values in `SELECT` statements
 
 - Queries that return a `STRUCT` at the root of the return type aren't supported in Spanner APIs. For example, the following query is supported **only as a subquery** :
 
@@ -255,11 +255,11 @@ A `SELECT ALL` statement returns all rows, including duplicate rows. `SELECT ALL
   FROM Users;
   ```
 
-> **Note:** The logic inside Spanner that decides whether or not a query can return a `NULL` array of structs or `NULL` array of struct elements isn't *complete* (in the logic sense of *complete* ). That means some queries that clearly can't return `NULL` s are still rejected and fine-tuning is sometimes necessary to get a query shape that's supported. The least troublesome query shapes use the `ARRAY(SELECT AS STRUCT ... )` subquery to construct the array of struct values.
+> **Note:** Spanner uses conservative static analysis to detect whether a query can return a `NULL` array of structs or `NULL` struct elements. As a result, Spanner can reject some queries that never return `NULL` at runtime, so you might need to adjust the query shape. A reliable pattern for constructing an array of struct values is an `ARRAY(SELECT AS STRUCT ...)` subquery.
 
-See [Querying STRUCT elements in an ARRAY](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/arrays#query_structs_in_an_array) for more examples on how to query `STRUCTs` inside an `ARRAY` .
+See [Querying `STRUCT` elements in an array](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/arrays#query_structs_in_an_array) for more examples of how to query `STRUCT` values inside an array.
 
-Also see notes about using `STRUCTs` in [subqueries](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/subqueries) .
+Also see notes about using `STRUCT` values in [subqueries](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/subqueries) .
 
 ### `SELECT AS STRUCT`
 
@@ -3340,10 +3340,31 @@ To execute a hash join between two tables, Spanner first scans rows from the bui
 
 The following group hints specify the implementation method for the `GROUP BY` operator:
 
-| Hint key       | Possible values                                                                                                                                                                                                                                                                                   | Description                                                                                                  |
-|----------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------|
-| `GROUP_METHOD` | `HASH_GROUP`                                                                                                                                                                                                                                                                                      | Uses hash-based aggregation. Spanner builds an in-memory hash table to compute aggregates across input rows. |
-| `STREAM_GROUP` | Uses stream-based aggregation. Spanner reads from pre-sorted input and computes aggregates without buffering entire groups in memory. This is faster and uses less memory than hash-based aggregation, but requires the input to be sorted on the grouping keys (for example, by using an index). |                                                                                                              |
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Hint key</th>
+<th>Possible values</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>GROUP_METHOD</code></td>
+<td><code>HASH_GROUP</code><br />
+| <code>STREAM_GROUP</code></td>
+<td><ul>
+<li><code>HASH_GROUP</code> : Uses hash-based aggregation. Spanner builds an in-memory hash table to compute aggregates across input rows.</li>
+<li><code>STREAM_GROUP</code> : Uses stream-based aggregation. Spanner reads from presorted input and computes aggregates without buffering entire groups in memory. Stream-based aggregation is faster and uses less memory than hash-based aggregation, but requires the input to be sorted on the grouping keys (for example, by using an index).</li>
+</ul></td>
+</tr>
+</tbody>
+</table>
 
 **Example**
 

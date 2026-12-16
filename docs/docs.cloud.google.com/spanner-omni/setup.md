@@ -32,7 +32,7 @@ We recommend storing Spanner data in a [Docker volume](https://docs.docker.com/s
 
 2.  Optional: To verify the container image before you run it, see [Verify container images](https://docs.cloud.google.com/spanner-omni/download#verify-container-images) .
 
-3.  Start the Spanner Omni server container. Replace ` VERSION_TAG ` with the Spanner Omni version you want to use. The current version is `2026.r5.2` .
+3.  Start the Spanner Omni server container. Replace ` VERSION_TAG ` with the Spanner Omni version you want to use. The current version is `2026.r6.2` .
 
     ```bash
     docker run -d --network host \

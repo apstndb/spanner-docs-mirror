@@ -28,7 +28,7 @@ This tutorial uses billable components of Google Cloud, including:
 - Spanner
 - Agent Platform
 
-For more information about Spanner costs, see the [Spanner pricing](https://docs.cloud.google.com/products/gemini-enterprise-agent-platform/pricing) page.
+For more information about Spanner costs, see the [Spanner pricing](https://cloud.google.com/spanner/pricing) page.
 
 For more information about Agent Platform costs, see the [Agent Platform pricing](https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing) page.
 

@@ -14,7 +14,11 @@ Before you begin, ensure your environment meets the following requirements:
 
 - Make sure you have SSH access to each machine in the deployment. This access lets you download and run the Spanner Omni binary.
 
-- Your network must allow TCP communication on ports 15000 through 15030.
+- Configure host and virtual private cloud (VPC) firewall rules (or cloud security groups) to segment network access by port (assuming the default base port of `15000` ):
+
+  - **Client API ( `15000` TCP)** : Allow traffic from database clients and your client-facing load balancer.
+  - **Internal inter-server communication ( `15001` through `15011` and `15013` through `15031` TCP, and `15011` UDP)** : Allow traffic only between Spanner Omni server VMs (and worker VMs, if used). Block untrusted client networks from reaching these ports. If you run the Spanner Omni console on a server VM, allow trusted operator access to port `15026` separately.
+  - **Status, health checks, and metrics ( `15012` TCP)** : Allow traffic only from the IP ranges for your load balancer's health-check probes ( `/healthz` ), Prometheus scrapers ( `/metrics` , `/metrics/targets` , and `/metrics/targets/workers` ), and trusted operator hosts. Don't expose port `15012` to database clients or untrusted networks.
 
 - Each machine must have sufficient storage to host the data the deployment handles.
 
@@ -329,7 +333,11 @@ The console for each machine shows messages indicating that the deployment now i
 
 ## Step 7: (Optional) Configure a load balancer
 
-To manage and distribute client traffic across the servers in your deployment, set up a load balancer. Ensure that the load balancer configuration for the health check uses HTTPS instead of HTTP. Use the following configuration details:
+To manage and distribute client traffic across the servers in your deployment, set up a load balancer. Ensure that the load balancer configuration for the health check uses HTTPS instead of HTTP.
+
+> **Caution:** Configure the load balancer to forward client traffic only to port `15000` (or your configured base port). Don't publish port `15012` on a client-facing load balancer listener or virtual IP address. Restrict host and VPC firewall ingress on port `15012` to the IP ranges for your load balancer's health-check probes, Prometheus servers, and trusted operator hosts.
+
+The following table lists the load balancer configuration details:
 
 | Parameter          | Value                                                                                                           |
 |--------------------|-----------------------------------------------------------------------------------------------------------------|

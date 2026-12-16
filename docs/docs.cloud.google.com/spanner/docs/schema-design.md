@@ -301,7 +301,7 @@ LastAccess TIMESTAMP NOT NULL,
 
 ## When to use an interleaved index
 
-For guidance on choosing between interleaved and global indexes, see [Choose between interleaved and global indexes](https://docs.cloud.google.com/spanner/docs/secondary-indexes#choose-index-type) .
+For guidance on choosing between interleaved and global indexes, see [Choose between interleaved and global indexes](https://docs.cloud.google.com/spanner/docs/secondary-indexes#choose-index-type) . When indexing variable-length string or byte columns, also account for the 8 KiB (8,192-byte) key size limit. For more information, see [Index key size limits](https://docs.cloud.google.com/spanner/docs/secondary-indexes#index-key-size-limits) .
 
 Similar to the previous primary key example that you should avoid, it's also a bad idea to create non-interleaved indexes on columns whose values are monotonically increasing or decreasing, even if they aren't primary key columns.
 

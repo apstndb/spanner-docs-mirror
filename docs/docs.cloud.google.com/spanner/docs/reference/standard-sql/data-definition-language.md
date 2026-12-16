@@ -1374,7 +1374,7 @@ Spanner automatically indexes the primary key columns of each table.
 
 You can use `CREATE INDEX` to create secondary indexes for other columns or expressions on other columns. Adding a secondary index on a column or expression makes it more efficient to look up that data. For more details, see [secondary indexes](https://docs.cloud.google.com/spanner/docs/secondary-indexes) .
 
-> **Note:** Spanner has a hard size limit of 8 KB for the total size of a table key or an index key. To work around this limitation, you can create an [expression index](https://docs.cloud.google.com/spanner/docs/secondary-indexes#expression-index) or you can create a stored [generated column](https://docs.cloud.google.com/spanner/docs/generated-column/how-to) with expressions and an index column.
+> **Note:** Spanner has a hard logical size limit of 8 KiB (8,192 bytes) per row for a primary key or an index key. To work around this limit, create an [expression index](https://docs.cloud.google.com/spanner/docs/secondary-indexes#expression-index) or index a [generated column](https://docs.cloud.google.com/spanner/docs/generated-column/how-to) that derives a smaller value, such as a hash or a truncated prefix. For more information, see [Index key size limits](https://docs.cloud.google.com/spanner/docs/secondary-indexes#index-key-size-limits) .
 
 #### Parameters
 

@@ -20,6 +20,8 @@ Spanner stores the following data in each secondary index:
 - All columns that are included in the index
 - All columns specified in the optional [`STORING` clause (GoogleSQL-dialect databases) or `INCLUDE` clause (PostgreSQL-dialect databases)](https://docs.cloud.google.com/spanner/docs/secondary-indexes#storing-clause) of the index definition.
 
+Spanner limits the combined logical size of an index key to 8 KiB (8,192 bytes) per row. This total includes the indexed columns, any base table primary key columns that aren't already indexed (shared columns are counted once), and nullability overhead. Columns in the `STORING` or `INCLUDE` clause don't count toward this limit. For details, see [Index key size limits](https://docs.cloud.google.com/spanner/docs/secondary-indexes#index-key-size-limits) .
+
 Over time, Spanner analyzes your tables to ensure that your secondary indexes are used for the appropriate queries.
 
 ## Add a secondary index
@@ -126,6 +128,45 @@ Also note that `PRIMARY_KEY` is a reserved word and cannot be used as the name o
 
 For more details and best practices for choosing non-interleaved indexes and interleaved indexes, see [Choose between interleaved and global indexes](https://docs.cloud.google.com/spanner/docs/secondary-indexes#choose-index-type) , [Index options](https://docs.cloud.google.com/spanner/docs/whitepapers/optimizing-schema-design#index-options) , and [Use an interleaved index on a column whose value monotonically increases or decreases](https://docs.cloud.google.com/spanner/docs/schema-design#creating-indexes) .
 
+## Index key size limits
+
+Each secondary index key has a hard logical size limit of 8 KiB (8,192 bytes) per row. Plan for this limit when indexing variable-length string or byte columns.
+
+### What counts toward 8 KiB
+
+The 8,192-byte limit applies to the combined logical (unencoded) size of the index key: the indexed key columns plus any base table primary key columns that aren't already indexed (shared columns are counted once). Each `NULL` key value counts as 2 bytes, and each non- `NULL` value in a nullable index key column adds 1 byte. Columns in the [`STORING` clause (GoogleSQL-dialect databases) or `INCLUDE` clause (PostgreSQL-dialect databases)](https://docs.cloud.google.com/spanner/docs/secondary-indexes#storing-clause) don't count toward the 8 KiB size limit or the 16-column key limit. For more information, see [Quotas and limits](https://docs.cloud.google.com/spanner/quotas#indexes) .
+
+### When enforcement happens
+
+`CREATE INDEX` accepts unbounded string and byte columns ( `STRING(MAX)` and `BYTES(MAX)` in GoogleSQL-dialect databases, or unsized `varchar` , `text` , and `bytea` in PostgreSQL-dialect databases) at DDL time. Spanner enforces the 8 KiB limit in two places:
+
+- **Index creation backfill:** If any existing row produces an index key larger than 8,192 bytes, adding the index fails. For a non-interleaved index (or an index interleaved directly in a placement table with a `PLACEMENT KEY` ), backfill fails with a `FAILED_PRECONDITION` error similar to `Number of bytes for index row key of index `` INDEX_NAME `` for base table row `` KEY `` is `` SIZE `` which exceeds the maximum of 8192.` For other interleaved indexes, backfill fails with an `INVALID_ARGUMENT` error and the same message format as write-time errors.
+- **Write time:** If an insert or update produces an index key larger than 8,192 bytes, Spanner rejects the write with an `INVALID_ARGUMENT` error similar to `Number of bytes in key of table `` TABLE_NAME `` , index `` INDEX_NAME `` is `` SIZE `` which exceeds the maximum of 8192.`
+
+### Bounded column lengths and UTF-8 bytes
+
+Unbounded string and byte columns don't pre-allocate storage—only the actual stored bytes consume storage capacity—and column length limits act as schema-level validation. For indexed columns, consider setting bounded lengths (such as `STRING(256)` or `BYTES(256)` in GoogleSQL-dialect databases, or `varchar(256)` in PostgreSQL-dialect databases) to catch oversized inputs at the column level. Because PostgreSQL `bytea` doesn't support a column length limit, validate byte length with a `CHECK` constraint or in application code.
+
+`STRING( `` N `` )` and `varchar( `` N `` )` measure Unicode characters rather than bytes. Because UTF-8 characters can require up to 4 bytes each, multi-byte text in a bounded column (for example, `STRING(4096)` or `varchar(4096)` ) can still exceed 8 KiB. Column bounds also apply per column, while the 8 KiB limit applies to the combined key. For example, an index on two nullable `STRING(1024)` columns with an `INT64 NOT NULL` primary key can reach 8,202 bytes with 4-byte UTF-8 characters ( `2 × (4,096 + 1) + 8` ).
+
+### Widening or narrowing limits later
+
+Increasing a column length limit ( `STRING` or `BYTES` in GoogleSQL-dialect databases, or `varchar` in PostgreSQL-dialect databases, including widening to unsized `varchar` or `text` ) is an online operation with no downtime or background data validation, and typically completes in minutes. Reducing a column length requires background data validation.
+
+You can't change the length limit, in either direction, for any of the following columns:
+
+- A primary key column on a table with child tables or interleaved indexes.
+- An inherited parent primary key column on a child table.
+- A column used in the interleave key prefix of an interleaved index.
+
+For more information, see [Supported schema updates](https://docs.cloud.google.com/spanner/docs/schema-updates#supported-updates) and [Schema updates that require data validation](https://docs.cloud.google.com/spanner/docs/schema-updates#updates-that-require-validation) .
+
+### Alternatives for large values
+
+- For columns that queries only project (not filter or sort by), move them into the [`STORING` or `INCLUDE` clause](https://docs.cloud.google.com/spanner/docs/secondary-indexes#storing-clause) instead of the index key.
+- For equality or prefix lookups on values that can exceed 8 KiB, use an [expression index](https://docs.cloud.google.com/spanner/docs/secondary-indexes#expression-index) or a [generated column](https://docs.cloud.google.com/spanner/docs/generated-column/how-to) —for example, a hash (for equality lookups) or a truncated prefix (for prefix lookups). Filter queries on the same expression and compare the original column to exclude collisions or longer matches.
+- For full-text search on large text columns, use a search index (available in the Spanner Enterprise edition and Enterprise Plus edition). For more information, see [Search versus secondary indexes](https://docs.cloud.google.com/spanner/docs/full-text-search/search-vs-secondary-index) .
+
 ## Indexes and Interleaving
 
 Spanner indexes can be interleaved with other tables in order to colocate index rows with those of another table. Similar to Spanner table interleaving, the primary key columns of the index's parent must be a prefix of the indexed columns, matching in type and sort order. Unlike interleaved tables, column name matching is not required. Each row of an interleaved index is physically stored together with the associated parent row.
@@ -162,6 +203,8 @@ CREATE TABLE Publishers (
   PublisherName STRING(MAX)
 ) PRIMARY KEY (Id);
 ```
+
+> **Note:** Some sample schemas on this page use unbounded `STRING(MAX)` (GoogleSQL-dialect databases) and `varchar` (PostgreSQL-dialect databases) columns for brevity. In production schemas, consider bounding indexed string columns and account for the [8 KiB index key size limit](https://docs.cloud.google.com/spanner/docs/secondary-indexes#index-key-size-limits) . Non-stored generated string columns must remain unbounded.
 
 To index all `Singers` in the database by their first and last name, you must create an index. Here's how to define the index `SingersByFirstLastName` :
 
@@ -515,7 +558,7 @@ When you use SQL to query a Spanner table, Spanner automatically uses any indexe
 
 > **Note:** After you make significant changes to the data or schema of your database, [constructing a new statistics package](https://docs.cloud.google.com/spanner/docs/query-optimizer/overview#construct-statistics-package) can improve the query optimizer's automatic index selection.
 
-In a few cases, Spanner might choose an index that causes query latency to increase. If you follow the \[troubleshooting steps for performance regressions\]\[troubleshooting-query-performance-regressions\] and decide to try a different index for the query, then you can specify the index as part of your query.
+In a few cases, Spanner might choose an index that causes query latency to increase. If you follow the [troubleshooting steps for performance regressions](https://docs.cloud.google.com/spanner/docs/troubleshooting-query-performance-regressions) and decide to try a different index for the query, then you can specify the index as part of your query.
 
 To specify an index in a SQL statement, use the [`FORCE_INDEX`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#table-hints) hint to provide an *index directive* . Index directives use the following syntax:
 
@@ -1244,6 +1287,8 @@ Optionally, you can use the `STORING` clause (for GoogleSQL-dialect databases) o
 - SQL queries that use the index and select columns stored in the `STORING` or `INCLUDE` clause don't require an extra join to the base table.
 - `read()` calls that use the index can read columns stored by the `STORING` / `INCLUDE` clause.
 
+Columns in the `STORING` or `INCLUDE` clause also don't count toward the [8 KiB index key size limit](https://docs.cloud.google.com/spanner/docs/secondary-indexes#index-key-size-limits) or the [16-column index key limit](https://docs.cloud.google.com/spanner/quotas#indexes) .
+
 For example, suppose you created an alternate version of `AlbumsByAlbumTitle` that stores a copy of the `MarketingBudget` column in the index (note the `STORING` or `INCLUDE` clause in bold):
 
 ### GoogleSQL
@@ -1938,7 +1983,7 @@ CREATE TABLE Venues (
 CREATE INDEX VenuesIdx ON Venues(
   VenueName,
   (VenueData -> 'address' ->> 'city'),
-  (VenueData -> 'address' ->> 'state'),
+  (VenueData -> 'address' ->> 'state')
 );
 ```
 
@@ -1986,4 +2031,4 @@ With this index in place, Spanner would use it to return a result for the second
 
 - Learn about [SQL best practices for Spanner](https://docs.cloud.google.com/spanner/docs/sql-best-practices) .
 - Understand [query execution plans for Spanner](https://docs.cloud.google.com/spanner/docs/query-execution-plans) .
-- Find out how to [troubleshoot performance regressions in SQL queries](https://docs.cloud.google.com/spanner/docs/troubleshooting-performance-regressions) .
+- Find out how to [troubleshoot performance regressions in SQL queries](https://docs.cloud.google.com/spanner/docs/troubleshooting-query-performance-regressions) .

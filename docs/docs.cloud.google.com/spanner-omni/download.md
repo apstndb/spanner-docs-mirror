@@ -30,12 +30,12 @@ The following table lists the available container image versions.
 
 | Version tag | Release date      |
 |-------------|-------------------|
-| `2026.r5.2` | November 22, 2026 |
+| `2026.r6.2` | December 14, 2026 |
 
-Download the `spanner-omni` image for the 2026.r5.2 release:
+Download the `spanner-omni` image for the 2026.r6.2 release:
 
 ```bash
-docker pull us-docker.pkg.dev/spanner-omni/images/spanner-omni:2026.r5.2
+docker pull us-docker.pkg.dev/spanner-omni/images/spanner-omni:2026.r6.2
 ```
 
 ## Helm charts
@@ -50,12 +50,12 @@ The following table lists the available Helm chart versions.
 
 | Version tag | Release date      |
 |-------------|-------------------|
-| `2.0.0`     | November 20, 2026 |
+| `3.0.0`     | December 14, 2026 |
 
-Download the Helm chart for version 2.0.0 from Artifact Registry:
+Download the Helm chart for version 3.0.0 from Artifact Registry:
 
 ```bash
-helm pull oci://us-docker.pkg.dev/spanner-omni/charts/spanner-omni --version 2.0.0
+helm pull oci://us-docker.pkg.dev/spanner-omni/charts/spanner-omni --version 3.0.0
 ```
 
 Clone the open-source Helm charts from GitHub:
@@ -76,9 +76,9 @@ The following table lists the available Spanner Omni server and component packag
 
 | Filename                                            | Description                                                                     |
 |-----------------------------------------------------|---------------------------------------------------------------------------------|
-| `spanner-omni-2026.r5.2-linux-x86_64.tar.gz`        | Spanner Omni server, Spanner Omni CLI, and Spanner Omni console for Linux (x86) |
-| `spanner-omni-server-2026.r5.2-linux-x86_64.tar.gz` | Spanner Omni server and Spanner Omni CLI for Linux (x86)                        |
-| `spanner-omni-ui-2026.r5.2-linux-x86_64.tar.gz`     | Spanner Omni console for Linux (x86)                                            |
+| `spanner-omni-2026.r6.2-linux-x86_64.tar.gz`        | Spanner Omni server, Spanner Omni CLI, and Spanner Omni console for Linux (x86) |
+| `spanner-omni-server-2026.r6.2-linux-x86_64.tar.gz` | Spanner Omni server and Spanner Omni CLI for Linux (x86)                        |
+| `spanner-omni-ui-2026.r6.2-linux-x86_64.tar.gz`     | Spanner Omni console for Linux (x86)                                            |
 
 ### Spanner Omni CLI binaries
 
@@ -86,16 +86,16 @@ The following table lists the available Spanner Omni CLI binaries.
 
 | Filename                                          | Description                           |
 |---------------------------------------------------|---------------------------------------|
-| `spanner-omni-cli-2026.r5.2-darwin-arm.tar.gz`    | Spanner Omni CLI, Mac (M1, M2 and M3) |
-| `spanner-omni-cli-2026.r5.2-darwin-x86_64.tar.gz` | Spanner Omni CLI for Mac (x86)        |
-| `spanner-omni-cli-2026.r5.2-linux-arm.tar.gz`     | Spanner Omni CLI for Linux (ARM)      |
-| `spanner-omni-cli-2026.r5.2-linux-x86_64.tar.gz`  | Spanner Omni CLI for Linux (x86)      |
+| `spanner-omni-cli-2026.r6.2-darwin-arm.tar.gz`    | Spanner Omni CLI, Mac (M1, M2 and M3) |
+| `spanner-omni-cli-2026.r6.2-darwin-x86_64.tar.gz` | Spanner Omni CLI for Mac (x86)        |
+| `spanner-omni-cli-2026.r6.2-linux-arm.tar.gz`     | Spanner Omni CLI for Linux (ARM)      |
+| `spanner-omni-cli-2026.r6.2-linux-x86_64.tar.gz`  | Spanner Omni CLI for Linux (x86)      |
 
 Download the Spanner Omni CLI for Linux (x86):
 
 ```bash
 # Download CLI for Linux (x86)
-curl -O https://storage.googleapis.com/spanner-omni/2026.r5.2/spanner-omni-cli-2026.r5.2-linux-x86_64.tar.gz
+curl -O https://storage.googleapis.com/spanner-omni/2026.r6.2/spanner-omni-cli-2026.r6.2-linux-x86_64.tar.gz
 ```
 
 ## Verify downloads
@@ -115,7 +115,7 @@ Install the [`cosign` CLI](https://docs.sigstore.dev/cosign/overview/) version 3
 Using `cosign` v3.0 or later ( [prerequisites](https://docs.cloud.google.com/spanner-omni/download#verify-prerequisites) ), verify the cryptographic signature of an image against Google's official release service account identity:
 
 ```bash
-IMAGE="us-docker.pkg.dev/spanner-omni/images/spanner-omni:2026.r5.2"
+IMAGE="us-docker.pkg.dev/spanner-omni/images/spanner-omni:2026.r6.2"
 
 cosign verify \
     --certificate-identity="spanner-omni-releaser@spanner-omni.iam.gserviceaccount.com" \
@@ -140,7 +140,7 @@ For production deployments, resolve the image's immutable `@sha256:` digest, ver
 
 ```bash
 DIGEST=$(docker buildx imagetools inspect \
-    "us-docker.pkg.dev/spanner-omni/images/spanner-omni:2026.r5.2" \
+    "us-docker.pkg.dev/spanner-omni/images/spanner-omni:2026.r6.2" \
     --format "{{.Manifest.Digest}}")
 IMAGE="us-docker.pkg.dev/spanner-omni/images/spanner-omni@${DIGEST}"
 
@@ -159,7 +159,7 @@ When deploying on Kubernetes with Helm, inspect and run `cosign verify` on `span
 Verify the attached SLSA v1.0 provenance attestation ( `predicateType` `"https://slsa.dev/provenance/v1"` , `buildType` `"https://spanner.google.com/release-pipeline@v1"` ) and inspect its JSON payload, replacing the tag with the verified `@sha256:` digest for production:
 
 ```bash
-IMAGE="us-docker.pkg.dev/spanner-omni/images/spanner-omni:2026.r5.2"
+IMAGE="us-docker.pkg.dev/spanner-omni/images/spanner-omni:2026.r6.2"
 
 cosign verify-attestation \
     --certificate-identity="spanner-omni-releaser@spanner-omni.iam.gserviceaccount.com" \
@@ -175,7 +175,7 @@ If verification fails, `cosign` writes an error to standard error, prints no pay
 Using `cosign` v3.0 or later ( [prerequisites](https://docs.cloud.google.com/spanner-omni/download#verify-prerequisites) ), verify the cryptographic signature of a Helm chart against Google's official release service account identity:
 
 ```bash
-CHART="us-docker.pkg.dev/spanner-omni/charts/spanner-omni:2.0.0"
+CHART="us-docker.pkg.dev/spanner-omni/charts/spanner-omni:3.0.0"
 
 cosign verify \
     --certificate-identity="spanner-omni-releaser@spanner-omni.iam.gserviceaccount.com" \
@@ -188,7 +188,7 @@ cosign verify \
 For production deployments, pull the chart to obtain its immutable `Digest: sha256:...` output, verify that digest reference, and install from the verified local archive:
 
 ```bash
-helm pull oci://us-docker.pkg.dev/spanner-omni/charts/spanner-omni --version 2.0.0
+helm pull oci://us-docker.pkg.dev/spanner-omni/charts/spanner-omni --version 3.0.0
 # Note the "Digest: sha256:..." line printed by helm pull
 
 CHART="us-docker.pkg.dev/spanner-omni/charts/spanner-omni@sha256:CHART_DIGEST"
@@ -199,7 +199,7 @@ cosign verify \
     "${CHART}"
 
 helm upgrade --install spanner-omni \
-    ./spanner-omni-2.0.0.tgz \
+    ./spanner-omni-3.0.0.tgz \
     -f HELM_CONFIG_FILE \
     --set image.digest=SERVER_IMAGE_DIGEST
 ```
@@ -217,7 +217,7 @@ If the console is enabled (the default when `global.insecureMode` is `true` ), a
 Verify the attached SLSA v1.0 provenance attestation ( `predicateType` `"https://slsa.dev/provenance/v1"` , `buildType` `"https://spanner.google.com/release-pipeline@v1"` ) for the Helm chart and inspect its JSON payload, replacing the tag with the verified `@sha256:` digest for production:
 
 ```bash
-CHART="us-docker.pkg.dev/spanner-omni/charts/spanner-omni:2.0.0"
+CHART="us-docker.pkg.dev/spanner-omni/charts/spanner-omni:3.0.0"
 
 cosign verify-attestation \
     --certificate-identity="spanner-omni-releaser@spanner-omni.iam.gserviceaccount.com" \
@@ -245,7 +245,7 @@ To verify a downloaded Spanner Omni archive, follow these steps:
 
     ```bash
     # Set the target version
-    VERSION="2026.r5.2"
+    VERSION="2026.r6.2"
 
     # Example: Download the CLI archive for Linux (x86)
     curl -O "https://storage.googleapis.com/spanner-omni/${VERSION}/spanner-omni-cli-${VERSION}-linux-x86_64.tar.gz"
@@ -304,10 +304,10 @@ To verify a downloaded Spanner Omni archive, follow these steps:
           SHA256SUMS | shasum -a 256 -c -
       ```
 
-      Replace `ARCHIVE_FILENAME` with the downloaded archive filename, such as `spanner-omni-cli-2026.r5.2-darwin-arm.tar.gz` .
+      Replace `ARCHIVE_FILENAME` with the downloaded archive filename, such as `spanner-omni-cli-2026.r6.2-darwin-arm.tar.gz` .
 
     For the Linux (x86) CLI archive example, the output is similar to the following:
 
     ```
-    spanner-omni-cli-2026.r5.2-linux-x86_64.tar.gz: OK
+    spanner-omni-cli-2026.r6.2-linux-x86_64.tar.gz: OK
     ```

@@ -340,21 +340,17 @@ Validation occurs immediately after each DML statement. For example, you must in
 
 Each transaction is evaluated for modifications that affect enforced foreign key constraints. These evaluations might require additional requests to the server. Backing indexes also require additional processing time to evaluate transaction modifications and to maintain the indexes. Additional storage is also required for each index.
 
-### Long-running delete cascade action
+### Performance and mutation limits for `ON DELETE CASCADE` actions
 
-When you delete a row from a referenced table, Spanner must delete all rows in the referencing tables that reference the deleted row. This can lead to a cascading effect, where a single delete operation results in thousands of other delete operations. Adding a foreign key constraint with delete cascade action to a table or creating a table with foreign key constraints with delete cascade action can slow down delete operations.
+When you delete a row from a referenced table, Spanner deletes all matching rows in referencing tables. This cascading effect can turn a single delete operation into thousands of delete operations, slowing down deletes on tables referenced by `ON DELETE CASCADE` foreign key constraints.
 
-### Long-running delete set null action
+Because each deleted row triggers the deletion of all referencing rows, a large `ON DELETE CASCADE` operation can exceed the [mutation limit](https://docs.cloud.google.com/spanner/quotas#limits-for) . To prevent the transaction from failing, explicitly delete the referencing rows in smaller batches (separate transactions) before deleting the referenced row.
 
-When you delete a row from a referenced table, Spanner updates all rows in referencing tables that have an `ON DELETE SET NULL` action by setting the referencing columns to `NULL` . This can lead to a cascading effect, where a single delete operation results in thousands of update operations. Adding an `ON DELETE SET NULL` foreign key constraint to a table or creating a table with one can slow down delete operations.
+### Performance and mutation limits for `ON DELETE SET NULL` actions
 
-### Mutation limit exceeded for foreign key delete cascade
+When you delete a row from a referenced table, Spanner sets the referencing columns to `NULL` in all matching referencing rows. This cascading effect can turn a single delete operation into thousands of update operations, slowing down deletes on tables referenced by `ON DELETE SET NULL` foreign key constraints.
 
-Deleting a large number of records using a foreign key delete cascade can impact performance. This is because each deleted record invokes the deletion of all records related to it. If you need to delete a large number of records using a foreign key delete cascade, explicitly delete the rows from the child tables before deleting the row from the parent tables. This prevents the transaction from failing due to the mutation limit.
-
-### Mutation limit exceeded for foreign key delete set null
-
-Deleting rows that trigger a large number of updates using a foreign key `ON DELETE SET NULL` action can impact performance. This is because each deleted row in the referenced table triggers the update of all rows that reference it in the referencing table. If you need to delete a row that triggers many updates using `ON DELETE SET NULL` , explicitly update the referencing rows to `NULL` or delete them before deleting the referenced row. This practice prevents the transaction from failing due to the mutation limit.
+Because each deleted row triggers updates to all referencing rows, a large `ON DELETE SET NULL` operation can exceed the [mutation limit](https://docs.cloud.google.com/spanner/quotas#limits-for) . To prevent the transaction from failing, explicitly set the referencing columns to `NULL` or delete the referencing rows in smaller batches (separate transactions) before deleting the referenced row.
 
 ### Resource usage for foreign key delete actions
 

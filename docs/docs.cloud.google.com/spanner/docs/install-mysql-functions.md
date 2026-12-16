@@ -42,7 +42,7 @@ You can install the MySQL user-defined functions in a Spanner database in the fo
 
 You can use the [`gcloud spanner database ddl update`](https://docs.cloud.google.com/sdk/gcloud/reference/spanner/databases/ddl/update) command to install the MySQL UDFs.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` DATABASE_ID ` : the ID of the database to add the MySQL UDFs.
 - ` INSTANCE_ID ` : the ID of the instance where the database is located.

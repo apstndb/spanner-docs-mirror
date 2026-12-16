@@ -29,7 +29,11 @@ To prepare for the deployment, complete these requirements:
 
 - If you set up the Kubernetes environment on vSphere virtualization platform machines, disable Time Stamp Counter (TSC) virtualization by adding `monitor_control.virtual_rdtsc = FALSE` to the virtual machine's `.vmx` configuration file. This helps TrueTime work correctly.
 
-- Configure the Kubernetes cluster network so that pods in one cluster can connect with pods in another cluster. By default, Spanner Omni uses TCP ports 15000 to 15025 for internal communication. To enable communication between pods in these clusters, open these ports for traffic.
+- Configure the Kubernetes cluster network so that pods can connect across clusters. Keep internal and status ports isolated from untrusted client networks. With the default `deployment.basePort` of `15000` , configure access for these ports:
+
+  - **Client API ( `15000` TCP)** : Allow traffic from database clients to the `spanner` service.
+  - **Internal inter-cluster communication ( `15001` through `15011` and `15013` through `15031` TCP, and `15011` UDP)** : Allow traffic only between the pod CIDR ranges of your Spanner Omni clusters.
+  - **Status, health checks, and metrics ( `15012` TCP)** : Allow traffic only from Prometheus scrapers, health-check probes, and trusted operators. Don't expose port `15012` to untrusted client networks.
 
 - Configure the cluster DNS to resolve a pod's hostname, such as `spanner-a-0.pod.spanner-ns-r1` , to its IP address. Spanner Omni requires hostname resolution for TCP connections between pods in different clusters.
 
@@ -39,14 +43,38 @@ Create a Helm configuration. For more information, see [Create a Helm configurat
 
 The number of root servers per zone must be an odd number between one and nine, inclusive, to ensure quorum for consistency. If the number of servers is an even number, deployments might fail. When configuring your zones, designate servers as root servers. We recommend that you use one for development or testing and three for highly available production zones.
 
-Because this is a multi-cluster deployment, ensure your Helm configuration YAML file includes the following:
+For a multi-cluster deployment, set `deployment.multiCluster` to `true` in your Helm values file. Starting with Helm chart version 3.0.0, also set `networkPolicy.peerCIDRs` on each cluster to the pod CIDR ranges of its remote peer clusters (omitting the local cluster's own CIDR, which `spanner-ingress` already permits using pod selectors):
 
 ```yaml
-# This is required for a multi-cluster deployment setup.
-
+# Required for a multi-cluster deployment setup.
 deployment:
   multiCluster: true
+
+# Example for a cluster using 10.10.0.0/16; override per cluster with only the
+# remote peer clusters' pod CIDRs.
+networkPolicy:
+  peerCIDRs:
+    - 10.20.0.0/16
+    - 10.30.0.0/16
 ```
+
+Replace `10.20.0.0/16` and `10.30.0.0/16` with the pod CIDR ranges of the remote peer clusters.
+
+### Restrict access to status and internal ports
+
+Starting with Helm chart version 3.0.0, each cluster exposes port `15012` ( `basePort + 12` ) only on a dedicated `ClusterIP` service ( `spanner-debug-console` ) by default, separate from the client-facing `spanner` service ( `15000` ). The chart also installs a default `spanner-ingress` `NetworkPolicy` ( `networkPolicy.enabled: true` ) to help restrict ingress on `spanner` pods.
+
+For multi-cluster deployments, set the following `networkPolicy` values in your Helm values file:
+
+- **`networkPolicy.peerCIDRs` (required when `networkPolicy.enabled` is `true` and `networkPolicy.extraIngress` is empty)** : List only the remote peer clusters' pod CIDR ranges. Don't include the local cluster's own CIDR, because `ipBlock` rules bypass same-cluster pod-selector isolation and allow every local pod to reach `15001` through `15031` TCP (including port `15012` ) and `15011` UDP. Scope `peerCIDRs` to dedicated Spanner Omni pod or subnet CIDRs, or use `networkPolicy.extraIngress` in shared clusters. If `deployment.multiCluster` and `networkPolicy.enabled` are `true` , and both `peerCIDRs` and `extraIngress` are empty, `helm template` , `helm install` , and `helm upgrade` fail validation.
+- **`networkPolicy.monitoringCIDRs` (optional)** : If Prometheus scrapes metrics on port `15012` from another cluster, add only that monitoring cluster's pod or scraper CIDRs.
+- **`networkPolicy.clientCIDRs` (optional)** : Restrict port `15000` ingress to your application network CIDRs.
+
+Before you upgrade from Helm chart version 2.0.0 or earlier to version 3.0.0 or later, set `networkPolicy.peerCIDRs` or `networkPolicy.extraIngress` (or set `networkPolicy.enabled` to `false` only if you enforce equivalent virtual private cloud (VPC) firewall rules or cloud security groups) so validation succeeds.
+
+> **Caution:** If a cluster doesn't enforce Kubernetes `NetworkPolicy` resources—or if you still run Helm chart version 2.0.0 or earlier—apply equivalent VPC firewall rules or cloud security groups to your nodes and load balancers to restrict access to port `15012` and internal ports.
+
+For the full service and `NetworkPolicy` reference, see [Network and port configuration](https://docs.cloud.google.com/spanner-omni/create-helm-configuration#network-port-configuration) . For customization and verification examples, see [Create a deployment with TLS encryption on Kubernetes](https://docs.cloud.google.com/spanner-omni/deploy-encryption-kubernetes#restrict-network-access) .
 
 ## Sample Helm chart configuration for multi-cluster deployment
 
@@ -88,6 +116,8 @@ locations:
 ```
 
 > **Note:** To deploy in Amazon EKS or AKS, set `global.platform` to `eks` or `aks` . For a multi-cloud deployment that spans different providers, omit `global.platform` from the shared configuration file and pass `--set global.platform= `` PLATFORM` when you install the Helm chart in each cluster.
+>
+> Omit `networkPolicy.peerCIDRs` from the shared configuration file and pass each cluster's remote peer pod CIDRs with `--set 'networkPolicy.peerCIDRs={...}'` when you install the Helm chart. In the [Helm chart install command examples](https://docs.cloud.google.com/spanner-omni/deploy-multi-cluster-on-kubernetes#helm-install-examples) , `us-west1` uses `10.10.0.0/16` , `us-west2` uses `10.20.0.0/16` , and `us-west3` uses `10.30.0.0/16` . Add `networkPolicy.monitoringCIDRs` if Prometheus scrapes across clusters.
 
 ## Configure `kubectl` to connect with multiple clusters
 
@@ -222,10 +252,11 @@ The following commands install a Helm chart on clusters. In each command, ` PATH
 #### Install a chart in `us-west1` with monitoring enabled
 
 ```bash
-helm upgrade --install spanner-omni oci://us-docker.pkg.dev/spanner-omni/charts/spanner-omni --version 2.0.0 \
+helm upgrade --install spanner-omni oci://us-docker.pkg.dev/spanner-omni/charts/spanner-omni --version 3.0.0 \
   -f PATH_TO_HELM_CONFIG_FILE \
   --namespace spanner-ns-usw1 \
   --set currentLocation=us-west1 \
+  --set 'networkPolicy.peerCIDRs={10.20.0.0/16,10.30.0.0/16}' \
   --set monitoring.enabled=true \
   --create-namespace \
   --kube-context ctx-usw1
@@ -234,10 +265,11 @@ helm upgrade --install spanner-omni oci://us-docker.pkg.dev/spanner-omni/charts/
 #### Install a chart in `us-west2` without monitoring
 
 ```bash
-helm upgrade --install spanner-omni oci://us-docker.pkg.dev/spanner-omni/charts/spanner-omni --version 2.0.0 \
+helm upgrade --install spanner-omni oci://us-docker.pkg.dev/spanner-omni/charts/spanner-omni --version 3.0.0 \
   -f  PATH_TO_HELM_CONFIG_FILE \
   --namespace spanner-ns-usw2 \
   --set currentLocation=us-west2 \
+  --set 'networkPolicy.peerCIDRs={10.10.0.0/16,10.30.0.0/16}' \
   --create-namespace \
   --kube-context ctx-usw2
 ```
@@ -245,10 +277,11 @@ helm upgrade --install spanner-omni oci://us-docker.pkg.dev/spanner-omni/charts/
 #### Install a chart in `us-west3` without monitoring
 
 ```bash
-helm upgrade --install spanner-omni oci://us-docker.pkg.dev/spanner-omni/charts/spanner-omni --version 2.0.0 \
+helm upgrade --install spanner-omni oci://us-docker.pkg.dev/spanner-omni/charts/spanner-omni --version 3.0.0 \
   -f  PATH_TO_HELM_CONFIG_FILE \
   --namespace spanner-ns-usw3 \
   --set currentLocation=us-west3 \
+  --set 'networkPolicy.peerCIDRs={10.10.0.0/16,10.20.0.0/16}' \
   --create-namespace \
   --kube-context ctx-usw3
 ```

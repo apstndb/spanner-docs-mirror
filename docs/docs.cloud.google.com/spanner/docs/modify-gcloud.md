@@ -14,7 +14,7 @@ To execute Data Manipulation Language (DML) statements, use the `gcloud spanner 
 
 ```bash
 gcloud spanner databases execute-sql example-db --instance=test-instance \
-    --sql="INSERT Singers (SingerId, FirstName, LastName) VALUES (1, 'Marc', 'Richards')"
+    --sql="INSERT INTO Singers (SingerId, FirstName, LastName) VALUES (1, 'Marc', 'Richards')"
 ```
 
 To execute a Partitioned DML statement, use the `gcloud spanner databases execute-sql` command with the `--enable-partitioned-dml` option. The following example updates rows in the `Albums` table.

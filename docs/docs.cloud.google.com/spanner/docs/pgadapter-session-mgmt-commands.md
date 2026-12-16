@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 Spanner PGAdapter supports session management statements, which let you modify the state and behavior of your connection, execute transactions, and efficiently execute batches of statements. All statements that are described in this document can be used with any client or driver that connects to PGAdapter.
 
-For more information, see a full list of supported [PostgreSQL drivers and ORMs](https://docs.cloud.google.com/spanner/docs/drivers-overview#postgresql_drivers_and_orms) . The following commands apply to PostgreSQL-dialect databases.
+For more information, see a full list of supported [PostgreSQL drivers and ORMs](https://docs.cloud.google.com/spanner/docs/drivers-overview#postgresql-drivers-and-orms) . The following commands apply to PostgreSQL-dialect databases.
 
 For more information on using PGAdapter, see [Start PGAdapter](https://docs.cloud.google.com/spanner/docs/pgadapter-start) .
 
@@ -1255,4 +1255,4 @@ The default is `0` .
 ## What's next
 
 - Learn more about how to [Start PGAdapter](https://docs.cloud.google.com/spanner/docs/pgadapter-start) .
-- See a full list of supported [PostgreSQL drivers and ORMs](https://docs.cloud.google.com/spanner/docs/drivers-overview#postgresql_drivers_and_orms) .
+- See a full list of supported [PostgreSQL drivers and ORMs](https://docs.cloud.google.com/spanner/docs/drivers-overview#postgresql-drivers-and-orms) .

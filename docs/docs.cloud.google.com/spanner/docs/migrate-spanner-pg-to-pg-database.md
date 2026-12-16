@@ -173,7 +173,7 @@ Spanner supports common PostgreSQL clients using PGAdapter, a lightweight proxy 
 
 These drivers are Spanner-specific implementations for [common languages and application frameworks](https://docs.cloud.google.com/spanner/docs/drivers-overview) . For example, the Spanner JDBC (Java) driver implements the same API that the PostgreSQL JDBC driver implements, so applications that use the Spanner JDBC driver can update their build process to link in the equivalent built-in PostgreSQL driver when they want to run the application with PostgreSQL. This option is best if you are already using Spanner or if you are seeking a performant solution that leverages Spanner features like the [Mutations API](https://docs.cloud.google.com/spanner/docs/modify-mutation-api#java) , which wouldn't be exposed using a built-in PostgreSQL driver. If you need full compatibility with built-in drivers and value portability, you should instead consider using PostgreSQL's built-in drivers with PGAdapter to ensure some level of application portability.
 
-For more information, see [PostgreSQL drivers and ORMs](https://docs.cloud.google.com/spanner/docs/drivers-overview#postgresql_drivers_and_orms) .
+For more information, see [PostgreSQL drivers and ORMs](https://docs.cloud.google.com/spanner/docs/drivers-overview#postgresql-drivers-and-orms) .
 
 ### Spanner client libraries
 

@@ -82,45 +82,44 @@ Spanner provides Model Armor to enforce safety boundaries at the platform level.
 
 ### Enable Model Armor
 
-Use the Google Cloud CLI to enable Model Armor on your model deployment. This activates built-in protection against known attack vectors like injection and jailbreaking.
+Use the Google Cloud CLI to configure Model Armor floor settings for Google Cloud MCP servers. These settings help protect your MCP tools against known attack vectors like malicious URIs and dangerous content.
 
-The following example enables Model Armor on a Vertex AI endpoint.
+To enable Model Armor floor-setting enforcement for Google Cloud MCP servers, use the [`gcloud model-armor floorsettings update` command](https://docs.cloud.google.com/sdk/gcloud/reference/model-armor/floorsettings/update) :
 
+```bash
+gcloud model-armor floorsettings update \
+--full-uri='projects/PROJECT_ID/locations/global/floorSetting' \
+--enable-floor-setting-enforcement=TRUE \
+--add-integrated-services=GOOGLE_MCP_SERVER \
+--google-mcp-server-enforcement-type=INSPECT_AND_BLOCK \
+--enable-google-mcp-server-cloud-logging \
+--malicious-uri-filter-settings-enforcement=ENABLED \
+--add-rai-settings-filters='[{"confidenceLevel": "MEDIUM_AND_ABOVE", "filterType": "DANGEROUS"}]'
 ```
-# Example: Enable Model Armor on a Vertex AI endpoint
-gcloud ai endpoints update ENDPOINT_ID \
-    --region=REGION \
-    --enable-model-armor
-```
+
+Replace `PROJECT_ID` with the ID of your Google Cloud project.
 
 For more information and examples, see [Configure Model Armor protection for MCP on Google Cloud](https://docs.cloud.google.com/model-armor/model-armor-mcp-google-cloud-integration#:~:text=To%20protect%20your%20MCP%20tool,See%20the%20following%20example%20command:) .
 
-### Enforce minimum safety thresholds for sensitive data operations
+### Detect and de-identify sensitive data
 
-Model Armor lets you enforce a minimum safety threshold for sensitive data operations—for example, personally identifiable information (PII) detection and de-identification. Use a Sensitive Data Protection [`DeidentifyTemplate`](https://docs.cloud.google.com/sensitive-data-protection/docs/creating-templates-deid) to redact or mask sensitive information before it's returned to the user, even if the model is compromised.
+Model Armor integrates with Sensitive Data Protection to detect and redact or mask personally identifiable information (PII) and other sensitive data before it's returned to the user, even if the model is compromised. Configure both a Sensitive Data Protection [`InspectTemplate`](https://docs.cloud.google.com/sensitive-data-protection/docs/creating-templates-inspect) and a [`DeidentifyTemplate`](https://docs.cloud.google.com/sensitive-data-protection/docs/creating-templates-deid) .
 
-The following is a conceptual example for configuration:
+To apply an `InspectTemplate` and a `DeidentifyTemplate` to your Model Armor floor settings, use the `gcloud model-armor floorsettings update` command:
 
+```bash
+gcloud model-armor floorsettings update \
+    --full-uri='projects/PROJECT_ID/locations/global/floorSetting' \
+    --advanced-config-inspect-template='projects/PROJECT_ID/locations/LOCATION/inspectTemplates/INSPECT_TEMPLATE_ID' \
+    --advanced-config-deidentify-template='projects/PROJECT_ID/locations/LOCATION/deidentifyTemplates/DEIDENTIFY_TEMPLATE_ID'
 ```
-  # Example: Apply a DeidentifyTemplate to filter PII
-gcloud ai endpoints update ENDPOINT_ID \
-    --region=REGION \
-    --model-armor-config-file=model_armor_config.json
-```
 
-In the following example, `model_armor_config.json` might reference a DLP template:
+Replace the following:
 
-```
-{
-  "safety_thresholds": {
-    "injection": "HIGH",
-    "harmful_content": "MEDIUM"
-  },
-  "data_protection_config": {
-    "dlp_deidentify_template": "projects/PROJECT_NUMBER/locations/LOCATION/deidentifyTemplates/DLP_TEMPLATE_ID"
-  }
-}
-```
+- `PROJECT_ID` : the ID of your Google Cloud project.
+- `LOCATION` : the Google Cloud location of your templates. Use `global` for floor settings, because regional templates only apply when a request is sanitized in that region.
+- `INSPECT_TEMPLATE_ID` : the ID of your Sensitive Data Protection `InspectTemplate` .
+- `DEIDENTIFY_TEMPLATE_ID` : the ID of your Sensitive Data Protection `DeidentifyTemplate` .
 
 ## Auditing and observability
 

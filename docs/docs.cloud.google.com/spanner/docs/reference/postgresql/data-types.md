@@ -58,7 +58,7 @@ All types except `NUMERIC` , `FLOAT4` , and `JSONB` are valid as primary keys, f
 </tr>
 <tr class="odd">
 <td><code>int</code></td>
-<td>An alias for <code>int8</code> . In open source PostgreSQL, <code>int</code> is a four-byte integer, but in PostgreSQL interface for Spanner <code>int</code> maps to <code>int8</code> , a signed eight-byte integer.</td>
+<td>An alias for <code>int8</code> . In open source PostgreSQL, <code>int</code> is a four-byte integer, but in the PostgreSQL interface for Spanner, <code>int</code> maps to <code>int8</code> , a signed eight-byte integer.</td>
 </tr>
 <tr class="even">
 <td><code>int8</code> / <code>bigint</code></td>

@@ -6,7 +6,7 @@ description: Learn how to import and export data in Spanner Omni using Avro and 
 data_source: docs.cloud.google.com
 ---
 
-This document describes how to migrate, back up, and transfer data in Spanner Omni using Avro and CSV formats. Use the Spanner Omni CLI to move database content between Spanner Omni and storage solutions such as Cloud Storage, Amazon Simple Storage Service (Amazon S3), S3-compatible local storage, Azure Blob Storage, or local file systems (NFS). The import and export data flows in Spanner Omni don't support models, locality groups, or placements.
+This document describes how to migrate, back up, and transfer data in Spanner Omni using Avro and CSV formats. Use the Spanner Omni CLI to move database content between Spanner Omni and storage solutions such as Cloud Storage, Amazon Simple Storage Service (Amazon S3), Azure Blob Storage, or local file systems (NFS). The import and export data flows in Spanner Omni don't support models, locality groups, or placements.
 
 Import and export operations run on Spanner Omni servers and share available system resources. Importing is resource-intensive and can cause high RAM, CPU, and disk usage, which might affect active workloads. While these tasks usually run at a lower priority than regular traffic, you should monitor your deployment for potential performance impacts.
 
@@ -39,13 +39,20 @@ For more information about Identity and Access Management (IAM) in Spanner Omni,
 
 ### Data source and destination
 
-You can store data in an Amazon Simple Storage Service (Amazon S3) bucket, Cloud Storage bucket, Amazon S3-compatible local storage (such as MinIO), Azure Blob Storage container, or local file system (NFS). If you use a local file system, ensure the data is available at the same path on all servers in the deployment.
+You can store data in an Amazon Simple Storage Service (Amazon S3) bucket, Cloud Storage bucket, Azure Blob Storage container, or local file system (NFS). If you use a local file system, ensure the data is available at the same path on all servers in the deployment.
 
 You can provide access to the datastore in two ways:
 
-- Add external storage to the deployment: This method is preferred if you plan to reuse a bucket or container, and it's required for Azure Blob Storage. For more information, see [External storage](https://docs.cloud.google.com/spanner-omni/backups#external-storage) .
+- **Configure external storage (recommended)** : Register the bucket or container as [external storage](https://docs.cloud.google.com/spanner-omni/backups#external-storage) in your deployment. Use this method for Cloud Storage, Amazon S3, and Azure Blob Storage (where it's required). Each deployment supports only one registered external storage at a time.
 
-- Create one-time credentials (Cloud Storage and Amazon S3 only): Ensure these credentials last longer than the duration of the import or export operation (for example, 48 hours).
+  Import and export don't support Amazon S3-compatible external storage. Using registered external storage avoids embedding secrets in storage URLs or command-line arguments.
+
+- **Use scoped, short-lived credentials (Cloud Storage and Amazon S3 only)** : If you can't use registered external storage (for example, because another bucket is already registered for backups), pass credentials by using the `--credentials-file` flag instead of URL query parameters. Provide a regular file (up to 16 KiB) containing `ACCESS_KEY_ID` , `ACCESS_KEY_SECRET` , and (for Amazon S3 only) optional `SESSION_TOKEN` entries, with one `KEY `` : `` VALUE` pair per line. You can't combine the `--credentials-file` flag with URL query credentials.
+
+  - For Amazon S3, use AWS Security Token Service (STS) temporary credentials that include the `SESSION_TOKEN` key (or the `sessiontoken` query parameter in a URL) instead of long-lived access keys. Set the token lifetime so that it outlasts the import or export operation without being much longer than needed, because static credentials aren't refreshed mid-run and an expired token causes the operation to fail.
+  - For Cloud Storage, create an [HMAC key](https://docs.cloud.google.com/storage/docs/authentication/hmackeys) for a dedicated, minimally scoped service account. Because HMAC keys don't expire automatically, deactivate and delete the key immediately after the operation completes.
+
+> **Caution:** Avoid passing credentials in the `--url` flag when possible, and don't use long-lived credentials. Any credential embedded in CLI arguments or URLs triggers a CLI warning and can appear in shell history, process listings, and automation logs. Use registered [external storage](https://docs.cloud.google.com/spanner-omni/backups#external-storage) or the `--credentials-file` flag instead.
 
 The credentials must provide permissions to list and read objects in the bucket or container for imports. For exports to Amazon S3, you need the following additional Amazon S3 permissions:
 
@@ -79,11 +86,11 @@ Identify the path to the folder containing the exported data. The folder contain
 
 - All Avro files listed in the manifest files.
 
-If you've already added the datastore as external storage, you don't need to include credentials in the path. You can provide the path directly. Use the following URL formats (include one-time credentials only for Cloud Storage and Amazon S3):
+If you've already configured the datastore as external storage, or if you pass the `--credentials-file` flag, omit credentials from the URL and provide the path directly. Include URL query credentials only when you can't use external storage or the `--credentials-file` flag for Cloud Storage or Amazon S3 (see [Data source and destination](https://docs.cloud.google.com/spanner-omni/import-export-data#data-source-dest) ). Use the following URL formats:
 
-- Cloud Storage: `gs:// `` BUCKET_NAME `` / `` BASE_FOLDER `` [?accesskey= `` ACCESS_KEY `` &secret= `` SECRET_KEY `` ]` . Use HMAC credentials. For more information, see [HMAC keys](https://docs.cloud.google.com/storage/docs/authentication/hmackeys) .
+- Cloud Storage: `gs:// `` BUCKET_NAME `` / `` BASE_FOLDER `` [?accesskey= `` ACCESS_KEY `` &secret= `` SECRET_KEY `` ]` . Provide an HMAC key for a dedicated, minimally scoped service account, and deactivate and delete the key immediately after the operation completes.
 
-- Amazon S3: `s3:// `` S3_BUCKET `` / `` BASE_FOLDER `` [?accesskey= `` ACCESS_KEY `` &secret= `` SECRET_KEY `` [&sessiontoken= `` SESSION_TOKEN `` ]]`
+- Amazon S3: `s3:// `` S3_BUCKET `` / `` BASE_FOLDER `` [?accesskey= `` ACCESS_KEY `` &secret= `` SECRET_KEY `` [&sessiontoken= `` SESSION_TOKEN `` ]]` . Provide temporary AWS STS credentials that include the `sessiontoken` query parameter instead of long-lived access keys.
 
 - Azure Blob Storage: `azure:// `` STORAGE_ACCOUNT_NAME `` .blob.core.windows.net/ `` CONTAINER_NAME `` / `` BASE_FOLDER` . Before you run the command, configure the storage account and container as [external storage](https://docs.cloud.google.com/spanner-omni/backups#create-azure-blob-storage) . Don't include query parameters in the URL. `abfs://` URLs aren't supported.
 
@@ -94,7 +101,7 @@ For Cloud Storage, Amazon S3, and Azure Blob Storage URLs, specify a non-empty s
 To start the import, run the following command:
 
 ```bash
-spanner databases import DATABASE_ID --url="URL" --format=avro [--avro-skip-wait-for-index-creation]
+spanner databases import DATABASE_ID --url="URL" --format=avro [--credentials-file="CREDENTIALS_FILE"] [--avro-skip-wait-for-index-creation]
 ```
 
 #### Additional notes
@@ -194,7 +201,7 @@ The following is an example manifest:
 The URL in the following import command must point to the folder containing a manifest file in JSON format, as described in the [example manifest](https://docs.cloud.google.com/spanner-omni/import-export-data#example-manifest) . This file can be located in Cloud Storage, Amazon S3, Azure Blob Storage, or a local file folder, using the same URL format described in [Avro import instructions](https://docs.cloud.google.com/spanner-omni/import-export-data#avro-instructions) . To start the import, run the following command:
 
 ```bash
-spanner databases import DATABASE_ID --url="URL" --format=csv
+spanner databases import DATABASE_ID --url="URL" --format=csv [--credentials-file="CREDENTIALS_FILE"]
 ```
 
 #### CSV import options
@@ -226,7 +233,7 @@ The system exports all tables and entities in the database. Ensure you provide a
 To start the export, run the following command:
 
 ```bash
-spanner databases export DATABASE_ID --url="URL" --format=avro
+spanner databases export DATABASE_ID --url="URL" --format=avro [--credentials-file="CREDENTIALS_FILE"]
 ```
 
 CSV exports support tables only and don't export the database schema.
@@ -236,7 +243,7 @@ CSV exports support tables only and don't export the database schema.
 CSV exports don't export the database schema and support tables only. To export data to CSV files, run the following command:
 
 ```bash
-spanner databases export DATABASE_ID --url="URL" --format=csv
+spanner databases export DATABASE_ID --url="URL" --format=csv [--credentials-file="CREDENTIALS_FILE"]
 ```
 
 ## Troubleshooting

@@ -63,9 +63,11 @@ PostgreSQL [b-tree indexes](https://www.postgresql.org/docs/10/static/indexes-ty
         last_name VARCHAR (50),
         email VARCHAR (50) UNIQUE
      );
+```
 
-You can use the following statement in your Spanner DDL:
+You can use the following statements in your Spanner DDL:
 
+```sql
     CREATE TABLE customer (
        id VARCHAR(5) PRIMARY KEY,
        first_name VARCHAR(50),

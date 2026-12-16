@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/spanner/docs/ml-tutorial
 uri: https://docs.cloud.google.com/spanner/docs/ml-tutorial
 title: Generate ML predictions using SQL
-description: Generate ML predictions from your Spanner database using SQL by calling the ML.PREDICT or spanner.ML_PRE-DICT_ROW functions.
+description: Generate ML predictions from your Spanner database using SQL by calling the ML.PREDICT or spanner.ML_PREDICT_ROW functions.
 data_source: docs.cloud.google.com
 ---
 
@@ -117,7 +117,7 @@ You can also use `SAFE.ML.PREDICT` to return `null` instead of an error in your 
 
 ### PostgreSQL
 
-Use the `ML_PREDICT_ROW` PostgreSQL function with the model selected from Model Garden to generate your prediction.
+Use the [`spanner.ML_PREDICT_ROW`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/functions#ml) PostgreSQL function with the model selected from Model Garden to generate your prediction.
 
 ```
 SELECT spanner.ml_predict_row(
@@ -150,7 +150,7 @@ To use a trained or downloaded model with Spanner Agent Platform integration, yo
 
 ### GoogleSQL
 
-Use the `ML.PREDICT` GoogleSQL function with the model in a Agent Platform endpoint to generate your prediction. Before you use a model with `ML.PREDICT()` , you need to register the model using the [`CREATE MODEL`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#create-model) statement. Each deployed model has its own unique schema. The following is an example schema from [Classification and regression overview](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/tabular-data/classification-regression/overview)
+Use the [`ML.PREDICT`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/ml-functions#mlpredict) GoogleSQL function with the model in an Agent Platform endpoint to generate your prediction. Before you use a model with `ML.PREDICT()` , you need to register the model using the [`CREATE MODEL`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#create-model) statement. Each deployed model has its own unique schema. The following is an example schema from [Classification and regression overview](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/tabular-data/classification-regression/overview)
 
 ```googlesql
 CREATE MODEL MyClassificationModel
@@ -199,7 +199,7 @@ This query produces a relation containing all output columns of the model and al
 
 ### PostgreSQL
 
-Use the `ML.PREDICT` PostgreSQL function with the model in an Agent Platform endpoint to generate your prediction.
+Use the [`spanner.ML_PREDICT_ROW`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/functions#ml) PostgreSQL function with the model in an Agent Platform endpoint to generate your prediction.
 
 ````
   SELECT spanner.ml_predict_row(

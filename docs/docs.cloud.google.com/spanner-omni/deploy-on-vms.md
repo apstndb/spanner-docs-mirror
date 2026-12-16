@@ -18,7 +18,11 @@ Before you set up an insecure deployment, ensure you meet the following requirem
 
 - **Connectivity** : All machines in the deployment can connect to each other.
 
-- **Networking** : Your network configuration allows TCP communication on ports `15000` to `15025` .
+- **Networking** : Configure firewall rules to segment traffic by port (assuming the default base port of `15000` ):
+
+  - **Client API ( `15000` TCP)** : Allow traffic from database clients and your load balancer.
+  - **Internal inter-server communication ( `15001` through `15011` and `15013` through `15031` TCP, and `15011` UDP)** : Allow traffic only between Spanner Omni server VMs (and worker VMs, if used). Block untrusted client networks from reaching these ports. If you run the Spanner Omni console on a server VM, allow trusted operator access to port `15026` separately.
+  - **Status, health checks, and metrics ( `15012` TCP)** : Restrict ingress to load balancer health-check probes ( `/healthz` ), Prometheus servers ( `/metrics` , `/metrics/targets` , and `/metrics/targets/workers` ), and trusted operator hosts. Don't expose port `15012` to untrusted client networks.
 
 - **Storage** : Each machine has enough storage to host the data the deployment handles.
 
@@ -170,7 +174,11 @@ To create the deployment, follow these steps:
 
 ## Step 5: (Optional) Configure a load balancer
 
-Set up a TCP load balancer with the following details:
+To distribute client traffic across your deployment, set up a TCP load balancer.
+
+> **Caution:** Forward client traffic only to port `15000` (or your configured base port). Don't expose port `15012` on a client-facing load balancer listener. Restrict firewall access on port `15012` to load balancer health-check probes, Prometheus servers, and trusted operator hosts.
+
+The following table lists the load balancer settings:
 
 | Setting                | Value                                                        |
 |------------------------|--------------------------------------------------------------|
@@ -244,7 +252,9 @@ To monitor the health and performance of your deployment, you can set up metrics
 
 ### Set up Prometheus
 
-Spanner Omni servers export metrics in Prometheus format on port `15012` . Add the following to your `scrape_configs` in `prometheus.yml` :
+Spanner Omni servers export metrics in Prometheus format on port `15012` . Restrict network access to port `15012` so only your Prometheus servers, load balancer health-check probes, and trusted operator hosts can reach it.
+
+Add the following job to `scrape_configs` in `prometheus.yml` :
 
 ```yaml
 scrape_configs:

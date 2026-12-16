@@ -29,7 +29,7 @@ PGAdapter supports standard PostgreSQL drivers, ORMs, and client tools, includin
 - **Node.js** : [`node-postgres`](https://github.com/GoogleCloudPlatform/pgadapter/blob/master/docs/node-postgres.md) , [`Knex.js`](https://github.com/GoogleCloudPlatform/pgadapter/tree/master/samples/nodejs/knex) , [`Sequelize.js`](https://github.com/GoogleCloudPlatform/pgadapter/tree/master/samples/nodejs/sequelize) , [`Prisma`](https://github.com/GoogleCloudPlatform/pgadapter/tree/master/samples/nodejs/prisma-sample-app) , and [`Drizzle`](https://github.com/GoogleCloudPlatform/pgadapter/blob/master/docs/drizzle.md) .
 - **Other languages** : [`npgsql`](https://github.com/GoogleCloudPlatform/pgadapter/blob/master/docs/npgsql.md) (.NET) and [`PDO_PGSQL`](https://github.com/GoogleCloudPlatform/pgadapter/blob/master/docs/pdo.md) (PHP).
 
-For a complete compatibility matrix, see [PostgreSQL drivers and ORMs](https://docs.cloud.google.com/spanner/docs/drivers-overview#postgresql_drivers_and_orms) .
+For a complete compatibility matrix, see [PostgreSQL drivers and ORMs](https://docs.cloud.google.com/spanner/docs/drivers-overview#postgresql-drivers-and-orms) .
 
 ## PGAdapter execution environments
 
@@ -56,4 +56,4 @@ For more information, see [About fine-grained access control](https://docs.cloud
 
 - [Start PGAdapter](https://docs.cloud.google.com/spanner/docs/pgadapter-start)
 - Learn more about the [PGAdapter GitHub repository](https://github.com/GoogleCloudPlatform/pgadapter) .
-- Learn more about [PostgreSQL drivers and ORMs](https://docs.cloud.google.com/spanner/docs/drivers-overview#postgresql_drivers_and_orms) for a table of PostgreSQL drivers and ORMs that PGAdapter supports.
+- Learn more about [PostgreSQL drivers and ORMs](https://docs.cloud.google.com/spanner/docs/drivers-overview#postgresql-drivers-and-orms) for a table of PostgreSQL drivers and ORMs that PGAdapter supports.

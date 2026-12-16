@@ -350,7 +350,7 @@ This section has information about `INDEX` statements.
 ### CREATE INDEX
 
 ```
-CREATE [ UNIQUE ] INDEX [ IF NOT EXISTS ] name ] ON table_name
+CREATE [ UNIQUE ] INDEX [ IF NOT EXISTS ] name ON table_name
     ( key_part [, ...] )
     [ USING method ( column_name [, ...] ) ]
     [ INCLUDE ( column_name [, ...] ) ]
@@ -368,6 +368,8 @@ and predicate is:
     column_name IS NOT NULL
         [ AND column_name IS NOT NULL ] [ ... ]
 ```
+
+> **Note:** Spanner enforces a hard logical size limit of 8 KiB (8,192 bytes) per row for the total size of an index key. For more information and workarounds for large values, see [Index key size limits](https://docs.cloud.google.com/spanner/docs/secondary-indexes#index-key-size-limits) .
 
 #### Spanner differences from open source PostgreSQL
 

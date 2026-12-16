@@ -10,6 +10,41 @@ This page documents production updates to Spanner Omni. Check this page for anno
 
 You can see the latest product updates for all of Google Cloud on the [Google Cloud](https://docs.cloud.google.com/release-notes) page, browse and filter all release notes in the [Google Cloud console](https://console.cloud.google.com/release-notes) , or programmatically access release notes in [BigQuery](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=google_cloud_release_notes&t=release_notes&page=table) .
 
+## December 14, 2026
+
+Feature
+
+Helm chart version 3.0.0 for Spanner Omni is available. This release includes the following updates:
+
+- The chart moves the status and metrics port to a dedicated `spanner-debug-console` service.
+- The chart enables an ingress `NetworkPolicy` by default and configures pods to conform to the `restricted` Pod Security Standard on clusters other than Amazon Elastic Kubernetes Service.
+- The chart requires the `tls-certs` secret for deployments with TLS encryption.
+- The chart adds support for the `licenseSecret` Helm value and mounts external storage credentials at `/spanner/creds` .
+- The chart cleans up the bootstrap job on uninstall and during upgrades, and supports a configurable deletion retention policy for persistent volume claims.
+
+Helm chart version 3.0.0 isn't backward compatible with earlier configurations. Before you install or upgrade, see [Create a Helm chart configuration for Spanner Omni](https://docs.cloud.google.com/spanner-omni/create-helm-configuration) , [Create a deployment with TLS encryption on Kubernetes](https://docs.cloud.google.com/spanner-omni/deploy-encryption-kubernetes) , [Upgrade a deployment](https://docs.cloud.google.com/spanner-omni/upgrade-deployment) , and [Helm chart versions](https://docs.cloud.google.com/spanner-omni/download#helm_chart_versions) .
+
+Feature
+
+Spanner Omni release `2026.r6.2` is available. This release includes the following updates:
+
+- Includes updates in the cloud-based, managed Spanner service up to the [November 18, 2026 release](https://docs.cloud.google.com/spanner/docs/release-notes#November_18_2026) .
+- Fixes security and reliability issues, including strong read consistency after splits and buffered Data Manipulation Language commits on multiplexed sessions.
+- Fixes resume tokens for streaming reads and full pagination for `list` commands in the Spanner Omni CLI.
+- Adds support for the `--credentials-file` flag to the `spanner databases import` and `spanner databases export` commands. For more information, see [Import and export data](https://docs.cloud.google.com/spanner-omni/import-export-data) .
+
+For more information, see [Differences between Spanner and Spanner Omni](https://docs.cloud.google.com/spanner-omni/differences) , [Container image versions](https://docs.cloud.google.com/spanner-omni/download#container_image_versions) , and [Upgrade a deployment](https://docs.cloud.google.com/spanner-omni/upgrade-deployment) .
+
+Fixed
+
+Spanner Omni patch release `2026.r4-lts.4` is available. This patch includes the following updates:
+
+- Fixes security and other critical bugs, including strong read consistency after splits and strong reads that stop responding on lightly written groups.
+- Fixes buffered Data Manipulation Language commits on multiplexed sessions, resume tokens for streaming reads, and full pagination for `list` commands in the Spanner Omni CLI.
+- Adds support for the `--credentials-file` flag for bulk import and export. For more information, see [Import and export data](https://docs.cloud.google.com/spanner-omni/import-export-data) .
+
+For more information, see [Upgrade a deployment](https://docs.cloud.google.com/spanner-omni/upgrade-deployment) .
+
 ## December 02, 2026
 
 Feature

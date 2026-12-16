@@ -28,6 +28,10 @@ Before deploying Spanner Omni, ensure that your environment meets the following 
 
 - Optional: To verify the Helm chart and container images before you deploy, see [Verify Helm charts](https://docs.cloud.google.com/spanner-omni/download#verify-helm-charts) and [Verify container images](https://docs.cloud.google.com/spanner-omni/download#verify-container-images) . For production deployments, pin verified image digests with `--set image.digest= `` SERVER_IMAGE_DIGEST` instead of relying on tags. If the console is enabled (the default when `global.insecureMode` is `true` ), also pass `--set console.image.digest= `` CONSOLE_IMAGE_DIGEST` .
 
+- Verify that your cluster enforces Kubernetes `NetworkPolicy` resources, or configure equivalent virtual private cloud (VPC) firewall rules or cloud security groups. Restrict status port `15012` TCP ( `deployment.basePort + 12` ) and internal server ports from untrusted networks. Internal ports are `15001` through `15011` and `15013` through `15031` TCP, and `15011` UDP.
+
+  Starting with Helm chart version 3.0.0, the chart exposes port `15012` only on a separate `ClusterIP` service ( `spanner-debug-console` ) by default and installs `spanner-ingress` to help restrict ingress on `spanner` pods. If you run Helm chart version 2.0.0 or earlier, upgrade to version 3.0.0 or later, or apply firewall rules to restrict port `15012` . For configuration details, see [Network and port configuration](https://docs.cloud.google.com/spanner-omni/create-helm-configuration#network-port-configuration) .
+
 ## Prepare the Helm configuration
 
 Create a Helm configuration. For more information, see [Create a Helm configuration](https://docs.cloud.google.com/spanner-omni/create-helm-configuration) .
@@ -42,7 +46,7 @@ To run Spanner Omni on a single server on GKE with the monitoring stack, run the
 
 ```bash
   kubectl create ns monitoring
-  helm upgrade --install spanner-omni oci://us-docker.pkg.dev/spanner-omni/charts/spanner-omni --version 2.0.0 \
+  helm upgrade --install spanner-omni oci://us-docker.pkg.dev/spanner-omni/charts/spanner-omni --version 3.0.0 \
     --set global.platform=gke \
     --set deployment.singleServer=true \
     --set 'deployment.listenAddresses=0.0.0.0\,[::]' \
@@ -59,7 +63,7 @@ To run Spanner Omni on multiple servers in a single zone ( `us-central1-a` ) in 
 
 ```bash
   kubectl create ns monitoring
-  helm upgrade --install spanner-omni oci://us-docker.pkg.dev/spanner-omni/charts/spanner-omni --version 2.0.0 \
+  helm upgrade --install spanner-omni oci://us-docker.pkg.dev/spanner-omni/charts/spanner-omni --version 3.0.0 \
     --set global.platform=gke \
     --set deployment.replicasPerZone=5 \
     --set deployment.rootServersPerZone=3 \
@@ -79,7 +83,7 @@ This deployment keeps three copies of data, allowing Spanner Omni to continue wo
 
 ```bash
   kubectl create ns monitoring
-  helm upgrade --install spanner-omni oci://us-docker.pkg.dev/spanner-omni/charts/spanner-omni --version 2.0.0 \
+  helm upgrade --install spanner-omni oci://us-docker.pkg.dev/spanner-omni/charts/spanner-omni --version 3.0.0 \
     --set global.platform=gke \
     --set-json 'locations=[{"name":"us-central1","zones":[{"name":"us-central1-a","shortName":"a"},{"name":"us-central1-c","shortName":"b"},{"name":"us-central1-d","shortName":"c"}]}]' \
     --set monitoring.enabled=true \
@@ -161,10 +165,12 @@ After the pods are running, you can connect to your deployment and interact with
 
 ## Observe the deployment (Optional)
 
-You can set up Spanner Omni with `monitoring.enabled=true` to configure Prometheus to ingest metrics that Spanner Omni exports. This helps you analyze and debug issues with your deployment. For more information see:
+You can set up Spanner Omni with `monitoring.enabled=true` to configure Prometheus. Starting with Helm chart version 3.0.0, Prometheus discovers scrape targets through the cluster-internal `spanner-debug-console` service on port `15012` and scrapes metrics on port `15012` (or `workers.port + 12` for compute workers). These metrics help you analyze and debug issues with your deployment. To customize `NetworkPolicy` monitoring CIDRs or restrict port `15012` without `NetworkPolicy` enforcement, see [Network and port configuration](https://docs.cloud.google.com/spanner-omni/create-helm-configuration#network-port-configuration) .
+
+For more information, see the following guides:
 
 - [Use Prometheus alerts to monitor Spanner Omni](https://docs.cloud.google.com/spanner-omni/prometheus-alerts) .
-
+- [Restrict access to status and internal ports in a TLS-enabled deployment](https://docs.cloud.google.com/spanner-omni/deploy-encryption-kubernetes#restrict-network-access) .
 - [Use Grafana dashboards to monitor Spanner Omni](https://docs.cloud.google.com/spanner-omni/grafana-dashboards) .
 
 For a list of the exported metrics, see [Prometheus metrics reference](https://docs.cloud.google.com/spanner-omni/metrics) .

@@ -57,34 +57,46 @@ You might also be able to get these permissions with [custom roles](https://docs
 
 The following table lists the Spanner resources that you can reference in custom constraints.
 
-| Resource                                                                          | Field                                                   |
-|-----------------------------------------------------------------------------------|---------------------------------------------------------|
-| spanner.googleapis.com/Backup                                                     | `resource.database`                                     |
-| `resource.expireTime`                                                             |                                                         |
-| `resource.name`                                                                   |                                                         |
-| `resource.versionTime`                                                            |                                                         |
-| spanner.googleapis.com/Database                                                   | `resource.enableDropProtection`                         |
-| `resource.name`                                                                   |                                                         |
-| spanner.googleapis.com/Instance                                                   | `resource.autoscalingConfig.autoscalingLimits.maxNodes` |
-| `resource.autoscalingConfig.autoscalingLimits.maxProcessingUnits`                 |                                                         |
-| `resource.autoscalingConfig.autoscalingLimits.minNodes`                           |                                                         |
-| `resource.autoscalingConfig.autoscalingLimits.minProcessingUnits`                 |                                                         |
-| `resource.autoscalingConfig.autoscalingTargets.highPriorityCpuUtilizationPercent` |                                                         |
-| `resource.autoscalingConfig.autoscalingTargets.storageUtilizationPercent`         |                                                         |
-| `resource.config`                                                                 |                                                         |
-| `resource.displayName`                                                            |                                                         |
-| `resource.freeInstanceMetadata.expireBehavior`                                    |                                                         |
-| `resource.instanceType`                                                           |                                                         |
-| `resource.name`                                                                   |                                                         |
-| `resource.nodeCount`                                                              |                                                         |
-| `resource.processingUnits`                                                        |                                                         |
-| spanner.googleapis.com/InstanceConfig                                             | `resource.baseConfig`                                   |
-| `resource.displayName`                                                            |                                                         |
-| `resource.leaderOptions`                                                          |                                                         |
-| `resource.name`                                                                   |                                                         |
-| `resource.replicas.defaultLeaderLocation`                                         |                                                         |
-| `resource.replicas.location`                                                      |                                                         |
-| `resource.replicas.type`                                                          |                                                         |
+| Resource                                                                                                               | Field                                                                                          |
+|------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------|
+| spanner.googleapis.com/Backup                                                                                          | `resource.database`                                                                            |
+| `resource.expireTime`                                                                                                  |                                                                                                |
+| `resource.name`                                                                                                        |                                                                                                |
+| `resource.versionTime`                                                                                                 |                                                                                                |
+| spanner.googleapis.com/Database                                                                                        | `resource.enableDropProtection`                                                                |
+| `resource.name`                                                                                                        |                                                                                                |
+| spanner.googleapis.com/Instance                                                                                        | `resource.autoscalingConfig.asymmetricAutoscalingOptions.overrides.autoscalingLimits.maxNodes` |
+| `resource.autoscalingConfig.asymmetricAutoscalingOptions.overrides.autoscalingLimits.maxProcessingUnits`               |                                                                                                |
+| `resource.autoscalingConfig.asymmetricAutoscalingOptions.overrides.autoscalingLimits.minNodes`                         |                                                                                                |
+| `resource.autoscalingConfig.asymmetricAutoscalingOptions.overrides.autoscalingLimits.minProcessingUnits`               |                                                                                                |
+| `resource.autoscalingConfig.asymmetricAutoscalingOptions.overrides.autoscalingTargetHighPriorityCpuUtilizationPercent` |                                                                                                |
+| `resource.autoscalingConfig.asymmetricAutoscalingOptions.overrides.autoscalingTargetTotalCpuUtilizationPercent`        |                                                                                                |
+| `resource.autoscalingConfig.asymmetricAutoscalingOptions.overrides.disableHighPriorityCpuAutoscaling`                  |                                                                                                |
+| `resource.autoscalingConfig.asymmetricAutoscalingOptions.overrides.disableTotalCpuAutoscaling`                         |                                                                                                |
+| `resource.autoscalingConfig.asymmetricAutoscalingOptions.replicaSelection.location`                                    |                                                                                                |
+| `resource.autoscalingConfig.autoscalingLimits.maxNodes`                                                                |                                                                                                |
+| `resource.autoscalingConfig.autoscalingLimits.maxProcessingUnits`                                                      |                                                                                                |
+| `resource.autoscalingConfig.autoscalingLimits.minNodes`                                                                |                                                                                                |
+| `resource.autoscalingConfig.autoscalingLimits.minProcessingUnits`                                                      |                                                                                                |
+| `resource.autoscalingConfig.autoscalingTargets.highPriorityCpuUtilizationPercent`                                      |                                                                                                |
+| `resource.autoscalingConfig.autoscalingTargets.storageUtilizationPercent`                                              |                                                                                                |
+| `resource.autoscalingConfig.autoscalingTargets.totalCpuUtilizationPercent`                                             |                                                                                                |
+| `resource.config`                                                                                                      |                                                                                                |
+| `resource.defaultBackupScheduleType`                                                                                   |                                                                                                |
+| `resource.displayName`                                                                                                 |                                                                                                |
+| `resource.edition`                                                                                                     |                                                                                                |
+| `resource.freeInstanceMetadata.expireBehavior`                                                                         |                                                                                                |
+| `resource.instanceType`                                                                                                |                                                                                                |
+| `resource.name`                                                                                                        |                                                                                                |
+| `resource.nodeCount`                                                                                                   |                                                                                                |
+| `resource.processingUnits`                                                                                             |                                                                                                |
+| spanner.googleapis.com/InstanceConfig                                                                                  | `resource.baseConfig`                                                                          |
+| `resource.displayName`                                                                                                 |                                                                                                |
+| `resource.leaderOptions`                                                                                               |                                                                                                |
+| `resource.name`                                                                                                        |                                                                                                |
+| `resource.replicas.defaultLeaderLocation`                                                                              |                                                                                                |
+| `resource.replicas.location`                                                                                           |                                                                                                |
+| `resource.replicas.type`                                                                                               |                                                                                                |
 
 ## Set up a custom constraint
 
