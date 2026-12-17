@@ -6,7 +6,7 @@ description: Use commit timestamps in Spanner with PostgreSQL-dialect databases 
 data_source: docs.cloud.google.com
 ---
 
-This page describes how to write a commit timestamp for each insert and update operation that you perform with Spanner in PostgreSQL-dialect databases.
+To audit data changes and determine the exact order of mutations, you can record commit timestamps during insert and update operations in Spanner PostgreSQL-dialect databases. This document shows you how to add commit timestamp columns, write commit timestamps by using DML or mutations, and use commit timestamps to build changelogs and optimize queries.
 
 ## Insert commit timestamps
 

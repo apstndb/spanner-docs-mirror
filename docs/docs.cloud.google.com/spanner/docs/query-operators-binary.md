@@ -325,7 +325,7 @@ A *merge join* operator is a merge-based implementation of SQL join. Both sides 
 - If the data is already sorted, it doesn't need any memory.
 - Even if the data is not sorted, for a distributed join, it can perform the sort on each individual split, rather than creating a large hash table on the root.
 
-*Merge join* isn't selected automatically by the optimizer. To use this operator, set the join method to [`MERGE_JOIN`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#join-methods) on the query hint, as shown in the following example:
+*Merge join* isn't selected automatically by the optimizer. To use this operator, set the join method to [`MERGE_JOIN`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#join_methods) on the query hint, as shown in the following example:
 
 ```googlesql
 SELECT a.albumtitle,

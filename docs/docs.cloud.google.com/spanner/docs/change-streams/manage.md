@@ -6,7 +6,7 @@ description: 'Manage Spanner change streams: create, alter, delete, and monitor 
 data_source: docs.cloud.google.com
 ---
 
-This page describes how to create, modify, and view Spanner change streams for GoogleSQL-dialect databases and PostgreSQL-dialect databases. To learn more about change streams, see [About change streams](https://docs.cloud.google.com/spanner/docs/change-streams) .
+To track and stream near real-time data changes in Spanner for downstream processing or auditing, you can use change streams in GoogleSQL-dialect databases and PostgreSQL-dialect databases. This document shows you how to create, modify, delete, and view change streams, including configuring options such as retention periods, value capture types, and filters. To learn more about change streams, see [About change streams](https://docs.cloud.google.com/spanner/docs/change-streams) .
 
 Because change streams are schema objects, you create and manage them through the same DDL-driven [schema updates](https://docs.cloud.google.com/spanner/docs/schema-updates) used for any other kind of database-definition work, such as creating tables or adding indexes.
 

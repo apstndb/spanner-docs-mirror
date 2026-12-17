@@ -6,7 +6,7 @@ description: Load sample datasets into your Spanner database to explore features
 data_source: docs.cloud.google.com
 ---
 
-This document provides instructions on how to load a small amount of data in the CSV file format into Spanner. You can load sample data before performing a production data migration to test schemas, queries, and applications.
+To test schemas, queries, and applications before a production migration, you can load sample CSV data into Spanner. This document shows you how to batch load your CSV files into BigQuery and then export the data to Spanner by using [BigQuery reverse ETL](https://docs.cloud.google.com/bigquery/docs/export-to-spanner) .
 
 ## Before you begin
 

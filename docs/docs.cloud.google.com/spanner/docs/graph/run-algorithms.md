@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 > **Note:** This feature is available with the Spanner Enterprise edition and Enterprise Plus edition. For more information, see the [Spanner editions overview](https://docs.cloud.google.com/spanner/docs/editions-overview) .
 
-This document explains how to run algorithms on Spanner Graph.
+To analyze connected relationships and discover structural patterns in your data, you can run graph algorithms in Spanner Graph. This document shows you how to structure and run algorithm queries, including persisting results to Cloud Storage or back to the source Spanner instance and monitoring execution status.
 
 ## Spanner Graph algorithm query structure
 
@@ -243,6 +243,7 @@ When you persist algorithm results back to Spanner, your algorithm query must sa
 - **The destination table must exist** .
 - **Columns must exist with a matching type** : All column names specified in the `RETURN` clause must already exist in the destination table with a matching data type. Use aliases to match the destination table column names if needed. Example: `RETURN node.id AS person_id` .
 - **Include all primary key columns** : The `RETURN` clause must include all primary key columns of the destination table.
+- **For `KShortestPaths` , key the table by node pair and rank** : The destination table's primary key must include a property of `source_node` (for example, `source_node.id` ), a property of `target_node` , and `path_rank` . Each primary key column must come from a `source_node` property, a `target_node` property, `path_rank` , or a literal constant. For an example, see [`KShortestPaths`](https://docs.cloud.google.com/spanner/docs/graph/algorithms#k-shortest-paths) .
 
 #### Write semantics
 

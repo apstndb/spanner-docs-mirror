@@ -6,7 +6,7 @@ description: Learn about the latency points in a Spanner request, including end-
 data_source: docs.cloud.google.com
 ---
 
-This page gives an overview of the high-level components involved in a Spanner request and how each component can affect latency.
+A Spanner request passes through several architectural components, each contributing to overall request latency. Comparing metrics across these components helps you isolate bottlenecks and troubleshoot performance issues. Key latency points include end-to-end, Google Front End (GFE), Spanner API request, and query latency. Requests that use direct connectivity bypass the GFE.
 
 ## Spanner API requests
 

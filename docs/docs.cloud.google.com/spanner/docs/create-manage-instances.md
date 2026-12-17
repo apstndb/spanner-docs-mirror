@@ -6,7 +6,7 @@ description: Manage Spanner instances, including configuring compute capacity, r
 data_source: docs.cloud.google.com
 ---
 
-This page describes how to create, list, edit, and delete Spanner [instances](https://docs.cloud.google.com/spanner/docs/instances) .
+You can create and configure Spanner [instances](https://docs.cloud.google.com/spanner/docs/instances) to allocate compute capacity and manage database workloads for your applications. This document shows you how to create, list, edit, move, and delete instances.
 
 > **Note:** To explore Spanner using a 90-day free trial instance, see [Create a Spanner free trial instance](https://docs.cloud.google.com/spanner/docs/free-trial-quickstart) .
 

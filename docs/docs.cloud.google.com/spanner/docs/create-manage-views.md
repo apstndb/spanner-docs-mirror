@@ -6,7 +6,7 @@ description: Manage logical views in Spanner to simplify complex queries, encaps
 data_source: docs.cloud.google.com
 ---
 
-This page describes how to create and manage Spanner views for GoogleSQL-dialect databases and PostgreSQL-dialect databases. For more information about Spanner views, see [Views overview](https://docs.cloud.google.com/spanner/docs/views) .
+To present query results as virtual tables, you can create and manage Spanner views in GoogleSQL-dialect databases or PostgreSQL-dialect databases. With [fine-grained access control](https://docs.cloud.google.com/spanner/docs/fgac-about) , definer's rights views also let you limit access to the underlying data. For more information about view security types and behavior, see [Views overview](https://docs.cloud.google.com/spanner/docs/views) .
 
 ## Permissions
 

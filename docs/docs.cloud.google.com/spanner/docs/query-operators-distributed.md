@@ -315,7 +315,7 @@ A *push broadcast hash join* operator is a distributed hash-join-based implement
 - If the build table is small, it can be sent to all map side splits.
 - The map side table can be scanned, with or without residual filters. This occurs when the join keys are not the same as the map table's primary keys.
 
-*Push broadcast hash join* isn't selected automatically by the optimizer. To use this operator, set the join method to [`PUSH_BROADCAST_HASH_JOIN`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#join-methods) on the query hint, as shown in the following example:
+*Push broadcast hash join* isn't selected automatically by the optimizer. To use this operator, set the join method to [`PUSH_BROADCAST_HASH_JOIN`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#join_methods) on the query hint, as shown in the following example:
 
 ```googlesql
 SELECT a.albumtitle,

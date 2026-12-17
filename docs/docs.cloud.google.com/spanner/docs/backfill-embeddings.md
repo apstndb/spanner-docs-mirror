@@ -6,7 +6,7 @@ description: Generate and add vector embeddings to existing data in Spanner inst
 data_source: docs.cloud.google.com
 ---
 
-This document explains how to generate and backfill vector embeddings in bulk for textual data ( `STRING` or `JSON` ) that is stored in Spanner using SQL and the [Gemini Enterprise Agent Platform text embedding models](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/embeddings/get-text-embeddings#supported-models) .
+To support vector search and similarity matching across large datasets in Spanner, you can generate and backfill vector embeddings in bulk for existing textual data. This document shows you how to use partitioned DML with [Gemini Enterprise Agent Platform text embedding models](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/embeddings/get-text-embeddings#supported-models) to create embeddings for textual columns, such as `STRING` columns in GoogleSQL-dialect databases and `text` columns in PostgreSQL-dialect databases.
 
 > **Tip:** We recommend backfilling your embeddings at a time when you're not making a large number of updates to the text data that you're generating embeddings for. This is to minimize lock contention and maintain low latency in your database.
 

@@ -6,7 +6,7 @@ description: Use table name synonyms in Spanner to provide alternative names for
 data_source: docs.cloud.google.com
 ---
 
-This page describes how to rename tables and how to add, use, and drop table synonyms in GoogleSQL-dialect databases and PostgreSQL-dialect databases.
+To update database schemas while maintaining backward compatibility for existing queries, you can rename tables and add synonyms in Spanner GoogleSQL-dialect databases and PostgreSQL-dialect databases. This document shows you how to rename tables, swap table names, and add or remove table synonyms.
 
 ## Options for table renaming and synonyms
 

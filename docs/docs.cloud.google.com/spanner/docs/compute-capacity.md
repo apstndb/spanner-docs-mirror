@@ -6,7 +6,7 @@ description: Manage compute capacity for your Spanner instances to balance perfo
 data_source: docs.cloud.google.com
 ---
 
-This page describes Spanner compute capacity and the two units of measure used to quantify it: nodes and processing units.
+Spanner compute capacity determines the amount of server and storage resources that are available to the databases in your instance. You provision compute capacity in nodes or processing units (PUs) to match your throughput needs and control costs.
 
 ## Compute capacity
 

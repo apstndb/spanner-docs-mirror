@@ -100,15 +100,19 @@ curl -O https://storage.googleapis.com/spanner-omni/2026.r6.2/spanner-omni-cli-2
 
 ## Verify downloads
 
-To help protect against tampering and support software supply chain security, Google cryptographically signs Spanner Omni container images, Helm charts, and standalone binaries using Sigstore Cosign. Signed releases also include Supply-chain Levels for Software Artifacts (SLSA) v1.0 build provenance attestations.
+To help protect against tampering and support software supply chain security, Google cryptographically signs Spanner Omni container images, Helm charts, and standalone binaries using Sigstore Cosign, and includes Supply-chain Levels for Software Artifacts (SLSA) v1.0 build provenance attestations. Container images and standalone binaries also include a software bill of materials (SBOM), delivered as an attestation for container images and as a `.spdx.json` file for standalone binaries.
+
+Artifact signatures, SLSA provenance attestations, and SBOMs are available starting in Spanner Omni patch release `2026.r4-lts.4` (for the `2026.r4-lts` release line) and release `2026.r6.2` (they aren't available in `2026.r5` releases).
 
 ### Before you begin
 
-Install the [`cosign` CLI](https://docs.sigstore.dev/cosign/overview/) version 3.0 or later. To inspect JSON provenance payloads, install the [`jq` tool](https://jqlang.github.io/jq/) . To verify standalone binary archives, you also need `curl` and either `sha256sum` on Linux or `awk` and `shasum` on macOS.
+Install the [`cosign` CLI](https://docs.sigstore.dev/cosign/overview/) version 3.0 or later. To inspect JSON provenance or SBOM payloads, install the [`jq` tool](https://jqlang.github.io/jq/) . To verify standalone binary archives, you also need `curl` and either `sha256sum` on Linux or `awk` and `shasum` on macOS.
 
-> **Note:** Google publishes Spanner Omni container image and Helm chart signatures and attestations in Artifact Registry as Open Container Initiative (OCI) 1.1 referrers using the Sigstore bundle format, `application/vnd.dev.sigstore.bundle.v0.3+json` . Standalone binary verification uses `.sigstore.json` bundles in the same format. Versions of `cosign` earlier than 3.0, such as `cosign` v2.x, query legacy `.sig` and `.att` tags by default and report `no signatures found` .
+> **Note:** In Artifact Registry, Google publishes signatures and SLSA provenance attestations for Spanner Omni container images and Helm charts, and SBOM attestations for container images. These artifacts are Open Container Initiative (OCI) 1.1 referrers in the Sigstore bundle format, `application/vnd.dev.sigstore.bundle.v0.3+json` . Standalone binary verification uses `.sigstore.json` bundles in the same format. Versions of `cosign` earlier than 3.0, such as `cosign` v2.x, query legacy `.sig` and `.att` tags by default and report `no signatures found` .
 >
 > Spanner Omni container images, Helm charts, and signatures in Artifact Registry are publicly accessible and don't require authenticated Docker credentials. If you encounter an authentication or token error from a configured Docker credential helper, verify that your client environment allows unauthenticated access to `us-docker.pkg.dev` .
+
+If any `cosign` verification command fails, `cosign` writes an error to standard error, prints no payload, and exits with a nonzero status. In shell scripts, enable `set -o pipefail` so pipes propagate nonzero exit codes. On earlier macOS versions, use `base64 -D` instead of `base64 -d` .
 
 ### Verify container images
 
@@ -168,7 +172,35 @@ cosign verify-attestation \
     "${IMAGE}" | jq -r '.payload' | base64 -d | jq
 ```
 
-If verification fails, `cosign` writes an error to standard error, prints no payload, and exits with a nonzero status. Enable `set -o pipefail` in shell scripts so pipes propagate nonzero exit codes. On earlier macOS versions, use `base64 -D` instead of `base64 -d` .
+#### Verify container image SBOM
+
+Google generates and attaches an SBOM in Software Package Data Exchange (SPDX) 2.3 JSON format as an in-toto attestation (a signed statement that binds the SBOM to the image digest) to all release container images. For multi-architecture images, each platform manifest has its own SBOM attestation, and the top-level index attestation covers `linux/amd64` when the image includes that platform.
+
+Verify the SBOM attestation and extract the SPDX 2.3 JSON document for compliance audits or vulnerability scanners (for production, replace the tag with a verified `@sha256:` digest):
+
+```bash
+IMAGE="us-docker.pkg.dev/spanner-omni/images/spanner-omni:2026.r6.2"
+
+SBOM_JSON=$(set -o pipefail; cosign verify-attestation \
+    --certificate-identity="spanner-omni-releaser@spanner-omni.iam.gserviceaccount.com" \
+    --certificate-oidc-issuer="https://accounts.google.com" \
+    --type=spdxjson \
+    "${IMAGE}" | jq -r '.payload' | base64 -d | jq '.predicate') && \
+    printf '%s\n' "${SBOM_JSON}" > spanner-omni-sbom.spdx.json
+```
+
+If verification succeeds, `cosign` prints its verification summary to standard error and the command writes the SPDX document to `spanner-omni-sbom.spdx.json` in the current directory. To check the document, run `jq '.packages | length' spanner-omni-sbom.spdx.json` , which prints the number of cataloged packages. The release pipeline rejects SBOMs with zero packages, so the value is greater than `0` .
+
+Optional: To audit another architecture such as `linux/arm64` , resolve that platform's manifest digest and set `IMAGE` to `us-docker.pkg.dev/spanner-omni/images/spanner-omni@ `` DIGEST` before you run the extraction command:
+
+```bash
+docker buildx imagetools inspect \
+    "us-docker.pkg.dev/spanner-omni/images/spanner-omni:2026.r6.2" \
+    --format '{{json .Manifest}}' \
+    | jq -r '.manifests[] |
+      select(.platform.os=="linux" and .platform.architecture=="arm64") |
+      .digest'
+```
 
 ### Verify Helm charts
 
@@ -226,29 +258,29 @@ cosign verify-attestation \
     "${CHART}" | jq -r '.payload' | base64 -d | jq
 ```
 
-If verification fails, `cosign` writes an error to standard error, prints no payload, and exits with a nonzero status. Enable `set -o pipefail` in shell scripts so pipes propagate nonzero exit codes. On earlier macOS versions, use `base64 -D` instead of `base64 -d` .
-
 ### Verify standalone binaries
 
 Signed release folders in the `spanner-omni` Cloud Storage bucket include the following verification files ( [prerequisites](https://docs.cloud.google.com/spanner-omni/download#verify-prerequisites) ):
 
-- `SHA256SUMS` : a checksum manifest containing SHA-256 digests for all packages and CLI archives in that release.
+- `SHA256SUMS` : a checksum manifest containing SHA-256 digests for all packages, CLI archives, and `.spdx.json` SBOM files in that release.
 - `SHA256SUMS.sigstore.json` : a self-contained Sigstore verification bundle containing the cryptographic signature of `SHA256SUMS` , the Fulcio X.509 certificate verifying Google's release identity, and the Rekor transparency log inclusion proof.
-- `SHA256SUMS.intoto.jsonl` : the unsigned in-toto SLSA v1.0 provenance statement attesting `SHA256SUMS` and all release archives (optional for manual inspection with `jq` ; verification in the following steps uses `SHA256SUMS.intoto.sigstore.json` ).
+- `SHA256SUMS.intoto.jsonl` : the unsigned in-toto SLSA v1.0 provenance statement attesting `SHA256SUMS` , all release archives, and their `.spdx.json` SBOM files (optional for manual inspection with `jq` ; verification in the following steps uses `SHA256SUMS.intoto.sigstore.json` ).
 - `SHA256SUMS.intoto.sigstore.json` : a self-contained Sigstore verification bundle containing the cryptographic signature and transparency log inclusion proof for the SLSA provenance statement.
+- `ARCHIVE_FILENAME `` .spdx.json` : an SPDX 2.3 JSON SBOM for each standalone package and CLI archive, where `ARCHIVE_FILENAME` is the archive filename (for example, `spanner-omni-cli-2026.r6.2-linux-x86_64.tar.gz.spdx.json` ).
 
 #### Verify a downloaded archive
 
 To verify a downloaded Spanner Omni archive, follow these steps:
 
-1.  Download your chosen package or CLI archive along with the `SHA256SUMS` manifest, the `SHA256SUMS.sigstore.json` signature bundle, and the `SHA256SUMS.intoto.sigstore.json` provenance bundle:
+1.  Download your chosen package or CLI archive, its `.spdx.json` SBOM, and the three `SHA256SUMS` files (manifest, signature bundle, and provenance bundle):
 
     ```bash
     # Set the target version
     VERSION="2026.r6.2"
 
-    # Example: Download the CLI archive for Linux (x86)
+    # Example: Download the CLI archive for Linux (x86) and its SBOM
     curl -O "https://storage.googleapis.com/spanner-omni/${VERSION}/spanner-omni-cli-${VERSION}-linux-x86_64.tar.gz"
+    curl -O "https://storage.googleapis.com/spanner-omni/${VERSION}/spanner-omni-cli-${VERSION}-linux-x86_64.tar.gz.spdx.json"
 
     # Download the checksum manifest, signature bundle, and provenance bundle
     curl -O "https://storage.googleapis.com/spanner-omni/${VERSION}/SHA256SUMS"
@@ -289,7 +321,7 @@ To verify a downloaded Spanner Omni archive, follow these steps:
     Verified OK
     ```
 
-4.  From the directory that contains the downloaded archive and `SHA256SUMS` , validate the integrity of your downloaded archive against the verified checksum manifest:
+4.  From the directory that contains the downloaded archive, SBOM, and `SHA256SUMS` , validate the integrity of your downloaded files against the verified checksum manifest:
 
     - On Linux, validate the checksum:
 
@@ -300,14 +332,16 @@ To verify a downloaded Spanner Omni archive, follow these steps:
     - On macOS, validate the checksum:
 
       ```bash
-      awk -v file="ARCHIVE_FILENAME" '$2 == file' \
-          SHA256SUMS | shasum -a 256 -c -
+      awk -v file="ARCHIVE_FILENAME" \
+          '$2 == file || $2 == file ".spdx.json"' SHA256SUMS \
+          | shasum -a 256 -c -
       ```
 
-      Replace `ARCHIVE_FILENAME` with the downloaded archive filename, such as `spanner-omni-cli-2026.r6.2-darwin-arm.tar.gz` .
+      Replace `ARCHIVE_FILENAME` with the downloaded archive filename, such as `spanner-omni-cli-2026.r6.2-darwin-arm.tar.gz` . If you didn't download the `.spdx.json` SBOM file, omit `|| $2 == file ".spdx.json"` from the `awk` filter.
 
-    For the Linux (x86) CLI archive example, the output is similar to the following:
+    For the Linux (x86) CLI archive and SBOM example, the output is similar to the following:
 
     ```
     spanner-omni-cli-2026.r6.2-linux-x86_64.tar.gz: OK
+    spanner-omni-cli-2026.r6.2-linux-x86_64.tar.gz.spdx.json: OK
     ```

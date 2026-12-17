@@ -46,5 +46,4 @@
 200 https://docs.cloud.google.com/spanner/docs/images/api_layer.png
 200 https://docs.cloud.google.com/spanner/docs/images/query_execution.png
 200 https://docs.cloud.google.com/spanner/docs/images/shards_for_parallelism.png
-200 https://docs.cloud.google.com/spanner/docs/reference/graph-algorithms/traversal/yens-top-k-shortest-paths
 404 https://docs.cloud.google.com/spanner-omni/backup-restore

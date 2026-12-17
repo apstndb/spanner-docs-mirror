@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 > **Note:** This feature is available with the Spanner Enterprise edition and Enterprise Plus edition. For more information, see the [Spanner editions overview](https://docs.cloud.google.com/spanner/docs/editions-overview) .
 
-This page describes how to run queries against columnar data.
+To accelerate analytical workloads and aggregations in Spanner, you can query data that the [Spanner columnar engine](https://docs.cloud.google.com/spanner/docs/columnar-engine) stores in columnar format, which scans only the columns that a query references instead of entire rows. To force or disable columnar scans, use the `scan_method` query hint. You can also read columnar data from BigQuery by using federated queries.
 
 ## Query columnar data
 

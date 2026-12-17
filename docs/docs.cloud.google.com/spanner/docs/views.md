@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 > **PostgreSQL interface note:** Views are supported in PostgreSQL-dialect databases with some difference from open source PostgreSQL. In Spanner, views are read-only. Views can't be the target of an `INSERT` , `UPDATE` , or `DELETE` statement.
 
-This document introduces and describes Spanner views.
+Spanner views let you simplify queries, reuse logic, and control access to data without copying it. This document explains view concepts, including key benefits, query performance, and security models such as invoker's and definer's rights views.
 
 ## Overview
 
@@ -82,7 +82,7 @@ Views have limitations compared to actual tables that make them inappropriate fo
 
 - **Views cannot be indexed.**
 
-- **References to views cannot use [table hints](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#table-hints) .**
+- **References to views can't use [table hints](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#table_hints) .**
 
   However, the query that defines a view can include table hints on the tables it refers to.
 

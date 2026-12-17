@@ -132,7 +132,7 @@ The following is a summary of the updates made to the query optimizer in each re
 
 ### Version 3: August 1st, 2021
 
-- Adds a new join algorithm, merge join, enabled using a new [JOIN METHOD](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#join-methods) query hint value.
+- Adds a new join algorithm, merge join, enabled using a new [JOIN METHOD](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#join_methods) query hint value.
 
   Statement hint:
 
@@ -168,7 +168,7 @@ The following is a summary of the updates made to the query optimizer in each re
   JOIN/*@ join_method=merge_join */ (...)
   ```
 
-- Adds a new join algorithm, push broadcast hash join, enabled using a new [JOIN METHOD](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#join-methods) query hint value.
+- Adds a new join algorithm, push broadcast hash join, enabled using a new [JOIN METHOD](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#join_methods) query hint value.
 
   Join hint:
 

@@ -6,7 +6,7 @@ description: Process Spanner change stream records using Dataflow templates to b
 data_source: docs.cloud.google.com
 ---
 
-This page demonstrates how to create Dataflow pipelines that consume and forward Spanner change data by using [change streams](https://docs.cloud.google.com/spanner/docs/change-streams) . You can use the example code on this page to build custom pipelines.
+To build near real-time applications and data analytics workflows from Spanner data modifications, you can create Dataflow pipelines that ingest and forward change stream records. This document shows you how to configure the Apache Beam SpannerIO connector and build custom pipelines for downstream destinations, including BigQuery, Cloud Storage, and Pub/Sub. For more information about change streams, see [Change streams overview](https://docs.cloud.google.com/spanner/docs/change-streams) .
 
 ## Core concepts
 

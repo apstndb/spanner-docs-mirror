@@ -186,7 +186,7 @@ WHERE
 
 ### Set optimizer options for a query using a statement hint
 
-A [statement hint](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#statement-hints) is a hint on a query statement that changes the execution of the query from the default behavior. Setting the `OPTIMIZER_VERSION` hint on a statement forces that query to run using the specified query optimizer version.
+A [statement hint](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#statement_hints) is a hint on a query statement that changes the execution of the query from the default behavior. Setting the `OPTIMIZER_VERSION` hint on a statement forces that query to run using the specified query optimizer version.
 
 The `OPTIMIZER_VERSION` hint has the highest optimizer version precedence. If the statement hint is specified, it's used regardless of all other optimizer version settings.
 

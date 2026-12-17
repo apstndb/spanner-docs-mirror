@@ -12,7 +12,7 @@ data_source: docs.cloud.google.com
 
 > **Note:** This feature is available with the Spanner Enterprise Plus edition. For more information, see the [Spanner editions overview](https://docs.cloud.google.com/spanner/docs/editions-overview) .
 
-This page describes how to create and manage Spanner [instance partitions](https://docs.cloud.google.com/spanner/docs/geo-partitioning) .
+Spanner instance partitions let you store and serve data in different regional or multi-region configurations within a single instance, each with its own compute capacity. This document shows you how to manage [instance partitions](https://docs.cloud.google.com/spanner/docs/geo-partitioning) , including creating partitions, adjusting compute capacity by using manual scaling or the managed autoscaler, and deleting them.
 
 ## Create an instance partition
 

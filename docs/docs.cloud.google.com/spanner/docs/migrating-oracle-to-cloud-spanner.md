@@ -149,7 +149,7 @@ Spanner uses the [ANSI 2011 dialect of SQL with extensions](https://docs.cloud.g
 
 While Spanner does not support structured data as column definitions, structured data can be used in SQL queries using `ARRAY` and `STRUCT` types.
 
-For example, a query could be written to return all Albums for an artist using an `ARRAY` of `STRUCTs` in a single query (taking advantage of the pre-joined data). For more information see the [Notes about subqueries](https://docs.cloud.google.com/spanner/docs/query-syntax#notes-about-subqueries) section of the documentation.
+For example, a query could be written to return all Albums for an artist using an `ARRAY` of `STRUCTs` in a single query (taking advantage of the pre-joined data). For more information, see [Array subqueries](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/subqueries#array_subquery_concepts) .
 
 SQL queries can be profiled using the Spanner Studio page in the Google Cloud console to execute the query. In general, queries that perform full table scans on large tables are very expensive, and should be used sparingly.
 

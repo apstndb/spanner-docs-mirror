@@ -6,7 +6,7 @@ description: Learn how Spanner encrypts data in transit using TLS for secure com
 data_source: docs.cloud.google.com
 ---
 
-This page describes how Google and Spanner encrypt data in transit.
+Spanner encrypts data in transit by default. This document describes how Cloud Spanner API traffic is protected as it enters Google Front Ends (GFEs) and travels across Google's network.
 
 ## Overview
 

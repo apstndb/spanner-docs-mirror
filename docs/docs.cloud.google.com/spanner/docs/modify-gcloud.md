@@ -6,7 +6,7 @@ description: Insert, update, and delete data in Spanner using the gcloud CLI wit
 data_source: docs.cloud.google.com
 ---
 
-This page describes how to insert, update, and delete data using the [`gcloud`](https://docs.cloud.google.com/sdk) command-line tool.
+You can modify Spanner table data directly from your terminal or automated scripts without writing application code. This document shows you how to insert, update, and delete database rows by using DML statements or the `rows` command group in the [Google Cloud CLI](https://docs.cloud.google.com/sdk) .
 
 ## Modifying data using DML
 

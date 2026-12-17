@@ -46,7 +46,7 @@ Spanner doesn't support geospatial types. You can store values of these types by
 
 Spanner uses the [ANSI 2011 dialect of SQL with extensions](https://docs.cloud.google.com/spanner/docs/query-syntax) , and has many functions and operators to help translate and aggregate your data. Any SQL queries using MySQL-specific dialect, functions, and types need to be converted to be compatible with Spanner.
 
-Although Spanner doesn't support structured data as column definitions, you can use structured data in SQL queries using `ARRAY<>` and `STRUCT<>` types. For example, you can write a query that returns all Albums for an artist using an `ARRAY` of `STRUCT` s (taking advantage of the pre-joined data). For more information see the [Subqueries](https://docs.cloud.google.com/spanner/docs/query-syntax#subqueries) section of the documentation.
+Although Spanner doesn't support structured data as column definitions, you can use structured data in SQL queries using `ARRAY<>` and `STRUCT<>` types. For example, you can write a query that returns all Albums for an artist using an `ARRAY` of `STRUCT` s (taking advantage of the pre-joined data). For more information, see [Array subqueries](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/subqueries#array_subquery_concepts) .
 
 You can run SQL queries on the Spanner Studio page in the Google Cloud console. In general, queries that perform full table scans on large tables are very expensive, and should be used sparingly. For more information on optimizing SQL queries, see the [SQL best practices](https://docs.cloud.google.com/spanner/docs/sql-best-practices) documentation.
 

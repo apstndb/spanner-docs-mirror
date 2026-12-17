@@ -466,6 +466,119 @@ CALL ShortestPath(
 RETURN source_node.id AS source_id, target_node.id AS target_id, PATH_LENGTH(path) AS length, cost;
 ```
 
+### KShortestPaths
+
+`KShortestPaths` computes up to `k` shortest loopless paths between each node in a set of source nodes and each node in a set of target nodes by using Yen's algorithm. For each source-target node pair, `KShortestPaths` returns paths in non-decreasing order of cost. Each path visits a node at most once. For algorithm details, see [Yen's top-k shortest paths](https://docs.cloud.google.com/spanner/docs/reference/graph-algorithms/traversal/yens-top-k-shortest-paths) .
+
+If fewer than `k` loopless paths exist between a source and target node, `KShortestPaths` returns all available loopless paths. Unreachable pairs produce no output rows. When a source-target pair consists of the same node, `KShortestPaths` returns a single path for that pair that has no edges, a `cost` of `0` , and a `path_rank` of `0` . Edge weights must be finite and non-negative. If the algorithm encounters a negative or non-finite edge weight, the query fails.
+
+#### Function signature
+
+`KShortestPaths(input_parameters) YIELD source_node, target_node, path, cost, path_rank`
+
+#### Input parameters
+
+The following table lists the parameters for `KShortestPaths` , in addition to the [common input parameters](https://docs.cloud.google.com/spanner/docs/graph/run-algorithms#common-algorithm-input-parameters) :
+
+| Name           | Type                 | Required | Default | Description                                                                                                                                                 |
+|----------------|----------------------|----------|---------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `source_nodes` | Array of graph nodes | Yes      | N/A     | The source nodes for k-shortest paths calculation.                                                                                                          |
+| `target_nodes` | Array of graph nodes | Yes      | N/A     | The target nodes for k-shortest paths calculation.                                                                                                          |
+| `k`            | `INT64`              | No       | `1`     | The maximum number of shortest loopless paths to return for each source-target node pair. Must be an integer constant from `1` to `2147483647` , inclusive. |
+
+#### Output
+
+The following table describes the columns yielded by `KShortestPaths` :
+
+| Name          | Type                                                                                                                            | Description                                                                                                                                               |
+|---------------|---------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `source_node` | [`GRAPH_ELEMENT`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-data-types#graph_element_type) (node) | The source node of the path.                                                                                                                              |
+| `target_node` | [`GRAPH_ELEMENT`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/graph-data-types#graph_element_type) (node) | The target node of the path.                                                                                                                              |
+| `path`        | `GRAPH_PATH`                                                                                                                    | A loopless path from `source_node` to `target_node` . In the `RETURN` clause, you can return the number of edges in `path` by using `PATH_LENGTH(path)` . |
+| `cost`        | `FLOAT64`                                                                                                                       | The total weight of the path. When you don't specify the `edge_weight_property` parameter, each edge has a weight of `1` .                                |
+| `path_rank`   | `INT64`                                                                                                                         | The 0-based rank of the path for the source-target node pair, ordered by non-decreasing `cost` .                                                          |
+
+When you persist `KShortestPaths` output to a Spanner table, the destination table's primary key must include a property of `source_node` (for example, `source_node.id` ), a property of `target_node` , and `path_rank` . For the full requirements, see [Persist results to Spanner](https://docs.cloud.google.com/spanner/docs/graph/run-algorithms#requirements) .
+
+#### Examples
+
+The following example finds up to three shortest loopless paths from account `7` to account `16` in `FinGraph` and exports the results to Cloud Storage in CSV format:
+
+```googlesql
+EXPORT DATA OPTIONS (
+  uri = "gs://my-bucket-name/k-shortest-paths-output.csv",
+  format = "csv"
+) AS
+GRAPH FinGraph
+CALL KShortestPaths(
+    source_nodes => ARRAY {
+                      MATCH (n:Account {id: 7})
+                      RETURN n
+                    },
+    target_nodes => ARRAY {
+                      MATCH (n:Account {id: 16})
+                      RETURN n
+                    },
+    k => 3
+  ) YIELD source_node, target_node, path, cost, path_rank
+RETURN
+  source_node.id AS source_id,
+  target_node.id AS target_id,
+  path_rank,
+  PATH_LENGTH(path) AS length,
+  cost;
+```
+
+To persist `KShortestPaths` output to a Spanner table, complete the following steps:
+
+1.  Create a destination table whose primary key includes `source_id` , `target_id` , and `path_rank` :
+
+    ```googlesql
+    CREATE TABLE AccountKShortestPaths (
+      source_id INT64 NOT NULL,
+      target_id INT64 NOT NULL,
+      path_rank INT64 NOT NULL,
+      length INT64,
+      cost FLOAT64,
+    ) PRIMARY KEY (source_id, target_id, path_rank);
+    ```
+
+2.  Run the algorithm and persist the results to the table:
+
+    ```googlesql
+    EXPORT DATA OPTIONS (
+      format = "CLOUD_SPANNER",
+      table = "AccountKShortestPaths",
+      write_mode = "upsert_ignore_all"
+    ) AS
+    GRAPH FinGraph
+    CALL KShortestPaths(
+        source_nodes => ARRAY {
+                          MATCH (n:Account {id: 7})
+                          RETURN n
+                        },
+        target_nodes => ARRAY {
+                          MATCH (n:Account {id: 16})
+                          RETURN n
+                        },
+        k => 3
+      ) YIELD source_node, target_node, path, cost, path_rank
+    RETURN
+      source_node.id AS source_id,
+      target_node.id AS target_id,
+      path_rank,
+      PATH_LENGTH(path) AS length,
+      cost;
+    ```
+
+3.  After the query completes, verify the persisted results:
+
+    ```googlesql
+    SELECT source_id, target_id, path_rank, length, cost
+    FROM AccountKShortestPaths
+    ORDER BY source_id, target_id, path_rank;
+    ```
+
 ## What's next
 
 - [Spanner Graph run algorithms](https://docs.cloud.google.com/spanner/docs/graph/run-algorithms) .

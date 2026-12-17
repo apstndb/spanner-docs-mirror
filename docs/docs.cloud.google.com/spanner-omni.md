@@ -6,6 +6,8 @@ description: Get documentation for Spanner Omni
 data_source: docs.cloud.google.com
 ---
 
+![](https://docs.cloud.google.com/_static/clouddocs/images/icons/categories/databases-color.svg) Databases
+
 # Spanner Omni documentation
 
 Spanner Omni is a self-managed version of Spanner that you can run in your own environment—on-premises or on other clouds. It provides the same industry-leading consistency and scalability as the Google Cloud service. [Download Spanner Omni](https://docs.cloud.google.com/spanner-omni/download) to try it out at no charge. If you decide you want to use Spanner Omni for production use, [contact Google](https://cloud.google.com/consulting/spanner-omni) to learn about acquiring a license for the [commercial edition](https://docs.cloud.google.com/spanner-omni/editions-overview#commercial-edition) .

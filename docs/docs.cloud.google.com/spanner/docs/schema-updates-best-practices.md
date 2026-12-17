@@ -6,7 +6,7 @@ description: Learn about best practices for performing schema updates in Spanner
 data_source: docs.cloud.google.com
 ---
 
-This document describes best practices for updating schemas.
+Following these best practices when you update a Spanner schema helps you avoid throttling of queued schema updates, prevent failed updates, and keep long-running operations to a manageable size. This document outlines best practices for managing data definition language (DDL) operations, including batching statements, pacing updates, and handling long-running tasks such as index backfills.
 
 ## Procedures before you begin the schema update
 

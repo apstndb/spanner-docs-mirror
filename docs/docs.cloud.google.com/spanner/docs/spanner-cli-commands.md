@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 > **PostgreSQL interface note:** For PostgreSQL-dialect databases, you can use the [psql command-line tool](https://docs.cloud.google.com/spanner/docs/psql-commands) . The examples in this document are intended for GoogleSQL-dialect databases.
 
-This page summarizes the Spanner CLI supported commands.
+The Spanner CLI provides commands for querying and administering Spanner databases, including SQL execution, transaction management, and DDL batching.
 
 | **Command syntax**                                                                                              | **Description**                                                                                                                                                                                                                               |
 |-----------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|

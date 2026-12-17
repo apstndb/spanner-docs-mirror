@@ -6,7 +6,7 @@ description: Integrate Spanner change streams with Apache Kafka using a Debezium
 data_source: docs.cloud.google.com
 ---
 
-This page explains how to use the Kafka connector to consume and forward Spanner [change streams](https://docs.cloud.google.com/spanner/docs/change-streams) data.
+To consume and forward Spanner [change streams](https://docs.cloud.google.com/spanner/docs/change-streams) data to Kafka topics, you can use the Kafka connector. This document shows you how to install, configure, and manage the connector.
 
 ## Core concepts
 

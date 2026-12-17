@@ -50,3 +50,4 @@ Node similarity algorithms quantify how alike pairs of nodes are based on the st
 Path-finding algorithms compute optimal routes between nodes. This is useful for analyzing reachability and proximity between entities, tracing information flow or supply chains, and identifying the cheapest connections in a network.
 
 - [Many-to-many shortest paths](https://docs.cloud.google.com/spanner/docs/reference/graph-algorithms/traversal/shortest-paths) : Computes shortest paths between a given set of source nodes and a given set of target nodes.
+- [Yen's top-k shortest paths](https://docs.cloud.google.com/spanner/docs/reference/graph-algorithms/traversal/yens-top-k-shortest-paths) : Computes up to *k* shortest loopless paths between a source node and a target node.

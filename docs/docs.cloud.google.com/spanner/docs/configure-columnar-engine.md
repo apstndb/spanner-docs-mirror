@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 > **Note:** This feature is available with the Spanner Enterprise edition and Enterprise Plus edition. For more information, see the [Spanner editions overview](https://docs.cloud.google.com/spanner/docs/editions-overview) .
 
-This page describes how to enable Spanner columnar engine on a database, table, or index, and accelerate file format generation.
+To accelerate analytical queries and data scans, you can configure the Spanner columnar engine to store data in a columnar format. This document shows you how to enable the columnar engine on a database, table, or index, and how to speed up columnar format generation for existing data.
 
 ## Enable Spanner columnar engine (Google SQL)
 

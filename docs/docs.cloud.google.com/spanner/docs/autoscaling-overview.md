@@ -6,7 +6,7 @@ description: Automatically scale Spanner compute capacity in response to workloa
 data_source: docs.cloud.google.com
 ---
 
-This page explains how autoscaling works in Spanner, and introduces the two types of autoscaling you can use in Spanner.
+Autoscaling in Spanner automatically adjusts compute capacity in response to changes in workload and storage needs to help you maintain consistent application performance and reduce costs. To autoscale your instances, you can use Spanner managed autoscaling or the open source Autoscaler tool for Spanner.
 
 ## Scaling Spanner
 

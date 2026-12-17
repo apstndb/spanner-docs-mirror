@@ -6,7 +6,7 @@ description: Best practices for DML statements in Spanner to optimize performanc
 data_source: docs.cloud.google.com
 ---
 
-This page describes best practices for using data manipulation language (DML) and partitioned DML for GoogleSQL-dialect databases and PostgreSQL-dialect databases.
+This document describes best practices for using data manipulation language (DML) and partitioned DML in GoogleSQL-dialect databases and PostgreSQL-dialect databases. Following these practices helps you reduce lock contention and latency, and avoid unexpected results when you mix DML statements and mutations in one transaction.
 
 ## Use a `WHERE` clause to reduce the scope of locks
 

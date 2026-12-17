@@ -6,7 +6,7 @@ description: Create and manage Spanner backup schedules to automate database bac
 data_source: docs.cloud.google.com
 ---
 
-This page describes Spanner backup schedule operations and explains how to set up a backup schedule for your database.
+Spanner backup schedules automate recurring database backups to help protect against data loss and support disaster recovery. This document shows you how to create, view, update, and delete full and incremental backup schedules, and how to control access to them. For information about how backup schedules work, see [Backups overview](https://docs.cloud.google.com/spanner/docs/backup) .
 
 ## Before you begin
 

@@ -3242,7 +3242,7 @@ The following table hints are supported:
 <td><code>STRING</code></td>
 <td><ul>
 <li>If set to the name of an index, use that index instead of the base table. If the index can't provide all needed columns, perform a back join with the base table.</li>
-<li>If set to the string <code>_BASE_TABLE</code> , use the base table for the index strategy instead of an index. Note that this is the only valid value when <code>FORCE_INDEX</code> is used in a statement hint expression.</li>
+<li>If set to the string <code>_BASE_TABLE</code> , use the base table for the index strategy instead of an index. When you use <code>FORCE_INDEX</code> as a statement hint, <code>_BASE_TABLE</code> is the only valid value. For example, the <code>@{FORCE_INDEX=_BASE_TABLE}</code> statement hint makes Spanner use the base table instead of an index for every table scan in the statement, unless a <code>FORCE_INDEX</code> table hint specifies an index name for that scan.</li>
 </ul>
 <p>Note: <code>FORCE_INDEX</code> is actually a directive, not a hint, which means an error is raised if the index doesn't exist.</p></td>
 </tr>
@@ -3251,17 +3251,24 @@ The following table hints are supported:
 <td><code>TRUE</code><br />
 | <code>FALSE</code></td>
 <td><p>The group by scan optimization can make queries faster if they use <code>GROUP BY</code> or <code>SELECT DISTINCT</code> . It can be applied if the grouping keys can form a prefix of the underlying table or index key, and if the query requires only the first row from each group.</p>
-<p>The optimization is applied if the optimizer estimates that it will make the query more efficient. The hint overrides that decision. If the hint is set to <code>FALSE</code> , the optimization isn't considered. If the hint is set to <code>TRUE</code> , the optimization will be applied as long as it's legal to do so.</p></td>
+<p>By default, the optimizer applies this optimization only when it estimates that doing so makes the query more efficient. The hint overrides that decision. If you set the hint to <code>FALSE</code> , the optimizer doesn't consider the optimization. If you set the hint to <code>TRUE</code> , the optimizer applies the optimization as long as it's valid to do so.</p></td>
 </tr>
 <tr class="odd">
 <td><code>SCAN_METHOD</code></td>
-<td><code>AUTO</code> (default)<br />
-| <code>BATCH</code><br />
+<td><code>BATCH</code><br />
 | <code>ROW</code><br />
 | <code>COLUMNAR</code><br />
-| <code>NO_COLUMNAR</code></td>
-<td>Use this hint to enforce the query scan method.
-<p>The default Spanner scan method is <code>AUTO</code> (automatic). The <code>AUTO</code> setting specifies that batch-oriented query processing and columnar formatted data, if available, could be used to improve query performance. The <code>ROW</code> scan method forces the scan to read row formatted data and use row-oriented execution, whereas the <code>BATCH</code> scan method uses row formatted data and batch-oriented execution. The <code>COLUMNAR</code> scan method will read columnar formatted data, if available, and utilize batch-oriented execution. The <code>NO_COLUMNAR</code> scan method disables automatic selection of columnar formatted data but allows automatic selection of batch-oriented query processing, similar to the <code>AUTO</code> scan method. You can't manually set the scan method to <code>AUTO</code> , but if you remove the hint, then uses the <code>AUTO</code> scan method. For more information, see <a href="https://docs.cloud.google.com/spanner/docs/sql-best-practices#optimize-scans">Optimize scans</a> .</p></td>
+| <code>NO_COLUMNAR</code><br />
+| <code>BATCH_NO_COLUMNAR</code></td>
+<td><p>Use this hint to enforce the query scan method. If you omit the hint, Spanner uses the <code>AUTO</code> scan method, which can use batch-oriented execution and, if available, <a href="https://docs.cloud.google.com/spanner/docs/columnar-engine">columnar-formatted data</a> to improve query performance. You can't set <code>AUTO</code> explicitly. Specify one of the following values:</p>
+<ul>
+<li><code>BATCH</code> : Uses batch-oriented execution.</li>
+<li><code>ROW</code> : Forces the scan to read row-formatted data and use row-oriented execution.</li>
+<li><code>COLUMNAR</code> : Reads columnar-formatted data, if available, and uses batch-oriented execution.</li>
+<li><code>NO_COLUMNAR</code> : Works like <code>AUTO</code> , but doesn't use columnar-formatted data. Spanner can still choose batch-oriented execution.</li>
+<li><code>BATCH_NO_COLUMNAR</code> : Forces the scan to read row-formatted data and use batch-oriented execution.</li>
+</ul>
+<p>For more information, see <a href="https://docs.cloud.google.com/spanner/docs/query-tuning#optimize-scans">Batch-oriented scans</a> .</p></td>
 </tr>
 <tr class="even">
 <td><code>INDEX_STRATEGY</code></td>
@@ -3272,13 +3279,13 @@ The following table hints are supported:
 <td><code>SEEKABLE_KEY_SIZE</code></td>
 <td><code>0</code> to <code>16</code></td>
 <td><p>Forces the seekable key size to be equal to the specified value.</p>
-<p>The seekable key size is the length of the key (primary key or index key) that's used in a <a href="https://cloud.google.com/spanner/docs/query-execution-operators#filter_scan">seekable condition</a> , while the rest of the key is used in a residual condition.</p>
+<p>The seekable key size is the length of the key (primary key or index key) that's used in a <a href="https://docs.cloud.google.com/spanner/docs/query-operators-leaf#scan">seekable condition</a> , while the rest of the key is used in a <a href="https://docs.cloud.google.com/spanner/docs/query-operators-leaf#filter_scan">residual condition</a> .</p>
 <p>This hint requires the <code>FORCE_INDEX</code> hint to also be specified.</p></td>
 </tr>
 </tbody>
 </table>
 
-The following example shows how to use a [secondary index](https://docs.cloud.google.com/spanner/docs/secondary-indexes.md) when reading from a table, by appending an index directive of the form `@{FORCE_INDEX=index_name}` to the table name:
+The following example shows how to use a [secondary index](https://docs.cloud.google.com/spanner/docs/secondary-indexes) when reading from a table, by appending an index directive of the form `@{FORCE_INDEX=index_name}` to the table name:
 
 ```googlesql
 SELECT s.SingerId, s.FirstName, s.LastName, s.SingerInfo
@@ -3295,7 +3302,7 @@ FROM Singers@{FORCE_INDEX=SingersByFirstLastName} AS s JOIN
 WHERE s.FirstName = "Catalina" AND s.LastName > "M";
 ```
 
-Read more about index directives in [Secondary Indexes](https://docs.cloud.google.com/spanner/docs/secondary-indexes#index_directive) .
+For more information about index directives, see [Specify an index in a SQL statement](https://docs.cloud.google.com/spanner/docs/secondary-indexes#index-directive) .
 
 ### Join hints
 

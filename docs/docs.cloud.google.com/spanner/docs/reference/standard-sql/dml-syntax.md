@@ -596,7 +596,7 @@ The `WHERE` clause has an implicit alias to `table_name` . This alias lets you r
 DELETE FROM Singers WHERE FirstName = 'Alice';
 ```
 
-You can also create an explicit alias using the optional `AS` keyword. For more details on aliases, see [Query syntax](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#aliases_2) .
+You can also create an explicit alias using the optional `AS` keyword. For more information, see [Explicit aliases](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#explicit_alias_syntax) .
 
 ### THEN RETURN
 
@@ -825,7 +825,7 @@ SET BirthDate = '1990-10-10'
 WHERE FirstName = 'Marc' AND LastName = 'Richards';
 ```
 
-You can also create an explicit alias using the optional `AS` keyword. For more details on aliases, see [Query syntax](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#aliases_2) .
+You can also create an explicit alias using the optional `AS` keyword. For more information, see [Explicit aliases](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#explicit_alias_syntax) .
 
 ## UPDATE examples
 

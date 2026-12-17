@@ -6,12 +6,13 @@ description: A managed, mission-critical, globally consistent and scalable relat
 data_source: docs.cloud.google.com
 ---
 
-This document describes the production quotas and system limits for Spanner:
+Spanner uses quotas and system limits to help maintain fairness and reduce spikes in resource use. Quotas and system limits restrict how much of a resource your Google Cloud projects, folders, and organizations can use.
 
-- **Quotas** : resource allocations that you can request to adjust, typically through the Google Cloud console or the Cloud Quotas API.
-- **System limits** : constraints that you can't adjust with a quota request. Some system limits scale with your instance's compute capacity.
+*Quotas* have default values, but you can typically request adjustments. *System limits* are fixed values that can't be changed.
 
-The quota and system limit values are subject to change.
+In most cases, if you try to use more of a resource than its quota or system limit allows, the system blocks access, and your task fails.
+
+Although you can't adjust Spanner system limits with a quota request, some system limits scale with your instance's compute capacity. Quota and system limit values are subject to change. For more information, see the [Cloud Quotas overview](https://docs.cloud.google.com/docs/quotas/overview) .
 
 ## Quotas
 
