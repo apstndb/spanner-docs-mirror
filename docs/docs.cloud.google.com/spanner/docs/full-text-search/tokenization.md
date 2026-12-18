@@ -8,9 +8,7 @@ data_source: docs.cloud.google.com
 
 > **Note:** This feature is available with the Spanner Enterprise edition and Enterprise Plus edition. For more information, see the [Spanner editions overview](https://docs.cloud.google.com/spanner/docs/editions-overview) .
 
-This page describes how to add tokenization to tables. Tokenization is necessary to create the tokens that are used in the [search index](https://docs.cloud.google.com/spanner/docs/full-text-search/search-indexes) .
-
-Tokenization is the process of transforming values into tokens. The method you use to tokenize a document determines the types and efficiency of the searches that users can perform on it.
+Tokenization in Spanner transforms column values into searchable tokens stored in a `TOKENLIST` column to support full-text queries in a [search index](https://docs.cloud.google.com/spanner/docs/full-text-search/search-indexes) . The method you use to tokenize a document determines the types and efficiency of the searches that users can perform on it.
 
 Spanner provides *tokenizers* for natural language text, substrings, verbatim text, numbers, and booleans. The database schema uses the tokenizer that matches the type of search needed for the column. Tokenizers have the following characteristics:
 

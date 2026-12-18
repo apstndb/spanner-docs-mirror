@@ -8,9 +8,7 @@ data_source: docs.cloud.google.com
 
 > **Note:** This feature is available with the Spanner Enterprise edition and Enterprise Plus edition. For more information, see the [Spanner editions overview](https://docs.cloud.google.com/spanner/docs/editions-overview) .
 
-This document provides a guide on managing Spanner Graph schemas, detailing the processes for [creating](https://docs.cloud.google.com/spanner/docs/graph/create-update-drop-schema#create-property-graph-schema) , [updating](https://docs.cloud.google.com/spanner/docs/graph/create-update-drop-schema#update-property-graph-schema) , and [dropping](https://docs.cloud.google.com/spanner/docs/graph/create-update-drop-schema#drop-property-graph-schema) schemas using DDL statements. Spanner Graph schemas can also be [created in Spanner Studio](https://docs.cloud.google.com/spanner/docs/graph/create-update-drop-schema-visually) without writing manual DDL statements.
-
-For more information about property graph schemas, see the [Spanner Graph schema overview](https://docs.cloud.google.com/spanner/docs/graph/schema-overview) . If you encounter errors when you create a property graph schema, see [Troubleshoot Spanner Graph](https://docs.cloud.google.com/spanner/docs/graph/troubleshoot) .
+To query interconnected data alongside relational tables, you can define property graph schemas in Spanner. This document shows you how to create, update, and drop property graph schemas by using DDL statements. You can also [create and manage a Spanner Graph schema visually](https://docs.cloud.google.com/spanner/docs/graph/create-update-drop-schema-visually) in Spanner Studio. For schema concepts, see the [Spanner Graph schema overview](https://docs.cloud.google.com/spanner/docs/graph/schema-overview) . If you encounter errors, see [Troubleshoot Spanner Graph](https://docs.cloud.google.com/spanner/docs/graph/troubleshoot) .
 
 ## Create a property graph schema
 
@@ -261,3 +259,4 @@ CREATE OR REPLACE PROPERTY GRAPH sch2.FinGraph
 - [Manage Spanner Graph data](https://docs.cloud.google.com/spanner/docs/graph/insert-update-delete-data) .
 - [Learn about Spanner Graph queries](https://docs.cloud.google.com/spanner/docs/graph/queries-overview) .
 - [Learn best practices for tuning Spanner Graph queries](https://docs.cloud.google.com/spanner/docs/graph/best-practices-tuning-queries) .
+- Use the [Spanner Graph relational-to-graph skill](https://docs.cloud.google.com/spanner/docs/agent-skills-overview#spanner-relational-to-graph) .

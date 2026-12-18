@@ -6,7 +6,7 @@ description: Monitor CPU utilization in your Spanner instance to optimize perfor
 data_source: docs.cloud.google.com
 ---
 
-This page describes the CPU utilization metrics that Spanner provides. You can view these metrics [in the Google Cloud console](https://docs.cloud.google.com/spanner/docs/monitoring-console) and [in the Cloud Monitoring console](https://docs.cloud.google.com/spanner/docs/monitoring-cloud) .
+CPU utilization metrics in Spanner report an instance's processing load to help you identify performance bottlenecks, investigate request latency, and plan compute capacity. You can view these metrics [in the Google Cloud console](https://docs.cloud.google.com/spanner/docs/monitoring-console) and [in the Cloud Monitoring console](https://docs.cloud.google.com/spanner/docs/monitoring-cloud) to monitor usage by task priority and operation type. You can also [create alerts](https://docs.cloud.google.com/spanner/docs/monitoring-cloud#create-alert) to keep utilization below recommended maximums.
 
 ## CPU utilization and task priority
 

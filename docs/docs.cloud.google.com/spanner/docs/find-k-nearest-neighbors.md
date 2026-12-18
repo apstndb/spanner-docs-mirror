@@ -8,14 +8,18 @@ data_source: docs.cloud.google.com
 
 > **Note:** This feature is available with the Spanner Enterprise edition and Enterprise Plus edition. For more information, see the [Spanner editions overview](https://docs.cloud.google.com/spanner/docs/editions-overview) .
 
-This page describes how to perform a vector similarity search in Spanner by using the cosine distance, Euclidean distance, and dot product vector functions to find K-nearest neighbors. This information applies to both GoogleSQL-dialect databases and PostgreSQL-dialect databases. Before you read this page, it's important that you understand the following concepts:
+You can use vector distance functions in Spanner to find K-nearest neighbors (KNN) for semantic search and retrieval-augmented generation. This document shows you how to query vector embeddings in GoogleSQL-dialect databases and PostgreSQL-dialect databases.
+
+## Key concepts
+
+Before you use vector distance functions, understand the following concepts:
 
 - [Euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distance) : measures the shortest distance between two vectors.
 - [Cosine distance](https://en.wikipedia.org/wiki/Cosine_similarity#Cosine_distance) : measures the cosine of the angle between two vectors.
 - [Dot product](https://mathworld.wolfram.com/DotProduct.html) : calculates the cosine of the angle multiplied by the product of corresponding vector magnitudes. If you know that all the vector embeddings in your dataset are normalized, then you can use `DOT_PRODUCT()` as a distance function.
 - [K-nearest neighbors (KNN)](https://en.wikipedia.org/wiki/K-nearest_neighbors_algorithm) : a supervised machine learning algorithm used to solve classification or regression problems.
 
-You can use vector distance functions to perform K-nearest neighbors (KNN) vector search for use cases like similarity search or retrieval-augmented generation. Spanner supports the `COSINE_DISTANCE()` , `EUCLIDEAN_DISTANCE()` , and `DOT_PRODUCT()` functions, which operate on vector embeddings, allowing you to find the KNN of the input embedding.
+Spanner supports the `COSINE_DISTANCE()` , `EUCLIDEAN_DISTANCE()` , and `DOT_PRODUCT()` functions, which operate on vector embeddings, letting you find the KNN of the input embedding.
 
 For example, after you [generate and save your operational Spanner data as vector embeddings](https://docs.cloud.google.com/spanner/docs/ml-tutorial-embeddings) , you can then provide these vector embeddings as an input parameter in your query to find the nearest vectors in N-dimensional space to search for semantically similar or related items.
 

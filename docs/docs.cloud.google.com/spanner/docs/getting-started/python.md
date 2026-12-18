@@ -8,27 +8,32 @@ data_source: docs.cloud.google.com
 
 ## Objectives
 
-This tutorial walks you through the following steps using the Spanner client library for Python:
+In this tutorial, you perform the following tasks by using the Spanner client library for Python:
 
 - Create a Spanner instance and database.
-- Write, read, and execute SQL queries on data in the database.
+- Write, read, and run SQL queries on data in the database.
 - Update the database schema.
-- Update data using a read-write transaction.
+- Update data by using a read-write transaction.
 - Add a secondary index to the database.
-- Use the index to read and execute SQL queries on data.
-- Retrieve data using a read-only transaction.
+- Use the index to read and run SQL queries on data.
+- Retrieve data by using a read-only transaction.
 
 ## Costs
 
-This tutorial uses Spanner, which is a billable component of the Google Cloud. For information on the cost of using Spanner, see [Pricing](https://cloud.google.com/spanner/pricing) .
+This tutorial uses Spanner, which is a billable component of the Google Cloud. For more information about the cost of using Spanner, see [Pricing](https://cloud.google.com/spanner/pricing) .
 
 ## Before you begin
 
-Complete the steps described in [Set up](https://docs.cloud.google.com/spanner/docs/getting-started/set-up#set_up_a_project) , which cover creating and setting a default Google Cloud project, enabling billing, enabling the Cloud Spanner API, and setting up OAuth 2.0 to get authentication credentials to use the Cloud Spanner API.
+Complete the steps described in [Set up](https://docs.cloud.google.com/spanner/docs/getting-started/set-up#set_up_a_project) . The setup steps cover the following tasks:
+
+- Creating and setting a default Google Cloud project.
+- Enabling billing.
+- Enabling the Cloud Spanner API.
+- Setting up OAuth 2.0 to get authentication credentials to use the Cloud Spanner API.
 
 In particular, make sure that you run [`gcloud auth application-default login`](https://docs.cloud.google.com/sdk/gcloud/reference/auth/application-default/login) to set up your local development environment with authentication credentials.
 
-> **Note:** If you don't plan to keep the resources that you create in this tutorial, consider creating a new Google Cloud project instead of selecting an existing project. After you finish the tutorial, you can delete the project, removing all resources associated with the project.
+> **Note:** If you don't plan to keep the resources that you create in this tutorial, consider creating a new Google Cloud project instead of selecting an existing project. After you finish the tutorial, you can delete the project to remove all associated resources.
 
 ## Prepare your local Python environment
 
@@ -56,23 +61,28 @@ In particular, make sure that you run [`gcloud auth application-default login`](
     pip install -r requirements.txt
     ```
 
-## Create an instance
+## Create a Spanner instance
 
-When you first use Spanner, you must create an instance, which is an allocation of resources that are used by Spanner databases. When you create an instance, you choose an *instance configuration* , which determines where your data is stored, and also the number of nodes to use, which determines the amount of serving and storage resources in your instance.
+When you first use Spanner, you must create an instance. An instance is an allocation of resources that Spanner databases use. When you create an instance, you choose the following:
 
-See [Create an instance](https://docs.cloud.google.com/spanner/docs/create-manage-instances#create-instance) to learn how to create a Spanner instance using any of the following methods. You can name your instance `test-instance` to use it with other topics in this document that reference an instance named `test-instance` .
+- An *instance configuration* , which determines where your data is stored.
+- The number of nodes to use, which determines the amount of serving and storage resources in your instance.
+
+You can name your instance `test-instance` to match the examples in the rest of this tutorial.
+
+To learn how to create a Spanner instance, see [Create an instance](https://docs.cloud.google.com/spanner/docs/create-manage-instances#create-instance) . You can create an instance by using any of the following methods:
 
 - The Google Cloud CLI
 - The Google Cloud console
 - A client library (C++, C#, Go, Java, Node.js, PHP, Python, Ruby, or Rust)
 
-## Look through sample files
+## Look through the Spanner sample files
 
 The samples repository contains a sample that shows how to use Spanner with Python.
 
-Take a look through the `snippets.py` file, which shows how to use Spanner. The code shows how to create and use a new database. The data uses the example schema shown in the [Schema and data model](https://docs.cloud.google.com/spanner/docs/schema-and-data-model#creating-interleaved-tables) page.
+Take a look through the `snippets.py` file, which shows how to use Spanner. The code shows how to create and use a new database. The data uses the example schema shown in the [Schema and data model](https://docs.cloud.google.com/spanner/docs/schema-and-data-model#create-interleaved-tables) page.
 
-## Create a database
+## Create a Spanner database
 
 ### GoogleSQL
 
@@ -86,15 +96,17 @@ python snippets.py test-instance --database-id example-db create_database
 python pg_snippets.py test-instance --database-id example-db create_database
 ```
 
-You should see:
+The output is similar to the following:
 
 ```python
 Created database example-db on instance test-instance
 ```
 
+For GoogleSQL, the output line shows the full database path and the full instance path.
+
 The following code creates a database and two tables in the database.
 
-> **Note:** The subsequent code samples use these two tables. If you don't execute this code, then create the tables by using the Google Cloud console or the gcloud CLI. For more information, see the [example schema](https://docs.cloud.google.com/spanner/docs/schema-and-data-model#creating-interleaved-tables) .
+> **Note:** The code samples in the rest of this tutorial use these two tables. If you don't run this code, create the tables by using the Google Cloud console or the gcloud CLI. For more information, see the [example schema](https://docs.cloud.google.com/spanner/docs/schema-and-data-model#create-interleaved-tables) .
 
 ### GoogleSQL
 
@@ -199,7 +211,7 @@ The next step is to write data to your database.
 
 ## Create a database client
 
-Before you can do reads or writes, you must create a [`Client`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/client-api) . You can think of a `Client` as a database connection: all of your interactions with Spanner must go through a `Client` . Typically you create a `Client` when your application starts up, then you re-use that `Client` to read, write, and execute transactions. The following code shows how to create a client.
+Before you can do reads or writes, you must create a [`Client`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/google.cloud.spanner_v1.client.Client) object, which is the top-level entry point used to obtain an `Instance` and then a [`Database`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/google.cloud.spanner_v1.database.Database) object. The `Database` object works like a long-lived connection pool that manages sessions and runs reads, writes, and transactions. Typically, you create the `Client` and `Database` objects when your application starts and reuse them for the lifetime of the application. The following code shows how to create a client:
 
 ```python
 # Imports the Google Cloud Client Library.
@@ -227,13 +239,13 @@ with database.snapshot() as snapshot:
         print(row)
 ```
 
-Read more in the [`Client`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/client-api) reference.
+For more information, see the [`Client`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/google.cloud.spanner_v1.client.Client) reference.
 
 ## Write data with DML
 
-You can insert data using Data Manipulation Language (DML) in a read-write transaction.
+You can insert data by using data manipulation language (DML) in a read-write transaction.
 
-You use the `execute_update()` method to execute a DML statement.
+You use the `execute_update()` method to run a DML statement.
 
 ```python
 # instance_id = "your-spanner-instance"
@@ -255,29 +267,29 @@ def insert_singers(transaction):
 database.run_in_transaction(insert_singers)
 ```
 
-Run the sample using the `insert_with_dml` argument.
+Run the sample by using the `insert_with_dml` argument:
 
 ```python
 python snippets.py test-instance --database-id example-db insert_with_dml
 ```
 
-You should see:
+The output is similar to the following:
 
 ```python
 4 record(s) inserted.
 ```
 
-> **Note:** There are limits to commit size. See [CRUD limit](https://docs.cloud.google.com/spanner/quotas#limits-for) for more information.
+> **Note:** Spanner limits the size of a single commit. For more information, see [CRUD limit](https://docs.cloud.google.com/spanner/quotas#limits-for) .
 
 ## Write data with mutations
 
-You can also insert data using [mutations](https://docs.cloud.google.com/spanner/docs/modify-mutation-api) .
+You can also insert data by using [mutations](https://docs.cloud.google.com/spanner/docs/modify-mutation-api) .
 
-You write data using a [`Batch`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/batch-api) object. A `Batch` object is a container for mutation operations. A mutation represents a sequence of inserts, updates, and deletes that Spanner applies atomically to different rows and tables in a Spanner database.
+You write data by using a [`Batch`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/google.cloud.spanner_v1.batch.Batch) object. A `Batch` object is a container for mutation operations. A mutation represents a sequence of inserts, updates, and deletes that Spanner applies atomically to different rows and tables in a Spanner database.
 
 The [`insert()`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/batch-usage#inserting-records-using-a-batch) method in the `Batch` class adds one or more insert mutations to the batch. All mutations in a single batch are applied atomically.
 
-This code shows how to write the data using mutations:
+The following code shows how to write the data by using mutations:
 
 ```python
 def insert_data(instance_id, database_id):
@@ -318,27 +330,27 @@ def insert_data(instance_id, database_id):
     print("Inserted data.")
 ```
 
-Run the sample using the `insert_data` argument.
+Run the sample by using the `insert_data` argument:
 
 ```python
 python snippets.py test-instance --database-id example-db insert_data
 ```
 
-You should see:
+The output is similar to the following:
 
 ```python
 Inserted data.
 ```
 
-> **Note:** There are limits to commit size. See [CRUD limit](https://docs.cloud.google.com/spanner/quotas#limits-for) for more information.
+> **Note:** Spanner limits the size of a single commit. For more information, see [CRUD limit](https://docs.cloud.google.com/spanner/quotas#limits-for) .
 
-## Query data using SQL
+## Query data with SQL
 
-Spanner supports a SQL interface for reading data, which you can access on the command line using the Google Cloud CLI or programmatically using the Spanner client library for Python.
+Spanner supports a SQL interface for reading data. You can access the SQL interface on the command line by using the gcloud CLI or programmatically by using the Spanner client library for Python.
 
-### On the command line
+### Query data with the gcloud CLI
 
-Execute the following SQL statement to read the values of all columns from the `Albums` table:
+Run the following SQL statement to read the values of all columns from the `Albums` table:
 
 ### GoogleSQL
 
@@ -354,9 +366,9 @@ gcloud spanner databases execute-sql example-db --instance=test-instance \
     --sql='FROM Albums |> SELECT SingerId, AlbumId, AlbumTitle'
 ```
 
-> **Note:** For the GoogleSQL reference, see [Standard SQL syntax in GoogleSQL](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax) or [Pipe syntax in GoogleSQL](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/pipe-syntax) ; for PostgreSQL reference, see [PostgreSQL lexical structure and syntax](https://docs.cloud.google.com/spanner/docs/reference/postgresql/lexical) .
+> **Note:** For the GoogleSQL reference, see [Standard SQL syntax in GoogleSQL](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax) or [Pipe syntax in GoogleSQL](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/pipe-syntax) . For the PostgreSQL reference, see [PostgreSQL lexical structure and syntax](https://docs.cloud.google.com/spanner/docs/reference/postgresql/lexical) .
 
-The result shows:
+The output is similar to the following:
 
 ```python
 SingerId AlbumId AlbumTitle
@@ -371,9 +383,9 @@ SingerId AlbumId AlbumTitle
 
 In addition to executing a SQL statement on the command line, you can issue the same SQL statement programmatically using the Spanner client library for Python.
 
-Use the [`execute_sql()`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/snapshot-api#google.cloud.spanner_v1.snapshot.Snapshot.execute_sql) method of a [`Snapshot`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/snapshot-api) object to run the SQL query. To get a `Snapshot` object, call the [`snapshot()`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/database-api#google.cloud.spanner_v1.database.Database.snapshot) method of the [`Database`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/database-api) class in a `with` statement.
+Use the [`execute_sql()`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/google.cloud.spanner_v1.snapshot.Snapshot#google_cloud_spanner_v1_snapshot_Snapshot_execute_sql) method of a [`Snapshot`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/google.cloud.spanner_v1.snapshot.Snapshot) object to run the SQL query. To get a `Snapshot` object, call the [`snapshot()`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/google.cloud.spanner_v1.database.Database#google_cloud_spanner_v1_database_Database_snapshot) method of the [`Database`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/google.cloud.spanner_v1.database.Database) class in a `with` statement.
 
-Here's how to issue the query and access the data:
+The following code shows how to issue the query and access the data:
 
 ```python
 def query_data(instance_id, database_id):
@@ -391,13 +403,13 @@ def query_data(instance_id, database_id):
             print("SingerId: {}, AlbumId: {}, AlbumTitle: {}".format(*row))
 ```
 
-Run the sample using the `query_data` argument.
+Run the sample by using the `query_data` argument:
 
 ```python
 python snippets.py test-instance --database-id example-db query_data
 ```
 
-You should see the following result:
+The output is similar to the following:
 
 ```python
 SingerId: 2, AlbumId: 2, AlbumTitle: Forever Hold Your Peace
@@ -407,11 +419,11 @@ SingerId: 2, AlbumId: 3, AlbumTitle: Terrified
 SingerId: 1, AlbumId: 1, AlbumTitle: Total Junk
 ```
 
-### Query using a SQL parameter
+### Query data with a SQL parameter
 
-If your application has a frequently executed query, you can improve its performance by parameterizing it. The resulting parametric query can be cached and reused, which reduces compilation costs. For more information, see [Use query parameters to speed up frequently executed queries](https://docs.cloud.google.com/spanner/docs/sql-best-practices#query-parameters) .
+If your application runs a query frequently, you can parameterize the query to improve its performance. The resulting parametric query can be cached and reused, which reduces compilation costs. For more information, see [Use query parameters to speed up frequently executed queries](https://docs.cloud.google.com/spanner/docs/sql-best-practices#query-parameters) .
 
-Here is an example of using a parameter in the `WHERE` clause to query records containing a specific value for `LastName` .
+The following example uses a parameter in the `WHERE` clause to query records that contain a specific value for the `LastName` column.
 
 ### GoogleSQL
 
@@ -454,7 +466,7 @@ with database.snapshot() as snapshot:
         print("SingerId: {}, FirstName: {}, LastName: {}".format(*row))
 ```
 
-Run the sample using the query_data_with_parameter argument.
+Run the sample by using the `query_data_with_parameter` argument:
 
 ### GoogleSQL
 
@@ -464,7 +476,7 @@ python snippets.py test-instance --database-id example-db query_data_with_parame
 
 python pg_snippets.py test-instance --database-id example-db query_data_with_parameter
 
-You should see the following result:
+The output is similar to the following:
 
 ```python
 SingerId: 12, FirstName: Melissa, LastName: Garcia
@@ -474,9 +486,9 @@ SingerId: 12, FirstName: Melissa, LastName: Garcia
 
 In addition to Spanner's SQL interface, Spanner also supports a read interface.
 
-Use the [`read()`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/snapshot-api#google.cloud.spanner_v1.snapshot.Snapshot.read) method of a [`Snapshot`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/snapshot-api) object to read rows from the database. To get a `Snapshot` object, call the [`snapshot()`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/database-api#google.cloud.spanner_v1.database.Database.snapshot) method of the [`Database`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/database-api) class in a `with` statement. Use a [`KeySet`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/keyset-api) object to define a collection of keys and key ranges to read.
+Use the [`read()`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/google.cloud.spanner_v1.snapshot.Snapshot#google_cloud_spanner_v1_snapshot_Snapshot_read) method of a [`Snapshot`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/google.cloud.spanner_v1.snapshot.Snapshot) object to read rows from the database. To get a `Snapshot` object, call the [`snapshot()`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/google.cloud.spanner_v1.database.Database#google_cloud_spanner_v1_database_Database_snapshot) method of the [`Database`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/google.cloud.spanner_v1.database.Database) class in a `with` statement. Use a [`KeySet`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/google.cloud.spanner_v1.keyset.KeySet) object to define a collection of keys and key ranges to read.
 
-Here's how to read the data:
+The following code shows how to read the data:
 
 ```python
 def read_data(instance_id, database_id):
@@ -495,13 +507,13 @@ def read_data(instance_id, database_id):
             print("SingerId: {}, AlbumId: {}, AlbumTitle: {}".format(*row))
 ```
 
-Run the sample using the `read_data` argument.
+Run the sample by using the `read_data` argument:
 
 ```python
 python snippets.py test-instance --database-id example-db read_data
 ```
 
-You should see output similar to:
+The output is similar to the following:
 
 ```python
 SingerId: 1, AlbumId: 1, AlbumTitle: Total Junk
@@ -513,13 +525,19 @@ SingerId: 2, AlbumId: 3, AlbumTitle: Terrified
 
 ## Update the database schema
 
-Assume you need to add a new column called `MarketingBudget` to the `Albums` table. Adding a new column to an existing table requires an update to your database schema. Spanner supports schema updates to a database while the database continues to serve traffic. Schema updates don't require taking the database offline and they don't lock entire tables or columns; you can continue writing data to the database during the schema update. Read more about supported schema updates and schema change performance in [Make schema updates](https://docs.cloud.google.com/spanner/docs/schema-updates) .
+This section shows how to add a new column called `MarketingBudget` to the `Albums` table. Adding a new column to an existing table requires an update to your database schema. Spanner supports updating a database schema while the database continues to serve traffic:
 
-### Add a column
+- You don't need to take the database offline.
+- Spanner doesn't lock entire tables or columns.
+- You can continue writing data to the database during the schema update.
 
-You can add a column on the command line using the Google Cloud CLI or programmatically using the Spanner client library for Python.
+For more information about supported schema updates and schema change performance, see [Make schema updates](https://docs.cloud.google.com/spanner/docs/schema-updates) .
 
-#### On the command line
+### Add a column to a table
+
+You can add a column on the command line by using the gcloud CLI or programmatically by using the Spanner client library for Python.
+
+#### Add a column with the gcloud CLI
 
 Use the following [`ALTER TABLE`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#alter_table) command to add the new column to the table:
 
@@ -537,7 +555,7 @@ gcloud spanner databases ddl update example-db --instance=test-instance \
     --ddl='ALTER TABLE Albums ADD COLUMN MarketingBudget BIGINT'
 ```
 
-You should see:
+The output is similar to the following:
 
 ```python
 Schema updating...done.
@@ -545,7 +563,7 @@ Schema updating...done.
 
 #### Use the Spanner client library for Python
 
-Use the [`update_ddl()`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/database-api#google.cloud.spanner_v1.database.Database.update_ddl) method of the [`Database`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/database-api) class to modify the schema:
+Use the [`update_database_ddl()`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/google.cloud.spanner_admin_database_v1.services.database_admin.DatabaseAdminClient#google_cloud_spanner_admin_database_v1_services_database_admin_DatabaseAdminClient_update_database_ddl) method of the `DatabaseAdminClient` class to modify the schema:
 
 ### GoogleSQL
 
@@ -599,7 +617,7 @@ def add_column(instance_id, database_id):
     print("Added the MarketingBudget column.")
 ```
 
-Run the sample using the `add_column` argument.
+Run the sample by using the `add_column` argument:
 
 ### GoogleSQL
 
@@ -609,7 +627,7 @@ python snippets.py test-instance --database-id example-db add_column
 
 python pg_snippets.py test-instance --database-id example-db add_column
 
-You should see:
+The output is similar to the following:
 
 ```python
 Added the MarketingBudget column.
@@ -617,7 +635,7 @@ Added the MarketingBudget column.
 
 ### Write data to the new column
 
-The following code writes data to the new column. It sets `MarketingBudget` to `100000` for the row keyed by `Albums(1, 1)` and to `500000` for the row keyed by `Albums(2, 2)` .
+The following code writes data to the new `MarketingBudget` column, setting the column to `100000` for the row keyed by `Albums(1, 1)` and to `500000` for the row keyed by `Albums(2, 2)` .
 
 ```python
 def update_data(instance_id, database_id):
@@ -644,15 +662,15 @@ def update_data(instance_id, database_id):
     print("Updated data.")
 ```
 
-Run the sample using the `update_data` argument.
+Run the sample by using the `update_data` argument:
 
 ```python
 python snippets.py test-instance --database-id example-db update_data
 ```
 
-You can also execute a SQL query or a read call to fetch the values that you just wrote.
+You can also run a SQL query or a read call to fetch the values that you wrote.
 
-Here's the code to execute the query:
+The following code runs the query:
 
 ```python
 def query_data_with_new_column(instance_id, database_id):
@@ -677,13 +695,13 @@ def query_data_with_new_column(instance_id, database_id):
             print("SingerId: {}, AlbumId: {}, MarketingBudget: {}".format(*row))
 ```
 
-To execute this query, run the sample using the `query_data_with_new_column` argument.
+To query the updated values, run the sample by using the `query_data_with_new_column` argument:
 
 ```python
 python snippets.py test-instance --database-id example-db query_data_with_new_column
 ```
 
-You should see:
+The output is similar to the following:
 
 ```python
 SingerId: 2, AlbumId: 2, MarketingBudget: 500000
@@ -693,11 +711,11 @@ SingerId: 2, AlbumId: 3, MarketingBudget: None
 SingerId: 1, AlbumId: 1, MarketingBudget: 100000
 ```
 
-## Update data
+## Update data with DML
 
-You can update data using DML in a read-write transaction.
+You can update data by using DML in a read-write transaction.
 
-You use the `execute_update()` method to execute a DML statement.
+You use the `execute_update()` method to run a DML statement.
 
 ```python
 # instance_id = "your-spanner-instance"
@@ -759,13 +777,13 @@ def transfer_budget(transaction):
 database.run_in_transaction(transfer_budget)
 ```
 
-Run the sample using the `write_with_dml_transaction` argument.
+Run the sample by using the `write_with_dml_transaction` argument:
 
 ```python
 python snippets.py test-instance --database-id example-db write_with_dml_transaction
 ```
 
-You should see:
+The output is similar to the following:
 
 ```python
 Transferred 200000 from Album2's budget to Album1's
@@ -783,9 +801,9 @@ After you add a secondary index, Spanner automatically uses it for SQL queries t
 
 ### Add a secondary index
 
-You can add an index on the command line using the gcloud CLI or programmatically using the Spanner client library for Python.
+You can add an index on the command line by using the gcloud CLI or programmatically by using the Spanner client library for Python.
 
-#### On the command line
+#### Add a secondary index with the gcloud CLI
 
 Use the following [`CREATE INDEX`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#create_index) command to add an index to the database:
 
@@ -802,7 +820,7 @@ Schema updating...done.
 
 #### Using the Spanner client library for Python
 
-Use the [`update_ddl()`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/database-api#google.cloud.spanner_v1.database.Database.update_ddl) method of the [`Database`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/database-api) class to add an index:
+Use the [`update_database_ddl()`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/google.cloud.spanner_admin_database_v1.services.database_admin.DatabaseAdminClient#google_cloud_spanner_admin_database_v1_services_database_admin_DatabaseAdminClient_update_database_ddl) method of the `DatabaseAdminClient` class to add an index:
 
 ```python
 def add_index(instance_id, database_id):
@@ -828,13 +846,13 @@ def add_index(instance_id, database_id):
     print("Added the AlbumsByAlbumTitle index.")
 ```
 
-Run the sample using the `add_index` argument.
+Run the sample by using the `add_index` argument:
 
 ```python
 python snippets.py test-instance --database-id example-db add_index
 ```
 
-Adding an index can take a few minutes. After the index is added, you should see:
+Adding an index can take a few minutes. After Spanner adds the index, the output is similar to the following:
 
 ```python
 Added the AlbumsByAlbumTitle index.
@@ -844,7 +862,7 @@ Added the AlbumsByAlbumTitle index.
 
 For SQL queries, Spanner automatically uses an appropriate index. In the read interface, you must specify the index in your request.
 
-To use the index in the read interface, provide an `Index` argument to the [`read()`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/snapshot-api#google.cloud.spanner_v1.snapshot.Snapshot.read) method of a [`Snapshot`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/snapshot-api) object. To get a `Snapshot` object, call the [`snapshot()`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/database-api#google.cloud.spanner_v1.database.Database.snapshot) method of the [`Database`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/database-api) class in a `with` statement.
+To use the index in the read interface, provide an `index` argument to the [`read()`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/google.cloud.spanner_v1.snapshot.Snapshot#google_cloud_spanner_v1_snapshot_Snapshot_read) method of a [`Snapshot`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/google.cloud.spanner_v1.snapshot.Snapshot) object. To get a `Snapshot` object, call the [`snapshot()`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/google.cloud.spanner_v1.database.Database#google_cloud_spanner_v1_database_Database_snapshot) method of the [`Database`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/google.cloud.spanner_v1.database.Database) class in a `with` statement.
 
 ```python
 def read_data_with_index(instance_id, database_id):
@@ -874,13 +892,13 @@ def read_data_with_index(instance_id, database_id):
             print("AlbumId: {}, AlbumTitle: {}".format(*row))
 ```
 
-Run the sample using the `read_data_with_index` argument.
+Run the sample by using the `read_data_with_index` argument:
 
 ```python
 python snippets.py test-instance --database-id example-db read_data_with_index
 ```
 
-You should see:
+The output is similar to the following:
 
 ```python
 AlbumId: 2, AlbumTitle: Forever Hold Your Peace
@@ -896,7 +914,7 @@ You might have noticed that the previous read example doesn't include reading th
 
 Create an alternate definition of `AlbumsByAlbumTitle` that stores a copy of `MarketingBudget` in the index.
 
-#### On the command line
+#### Add a storing index with the gcloud CLI
 
 ### GoogleSQL
 
@@ -920,7 +938,7 @@ Schema updating...done.
 
 #### Using the Spanner client library for Python
 
-Use the [`update_ddl()`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/database-api#google.cloud.spanner_v1.database.Database.update_ddl) method of the [`Database`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/database-api) class to add an index with a `STORING` clause:
+Use the [`update_database_ddl()`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/google.cloud.spanner_admin_database_v1.services.database_admin.DatabaseAdminClient#google_cloud_spanner_admin_database_v1_services_database_admin_DatabaseAdminClient_update_database_ddl) method of the `DatabaseAdminClient` class to add an index with a `STORING` clause:
 
 ```python
 def add_storing_index(instance_id, database_id):
@@ -949,13 +967,13 @@ def add_storing_index(instance_id, database_id):
     print("Added the AlbumsByAlbumTitle2 index.")
 ```
 
-Run the sample using the `add_storing_index` argument.
+Run the sample by using the `add_storing_index` argument:
 
 ```python
 python snippets.py test-instance --database-id example-db add_storing_index
 ```
 
-You should see:
+The output is similar to the following:
 
 ```python
 Added the AlbumsByAlbumTitle2 index.
@@ -993,13 +1011,13 @@ def read_data_with_storing_index(instance_id, database_id):
             print("AlbumId: {}, AlbumTitle: {}, " "MarketingBudget: {}".format(*row))
 ```
 
-Run the sample using the `read_data_with_storing_index` argument.
+Run the sample by using the `read_data_with_storing_index` argument:
 
 ```python
 python snippets.py test-instance --database-id example-db read_data_with_storing_index
 ```
 
-You should see output similar to:
+The output is similar to the following:
 
 ```python
 AlbumId: 2, AlbumTitle: Forever Hold Your Peace, MarketingBudget: 300000
@@ -1009,11 +1027,11 @@ AlbumId: 3, AlbumTitle: Terrified, MarketingBudget: None
 AlbumId: 1, AlbumTitle: Total Junk, MarketingBudget: 300000
 ```
 
-## Retrieve data using read-only transactions
+## Retrieve data with read-only transactions
 
-Suppose you want to execute more than one read at the same timestamp. [Read-only transactions](https://docs.cloud.google.com/spanner/docs/transactions#read-only_transactions) observe a consistent prefix of the transaction commit history, so your application always gets consistent data. Use a [`Snapshot`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/snapshot-api) object for executing read-only transactions. To get a `Snapshot` object, call the [`snapshot()`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/database-api#google.cloud.spanner_v1.database.Database.snapshot) method of the [`Database`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/database-api) class in a `with` statement.
+To run more than one read at the same timestamp, use a read-only transaction. [Read-only transactions](https://docs.cloud.google.com/spanner/docs/transactions#read-only_transactions) observe a consistent prefix of the transaction commit history, so your application always gets consistent data. Use a [`Snapshot`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/google.cloud.spanner_v1.snapshot.Snapshot) object for running read-only transactions. To run more than one read or query in a read-only transaction, pass `multi_use=True` to the [`snapshot()`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/google.cloud.spanner_v1.database.Database#google_cloud_spanner_v1_database_Database_snapshot) method of the [`Database`](https://docs.cloud.google.com/python/docs/reference/spanner/latest/google.cloud.spanner_v1.database.Database) class in a `with` statement. Without `multi_use=True` , the default single-use snapshot raises an error on the second operation.
 
-The following shows how to run a query and perform a read in the same read-only transaction:
+The following example shows how to run a query and perform a read in the same read-only transaction:
 
 ```python
 def read_only_transaction(instance_id, database_id):
@@ -1049,13 +1067,13 @@ def read_only_transaction(instance_id, database_id):
             print("SingerId: {}, AlbumId: {}, AlbumTitle: {}".format(*row))
 ```
 
-Run the sample using the `read_only_transaction` argument.
+Run the sample by using the `read_only_transaction` argument:
 
 ```python
 python snippets.py test-instance --database-id example-db read_only_transaction
 ```
 
-You should see output similar to:
+The output is similar to the following:
 
 ```python
 Results from first read:
@@ -1072,21 +1090,23 @@ SingerId: 2, AlbumId: 2, AlbumTitle: Forever Hold Your Peace
 SingerId: 2, AlbumId: 3, AlbumTitle: Terrified
 ```
 
-## Cleanup
+## Clean up
 
-To avoid incurring additional charges to your Cloud Billing account for the resources used in this tutorial, drop the database and delete the instance that you created.
+To avoid incurring additional charges to your Cloud Billing account for the resources used in this tutorial, delete the database and the instance that you created.
 
-### Delete the database
+### Delete the Spanner database
 
-If you delete an instance, all databases within it are automatically deleted. This step shows how to delete a database without deleting an instance (you would still incur charges for the instance).
+If you delete an instance, Spanner automatically deletes all databases within that instance. This step shows how to delete a database without deleting an instance. If you keep the instance, you continue to incur charges for it.
 
-#### On the command line
+#### Delete the database with the gcloud CLI
+
+Delete the `example-db` database:
 
 ```python
 gcloud spanner databases delete example-db --instance=test-instance
 ```
 
-#### Using the Google Cloud console
+#### Delete the database in the Google Cloud console
 
 1.  Go to the **Spanner Instances** page in the Google Cloud console.
 
@@ -1098,17 +1118,19 @@ gcloud spanner databases delete example-db --instance=test-instance
 
 5.  Confirm that you want to delete the database and click **Delete** .
 
-### Delete the instance
+### Delete the Spanner instance
 
-Deleting an instance automatically drops all databases created in that instance.
+Deleting an instance automatically deletes all databases in that instance.
 
-#### On the command line
+#### Delete the instance with the gcloud CLI
+
+Delete the `test-instance` instance:
 
 ```python
 gcloud spanner instances delete test-instance
 ```
 
-#### Using the Google Cloud console
+#### Delete the instance in the Google Cloud console
 
 1.  Go to the **Spanner Instances** page in the Google Cloud console.
 

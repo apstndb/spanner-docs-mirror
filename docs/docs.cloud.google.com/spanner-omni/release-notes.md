@@ -14,6 +14,12 @@ You can see the latest product updates for all of Google Cloud on the [Google Cl
 
 Feature
 
+Starting in Spanner Omni patch release `2026.r4-lts.4` and release `2026.r6.2` , container images, Helm charts, and standalone binaries include Sigstore Cosign cryptographic signatures and Supply-chain Levels for Software Artifacts (SLSA) v1.0 build provenance attestations. Container images and standalone binaries also include Software Package Data Exchange (SPDX) 2.3 JSON software bills of materials (SBOMs).
+
+For verification instructions, see [Verify downloads](https://docs.cloud.google.com/spanner-omni/download#verify-downloads) .
+
+Feature
+
 Helm chart version 3.0.0 for Spanner Omni is available. This release includes the following updates:
 
 - The chart moves the status and metrics port to a dedicated `spanner-debug-console` service.

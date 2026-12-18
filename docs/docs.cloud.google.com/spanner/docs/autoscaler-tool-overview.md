@@ -6,14 +6,12 @@ description: A managed, mission-critical, globally consistent and scalable relat
 data_source: docs.cloud.google.com
 ---
 
-This page introduces the Autoscaler tool for Spanner (Autoscaler), an [open source tool](https://github.com/cloudspannerecosystem/autoscaler) that you can use as a companion tool to Spanner. This tool lets you automatically increase or reduce the compute capacity in one or more Spanner instances based on how much capacity is in use.
+The Autoscaler tool for Spanner automatically adjusts compute capacity in Spanner instances to help you balance performance with infrastructure costs. This document explains the features, architecture, and scaling methods for this [open source companion tool](https://github.com/cloudspannerecosystem/autoscaler) on GitHub. For built-in scaling managed by Spanner, see [Managed autoscaler](https://docs.cloud.google.com/spanner/docs/managed-autoscaler) .
 
-For more information about scaling in Spanner, see [Autoscaling Spanner](https://docs.cloud.google.com/spanner/docs/autoscaling-overview) . For information about deploying the Autoscaler tool, see the following:
+For information about deploying the Autoscaler tool, see the following:
 
 - [Deploy the Autoscaler tool for Spanner to Cloud Run functions](https://docs.cloud.google.com/spanner/docs/set-up-autoscaling-cloud-run) .
 - [Deploy the Autoscaler tool for Spanner to Google Kubernetes Engine (GKE)](https://docs.cloud.google.com/spanner/docs/set-up-autoscaling-gke) .
-
-This page presents the features, architecture, and high-level configuration of the Autoscaler. These topics guide you through the deployment of the Autoscaler to one of the supported runtimes in each of the different topologies.
 
 ### Autoscaler
 

@@ -6,7 +6,11 @@ description: Connect the node-postgres Node.js driver to a PostgreSQL-dialect da
 data_source: docs.cloud.google.com
 ---
 
-This page explains how to connect the PostgreSQL node-postgres driver to a PostgreSQL-dialect database in Spanner. node-postgres is a Node.js driver for PostgreSQL.
+To query and manage data in Spanner from your Node.js applications, you can connect the PostgreSQL node-postgres driver to a PostgreSQL-dialect database. PGAdapter routes connections by using standard TCP or Unix domain sockets for lower latency.
+
+## Connect to a PostgreSQL-dialect database
+
+To connect the PostgreSQL node-postgres driver to a PostgreSQL-dialect database, follow these steps:
 
 1.  Verify that PGAdapter is running on the same machine as the application that connects by using the PostgreSQL node-postgres driver.
 

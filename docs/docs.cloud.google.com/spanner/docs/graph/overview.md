@@ -67,3 +67,4 @@ Spanner Graph is a multi-model database that integrates graph, relational, searc
 - Learn about the [Spanner Graph schema](https://docs.cloud.google.com/spanner/docs/graph/schema-overview) .
 - Learn how to create, update, or drop a [Spanner Graph schema](https://docs.cloud.google.com/spanner/docs/graph/create-update-drop-schema) .
 - Learn about [Spanner Graph algorithms](https://docs.cloud.google.com/spanner/docs/graph/graph-algorithms-overview) .
+- Learn about [Spanner agent skills](https://docs.cloud.google.com/spanner/docs/agent-skills-overview) .

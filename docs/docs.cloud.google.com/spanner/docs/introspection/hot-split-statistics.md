@@ -6,9 +6,9 @@ description: Identify hot splits in your Spanner database using introspection to
 data_source: docs.cloud.google.com
 ---
 
-This document describes how to detect and debug hotspots in your database. You can access statistics about hotspots in splits with both GoogleSQL and PostgreSQL.
+Split statistics in Spanner track resource-constrained *splits* —contiguous ranges of rows from tables or indexes—to help you detect and debug hotspots. By using GoogleSQL or PostgreSQL, you can query CPU usage and latency impact correlation scores to identify splits that saturate server resources.
 
-Spanner stores your data as a contiguous key space, ordered by the primary keys of your tables and indexes. A split is a range of rows from a set of tables or an index. The split's start is called the *split start* . The *split limit* sets the end of the split. The split includes the split start, but not the split limit.
+Spanner stores your data as a contiguous key space, ordered by the primary keys of your tables and indexes. Each split is bounded by a *split start* and a *split limit* . The split includes the split start, but not the split limit.
 
 In Spanner, *hotspots* are situations where too many requests are sent to the same server, which saturates the resources of the server and potentially causes high latencies. The splits affected by hotspots are known as *hot* or *warm* splits.
 

@@ -2717,6 +2717,10 @@ FROM (
   FROM result)
 ```
 
+You can use a `WITH` clause in the query of an `INSERT` statement. You can't use a `WITH` clause in `UPDATE` or `DELETE` statements.
+
+Depending on the query plan, Spanner either inlines a CTE where it's referenced or materializes it as a temporary table in memory. Spanner dynamically allocates memory for materialized temporary tables. If not enough memory is available, the query fails.
+
 You can use a `FOR UPDATE` clause in a CTE subquery to lock the scanned range of the subquery.
 
 The following query exclusively locks `col1` and `col2` in table `t` .
@@ -2732,10 +2736,6 @@ However, a `FOR UPDATE` clause in the outer query won't propagate into the CTE. 
 WITH t2 AS (SELECT col1, col2 FROM t)
 SELECT * FROM t2 FOR UPDATE;
 ```
-
-`WITH` clause isn't supported in DML statements.
-
-Temporary tables defined by the `WITH` clause are stored in memory. Spanner dynamically allocates memory for all temporary tables created by a query. If the available resources aren't sufficient then the query will fail.
 
 ### CTE rules and constraints
 
@@ -3134,7 +3134,7 @@ The following query statement hints are supported:
 | <code>latest_version</code><br />
 | <code>default_version</code><br />
 </td>
-<td><p>Executes the query using the specified optimizer version. Possible values are <code>1</code> to <code>N</code> (the latest optimizer version), <code>default_version</code> , or <code>latest_version</code> . If the hint isn't set, the optimizer executes against the package that's set in database options or specified through the client API. If neither of those are set, the optimizer uses the <a href="https://docs.cloud.google.com/spanner/docs/query-optimizer/manage-query-optimizer#default_version">default version</a> .</p>
+<td><p>Executes the query using the specified optimizer version. Possible values are <code>1</code> to <code>N</code> (the latest optimizer version), <code>default_version</code> , or <code>latest_version</code> . If the hint isn't set, the optimizer executes against the optimizer version that's set in database options or specified through the client API. If neither is set, the optimizer uses the <a href="https://docs.cloud.google.com/spanner/docs/query-optimizer/manage-query-optimizer#default-version">default version</a> .</p>
 <p>In terms of version setting precedence, the value set by the client API takes precedence over the value in the database options and the value set by this hint takes precedence over everything else.</p>
 <p>For more information, see <a href="https://docs.cloud.google.com/spanner/docs/query-optimizer/overview">Query optimizer</a> .</p></td>
 </tr>
@@ -3144,55 +3144,60 @@ The following query statement hints are supported:
 | <code>latest</code></td>
 <td><p>Executes the query using the specified optimizer statistics package. Possible values for <em><code>package_name</code></em> can be found by running the following query:</p>
 <pre class="sql"><code>SELECT * FROM INFORMATION_SCHEMA.SPANNER_STATISTICS</code></pre>
-<p>If the hint isn't set, the optimizer executes against the package that's set in the database option or specified through the client API. If neither of those are set, the optimizer defaults to the latest package.</p>
+<p>If the hint isn't set, the optimizer executes against the package that's set in the database option or specified through the client API. If neither is set, the optimizer defaults to the latest package.</p>
 <p>The value set by the client API takes precedence over the value in the database options and the value set by this hint takes precedence over everything else.</p>
 <p>The specified package needs to be pinned by the database option or have <code>allow_gc=false</code> to prevent garbage collection.</p>
-<p>For more information, see <a href="https://docs.cloud.google.com/spanner/docs/query-optimizer/overview#query_optimizer_statistics_packages">Query optimizer statistics packages</a> .</p></td>
+<p>For more information, see <a href="https://docs.cloud.google.com/spanner/docs/query-optimizer/overview#statistics-packages">Query optimizer statistics packages</a> .</p></td>
 </tr>
 <tr class="even">
 <td><code>ALLOW_DISTRIBUTED_MERGE</code></td>
 <td><code>TRUE</code> (default)<br />
 | <code>FALSE</code></td>
-<td><p>If <code>TRUE</code> (default), the engine favors using a distributed merge sort algorithm for certain ORDER BY queries. When applicable, global sorts are changed to local sorts. This gives the advantage of parallel sorting close to where the data is stored. The locally sorted data is then merged to provide globally sorted data. This allows for removal of full global sorts and potentially improved latency.</p>
-<p>This feature can increase parallelism of certain ORDER BY queries. This hint has been provided so that users can experiment with turning off the distributed merge algorithm if desired.</p></td>
+<td><p>If <code>TRUE</code> (default), the engine favors using a distributed merge sort algorithm for certain <code>ORDER BY</code> queries. When applicable, global sorts are changed to local sorts. This approach sorts data in parallel, close to where it's stored. The locally sorted data is then merged to provide globally sorted data. This optimization removes full global sorts and can improve latency.</p>
+<p>To compare query performance with and without distributed merge, set this hint to <code>FALSE</code> .</p></td>
 </tr>
 <tr class="odd">
 <td><code>LOCK_SCANNED_RANGES</code></td>
 <td><code>exclusive</code><br />
 | <code>shared</code> (default)</td>
 <td><p>Use this hint to request an exclusive lock on a set of ranges scanned by a transaction. Acquiring an exclusive lock helps in scenarios when you observe high write contention, that is, you notice that multiple transactions are concurrently trying to read and write to the same data, resulting in a large number of aborts.</p>
-<p>Without the hint, it's possible that multiple simultaneous transactions will acquire shared locks, and then try to upgrade to exclusive locks. This will cause a deadlock, because each transaction's shared lock is preventing the other transaction(s) from upgrading to exclusive. Spanner aborts all but one of the transactions.</p>
+<p>Without the hint, multiple simultaneous transactions can acquire shared locks and then try to upgrade to exclusive locks. This situation causes a deadlock because each transaction's shared lock prevents the other transactions from upgrading to an exclusive lock. Spanner aborts all but one of the transactions.</p>
 <p>When requesting an exclusive lock using this hint, one transaction acquires the lock and proceeds to execute, while other transactions wait their turn for the lock. Throughput is still limited because the conflicting transactions can only be performed one at a time, but in this case Spanner is always making progress on one transaction, saving time that would otherwise be spent aborting and retrying transactions.</p>
 <p>This hint is supported on all statement types, both query and DML.</p>
-<p>Spanner always enforces <a href="https://docs.cloud.google.com/spanner/docs/transactions#serializability_and_external_consistency">serializability</a> Lock mode hints can affect which transactions wait or abort in contended workloads, but don't change the isolation level.</p>
+<p>Spanner always enforces <a href="https://docs.cloud.google.com/spanner/docs/transactions#serializability_and_external_consistency">serializability</a> . Lock mode hints can affect which transactions wait or abort in contended workloads, but don't change the isolation level.</p>
 <p>Because this is just a hint, it shouldn't be considered equivalent to a mutex. In other words, you shouldn't use Spanner exclusive locks as a mutual exclusion mechanism for the execution of code outside of Spanner. For more information, see <a href="https://docs.cloud.google.com/spanner/docs/transactions#locking">Locking</a> .</p>
-<p>You can't use both the <code>FOR UPDATE</code> clause and the <code>LOCK_SCANNED_RANGES</code> hint in the same query. An error is returned. For more information, see <a href="https://docs.cloud.google.com/spanner/docs/use-select-for-update">SELECT FOR UPDATE</a> .</p></td>
+<p>You can't use both the <code>FOR UPDATE</code> clause and the <code>LOCK_SCANNED_RANGES</code> hint in the same query. An error is returned. For more information, see <a href="https://docs.cloud.google.com/spanner/docs/use-select-for-update-serializable">Use SELECT FOR UPDATE in serializable isolation</a> .</p></td>
 </tr>
 <tr class="even">
 <td><code>SCAN_METHOD</code></td>
-<td><code>AUTO</code> (default)<br />
+<td>Omitted (default: <code>AUTO</code> )<br />
 | <code>BATCH</code><br />
 | <code>ROW</code><br />
 | <code>COLUMNAR</code><br />
 | <code>NO_COLUMNAR</code></td>
-<td>Use this hint to enforce the query scan method.
-<p>The default Spanner scan method is <code>AUTO</code> (automatic). The <code>AUTO</code> setting specifies that batch-oriented query processing and columnar formatted data, if available, could be used to improve query performance. The <code>ROW</code> scan method forces the scan to read row formatted data and use row-oriented execution, whereas the <code>BATCH</code> scan method uses row formatted data and batch-oriented execution. The <code>COLUMNAR</code> scan method will read columnar formatted data, if available, and utilize batch-oriented execution. The <code>NO_COLUMNAR</code> scan method disables automatic selection of columnar formatted data but allows automatic selection of batch-oriented query processing, similar to the <code>AUTO</code> scan method. You can't manually set the scan method to <code>AUTO</code> , but if you remove the hint, then uses the <code>AUTO</code> scan method. For more information, see <a href="https://docs.cloud.google.com/spanner/docs/sql-best-practices#optimize-scans">Optimize scans</a> .</p></td>
+<td><p>Use this hint to enforce the query scan method. If you omit the hint, Spanner uses the <code>AUTO</code> scan method, which can use batch-oriented query processing and, if available, <a href="https://docs.cloud.google.com/spanner/docs/columnar-engine">columnar-formatted data</a> to improve query performance. You can't manually set the scan method to <code>AUTO</code> . You can set the hint to one of the following values:</p>
+<ul>
+<li><code>BATCH</code> : Uses batch-oriented execution.</li>
+<li><code>ROW</code> : Forces the scan to read row-formatted data and use row-oriented execution.</li>
+<li><code>COLUMNAR</code> : Reads columnar-formatted data, if available, and uses batch-oriented execution.</li>
+<li><code>NO_COLUMNAR</code> : Like <code>AUTO</code> , allows automatic selection of batch-oriented query processing but doesn't use columnar-formatted data.</li>
+</ul>
+<p>For more information, see <a href="https://docs.cloud.google.com/spanner/docs/query-tuning#optimize-scans">Batch-oriented scans</a> .</p></td>
 </tr>
 <tr class="odd">
 <td><code>EXECUTION_METHOD</code></td>
-<td><code>DEFAULT</code><br />
+<td>Omitted (default: <code>DEFAULT</code> )<br />
 | <code>BATCH</code><br />
 | <code>ROW</code></td>
-<td>Use this hint to enforce the query execution method.
-<p>The default Spanner query execution method is <code>DEFAULT</code> . The <code>DEFAULT</code> setting specifies that batch-oriented execution might be used to improve query performance, depending on the heuristics of the query. If you want to change the default execution method, you can use a statement hint to enforce the <code>BATCH</code> -oriented or <code>ROW</code> -oriented execution method. You can't manually set the query execution method to <code>DEFAULT</code> ; to do so, remove the statement hint, and Spanner will set it to the default method. For more information, see <a href="https://docs.cloud.google.com/spanner/docs/sql-best-practices#optimize-query-execution">Optimize query execution</a> .</p></td>
+<td><p>Use this hint to enforce the query execution method.</p>
+<p>The default Spanner query execution method is <code>DEFAULT</code> . The <code>DEFAULT</code> setting specifies that batch-oriented execution might be used to improve query performance, depending on the heuristics of the query. To change the execution method, set this hint to <code>BATCH</code> or <code>ROW</code> . You can't manually set the query execution method to <code>DEFAULT</code> . To use the default method, remove the statement hint.</p>
+<p>For more information, see <a href="https://docs.cloud.google.com/spanner/docs/query-tuning#enforce-execution-method">Enforce the execution method used by the query</a> .</p></td>
 </tr>
 <tr class="even">
 <td><code>USE_UNENFORCED_FOREIGN_KEY</code></td>
 <td><code>TRUE</code> (default)<br />
 | <code>FALSE</code></td>
-<td>Use this hint to enforce the query scan method.
-<p>If <code>TRUE</code> (default), the query optimizer relies on <a href="https://docs.cloud.google.com/spanner/docs/foreign-keys/overview#informational-foreign-keys">informational ( <code>NOT ENFORCED</code> ) foreign key</a> relationships to improve query performance. For example, if set to <code>TRUE</code> , the optimizer can remove redundant scans, and push some <code>LIMIT</code> operators through the join operators. <code>USE_UNENFORCED_FOREIGN_KEY</code> overrides the value of the <code>use_unenforced_foreign_key_for_query_optimization</code> database option for the applied statement. This hint might introduce incorrect results if the data is inconsistent with the foreign key relationships.</p>
-<p>For more information, see <a href="https://docs.cloud.google.com/spanner/docs/foreign-keys/overview#informational-foreign-keys">informational foreign keys</a> .</p></td>
+<td><p>If <code>TRUE</code> (default), the query optimizer relies on <a href="https://docs.cloud.google.com/spanner/docs/foreign-keys/overview#informational-foreign-keys">informational ( <code>NOT ENFORCED</code> ) foreign key</a> relationships to improve query performance. For example, the optimizer can remove redundant scans and push some <code>LIMIT</code> operators through the join operators. The <code>USE_UNENFORCED_FOREIGN_KEY</code> hint overrides the value of the <code>use_unenforced_foreign_key_for_query_optimization</code> database option for the applied statement. If the data is inconsistent with the foreign key relationships, relying on them can produce incorrect query results.</p></td>
 </tr>
 <tr class="odd">
 <td><code>ALLOW_TIMESTAMP_PREDICATE_PUSHDOWN</code></td>
@@ -3205,16 +3210,16 @@ The following query statement hints are supported:
 <td><code>"ON"</code><br />
 | <code>"OFF"</code><br />
 | <code>"AUTO"</code> (default)</td>
-<td><p>If <code>AUTO</code> (default), determines when to automatically convert SQL literals into parameters.</p>
-<p>Setting this hint to <code>ON</code> converts all literals in the SQL statement to parameters.</p>
-<p>Setting this hint to <code>OFF</code> preserves all SQL literals and doesn't convert them into parameters. The query is compiled separately for each distinct set of literal values.</p></td>
+<td><p>If <code>"AUTO"</code> (default), Spanner determines when to automatically convert SQL literals into parameters.</p>
+<p>Setting this hint to <code>"ON"</code> converts all literals in the SQL statement to parameters.</p>
+<p>Setting this hint to <code>"OFF"</code> preserves all SQL literals and doesn't convert them into parameters. The query is compiled separately for each distinct set of literal values.</p></td>
 </tr>
 <tr class="odd">
 <td><code>RANDOMIZE_QUERY_ROOT</code></td>
 <td><code>TRUE</code><br />
 | <code>FALSE</code> (default)</td>
-<td>If <code>TRUE</code> , directs Spanner to route the query for execution to a random Spanner query coordinator server instead of using the <a href="https://cloud.google.com/blog/topics/developers-practitioners/behind-the-scenes-of-cloud-spanners-executequery-request">location hint computed by the PrepareQuery</a> .
-<p>For high-fanout queries, the default location hint is evaluated using the first split or element based on some order. This forces the server hosting that first split to consistently act as the root query coordinator, which can cause hotspotting. <code>RANDOMIZE_QUERY_ROOT</code> alleviates this by bypassing the location hint and picking a random query coordinator server instead, distributing load more evenly.</p></td>
+<td><p>If <code>TRUE</code> , Spanner routes the query for execution to a random query coordinator server instead of using the <a href="https://cloud.google.com/blog/topics/developers-practitioners/behind-the-scenes-of-cloud-spanners-executequery-request">location hint computed by the <code>PrepareQuery</code> request</a> .</p>
+<p>For high-fanout queries, the default location hint is evaluated using the first <a href="https://docs.cloud.google.com/spanner/docs/schema-and-data-model#database-splits">split</a> or element based on some order. This behavior forces the server hosting that first split to consistently act as the root query coordinator, which can cause hotspotting. The <code>RANDOMIZE_QUERY_ROOT</code> hint alleviates this hotspotting by bypassing the location hint and picking a random query coordinator server instead, distributing load more evenly.</p></td>
 </tr>
 </tbody>
 </table>
@@ -3391,7 +3396,7 @@ Hints are supported for graphs. For more information, see [Graph hints](https://
 
 In addition to standard SQL *tables* , GoogleSQL supports *value tables* . In a value table, rather than having rows made up of a list of columns, each row is a single value of a specific type, and there are no column names.
 
-In the following example, a value table for a `STRUCT` is produced with the `SELECT AS VALUE` statement:
+The following example uses a `SELECT AS VALUE` subquery to produce a value table of `STRUCT` values. The outer `SELECT *` query unpacks the struct fields into columns `a` and `b` :
 
 ```googlesql
 SELECT * FROM (SELECT AS VALUE STRUCT(123 AS a, FALSE AS b))
@@ -3403,19 +3408,19 @@ SELECT * FROM (SELECT AS VALUE STRUCT(123 AS a, FALSE AS b))
  +-----+-------*/
 ```
 
-Value tables are often but not exclusively used with compound data types. A value table can consist of any supported GoogleSQL data type, although value tables consisting of scalar types occur less frequently than structs.
+Value tables often, though not exclusively, contain values of compound data types. A value table can consist of any supported GoogleSQL data type, although value tables consisting of scalar types occur less frequently than structs.
 
-### Return query results as a value table
+### Value table support and limitations
 
-Spanner doesn't support value tables as base tables in database schemas and doesn't support returning value tables in query results. As a consequence, value table producing queries aren't supported as top-level queries.
+Spanner doesn't support value tables as base tables in database schemas, and a top-level query can't return a value table.
 
 Value tables can also occur as the output of the [`UNNEST`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#unnest_operator) operator or a [subquery](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/subqueries) . The [`WITH` clause](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#with_clause) introduces a value table if the subquery used produces a value table.
 
-In contexts where a query with exactly one column is expected, a value table query can be used instead. For example, scalar and array [subqueries](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/subqueries) normally require a single-column query, but in GoogleSQL, they also allow using a value table query.
+In contexts that expect a query with exactly one column, you can use a query that produces a value table instead. For example, scalar and array [subqueries](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/subqueries) normally require a single-column query, but in GoogleSQL, they also accept a query that produces a value table.
 
 ### Use a set operation on a value table
 
-In `SET` operations like `UNION ALL` you can combine tables with value tables, provided that the table consists of a single column with a type that matches the value table's type. The result of these operations is always a value table.
+In set operations such as `UNION ALL` , you can combine a query that returns a regular table with a query that returns a value table. The regular table must have a single column whose type matches, or shares a common [supertype](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/conversion_rules#supertypes) with, the value table's type. The first input query determines whether the result is a value table or a regular table.
 
 ## Appendix A: examples with sample data
 

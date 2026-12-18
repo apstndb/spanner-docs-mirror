@@ -165,7 +165,7 @@ Use Spanner's [Data Definition Language](https://docs.cloud.google.com/spanner/d
 
 4.  Click **Execute** . The response returns a [long-running operation](https://docs.cloud.google.com/spanner/docs/manage-long-running-operations) . Query this operation to check its status.
 
-The schema defines two tables, `Singers` and `Albums` , for a basic music application. This document uses these tables. Review the [example schema](https://docs.cloud.google.com/spanner/docs/schema-and-data-model#creating-interleaved-tables) .
+The schema defines two tables, `Singers` and `Albums` , for a basic music application. This document uses these tables. Review the [example schema](https://docs.cloud.google.com/spanner/docs/schema-and-data-model#create-interleaved-tables) .
 
 Retrieve your schema using .
 

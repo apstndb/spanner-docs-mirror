@@ -6,7 +6,7 @@ description: Learn about the different versions of the Spanner query optimizer a
 data_source: docs.cloud.google.com
 ---
 
-This page describes and provides a history of the various Spanner query optimizer versions. The current default version is 8. To learn more about the query optimizer, see [Query optimizer overview](https://docs.cloud.google.com/spanner/docs/query-optimizer/overview) .
+This page describes and provides a history of the various Spanner query optimizer versions. The default version is 9. To learn more about the query optimizer, see [Query optimizer overview](https://docs.cloud.google.com/spanner/docs/query-optimizer/overview) .
 
 Spanner rolls out query optimizer updates as new query optimizer versions. By default, each database starts using the latest version of the optimizer no sooner than 30 days after that version has been released.
 
@@ -16,7 +16,7 @@ You can manage the query optimizer version that your queries use for GoogleSQL-d
 
 The following is a summary of the updates made to the query optimizer in each release.
 
-### Version 9: July 21st, 2026 (latest)
+### Version 9: July 21st, 2026 (default and latest)
 
 - Improves the efficiency of [distributed apply](https://docs.cloud.google.com/spanner/docs/query-operators-distributed#distributed-apply) (DA) joins by only sending required columns from the input to the map side of the join.
 
@@ -54,7 +54,7 @@ The following is a summary of the updates made to the query optimizer in each re
 
 - Enables cost-based plan optimization for queries involving tables with named schemas.
 
-### Version 8: October 28th, 2024 (default)
+### Version 8: October 28th, 2024
 
 - `WITH` clauses are considered when making cost-based plan choices.
 

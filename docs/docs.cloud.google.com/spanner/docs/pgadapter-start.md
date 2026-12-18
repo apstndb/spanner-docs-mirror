@@ -6,7 +6,7 @@ description: Start PGAdapter to connect PostgreSQL clients, drivers, and ORMs to
 data_source: docs.cloud.google.com
 ---
 
-This page explains how to start PGAdapter in Spanner. To learn about PGAdapter, see [About PGAdapter](https://docs.cloud.google.com/spanner/docs/pgadapter) . To get the PGAdapter binary, see [Get PGAdapter](https://docs.cloud.google.com/spanner/docs/pgadapter-get) .
+This document shows you how to start PGAdapter to connect your PostgreSQL clients and applications to Spanner by using the PostgreSQL wire protocol. For more information or to download binaries, see [PGAdapter overview](https://docs.cloud.google.com/spanner/docs/pgadapter) and [Get PGAdapter](https://docs.cloud.google.com/spanner/docs/pgadapter-get) .
 
 You can start PGAdapter in the following ways:
 

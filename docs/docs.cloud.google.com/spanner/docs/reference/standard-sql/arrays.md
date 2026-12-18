@@ -721,7 +721,7 @@ Notice again that the third row contains an empty array, because the array in th
 
 ## Scanning arrays
 
-To check if an array contains a specific value, use the [`IN`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/operators#in_operators) operator with [`UNNEST`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#unnest_operator) . To check if an array contains a value matching a condition, use the [`EXISTS`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/operators#exists_operator) operator with `UNNEST` .
+To check if an array contains a specific value, use the [`IN`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/operators#in_operators) operator with [`UNNEST`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#unnest_operator) . To check if an array contains a value matching a condition, use the [`EXISTS`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/operators#exists_operator) operator with `UNNEST` . To check whether an array doesn't contain a specific value when the array can contain `NULL` elements, see [Scan for values that an array doesn't contain](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/arrays#not_in_unnest) .
 
 ### Scanning for specific values
 
@@ -763,6 +763,61 @@ ORDER BY matching_rows;
  | 1             |
  | 2             |
  +---------------*/
+```
+
+#### Scan for values that an array doesn't contain
+
+`NOT IN UNNEST` returns `NULL` , not `TRUE` , when an array contains a `NULL` element and doesn't contain the search value. A `WHERE` clause keeps only rows where the condition evaluates to `TRUE` , so the query excludes rows where `NOT IN UNNEST` returns `NULL` . To include those rows, use `NOT EXISTS` with `UNNEST` instead.
+
+When the search value is `NULL` , `NOT EXISTS` with an `=` comparison returns `TRUE` for every row, whereas `NOT IN UNNEST` returns `NULL` for non-empty arrays. To exclude rows with a `NULL` search value, add an `IS NOT NULL` condition before `NOT EXISTS` . To check whether an array doesn't contain `NULL` , use `IS NULL` instead of `=` in the subquery `WHERE` clause. For more information about `IN` and `NOT IN` semantics with `NULL` , see the [`IN` operator](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/operators#in_operators) .
+
+**Examples**
+
+The following examples compare `NOT IN UNNEST` and `NOT EXISTS` on an array that contains a `NULL` element. The first query excludes the third row because `2 NOT IN UNNEST([5, NULL])` evaluates to `NULL` :
+
+```googlesql
+WITH
+  Sequences AS (
+    SELECT 1 AS id, [0, 1, 2] AS some_numbers
+    UNION ALL
+    SELECT 2 AS id, [5, 10] AS some_numbers
+    UNION ALL
+    SELECT 3 AS id, [5, NULL] AS some_numbers
+  )
+SELECT id AS non_matching_rows
+FROM Sequences
+WHERE 2 NOT IN UNNEST(some_numbers)
+ORDER BY non_matching_rows;
+
+/*-------------------+
+ | non_matching_rows |
+ +-------------------+
+ | 2                 |
+ +-------------------*/
+```
+
+To include the third row in the results, use `NOT EXISTS` with `UNNEST` :
+
+```googlesql
+WITH
+  Sequences AS (
+    SELECT 1 AS id, [0, 1, 2] AS some_numbers
+    UNION ALL
+    SELECT 2 AS id, [5, 10] AS some_numbers
+    UNION ALL
+    SELECT 3 AS id, [5, NULL] AS some_numbers
+  )
+SELECT id AS non_matching_rows
+FROM Sequences
+WHERE NOT EXISTS(SELECT 1 FROM UNNEST(some_numbers) AS x WHERE x = 2)
+ORDER BY non_matching_rows;
+
+/*-------------------+
+ | non_matching_rows |
+ +-------------------+
+ | 2                 |
+ | 3                 |
+ +-------------------*/
 ```
 
 ### Scanning for values that satisfy a condition

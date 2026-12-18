@@ -8,27 +8,32 @@ data_source: docs.cloud.google.com
 
 ## Objectives
 
-This tutorial walks you through the following steps using the Spanner client library for Ruby:
+In this tutorial, you perform the following tasks by using the Spanner client library for Ruby:
 
 - Create a Spanner instance and database.
-- Write, read, and execute SQL queries on data in the database.
+- Write, read, and run SQL queries on data in the database.
 - Update the database schema.
-- Update data using a read-write transaction.
+- Update data by using a read-write transaction.
 - Add a secondary index to the database.
-- Use the index to read and execute SQL queries on data.
-- Retrieve data using a read-only transaction.
+- Use the index to read and run SQL queries on data.
+- Retrieve data by using a read-only transaction.
 
 ## Costs
 
-This tutorial uses Spanner, which is a billable component of the Google Cloud. For information on the cost of using Spanner, see [Pricing](https://cloud.google.com/spanner/pricing) .
+This tutorial uses Spanner, which is a billable component of the Google Cloud. For more information about the cost of using Spanner, see [Pricing](https://cloud.google.com/spanner/pricing) .
 
 ## Before you begin
 
-Complete the steps described in [Set up](https://docs.cloud.google.com/spanner/docs/getting-started/set-up#set_up_a_project) , which cover creating and setting a default Google Cloud project, enabling billing, enabling the Cloud Spanner API, and setting up OAuth 2.0 to get authentication credentials to use the Cloud Spanner API.
+Complete the steps described in [Set up](https://docs.cloud.google.com/spanner/docs/getting-started/set-up#set_up_a_project) . The setup steps cover the following tasks:
+
+- Creating and setting a default Google Cloud project.
+- Enabling billing.
+- Enabling the Cloud Spanner API.
+- Setting up OAuth 2.0 to get authentication credentials to use the Cloud Spanner API.
 
 In particular, make sure that you run [`gcloud auth application-default login`](https://docs.cloud.google.com/sdk/gcloud/reference/auth/application-default/login) to set up your local development environment with authentication credentials.
 
-> **Note:** If you don't plan to keep the resources that you create in this tutorial, consider creating a new Google Cloud project instead of selecting an existing project. After you finish the tutorial, you can delete the project, removing all resources associated with the project.
+> **Note:** If you don't plan to keep the resources that you create in this tutorial, consider creating a new Google Cloud project instead of selecting an existing project. After you finish the tutorial, you can delete the project to remove all associated resources.
 
 ## Prepare your local Ruby environment
 
@@ -63,23 +68,28 @@ In particular, make sure that you run [`gcloud auth application-default login`](
     export GOOGLE_CLOUD_PROJECT=[MY_PROJECT_ID]
     ```
 
-## Create an instance
+## Create a Spanner instance
 
-When you first use Spanner, you must create an instance, which is an allocation of resources that are used by Spanner databases. When you create an instance, you choose an *instance configuration* , which determines where your data is stored, and also the number of nodes to use, which determines the amount of serving and storage resources in your instance.
+When you first use Spanner, you must create an instance. An instance is an allocation of resources that Spanner databases use. When you create an instance, you choose the following:
 
-See [Create an instance](https://docs.cloud.google.com/spanner/docs/create-manage-instances#create-instance) to learn how to create a Spanner instance using any of the following methods. You can name your instance `test-instance` to use it with other topics in this document that reference an instance named `test-instance` .
+- An *instance configuration* , which determines where your data is stored.
+- The number of nodes to use, which determines the amount of serving and storage resources in your instance.
+
+You can name your instance `test-instance` to match the examples in the rest of this tutorial.
+
+To learn how to create a Spanner instance, see [Create an instance](https://docs.cloud.google.com/spanner/docs/create-manage-instances#create-instance) . You can create an instance by using any of the following methods:
 
 - The Google Cloud CLI
 - The Google Cloud console
 - A client library (C++, C#, Go, Java, Node.js, PHP, Python, Ruby, or Rust)
 
-## Look through sample files
+## Look through the Spanner sample files
 
 The samples repository contains a sample that shows how to use Spanner with Ruby.
 
-Take a look through the `spanner_samples.rb` file, which shows how to use Spanner. The code shows how to create and use a new database. The data uses the example schema shown in the [Schema and data model](https://docs.cloud.google.com/spanner/docs/schema-and-data-model#creating-interleaved-tables) page.
+Take a look through the `spanner_samples.rb` file, which shows how to use Spanner. The code shows how to create and use a new database. The data uses the example schema shown in the [Schema and data model](https://docs.cloud.google.com/spanner/docs/schema-and-data-model#create-interleaved-tables) page.
 
-## Create a database
+## Create a Spanner database
 
 ### GoogleSQL
 
@@ -93,7 +103,7 @@ bundle exec ruby spanner_samples.rb create_database test-instance example-db
 bundle exec ruby spanner_postgresql_create_database.rb postgresql_create_database MY_PROJECT_ID test-instance example-db
 ```
 
-You should see:
+The output is similar to the following:
 
 ```ruby
 Created database example-db on instance test-instance
@@ -101,7 +111,7 @@ Created database example-db on instance test-instance
 
 The following code creates a database and two tables in the database.
 
-> **Note:** The subsequent code samples use these two tables. If you don't execute this code, then create the tables by using the Google Cloud console or the gcloud CLI. For more information, see the [example schema](https://docs.cloud.google.com/spanner/docs/schema-and-data-model#creating-interleaved-tables) .
+> **Note:** The code samples in the rest of this tutorial use these two tables. If you don't run this code, create the tables by using the Google Cloud console or the gcloud CLI. For more information, see the [example schema](https://docs.cloud.google.com/spanner/docs/schema-and-data-model#create-interleaved-tables) .
 
 ### GoogleSQL
 
@@ -205,7 +215,7 @@ Read more in the [`Client`](https://docs.cloud.google.com/ruby/docs/reference/go
 
 ## Write data with DML
 
-You can insert data using Data Manipulation Language (DML) in a read-write transaction.
+You can insert data by using data manipulation language (DML) in a read-write transaction.
 
 You use the `execute_update()` method to execute a DML statement.
 
@@ -255,11 +265,11 @@ You should see:
  4 records inserted.
 ```
 
-> **Note:** There are limits to commit size. See [CRUD limit](https://docs.cloud.google.com/spanner/quotas#limits-for) for more information.
+> **Note:** Spanner limits the size of a single commit. For more information, see [CRUD limit](https://docs.cloud.google.com/spanner/quotas#limits-for) .
 
 ## Write data with mutations
 
-You can also insert data using [mutations](https://docs.cloud.google.com/spanner/docs/modify-mutation-api) .
+You can also insert data by using [mutations](https://docs.cloud.google.com/spanner/docs/modify-mutation-api) .
 
 You write data using a [`Client`](https://docs.cloud.google.com/ruby/docs/reference/google-cloud-spanner/latestGoogle/Cloud/Spanner/Client) object. The [`Client#commit`](https://docs.cloud.google.com/ruby/docs/reference/google-cloud-spanner/latestGoogle/Cloud/Spanner/Client#commit-instance_method) method creates and commits a transaction for writes that execute atomically at a single logical point in time across columns, rows, and tables in a database.
 
@@ -307,15 +317,15 @@ You should see:
 Inserted data
 ```
 
-> **Note:** There are limits to commit size. See [CRUD limit](https://docs.cloud.google.com/spanner/quotas#limits-for) for more information.
+> **Note:** Spanner limits the size of a single commit. For more information, see [CRUD limit](https://docs.cloud.google.com/spanner/quotas#limits-for) .
 
-## Query data using SQL
+## Query data with SQL
 
-Spanner supports a SQL interface for reading data, which you can access on the command line using the Google Cloud CLI or programmatically using the Spanner client library for Ruby.
+Spanner supports a SQL interface for reading data. You can access the SQL interface on the command line by using the gcloud CLI or programmatically by using the Spanner client library for Ruby.
 
-### On the command line
+### Query data with the gcloud CLI
 
-Execute the following SQL statement to read the values of all columns from the `Albums` table:
+Run the following SQL statement to read the values of all columns from the `Albums` table:
 
 ### GoogleSQL
 
@@ -331,9 +341,9 @@ gcloud spanner databases execute-sql example-db --instance=test-instance \
     --sql='FROM Albums |> SELECT SingerId, AlbumId, AlbumTitle'
 ```
 
-> **Note:** For the GoogleSQL reference, see [Standard SQL syntax in GoogleSQL](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax) or [Pipe syntax in GoogleSQL](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/pipe-syntax) ; for PostgreSQL reference, see [PostgreSQL lexical structure and syntax](https://docs.cloud.google.com/spanner/docs/reference/postgresql/lexical) .
+> **Note:** For the GoogleSQL reference, see [Standard SQL syntax in GoogleSQL](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax) or [Pipe syntax in GoogleSQL](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/pipe-syntax) . For the PostgreSQL reference, see [PostgreSQL lexical structure and syntax](https://docs.cloud.google.com/spanner/docs/reference/postgresql/lexical) .
 
-The result shows:
+The output is similar to the following:
 
 ```ruby
 SingerId AlbumId AlbumTitle
@@ -383,11 +393,11 @@ You should see the following result:
 2 3 Terrified
 ```
 
-### Query using a SQL parameter
+### Query data with a SQL parameter
 
-If your application has a frequently executed query, you can improve its performance by parameterizing it. The resulting parametric query can be cached and reused, which reduces compilation costs. For more information, see [Use query parameters to speed up frequently executed queries](https://docs.cloud.google.com/spanner/docs/sql-best-practices#query-parameters) .
+If your application runs a query frequently, you can parameterize the query to improve its performance. The resulting parametric query can be cached and reused, which reduces compilation costs. For more information, see [Use query parameters to speed up frequently executed queries](https://docs.cloud.google.com/spanner/docs/sql-best-practices#query-parameters) .
 
-Here is an example of using a parameter in the `WHERE` clause to query records containing a specific value for `LastName` .
+The following example uses a parameter in the `WHERE` clause to query records that contain a specific value for the `LastName` column.
 
 ### GoogleSQL
 
@@ -492,13 +502,19 @@ You should see output similar to:
 
 ## Update the database schema
 
-Assume you need to add a new column called `MarketingBudget` to the `Albums` table. Adding a new column to an existing table requires an update to your database schema. Spanner supports schema updates to a database while the database continues to serve traffic. Schema updates don't require taking the database offline and they don't lock entire tables or columns; you can continue writing data to the database during the schema update. Read more about supported schema updates and schema change performance in [Make schema updates](https://docs.cloud.google.com/spanner/docs/schema-updates) .
+This section shows how to add a new column called `MarketingBudget` to the `Albums` table. Adding a new column to an existing table requires an update to your database schema. Spanner supports updating a database schema while the database continues to serve traffic:
 
-### Add a column
+- You don't need to take the database offline.
+- Spanner doesn't lock entire tables or columns.
+- You can continue writing data to the database during the schema update.
 
-You can add a column on the command line using the Google Cloud CLI or programmatically using the Spanner client library for Ruby.
+For more information about supported schema updates and schema change performance, see [Make schema updates](https://docs.cloud.google.com/spanner/docs/schema-updates) .
 
-#### On the command line
+### Add a column to a table
+
+You can add a column on the command line by using the gcloud CLI or programmatically by using the Spanner client library for Ruby.
+
+#### Add a column with the gcloud CLI
 
 Use the following [`ALTER TABLE`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#alter_table) command to add the new column to the table:
 
@@ -516,7 +532,7 @@ gcloud spanner databases ddl update example-db --instance=test-instance \
     --ddl='ALTER TABLE Albums ADD COLUMN MarketingBudget BIGINT'
 ```
 
-You should see:
+The output is similar to the following:
 
 ```ruby
 Schema updating...done.
@@ -601,7 +617,7 @@ Added the MarketingBudget column
 
 ### Write data to the new column
 
-The following code writes data to the new column. It sets `MarketingBudget` to `100000` for the row keyed by `Albums(1, 1)` and to `500000` for the row keyed by `Albums(2, 2)` .
+The following code writes data to the new `MarketingBudget` column, setting the column to `100000` for the row keyed by `Albums(1, 1)` and to `500000` for the row keyed by `Albums(2, 2)` .
 
 ```ruby
 # project_id  = "Your Google Cloud project ID"
@@ -670,9 +686,9 @@ You should see:
 2 3
 ```
 
-## Update data
+## Update data with DML
 
-You can update data using DML in a read-write transaction.
+You can update data by using DML in a read-write transaction.
 
 You use the `execute_update()` method to execute a DML statement.
 
@@ -765,9 +781,9 @@ After you add a secondary index, Spanner automatically uses it for SQL queries t
 
 ### Add a secondary index
 
-You can add an index on the command line using the gcloud CLI or programmatically using the Spanner client library for Ruby.
+You can add an index on the command line by using the gcloud CLI or programmatically by using the Spanner client library for Ruby.
 
-#### On the command line
+#### Add a secondary index with the gcloud CLI
 
 Use the following [`CREATE INDEX`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#create_index) command to add an index to the database:
 
@@ -870,7 +886,7 @@ You might have noticed that the previous read example doesn't include reading th
 
 Create an alternate definition of `AlbumsByAlbumTitle` that stores a copy of `MarketingBudget` in the index.
 
-#### On the command line
+#### Add a storing index with the gcloud CLI
 
 ### GoogleSQL
 
@@ -971,11 +987,11 @@ You should see output similar to:
 1 Total Junk 300000
 ```
 
-## Retrieve data using read-only transactions
+## Retrieve data with read-only transactions
 
-Suppose you want to execute more than one read at the same timestamp. [Read-only transactions](https://docs.cloud.google.com/spanner/docs/transactions#read-only_transactions) observe a consistent prefix of the transaction commit history, so your application always gets consistent data. Use a [`Snapshot`](https://docs.cloud.google.com/ruby/docs/reference/google-cloud-spanner/latestGoogle/Cloud/Spanner/Snapshot) object for executing read-only transactions. Use the [`snapshot`](https://docs.cloud.google.com/ruby/docs/reference/google-cloud-spanner/latestGoogle/Cloud/Spanner/Client#snapshot-instance_method) method of the [`Client`](https://docs.cloud.google.com/ruby/docs/reference/google-cloud-spanner/latestGoogle/Cloud/Spanner/Client) class to get a `Snapshot` object.
+To run more than one read at the same timestamp, use a read-only transaction. [Read-only transactions](https://docs.cloud.google.com/spanner/docs/transactions#read-only_transactions) observe a consistent prefix of the transaction commit history, so your application always gets consistent data. Use a [`Snapshot`](https://docs.cloud.google.com/ruby/docs/reference/google-cloud-spanner/latestGoogle/Cloud/Spanner/Snapshot) object for executing read-only transactions. Use the [`snapshot`](https://docs.cloud.google.com/ruby/docs/reference/google-cloud-spanner/latestGoogle/Cloud/Spanner/Client#snapshot-instance_method) method of the [`Client`](https://docs.cloud.google.com/ruby/docs/reference/google-cloud-spanner/latestGoogle/Cloud/Spanner/Client) class to get a `Snapshot` object.
 
-The following shows how to run a query and perform a read in the same read-only transaction:
+The following example shows how to run a query and perform a read in the same read-only transaction:
 
 ```ruby
 # project_id  = "Your Google Cloud project ID"
@@ -1021,21 +1037,23 @@ You should see output similar to:
 3 Terrified 2
 ```
 
-## Cleanup
+## Clean up
 
-To avoid incurring additional charges to your Cloud Billing account for the resources used in this tutorial, drop the database and delete the instance that you created.
+To avoid incurring additional charges to your Cloud Billing account for the resources used in this tutorial, delete the database and the instance that you created.
 
-### Delete the database
+### Delete the Spanner database
 
-If you delete an instance, all databases within it are automatically deleted. This step shows how to delete a database without deleting an instance (you would still incur charges for the instance).
+If you delete an instance, Spanner automatically deletes all databases within that instance. This step shows how to delete a database without deleting an instance. If you keep the instance, you continue to incur charges for it.
 
-#### On the command line
+#### Delete the database with the gcloud CLI
+
+Delete the `example-db` database:
 
 ```ruby
 gcloud spanner databases delete example-db --instance=test-instance
 ```
 
-#### Using the Google Cloud console
+#### Delete the database in the Google Cloud console
 
 1.  Go to the **Spanner Instances** page in the Google Cloud console.
 
@@ -1047,17 +1065,19 @@ gcloud spanner databases delete example-db --instance=test-instance
 
 5.  Confirm that you want to delete the database and click **Delete** .
 
-### Delete the instance
+### Delete the Spanner instance
 
-Deleting an instance automatically drops all databases created in that instance.
+Deleting an instance automatically deletes all databases in that instance.
 
-#### On the command line
+#### Delete the instance with the gcloud CLI
+
+Delete the `test-instance` instance:
 
 ```ruby
 gcloud spanner instances delete test-instance
 ```
 
-#### Using the Google Cloud console
+#### Delete the instance in the Google Cloud console
 
 1.  Go to the **Spanner Instances** page in the Google Cloud console.
 

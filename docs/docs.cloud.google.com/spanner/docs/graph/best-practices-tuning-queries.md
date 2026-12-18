@@ -14,6 +14,8 @@ This document describes best practices for tuning Spanner Graph query performanc
 - Reduce the amount of data the query needs to read from storage.
 - Reduce the size of intermediate data.
 
+If you use an AI coding agent, you can install the [Spanner Graph query tuning best practices skill](https://docs.cloud.google.com/spanner/docs/agent-skills-overview#spanner-graph-query-tuning) to apply these optimizations automatically when tuning Spanner Graph queries.
+
 ## Start from lower cardinality nodes
 
 Write the path traversal so that it starts with the lower cardinality nodes. This approach keeps the intermediate result set small, and speeds up query execution.
@@ -257,3 +259,4 @@ The unoptimized query generates intermediate results early, computing the second
 
 - Learn how to [query property graphs in Spanner Graph](https://docs.cloud.google.com/spanner/docs/graph/queries-overview) .
 - [Migrate to Spanner Graph](https://docs.cloud.google.com/spanner/docs/graph/migrate) .
+- Use the [Spanner Graph query tuning skill](https://docs.cloud.google.com/spanner/docs/agent-skills-overview#spanner-graph-query-tuning) .

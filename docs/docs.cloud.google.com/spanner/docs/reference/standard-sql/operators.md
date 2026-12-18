@@ -1041,6 +1041,8 @@ For example:
 - `(NULL, 2) IN UNNEST([(NULL, 1)])` returns `FALSE`
 - `(NULL, 2) NOT IN UNNEST([(NULL, 1)])` returns `TRUE`
 
+When `NOT IN UNNEST` evaluates to `NULL` because an array contains a `NULL` element, a `WHERE` clause excludes that row. To include that row, use `NOT EXISTS` with `UNNEST` instead. For details, see [Scan for values that an array doesn't contain](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/arrays#not_in_unnest) .
+
 The semantics of:
 
 ```googlesql

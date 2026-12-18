@@ -49,7 +49,7 @@ hibernate.hbm2ddl.auto=update
 
 ## Use Hibernate
 
-For more information about the features and recommendations for integrating Hibernate with PostgreSQL-dialect databases, please consult the [reference documentation](https://github.com/GoogleCloudPlatform/google-cloud-spanner-hibernate/blob/main/README.md) on GitHub.
+For more information about using Hibernate features and dialects, see the [Hibernate ORM documentation](https://hibernate.org/orm/documentation/) .
 
 ## What's next
 

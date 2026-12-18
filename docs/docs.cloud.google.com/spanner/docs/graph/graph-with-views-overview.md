@@ -246,3 +246,5 @@ CHECK (IF(label = 'person', JSON_TYPE(properties.name) = 'string', TRUE));
 - Learn about the [Spanner Graph schema](https://docs.cloud.google.com/spanner/docs/graph/schema-overview) .
 
 - Learn about [best practices for designing a Spanner Graph schema](https://docs.cloud.google.com/spanner/docs/graph/best-practices-designing-schema) .
+
+- Learn about the [Spanner Graph relational-to-graph skill](https://docs.cloud.google.com/spanner/docs/agent-skills-overview#spanner-relational-to-graph) .

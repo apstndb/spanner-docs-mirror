@@ -6,7 +6,7 @@ description: Analyze query statistics in Spanner to identify high-latency or fre
 data_source: docs.cloud.google.com
 ---
 
-This document describes the query statistics Spanner offers as built-in tables. You can retrieve statistics from the `SPANNER_SYS.QUERY_STATS*` tables using SQL statements.
+Spanner provides query statistics in built-in system tables to help you monitor SQL workloads and diagnose database performance issues. You can use SQL to retrieve statistics from the `SPANNER_SYS.QUERY_STATS*` tables across 1-minute, 10-minute, and 1-hour intervals. These tables track both the queries with the highest CPU usage and aggregate statistics across all queries.
 
 ## When to use query statistics
 

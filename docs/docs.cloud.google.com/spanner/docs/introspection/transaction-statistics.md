@@ -6,7 +6,7 @@ description: Analyze transaction statistics in the `SPANNER_SYS` schema to inves
 data_source: docs.cloud.google.com
 ---
 
-This document describes the transaction statistics Spanner offers as built-in tables. You can retrieve statistics from these `SPANNER_SYS.TXN_STATS*` tables using SQL statements.
+Spanner provides built-in transaction statistics tables in the `SPANNER_SYS` schema that you can query by using SQL. You can use these statistics to investigate performance issues, such as high-latency transactions, commit retries, and lock contention.
 
 ## When to use transaction statistics
 

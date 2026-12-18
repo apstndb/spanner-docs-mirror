@@ -12,6 +12,8 @@ This document describes best practices for designing a Spanner Graph schema, foc
 
 For information about the design of Spanner schemas (not Spanner Graph schemas), see [Schema design best practices](https://docs.cloud.google.com/spanner/docs/schema-design) .
 
+If you use an AI coding agent, you can install the [Spanner Graph schema design best practices skill](https://docs.cloud.google.com/spanner/docs/agent-skills-overview#spanner-graph-schema-best-practices) to apply these guidelines automatically when designing or reviewing schemas.
+
 ## Choose a schema design
 
 Your schema design affects graph performance. The following topics help you choose an effective strategy.
@@ -452,3 +454,4 @@ To learn more, see [Define nodes and edges within a single table](https://docs.c
 
 - [Create, update, or drop a Spanner Graph schema](https://docs.cloud.google.com/spanner/docs/graph/create-update-drop-schema) .
 - [Insert, update, or delete Spanner Graph data](https://docs.cloud.google.com/spanner/docs/graph/insert-update-delete-data) .
+- Use the [Spanner Graph schema best practices skill](https://docs.cloud.google.com/spanner/docs/agent-skills-overview#spanner-graph-schema-best-practices) .

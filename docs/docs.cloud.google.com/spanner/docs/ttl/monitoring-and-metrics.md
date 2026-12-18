@@ -6,7 +6,7 @@ description: Monitor Spanner Time to Live (TTL) activity and performance using m
 data_source: docs.cloud.google.com
 ---
 
-This page discusses Spanner time to live (TTL) metrics. To learn more, see [About TTL](https://docs.cloud.google.com/spanner/docs/ttl) .
+Spanner time to live (TTL) metrics track background row deletion progress and undeletable rows across your databases. This document describes the TTL metrics available in Cloud Monitoring and shows you how to query Spanner system tables to monitor policy execution and troubleshoot failures. For more information about using TTL to manage storage costs and compliance, see [About TTL](https://docs.cloud.google.com/spanner/docs/ttl) .
 
 ## Metrics
 

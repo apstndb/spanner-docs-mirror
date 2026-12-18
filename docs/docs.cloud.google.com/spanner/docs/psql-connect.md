@@ -6,7 +6,7 @@ description: Connect to Spanner PostgreSQL-dialect databases using the `psql` co
 data_source: docs.cloud.google.com
 ---
 
-This page explains how to connect `psql` to a PostgreSQL-dialect database in Spanner. `psql` is the command-line frontend to PostgreSQL.
+To query and manage a PostgreSQL-dialect database in Spanner from the command line, connect by using `psql` , the command-line frontend to PostgreSQL.
 
 You can connect `psql` to Spanner in two ways:
 

@@ -8,31 +8,36 @@ data_source: docs.cloud.google.com
 
 ## Objectives
 
-This tutorial walks you through the following steps using the Spanner client library for Java:
+In this tutorial, you perform the following tasks by using the Spanner client library for Java:
 
 - Create a Spanner instance and database.
-- Write, read, and execute SQL queries on data in the database.
+- Write, read, and run SQL queries on data in the database.
 - Update the database schema.
-- Update data using a read-write transaction.
+- Update data by using a read-write transaction.
 - Add a secondary index to the database.
-- Use the index to read and execute SQL queries on data.
-- Retrieve data using a read-only transaction.
+- Use the index to read and run SQL queries on data.
+- Retrieve data by using a read-only transaction.
 
 ## Costs
 
-This tutorial uses Spanner, which is a billable component of the Google Cloud. For information on the cost of using Spanner, see [Pricing](https://cloud.google.com/spanner/pricing) .
+This tutorial uses Spanner, which is a billable component of the Google Cloud. For more information about the cost of using Spanner, see [Pricing](https://cloud.google.com/spanner/pricing) .
 
 ## Before you begin
 
-Complete the steps described in [Set up](https://docs.cloud.google.com/spanner/docs/getting-started/set-up#set_up_a_project) , which cover creating and setting a default Google Cloud project, enabling billing, enabling the Cloud Spanner API, and setting up OAuth 2.0 to get authentication credentials to use the Cloud Spanner API.
+Complete the steps described in [Set up](https://docs.cloud.google.com/spanner/docs/getting-started/set-up#set_up_a_project) . The setup steps cover the following tasks:
+
+- Creating and setting a default Google Cloud project.
+- Enabling billing.
+- Enabling the Cloud Spanner API.
+- Setting up OAuth 2.0 to get authentication credentials to use the Cloud Spanner API.
 
 In particular, make sure that you run [`gcloud auth application-default login`](https://docs.cloud.google.com/sdk/gcloud/reference/auth/application-default/login) to set up your local development environment with authentication credentials.
 
-> **Note:** If you don't plan to keep the resources that you create in this tutorial, consider creating a new Google Cloud project instead of selecting an existing project. After you finish the tutorial, you can delete the project, removing all resources associated with the project.
+> **Note:** If you don't plan to keep the resources that you create in this tutorial, consider creating a new Google Cloud project instead of selecting an existing project. After you finish the tutorial, you can delete the project to remove all associated resources.
 
 ## Prepare your local Java environment
 
-To get started using Spanner in your own application, add the client library to your project dependencies:
+To use Spanner in your own Java application, add the `google-cloud-spanner` client library to your project dependencies:
 
 > **Note:** If your application uses the Spring Framework, a [Spring Data module](https://docs.cloud.google.com/spanner/docs/adding-spring) is also available.
 
@@ -82,46 +87,51 @@ The plugins provide additional functionality, such as key management for service
 
 > **Note:** Cloud Java client libraries do not currently support Android.
 
-Alternatively, if you want to run the sample application used in this tutorial, follow these steps to prepare your local environment:
+Alternatively, to build and run the sample application used in this tutorial, complete these steps to prepare your local Java environment:
 
-1.  Install the following on your development machine if they are not already installed:
+1.  If the following prerequisites aren't already installed on your development machine, install them:
 
     - Java 8 JDK ( [download](http://openjdk.java.net/) ).
     - Maven 3 ( [download](https://maven.apache.org/download.cgi) ).
 
-2.  Clone the sample app repository to your local machine:
+2.  Clone the `google-cloud-java` sample repository to your local machine:
 
     ```java
     git clone https://github.com/googleapis/google-cloud-java.git
     ```
 
-3.  Change to the directory that contains the Spanner sample code:
+3.  Change to the directory that contains the Spanner Java sample code:
 
     ```java
     cd google-cloud-java/java-spanner/samples/snippets
     ```
 
-4.  Generate the sample JAR file:
+4.  Build the executable sample JAR file by using Maven:
 
     ```java
     mvn clean package
     ```
 
-## Create an instance
+## Create a Spanner instance
 
-When you first use Spanner, you must create an instance, which is an allocation of resources that are used by Spanner databases. When you create an instance, you choose an *instance configuration* , which determines where your data is stored, and also the number of nodes to use, which determines the amount of serving and storage resources in your instance.
+When you first use Spanner, you must create an instance. An instance is an allocation of resources that Spanner databases use. When you create an instance, you choose the following:
 
-See [Create an instance](https://docs.cloud.google.com/spanner/docs/create-manage-instances#create-instance) to learn how to create a Spanner instance using any of the following methods. You can name your instance `test-instance` to use it with other topics in this document that reference an instance named `test-instance` .
+- An *instance configuration* , which determines where your data is stored.
+- The number of nodes to use, which determines the amount of serving and storage resources in your instance.
+
+You can name your instance `test-instance` to match the examples in the rest of this tutorial.
+
+To learn how to create a Spanner instance, see [Create an instance](https://docs.cloud.google.com/spanner/docs/create-manage-instances#create-instance) . You can create an instance by using any of the following methods:
 
 - The Google Cloud CLI
 - The Google Cloud console
 - A client library (C++, C#, Go, Java, Node.js, PHP, Python, Ruby, or Rust)
 
-## Look through sample files
+## Look through the Spanner sample files
 
 The samples repository contains a sample that shows how to use Spanner with Java.
 
-## Create a database
+## Create a Spanner database
 
 ### GoogleSQL
 
@@ -137,7 +147,7 @@ java -jar target/spanner-snippets/spanner-google-cloud-samples.jar \
 createpgdatabase test-instance example-db
 ```
 
-You should see:
+The output is similar to the following:
 
 ```java
 Created database [example-db]
@@ -145,7 +155,7 @@ Created database [example-db]
 
 The following code creates a database and two tables in the database.
 
-> **Note:** The subsequent code samples use these two tables. If you don't execute this code, then create the tables by using the Google Cloud console or the gcloud CLI. For more information, see the [example schema](https://docs.cloud.google.com/spanner/docs/schema-and-data-model#creating-interleaved-tables) .
+> **Note:** The code samples in the rest of this tutorial use these two tables. If you don't run this code, create the tables by using the Google Cloud console or the gcloud CLI. For more information, see the [example schema](https://docs.cloud.google.com/spanner/docs/schema-and-data-model#create-interleaved-tables) .
 
 ### GoogleSQL
 
@@ -248,7 +258,12 @@ The next step is to write data to your database.
 
 ## Create a database client
 
-Before you can do reads or writes, you must create a [`DatabaseClient`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.DatabaseClient) . You can think of a `DatabaseClient` as a database connection: all of your interactions with Spanner must go through a `DatabaseClient` . Typically you create a `DatabaseClient` when your application starts up, then you re-use that `DatabaseClient` to read, write, and execute transactions.
+Before you can read or write data, you must create a [`DatabaseClient`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.DatabaseClient) object. All of your database read and write operations with Spanner go through a `DatabaseClient` object:
+
+- **Multiplexed session** : A `DatabaseClient` object uses a multiplexed session to communicate with the database. Typically, you create one client when your application starts, and then reuse it to read, write, and run transactions.
+- **Resource cleanup** : Each client uses resources in Spanner. When you no longer need the `Spanner` service instance, close it by calling the [`Spanner.close()`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.Spanner#com_google_cloud_spanner_Spanner_close__) method.
+
+The following code creates a `Spanner` service instance and a `DatabaseClient` object:
 
 ```java
 SpannerOptions options = SpannerOptions.newBuilder().build();
@@ -267,15 +282,13 @@ try {
 }
 ```
 
-Each client uses resources in Spanner, so it is good practice to close unneeded clients by calling [`close()`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.Spanner#com_google_cloud_spanner_Spanner_close__) .
-
-Read more in the [`DatabaseClient`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.DatabaseClient) Javadoc reference.
+For more information, see the [`DatabaseClient`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.DatabaseClient) Javadoc reference.
 
 ## Write data with DML
 
-You can insert data using Data Manipulation Language (DML) in a read-write transaction.
+You can insert data by using data manipulation language (DML) in a read-write transaction.
 
-You use the `executeUpdate()` method to execute a DML statement.
+Use the `TransactionContext.executeUpdate()` method inside a `DatabaseClient.readWriteTransaction().run()` call to run a DML `INSERT` statement and return the modified row count:
 
 ```java
 static void writeUsingDml(DatabaseClient dbClient) {
@@ -296,32 +309,32 @@ static void writeUsingDml(DatabaseClient dbClient) {
 }
 ```
 
-Run the sample using the `writeusingdml` argument.
+Run the sample by using the `writeusingdml` argument:
 
 ```java
 java -jar target/spanner-snippets/spanner-google-cloud-samples.jar \
     writeusingdml test-instance example-db
 ```
 
-You should see:
+The output is similar to the following:
 
 ```java
 4 records inserted.
 ```
 
-> **Note:** There are limits to commit size. See [CRUD limit](https://docs.cloud.google.com/spanner/quotas#limits-for) for more information.
+> **Note:** Spanner limits the size of a single commit. For more information, see [CRUD limit](https://docs.cloud.google.com/spanner/quotas#limits-for) .
 
 ## Write data with mutations
 
-You can also insert data using [mutations](https://docs.cloud.google.com/spanner/docs/modify-mutation-api) .
+You can also insert data by using [mutations](https://docs.cloud.google.com/spanner/docs/modify-mutation-api) .
 
 You can write data using a [`Mutation`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.Mutation) object. A `Mutation` object is a container for mutation operations. A `Mutation` represents a sequence of inserts, updates, and deletes that Spanner applies atomically to different rows and tables in a Spanner database.
 
 The [`newInsertBuilder()`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.Mutation#com_google_cloud_spanner_Mutation_newInsertBuilder_java_lang_String_) method in the `Mutation` class constructs an `INSERT` mutation, which inserts a new row in a table. If the row already exists, the write fails. Alternatively, you can use the [`newInsertOrUpdateBuilder`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.Mutation#com_google_cloud_spanner_Mutation_newInsertOrUpdateBuilder_java_lang_String_) method to construct an `INSERT_OR_UPDATE` mutation, which updates column values if the row already exists.
 
-The [`write()`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.DatabaseClient#com_google_cloud_spanner_DatabaseClient_write_java_lang_Iterable_com_google_cloud_spanner_Mutation__) method in the `DatabaseClient` class writes the mutations. All mutations in a single batch are applied atomically.
+Use the [`DatabaseClient.write()`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.DatabaseClient#com_google_cloud_spanner_DatabaseClient_write_java_lang_Iterable_com_google_cloud_spanner_Mutation__) method to apply a batch of `Mutation` objects atomically across rows and tables.
 
-This code shows how to write the data using mutations:
+The following code writes five `Singers` rows and five `Albums` rows by using the `Mutation.newInsertBuilder()` method:
 
 ```java
 static final List<Singer> SINGERS =
@@ -367,24 +380,24 @@ static void writeExampleData(DatabaseClient dbClient) {
 }
 ```
 
-Run the sample using the `write` argument.
+Run the sample by using the `write` argument:
 
 ```java
 java -jar target/spanner-snippets/spanner-google-cloud-samples.jar \
     write test-instance example-db
 ```
 
-You should see the command run successfully.
+If the command succeeds, it completes with no output.
 
-> **Note:** There are limits to commit size. See [CRUD limit](https://docs.cloud.google.com/spanner/quotas#limits-for) for more information.
+> **Note:** Spanner limits the size of a single commit. For more information, see [CRUD limit](https://docs.cloud.google.com/spanner/quotas#limits-for) .
 
-## Query data using SQL
+## Query data with SQL
 
-Spanner supports a SQL interface for reading data, which you can access on the command line using the Google Cloud CLI or programmatically using the Spanner client library for Java.
+Spanner supports a SQL interface for reading data. You can access the SQL interface on the command line by using the gcloud CLI or programmatically by using the Spanner client library for Java.
 
-### On the command line
+### Query data with the gcloud CLI
 
-Execute the following SQL statement to read the values of all columns from the `Albums` table:
+Run the following SQL statement to read the values of all columns from the `Albums` table:
 
 ### GoogleSQL
 
@@ -400,9 +413,9 @@ gcloud spanner databases execute-sql example-db --instance=test-instance \
     --sql='FROM Albums |> SELECT SingerId, AlbumId, AlbumTitle'
 ```
 
-> **Note:** For the GoogleSQL reference, see [Standard SQL syntax in GoogleSQL](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax) or [Pipe syntax in GoogleSQL](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/pipe-syntax) ; for PostgreSQL reference, see [PostgreSQL lexical structure and syntax](https://docs.cloud.google.com/spanner/docs/reference/postgresql/lexical) .
+> **Note:** For the GoogleSQL reference, see [Standard SQL syntax in GoogleSQL](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax) or [Pipe syntax in GoogleSQL](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/pipe-syntax) . For the PostgreSQL reference, see [PostgreSQL lexical structure and syntax](https://docs.cloud.google.com/spanner/docs/reference/postgresql/lexical) .
 
-The result shows:
+The output is similar to the following:
 
 ```java
 SingerId AlbumId AlbumTitle
@@ -417,14 +430,14 @@ SingerId AlbumId AlbumTitle
 
 In addition to executing a SQL statement on the command line, you can issue the same SQL statement programmatically using the Spanner client library for Java.
 
-The following methods and classes are used to run the SQL query:
+Use the following `com.google.cloud.spanner` interfaces, classes, and methods to run a SQL query:
 
-- The [`singleUse()`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.DatabaseClient#com_google_cloud_spanner_DatabaseClient_singleUse__) method in the `DatabaseClient` class: use this to read the value of one or more columns from one or more rows in a Spanner table. `singleUse()` returns a `ReadContext` object, which is used for running a read or SQL statement.
-- The [`executeQuery()`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.ReadContext#com_google_cloud_spanner_ReadContext_executeQuery_com_google_cloud_spanner_Statement_com_google_cloud_spanner_Options_QueryOption____) method of the `ReadContext` class: use this method to execute a query against a database.
-- The [`Statement`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.Statement) class: use this to construct a SQL string.
-- The [`ResultSet`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.ResultSet) class: use this to access the data returned by a SQL statement or read call.
+- [`DatabaseClient.singleUse()`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.DatabaseClient#com_google_cloud_spanner_DatabaseClient_singleUse__) : returns a single-use `ReadContext` object for running a single read or SQL query.
+- [`ReadContext.executeQuery()`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.ReadContext#com_google_cloud_spanner_ReadContext_executeQuery_com_google_cloud_spanner_Statement_com_google_cloud_spanner_Options_QueryOption____) : runs a SQL query statement against the database.
+- [`Statement`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.Statement) : constructs a SQL query string and binds query parameters.
+- [`ResultSet`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.ResultSet) : iterates over the rows and typed columns returned by a SQL statement or read call.
 
-Here's how to issue the query and access the data:
+The following code runs the `SELECT SingerId, AlbumId, AlbumTitle FROM Albums` query and reads each row from the `ResultSet` object:
 
 ```java
 static void query(DatabaseClient dbClient) {
@@ -440,14 +453,14 @@ static void query(DatabaseClient dbClient) {
 }
 ```
 
-Run the sample using the `query` argument.
+Run the sample by using the `query` argument:
 
 ```java
 java -jar target/spanner-snippets/spanner-google-cloud-samples.jar \
     query test-instance example-db
 ```
 
-You should see the following result:
+The output is similar to the following:
 
 ```java
 1 1 Total Junk
@@ -457,11 +470,13 @@ You should see the following result:
 2 3 Terrified
 ```
 
-### Query using a SQL parameter
+### Query data with a SQL parameter
 
-If your application has a frequently executed query, you can improve its performance by parameterizing it. The resulting parametric query can be cached and reused, which reduces compilation costs. For more information, see [Use query parameters to speed up frequently executed queries](https://docs.cloud.google.com/spanner/docs/sql-best-practices#query-parameters) .
+If your application runs a query frequently, you can parameterize the query to improve its performance. The resulting parametric query can be cached and reused, which reduces compilation costs. For more information, see [Use query parameters to speed up frequently executed queries](https://docs.cloud.google.com/spanner/docs/sql-best-practices#query-parameters) .
 
-Here is an example of using a parameter in the `WHERE` clause to query records containing a specific value for `LastName` .
+The following example uses a parameter in the `WHERE` clause to query records that contain a specific value for the `LastName` column.
+
+Use the `Statement.newBuilder()` and `bind()` methods to bind query parameters (such as `@lastName` in GoogleSQL or `$1` in PostgreSQL). For PostgreSQL, the SQL query uses positional placeholders such as `$1` , while the Java `bind()` call passes `"p1"` rather than `"$1"` :
 
 ### GoogleSQL
 
@@ -512,14 +527,14 @@ static void queryWithParameter(DatabaseClient dbClient) {
 }
 ```
 
-Run the sample using the queryWithParameter argument.
+Run the sample by using the `querywithparameter` argument:
 
 ```java
 java -jar target/spanner-snippets/spanner-google-cloud-samples.jar \
     querywithparameter test-instance example-db
 ```
 
-You should see the following result:
+The output is similar to the following:
 
 ```java
 12 Melissa Garcia
@@ -529,9 +544,7 @@ You should see the following result:
 
 In addition to Spanner's SQL interface, Spanner also supports a read interface.
 
-Use the [`read()`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.ReadContext#com_google_cloud_spanner_ReadContext_read_java_lang_String_com_google_cloud_spanner_KeySet_java_lang_Iterable_java_lang_String__com_google_cloud_spanner_Options_ReadOption____) method of the `ReadContext` class to read rows from the database. Use a [`KeySet`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.KeySet) object to define a collection of keys and key ranges to read.
-
-Here's how to read the data:
+Use the [`ReadContext.read()`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.ReadContext#com_google_cloud_spanner_ReadContext_read_java_lang_String_com_google_cloud_spanner_KeySet_java_lang_Iterable_java_lang_String__com_google_cloud_spanner_Options_ReadOption____) method with a [`KeySet`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.KeySet) object (such as `KeySet.all()` or specific key ranges) to read rows from the database:
 
 ```java
 static void read(DatabaseClient dbClient) {
@@ -550,14 +563,14 @@ static void read(DatabaseClient dbClient) {
 }
 ```
 
-Run the sample using the `read` argument.
+Run the sample by using the `read` argument:
 
 ```java
 java -jar target/spanner-snippets/spanner-google-cloud-samples.jar \
     read test-instance example-db
 ```
 
-You should see output similar to:
+The output is similar to the following:
 
 ```java
 1 1 Total Junk
@@ -569,13 +582,19 @@ You should see output similar to:
 
 ## Update the database schema
 
-Assume you need to add a new column called `MarketingBudget` to the `Albums` table. Adding a new column to an existing table requires an update to your database schema. Spanner supports schema updates to a database while the database continues to serve traffic. Schema updates don't require taking the database offline and they don't lock entire tables or columns; you can continue writing data to the database during the schema update. Read more about supported schema updates and schema change performance in [Make schema updates](https://docs.cloud.google.com/spanner/docs/schema-updates) .
+This section shows how to add a new column called `MarketingBudget` to the `Albums` table. Adding a new column to an existing table requires an update to your database schema. Spanner supports updating a database schema while the database continues to serve traffic:
 
-### Add a column
+- You don't need to take the database offline.
+- Spanner doesn't lock entire tables or columns.
+- You can continue writing data to the database during the schema update.
 
-You can add a column on the command line using the Google Cloud CLI or programmatically using the Spanner client library for Java.
+For more information about supported schema updates and schema change performance, see [Make schema updates](https://docs.cloud.google.com/spanner/docs/schema-updates) .
 
-#### On the command line
+### Add a column to a table
+
+You can add a column on the command line by using the gcloud CLI or programmatically by using the Spanner client library for Java.
+
+#### Add a column with the gcloud CLI
 
 Use the following [`ALTER TABLE`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#alter_table) command to add the new column to the table:
 
@@ -593,7 +612,7 @@ gcloud spanner databases ddl update example-db --instance=test-instance \
     --ddl='ALTER TABLE Albums ADD COLUMN MarketingBudget BIGINT'
 ```
 
-You should see:
+The output is similar to the following:
 
 ```java
 Schema updating...done.
@@ -601,7 +620,7 @@ Schema updating...done.
 
 #### Use the Spanner client library for Java
 
-Use the [`updateDatabaseDdl()`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.DatabaseAdminClient#com_google_cloud_spanner_DatabaseAdminClient_updateDatabaseDdl_java_lang_String_java_lang_String_java_lang_Iterable_java_lang_String__java_lang_String_) method of the `DatabaseAdminClient` class to modify the schema:
+Use the [`DatabaseAdminClient.updateDatabaseDdlAsync()`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.admin.database.v1.DatabaseAdminClient#com_google_cloud_spanner_admin_database_v1_DatabaseAdminClient_updateDatabaseDdlAsync_com_google_spanner_admin_database_v1_UpdateDatabaseDdlRequest_) method to submit an `ALTER TABLE` DDL statement that adds the `MarketingBudget` column, and wait on the returned `OperationFuture` object:
 
 ### GoogleSQL
 
@@ -645,14 +664,14 @@ static void addMarketingBudget(DatabaseAdminClient adminClient, DatabaseName dat
 }
 ```
 
-Run the sample using the `addmarketingbudget` argument.
+Run the sample by using the `addmarketingbudget` argument:
 
 ```java
 java -jar target/spanner-snippets/spanner-google-cloud-samples.jar \
     addmarketingbudget test-instance example-db
 ```
 
-You should see:
+The output is similar to the following:
 
 ```java
 Added MarketingBudget column.
@@ -660,7 +679,9 @@ Added MarketingBudget column.
 
 ### Write data to the new column
 
-The following code writes data to the new column. It sets `MarketingBudget` to `100000` for the row keyed by `Albums(1, 1)` and to `500000` for the row keyed by `Albums(2, 2)` .
+The following code writes data to the new `MarketingBudget` column, setting the column to `100000` for the row keyed by `Albums(1, 1)` and to `500000` for the row keyed by `Albums(2, 2)` .
+
+Use the `Mutation.newUpdateBuilder("Albums")` method with the `DatabaseClient.write()` method to update existing rows in the `Albums` table:
 
 ```java
 static void update(DatabaseClient dbClient) {
@@ -689,16 +710,14 @@ static void update(DatabaseClient dbClient) {
 }
 ```
 
-Run the sample using the `update` argument.
+Run the sample by using the `update` argument:
 
 ```java
 java -jar target/spanner-snippets/spanner-google-cloud-samples.jar \
     update test-instance example-db
 ```
 
-You can also execute a SQL query or a read call to fetch the values that you just wrote.
-
-Here's the code to execute the query:
+You can also run a SQL query or a read call to fetch the values that you wrote. The following code calls the `ResultSet.isNull("MarketingBudget")` method before reading nullable `INT64` or `BIGINT` values:
 
 ### GoogleSQL
 
@@ -751,14 +770,14 @@ static void queryMarketingBudget(DatabaseClient dbClient) {
 }
 ```
 
-To execute this query, run the sample using the `querymarketingbudget` argument.
+To query the updated values, run the sample by using the `querymarketingbudget` argument:
 
 ```java
 java -jar target/spanner-snippets/spanner-google-cloud-samples.jar \
     querymarketingbudget test-instance example-db
 ```
 
-You should see:
+The output is similar to the following:
 
 ```java
 1 1 100000
@@ -768,11 +787,11 @@ You should see:
 2 3 NULL
 ```
 
-## Update data
+## Update data with DML
 
-You can update data using DML in a read-write transaction.
+You can update data by using DML in a read-write transaction.
 
-You use the [`executeUpdate()`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.TransactionContext#com_google_cloud_spanner_TransactionContext_executeUpdate_com_google_cloud_spanner_Statement_com_google_cloud_spanner_Options_UpdateOption____) method to execute a DML statement.
+Inside a `DatabaseClient.readWriteTransaction().run()` call, read rows and use the [`TransactionContext.executeUpdate()`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.TransactionContext#com_google_cloud_spanner_TransactionContext_executeUpdate_com_google_cloud_spanner_Statement_com_google_cloud_spanner_Options_UpdateOption____) method to update them atomically by using DML:
 
 ### GoogleSQL
 
@@ -884,7 +903,7 @@ static void writeWithTransactionUsingDml(DatabaseClient dbClient) {
 }
 ```
 
-Run the sample using the `writewithtransactionusingdml` argument.
+Run the sample by using the `writewithtransactionusingdml` argument:
 
 ```java
 java -jar target/spanner-snippets/spanner-google-cloud-samples.jar \
@@ -903,9 +922,9 @@ After you add a secondary index, Spanner automatically uses it for SQL queries t
 
 ### Add a secondary index
 
-You can add an index on the command line using the gcloud CLI or programmatically using the Spanner client library for Java.
+You can add an index on the command line by using the gcloud CLI or programmatically by using the Spanner client library for Java.
 
-#### On the command line
+#### Add a secondary index with the gcloud CLI
 
 Use the following [`CREATE INDEX`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#create_index) command to add an index to the database:
 
@@ -922,7 +941,7 @@ Schema updating...done.
 
 #### Using the Spanner client library for Java
 
-Use the [`updateDatabaseDdl()`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.DatabaseAdminClient#com_google_cloud_spanner_DatabaseAdminClient_updateDatabaseDdl_java_lang_String_java_lang_String_java_lang_Iterable_java_lang_String__java_lang_String_) method of the `DatabaseAdminClient` class to add an index:
+Use the [`DatabaseAdminClient.updateDatabaseDdlAsync()`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.admin.database.v1.DatabaseAdminClient#com_google_cloud_spanner_admin_database_v1_DatabaseAdminClient_updateDatabaseDdlAsync_com_google_spanner_admin_database_v1_UpdateDatabaseDdlRequest_) method to run the `CREATE INDEX AlbumsByAlbumTitle ON Albums(AlbumTitle)` statement:
 
 ```java
 static void addIndex(DatabaseAdminClient adminClient, DatabaseName databaseName) {
@@ -943,14 +962,14 @@ static void addIndex(DatabaseAdminClient adminClient, DatabaseName databaseName)
 }
 ```
 
-Run the sample using the `addindex` argument.
+Run the sample by using the `addindex` argument:
 
 ```java
 java -jar target/spanner-snippets/spanner-google-cloud-samples.jar \
     addindex test-instance example-db
 ```
 
-Adding an index can take a few minutes. After the index is added, you should see:
+Adding an index can take a few minutes. After Spanner adds the index, the output is similar to the following:
 
 ```java
 Added the AlbumsByAlbumTitle index.
@@ -960,9 +979,9 @@ Added the AlbumsByAlbumTitle index.
 
 For SQL queries, Spanner automatically uses an appropriate index. In the read interface, you must specify the index in your request.
 
-To use the index in the read interface, use the [`readUsingIndex()`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.ReadContext#com_google_cloud_spanner_ReadContext_readUsingIndex_java_lang_String_java_lang_String_com_google_cloud_spanner_KeySet_java_lang_Iterable_java_lang_String__com_google_cloud_spanner_Options_ReadOption____) method of the `ReadContext` class.
+To read rows from a secondary index in the read API, call the [`ReadContext.readUsingIndex()`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.ReadContext#com_google_cloud_spanner_ReadContext_readUsingIndex_java_lang_String_java_lang_String_com_google_cloud_spanner_KeySet_java_lang_Iterable_java_lang_String__com_google_cloud_spanner_Options_ReadOption____) method with the table name, index name, a `KeySet` object, and the column list.
 
-The following code fetches all `AlbumId` , and `AlbumTitle` columns from the `AlbumsByAlbumTitle` index.
+The following code fetches all `AlbumId` and `AlbumTitle` columns from the `AlbumsByAlbumTitle` index:
 
 ```java
 static void readUsingIndex(DatabaseClient dbClient) {
@@ -981,14 +1000,14 @@ static void readUsingIndex(DatabaseClient dbClient) {
 }
 ```
 
-Run the sample using the `readindex` argument.
+Run the sample by using the `readindex` argument:
 
 ```java
 java -jar target/spanner-snippets/spanner-google-cloud-samples.jar \
     readindex test-instance example-db
 ```
 
-You should see:
+The output is similar to the following:
 
 ```java
 2 Forever Hold Your Peace
@@ -1004,7 +1023,7 @@ You might have noticed that the previous read example doesn't include reading th
 
 Create an alternate definition of `AlbumsByAlbumTitle` that stores a copy of `MarketingBudget` in the index.
 
-#### On the command line
+#### Add a storing index with the gcloud CLI
 
 ### GoogleSQL
 
@@ -1028,7 +1047,7 @@ Schema updating...done.
 
 #### Using the Spanner client library for Java
 
-Use the [`updateDatabaseDdl()`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.DatabaseAdminClient#com_google_cloud_spanner_DatabaseAdminClient_updateDatabaseDdl_java_lang_String_java_lang_String_java_lang_Iterable_java_lang_String__java_lang_String_) method of the `DatabaseAdminClient` class to add an index with a `STORING` clause for GoogleSQL and `INCLUDE` clause for PostgreSQL:
+Use the [`DatabaseAdminClient.updateDatabaseDdlAsync()`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.admin.database.v1.DatabaseAdminClient#com_google_cloud_spanner_admin_database_v1_DatabaseAdminClient_updateDatabaseDdlAsync_com_google_spanner_admin_database_v1_UpdateDatabaseDdlRequest_) method to add the `AlbumsByAlbumTitle2` index with a `STORING (MarketingBudget)` clause for GoogleSQL and an `INCLUDE (MarketingBudget)` clause for PostgreSQL:
 
 ### GoogleSQL
 
@@ -1076,20 +1095,22 @@ static void addStoringIndex(DatabaseAdminClient adminClient, DatabaseName databa
 }
 ```
 
-Run the sample using the `addstoringindex` argument.
+Run the sample by using the `addstoringindex` argument:
 
 ```java
 java -jar target/spanner-snippets/spanner-google-cloud-samples.jar \
     addstoringindex test-instance example-db
 ```
 
-Adding an index can take a few minutes. After the index is added, you should see:
+Adding an index can take a few minutes. After Spanner adds the index, the output is similar to the following:
 
 ```java
 Added AlbumsByAlbumTitle2 index
 ```
 
 Now you can execute a read that fetches all `AlbumId` , `AlbumTitle` , and `MarketingBudget` columns from the `AlbumsByAlbumTitle2` index:
+
+The following code calls the `ReadContext.readUsingIndex()` method to read those columns directly from the index without joining the base table:
 
 ```java
 static void readStoringIndex(DatabaseClient dbClient) {
@@ -1113,14 +1134,14 @@ static void readStoringIndex(DatabaseClient dbClient) {
 }
 ```
 
-Run the sample using the `readstoringindex` argument.
+Run the sample by using the `readstoringindex` argument:
 
 ```java
 java -jar target/spanner-snippets/spanner-google-cloud-samples.jar \
     readstoringindex test-instance example-db
 ```
 
-You should see output similar to:
+The output is similar to the following:
 
 ```java
 2 Forever Hold Your Peace 300000
@@ -1130,11 +1151,11 @@ You should see output similar to:
 1 Total Junk 300000
 ```
 
-## Retrieve data using read-only transactions
+## Retrieve data with read-only transactions
 
-Suppose you want to execute more than one read at the same timestamp. [Read-only transactions](https://docs.cloud.google.com/spanner/docs/transactions#read-only_transactions) observe a consistent prefix of the transaction commit history, so your application always gets consistent data. Use a [`ReadOnlyTransaction`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.ReadOnlyTransaction) object for executing read-only transactions. Use the [`readOnlyTransaction()`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.DatabaseClient#com_google_cloud_spanner_DatabaseClient_readOnlyTransaction__) method of the `DatabaseClient` class to get a `ReadOnlyTransaction` object.
+To run more than one read at the same timestamp, use a read-only transaction. [Read-only transactions](https://docs.cloud.google.com/spanner/docs/transactions#read-only_transactions) observe a consistent prefix of the transaction commit history, so your application always gets consistent data. Use the [`DatabaseClient.readOnlyTransaction()`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.DatabaseClient#com_google_cloud_spanner_DatabaseClient_readOnlyTransaction__) method to get a [`ReadOnlyTransaction`](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/com.google.cloud.spanner.ReadOnlyTransaction) object that runs multiple SQL queries and read API calls at a single consistent snapshot timestamp. To prevent a resource leak, close the `ReadOnlyTransaction` object when you finish (for example, by using a `try-with-resources` statement).
 
-The following shows how to run a query and perform a read in the same read-only transaction:
+The following example shows how to run a query and perform a read in the same read-only transaction:
 
 ```java
 static void readOnlyTransaction(DatabaseClient dbClient) {
@@ -1163,14 +1184,14 @@ static void readOnlyTransaction(DatabaseClient dbClient) {
 }
 ```
 
-Run the sample using the `readonlytransaction` argument.
+Run the sample by using the `readonlytransaction` argument:
 
 ```java
 java -jar target/spanner-snippets/spanner-google-cloud-samples.jar \
     readonlytransaction test-instance example-db
 ```
 
-You should see output similar to:
+The output is similar to the following:
 
 ```java
 2 2 Forever Hold Your Peace
@@ -1185,21 +1206,23 @@ You should see output similar to:
 2 3 Terrified
 ```
 
-## Cleanup
+## Clean up
 
-To avoid incurring additional charges to your Cloud Billing account for the resources used in this tutorial, drop the database and delete the instance that you created.
+To avoid incurring additional charges to your Cloud Billing account for the resources used in this tutorial, delete the database and the instance that you created.
 
-### Delete the database
+### Delete the Spanner database
 
-If you delete an instance, all databases within it are automatically deleted. This step shows how to delete a database without deleting an instance (you would still incur charges for the instance).
+If you delete an instance, Spanner automatically deletes all databases within that instance. This step shows how to delete a database without deleting an instance. If you keep the instance, you continue to incur charges for it.
 
-#### On the command line
+#### Delete the database with the gcloud CLI
+
+Delete the `example-db` database:
 
 ```java
 gcloud spanner databases delete example-db --instance=test-instance
 ```
 
-#### Using the Google Cloud console
+#### Delete the database in the Google Cloud console
 
 1.  Go to the **Spanner Instances** page in the Google Cloud console.
 
@@ -1211,17 +1234,19 @@ gcloud spanner databases delete example-db --instance=test-instance
 
 5.  Confirm that you want to delete the database and click **Delete** .
 
-### Delete the instance
+### Delete the Spanner instance
 
-Deleting an instance automatically drops all databases created in that instance.
+Deleting an instance automatically deletes all databases in that instance.
 
-#### On the command line
+#### Delete the instance with the gcloud CLI
+
+Delete the `test-instance` instance:
 
 ```java
 gcloud spanner instances delete test-instance
 ```
 
-#### Using the Google Cloud console
+#### Delete the instance in the Google Cloud console
 
 1.  Go to the **Spanner Instances** page in the Google Cloud console.
 

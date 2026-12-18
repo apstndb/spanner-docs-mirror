@@ -8,35 +8,40 @@ data_source: docs.cloud.google.com
 
 ## Objectives
 
-This tutorial walks you through the following steps using the Spanner client library for Go:
+In this tutorial, you perform the following tasks by using the Spanner client library for Go:
 
 - Create a Spanner instance and database.
-- Write, read, and execute SQL queries on data in the database.
+- Write, read, and run SQL queries on data in the database.
 - Update the database schema.
-- Update data using a read-write transaction.
+- Update data by using a read-write transaction.
 - Add a secondary index to the database.
-- Use the index to read and execute SQL queries on data.
-- Retrieve data using a read-only transaction.
+- Use the index to read and run SQL queries on data.
+- Retrieve data by using a read-only transaction.
 
 ## Costs
 
-This tutorial uses Spanner, which is a billable component of the Google Cloud. For information on the cost of using Spanner, see [Pricing](https://cloud.google.com/spanner/pricing) .
+This tutorial uses Spanner, which is a billable component of the Google Cloud. For more information about the cost of using Spanner, see [Pricing](https://cloud.google.com/spanner/pricing) .
 
 ## Before you begin
 
-Complete the steps described in [Set up](https://docs.cloud.google.com/spanner/docs/getting-started/set-up#set_up_a_project) , which cover creating and setting a default Google Cloud project, enabling billing, enabling the Cloud Spanner API, and setting up OAuth 2.0 to get authentication credentials to use the Cloud Spanner API.
+Complete the steps described in [Set up](https://docs.cloud.google.com/spanner/docs/getting-started/set-up#set_up_a_project) . The setup steps cover the following tasks:
+
+- Creating and setting a default Google Cloud project.
+- Enabling billing.
+- Enabling the Cloud Spanner API.
+- Setting up OAuth 2.0 to get authentication credentials to use the Cloud Spanner API.
 
 In particular, make sure that you run [`gcloud auth application-default login`](https://docs.cloud.google.com/sdk/gcloud/reference/auth/application-default/login) to set up your local development environment with authentication credentials.
 
-> **Note:** If you don't plan to keep the resources that you create in this tutorial, consider creating a new Google Cloud project instead of selecting an existing project. After you finish the tutorial, you can delete the project, removing all resources associated with the project.
+> **Note:** If you don't plan to keep the resources that you create in this tutorial, consider creating a new Google Cloud project instead of selecting an existing project. After you finish the tutorial, you can delete the project to remove all associated resources.
 
 ## Prepare your local Go environment
 
-1.  Install Go ( [download](https://golang.org/doc/install) ) on your development machine if it is not already installed.
+1.  If Go isn't already installed on your development machine, [install Go](https://golang.org/doc/install) .
 
-2.  Configure the `GOPATH` environment variable if it is not already configured, as described in [Test your installation](https://golang.org/doc/install#testing) .
+2.  If the `GOPATH` environment variable isn't already configured, configure it as described in [Test your installation](https://golang.org/doc/install#testing) .
 
-3.  Download the samples to your machine.
+3.  Download the samples to your machine:
 
     ```go
     git clone https://github.com/GoogleCloudPlatform/golang-samples $GOPATH/src/github.com/GoogleCloudPlatform/golang-samples
@@ -54,23 +59,28 @@ In particular, make sure that you run [`gcloud auth application-default login`](
     export PROJECT_ID=[MY_PROJECT_ID]
     ```
 
-## Create an instance
+## Create a Spanner instance
 
-When you first use Spanner, you must create an instance, which is an allocation of resources that are used by Spanner databases. When you create an instance, you choose an *instance configuration* , which determines where your data is stored, and also the number of nodes to use, which determines the amount of serving and storage resources in your instance.
+When you first use Spanner, you must create an instance. An instance is an allocation of resources that Spanner databases use. When you create an instance, you choose the following:
 
-See [Create an instance](https://docs.cloud.google.com/spanner/docs/create-manage-instances#create-instance) to learn how to create a Spanner instance using any of the following methods. You can name your instance `test-instance` to use it with other topics in this document that reference an instance named `test-instance` .
+- An *instance configuration* , which determines where your data is stored.
+- The number of nodes to use, which determines the amount of serving and storage resources in your instance.
+
+You can name your instance `test-instance` to match the examples in the rest of this tutorial.
+
+To learn how to create a Spanner instance, see [Create an instance](https://docs.cloud.google.com/spanner/docs/create-manage-instances#create-instance) . You can create an instance by using any of the following methods:
 
 - The Google Cloud CLI
 - The Google Cloud console
 - A client library (C++, C#, Go, Java, Node.js, PHP, Python, Ruby, or Rust)
 
-## Look through sample files
+## Look through the Spanner sample files
 
 The samples repository contains a sample that shows how to use Spanner with Go.
 
-Take a look through the `snippet.go` file, which shows how to use Spanner. The code shows how to create and use a new database. The data uses the example schema shown in the [Schema and data model](https://docs.cloud.google.com/spanner/docs/schema-and-data-model#creating-interleaved-tables) page.
+Take a look through the `snippet.go` file, which shows how to use Spanner. The code shows how to create and use a new database. The data uses the example schema shown in the [Schema and data model](https://docs.cloud.google.com/spanner/docs/schema-and-data-model#create-interleaved-tables) page.
 
-## Create a database
+## Create a Spanner database
 
 ### GoogleSQL
 
@@ -84,15 +94,15 @@ go run snippet.go createdatabase projects/PROJECT_ID/instances/test-instance/dat
 go run snippet.go pgcreatedatabase projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
-You should see:
+The output is similar to the following:
 
 ```go
-Created database [example-db]
+Created database [projects/PROJECT_ID/instances/test-instance/databases/example-db]
 ```
 
 The following code creates a database and two tables in the database.
 
-> **Note:** The subsequent code samples use these two tables. If you don't execute this code, then create the tables by using the Google Cloud console or the gcloud CLI. For more information, see the [example schema](https://docs.cloud.google.com/spanner/docs/schema-and-data-model#creating-interleaved-tables) .
+> **Note:** The code samples in the rest of this tutorial use these two tables. If you don't run this code, create the tables by using the Google Cloud console or the gcloud CLI. For more information, see the [example schema](https://docs.cloud.google.com/spanner/docs/schema-and-data-model#create-interleaved-tables) .
 
 ### GoogleSQL
 
@@ -231,7 +241,7 @@ The next step is to write data to your database.
 
 ## Create a database client
 
-Before you can do reads or writes, you must create a [`Client`](https://pkg.go.dev/cloud.google.com/go/spanner/#Client) :
+Before you can do reads or writes, you must create a [`Client`](https://pkg.go.dev/cloud.google.com/go/spanner/#Client) object:
 
 ```go
 import (
@@ -264,19 +274,19 @@ func createClients(w io.Writer, db string) error {
 }
 ```
 
-You can think of a `Client` as a database connection: all of your interactions with Spanner must go through a `Client` . Typically you create a `Client` when your application starts up, then you re-use that `Client` to read, write, and execute transactions. Each client uses resources in Spanner.
+A `Client` object works like a long-lived connection pool and can run multiple concurrent transactions. All of your interactions with Spanner must go through a `Client` object. Create a `Client` once when your application starts and keep it open for the lifetime of the application to read, write, and run transactions. Each client uses resources in Spanner.
 
-If you create multiple clients in the same app, you should call [`Client.Close()`](https://pkg.go.dev/cloud.google.com/go/spanner/#Client.Close) to clean up the client's resources, including network connections, as soon as it is no longer needed.
+When your application shuts down—or if you use a short-lived client such as in a periodic batch job—call the [`Client.Close()`](https://pkg.go.dev/cloud.google.com/go/spanner/#Client.Close) method to release the client's resources, including network connections.
 
-Read more in the [`Client`](https://pkg.go.dev/cloud.google.com/go/spanner/#Client) reference.
+For more information, see the [`Client`](https://pkg.go.dev/cloud.google.com/go/spanner/#Client) reference.
 
-The code in the previous example also shows how to create a [`DatabaseAdminClient`](https://pkg.go.dev/cloud.google.com/go/spanner//admin/database/apiv1#DatabaseAdminClient) , which is used to create a database.
+The code in the preceding example also shows how to create a [`DatabaseAdminClient`](https://pkg.go.dev/cloud.google.com/go/spanner//admin/database/apiv1#DatabaseAdminClient) object, which you use to create a database.
 
 ## Write data with DML
 
-You can insert data using Data Manipulation Language (DML) in a read-write transaction.
+You can insert data by using data manipulation language (DML) in a read-write transaction.
 
-You use the `Update()` method to execute a DML statement.
+Use the `ReadWriteTransaction.Update()` method to run a DML statement:
 
 ### GoogleSQL
 
@@ -354,7 +364,7 @@ func pgWriteUsingDML(w io.Writer, db string) error {
 }
 ```
 
-Run the sample using the `dmlwrite` argument for Google SQL and the `pgdmlwrite` argument for PostgreSQL:
+Run the sample by using the `dmlwrite` argument for GoogleSQL and the `pgdmlwrite` argument for PostgreSQL:
 
 ### GoogleSQL
 
@@ -368,25 +378,25 @@ go run snippet.go dmlwrite projects/PROJECT_ID/instances/test-instance/databases
 go run snippet.go pgdmlwrite projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
-You should see:
+The output is similar to the following:
 
 ```go
 4 record(s) inserted.
 ```
 
-> **Note:** There are limits to commit size. See [CRUD limit](https://docs.cloud.google.com/spanner/quotas#limits-for) for more information.
+> **Note:** Spanner limits the size of a single commit. For more information, see [CRUD limit](https://docs.cloud.google.com/spanner/quotas#limits-for) .
 
 ## Write data with mutations
 
-You can also insert data using [mutations](https://docs.cloud.google.com/spanner/docs/modify-mutation-api) .
+You can also insert data by using [mutations](https://docs.cloud.google.com/spanner/docs/modify-mutation-api) .
 
 A [`Mutation`](https://pkg.go.dev/cloud.google.com/go/spanner/#Mutation) is a container for mutation operations. A `Mutation` represents a sequence of inserts, updates, and deletes that Spanner applies atomically to different rows and tables in a Spanner database.
 
 Use [`Mutation.InsertOrUpdate()`](https://pkg.go.dev/cloud.google.com/go/spanner/#InsertOrUpdate) to construct an `INSERT_OR_UPDATE` mutation, which adds a new row or updates column values if the row already exists. Alternatively, use the [`Mutation.Insert()`](https://pkg.go.dev/cloud.google.com/go/spanner/#Insert) method to construct an `INSERT` mutation, which adds a new row.
 
-[`Client.Apply()`](https://pkg.go.dev/cloud.google.com/go/spanner/#Client.Apply) applies mutations atomically to a database.
+The [`Client.Apply()`](https://pkg.go.dev/cloud.google.com/go/spanner/#Client.Apply) method applies mutations atomically to a database.
 
-This code shows how to write the data using mutations:
+The following code shows how to write the data by using mutations:
 
 ```go
 import (
@@ -423,23 +433,23 @@ func write(w io.Writer, db string) error {
 }
 ```
 
-Run the sample using the `write` argument:
+Run the sample by using the `write` argument:
 
 ```go
 go run snippet.go write projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
-You should see the command run successfully.
+If the command succeeds, it completes with no output.
 
-> **Note:** There are limits to commit size. See [CRUD limit](https://docs.cloud.google.com/spanner/quotas#limits-for) for more information.
+> **Note:** Spanner limits the size of a single commit. For more information, see [CRUD limit](https://docs.cloud.google.com/spanner/quotas#limits-for) .
 
-## Query data using SQL
+## Query data with SQL
 
-Spanner supports a SQL interface for reading data, which you can access on the command line using the Google Cloud CLI or programmatically using the Spanner client library for Go.
+Spanner supports a SQL interface for reading data. You can access the SQL interface on the command line by using the gcloud CLI or programmatically by using the Spanner client library for Go.
 
-### On the command line
+### Query data with the gcloud CLI
 
-Execute the following SQL statement to read the values of all columns from the `Albums` table:
+Run the following SQL statement to read the values of all columns from the `Albums` table:
 
 ### GoogleSQL
 
@@ -455,9 +465,9 @@ gcloud spanner databases execute-sql example-db --instance=test-instance \
     --sql='FROM Albums |> SELECT SingerId, AlbumId, AlbumTitle'
 ```
 
-> **Note:** For the GoogleSQL reference, see [Standard SQL syntax in GoogleSQL](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax) or [Pipe syntax in GoogleSQL](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/pipe-syntax) ; for PostgreSQL reference, see [PostgreSQL lexical structure and syntax](https://docs.cloud.google.com/spanner/docs/reference/postgresql/lexical) .
+> **Note:** For the GoogleSQL reference, see [Standard SQL syntax in GoogleSQL](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax) or [Pipe syntax in GoogleSQL](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/pipe-syntax) . For the PostgreSQL reference, see [PostgreSQL lexical structure and syntax](https://docs.cloud.google.com/spanner/docs/reference/postgresql/lexical) .
 
-The result shows:
+The output is similar to the following:
 
 ```go
 SingerId AlbumId AlbumTitle
@@ -472,14 +482,14 @@ SingerId AlbumId AlbumTitle
 
 In addition to executing a SQL statement on the command line, you can issue the same SQL statement programmatically using the Spanner client library for Go.
 
-The following methods and types are used to run the SQL query:
+Use the following methods and types to run the SQL query:
 
-- [`Client.Single()`](https://pkg.go.dev/cloud.google.com/go/spanner/#Client.Single) : use this to read the value of one or more columns from one or more rows in a Spanner table. `Client.Single` returns a [`ReadOnlyTransaction`](https://pkg.go.dev/cloud.google.com/go/spanner/#ReadOnlyTransaction) , which is used for running a read or SQL statement.
-- [`ReadOnlyTransaction.Query()`](https://pkg.go.dev/cloud.google.com/go/spanner/#ReadOnlyTransaction.Query) : use this method to execute a query against a database.
-- The [`Statement`](https://pkg.go.dev/cloud.google.com/go/spanner/#Statement) type: use this to construct a SQL string.
-- The [`Row`](https://pkg.go.dev/cloud.google.com/go/spanner/#Row) type: use this to access the data returned by a SQL statement or read call.
+- [`Client.Single()`](https://pkg.go.dev/cloud.google.com/go/spanner/#Client.Single) : returns a single-use [`ReadOnlyTransaction`](https://pkg.go.dev/cloud.google.com/go/spanner/#ReadOnlyTransaction) object, which you use to run one read or SQL query against a Spanner database.
+- [`ReadOnlyTransaction.Query()`](https://pkg.go.dev/cloud.google.com/go/spanner/#ReadOnlyTransaction.Query) : runs a query against a database.
+- [`Statement`](https://pkg.go.dev/cloud.google.com/go/spanner/#Statement) : represents a SQL query string and optional query parameters.
+- [`Row`](https://pkg.go.dev/cloud.google.com/go/spanner/#Row) : represents a row of data returned by a SQL statement or read call.
 
-Here's how to issue the query and access the data:
+The following code shows how to issue the query and access the data:
 
 ```go
 import (
@@ -520,13 +530,13 @@ func query(w io.Writer, db string) error {
 }
 ```
 
-Run the sample using the `query` argument.
+Run the sample by using the `query` argument:
 
 ```go
 go run snippet.go query projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
-You should see the following result:
+The output is similar to the following:
 
 ```go
 1 1 Total Junk
@@ -536,11 +546,11 @@ You should see the following result:
 2 3 Terrified
 ```
 
-### Query using a SQL parameter
+### Query data with a SQL parameter
 
-If your application has a frequently executed query, you can improve its performance by parameterizing it. The resulting parametric query can be cached and reused, which reduces compilation costs. For more information, see [Use query parameters to speed up frequently executed queries](https://docs.cloud.google.com/spanner/docs/sql-best-practices#query-parameters) .
+If your application runs a query frequently, you can parameterize the query to improve its performance. The resulting parametric query can be cached and reused, which reduces compilation costs. For more information, see [Use query parameters to speed up frequently executed queries](https://docs.cloud.google.com/spanner/docs/sql-best-practices#query-parameters) .
 
-Here is an example of using a parameter in the `WHERE` clause to query records containing a specific value for `LastName` .
+The following example uses a parameter in the `WHERE` clause to query records that contain a specific value for the `LastName` column.
 
 ### GoogleSQL
 
@@ -643,7 +653,7 @@ func pgQueryParameter(w io.Writer, db string) error {
 }
 ```
 
-Run the sample using the `querywithparameter` argument for Google SQL and the `pgqueryparameter` argument for PostgreSQL.
+Run the sample by using the `querywithparameter` argument for GoogleSQL and the `pgqueryparameter` argument for PostgreSQL:
 
 ### GoogleSQL
 
@@ -657,7 +667,7 @@ go run snippet.go querywithparameter projects/PROJECT_ID/instances/test-instance
 go run snippet.go pgqueryparameter projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
-You should see output similar to:
+The output is similar to the following:
 
 ```go
 12 Melissa Garcia
@@ -667,9 +677,9 @@ You should see output similar to:
 
 In addition to Spanner's SQL interface, Spanner also supports a read interface.
 
-Use [`ReadOnlyTransaction.Read()`](https://pkg.go.dev/cloud.google.com/go/spanner/#ReadOnlyTransaction.Read) to read rows from the database. Use [`KeySet`](https://pkg.go.dev/cloud.google.com/go/spanner/#KeySet) to define a collection of keys and key ranges to read.
+Use the [`ReadOnlyTransaction.Read()`](https://pkg.go.dev/cloud.google.com/go/spanner/#ReadOnlyTransaction.Read) method to read rows from the database. Use [`KeySet`](https://pkg.go.dev/cloud.google.com/go/spanner/#KeySet) to define a collection of keys and key ranges to read.
 
-Here's how to read the data:
+The following code shows how to read the data:
 
 ```go
 import (
@@ -710,13 +720,13 @@ func read(w io.Writer, db string) error {
 }
 ```
 
-Run the sample using the `read` argument.
+Run the sample by using the `read` argument:
 
 ```go
 go run snippet.go read projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
-You should see output similar to:
+The output is similar to the following:
 
 ```go
 1 1 Total Junk
@@ -728,13 +738,19 @@ You should see output similar to:
 
 ## Update the database schema
 
-Assume you need to add a new column called `MarketingBudget` to the `Albums` table. Adding a new column to an existing table requires an update to your database schema. Spanner supports schema updates to a database while the database continues to serve traffic. Schema updates don't require taking the database offline and they don't lock entire tables or columns; you can continue writing data to the database during the schema update. Read more about supported schema updates and schema change performance in [Make schema updates](https://docs.cloud.google.com/spanner/docs/schema-updates) .
+This section shows how to add a new column called `MarketingBudget` to the `Albums` table. Adding a new column to an existing table requires an update to your database schema. Spanner supports updating a database schema while the database continues to serve traffic:
 
-### Add a column
+- You don't need to take the database offline.
+- Spanner doesn't lock entire tables or columns.
+- You can continue writing data to the database during the schema update.
 
-You can add a column on the command line using the Google Cloud CLI or programmatically using the Spanner client library for Go.
+For more information about supported schema updates and schema change performance, see [Make schema updates](https://docs.cloud.google.com/spanner/docs/schema-updates) .
 
-#### On the command line
+### Add a column to a table
+
+You can add a column on the command line by using the gcloud CLI or programmatically by using the Spanner client library for Go.
+
+#### Add a column with the gcloud CLI
 
 Use the following [`ALTER TABLE`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#alter_table) command to add the new column to the table:
 
@@ -752,7 +768,7 @@ gcloud spanner databases ddl update example-db --instance=test-instance \
     --ddl='ALTER TABLE Albums ADD COLUMN MarketingBudget BIGINT'
 ```
 
-You should see:
+The output is similar to the following:
 
 ```go
 Schema updating...done.
@@ -760,7 +776,7 @@ Schema updating...done.
 
 #### Use the Spanner client library for Go
 
-Use [`DatabaseAdminClient.UpdateDatabaseDdl()`](https://pkg.go.dev/cloud.google.com/go/spanner//admin/database/apiv1#DatabaseAdminClient.UpdateDatabaseDdl) to modify the schema:
+Use the [`DatabaseAdminClient.UpdateDatabaseDdl()`](https://pkg.go.dev/cloud.google.com/go/spanner//admin/database/apiv1#DatabaseAdminClient.UpdateDatabaseDdl) method to modify the schema:
 
 ### GoogleSQL
 
@@ -834,7 +850,7 @@ func pgAddNewColumn(ctx context.Context, w io.Writer, db string) error {
 }
 ```
 
-Run the sample using the `addnewcolumn` argument for Google SQL and the `pgaddnewcolumn` argument for PostgreSQL.
+Run the sample by using the `addnewcolumn` argument for GoogleSQL and the `pgaddnewcolumn` argument for PostgreSQL:
 
 ### GoogleSQL
 
@@ -848,15 +864,15 @@ go run snippet.go addnewcolumn projects/PROJECT_ID/instances/test-instance/datab
 go run snippet.go pgaddnewcolumn projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
-You should see:
+The output is similar to the following:
 
 ```go
-Added MarketingBudget column.
+Added MarketingBudget column
 ```
 
 ### Write data to the new column
 
-The following code writes data to the new column. It sets `MarketingBudget` to `100000` for the row keyed by `Albums(1, 1)` and to `500000` for the row keyed by `Albums(2, 2)` .
+The following code writes data to the new `MarketingBudget` column, setting the column to `100000` for the row keyed by `Albums(1, 1)` and to `500000` for the row keyed by `Albums(2, 2)` .
 
 ```go
 import (
@@ -884,15 +900,15 @@ func update(w io.Writer, db string) error {
 }
 ```
 
-Run the sample using the `update` argument.
+Run the sample by using the `update` argument:
 
 ```go
 go run snippet.go update projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
-You can also execute a SQL query or a read call to fetch the values that you just wrote.
+You can also run a SQL query or a read call to fetch the values that you wrote.
 
-Here's the code to execute the query:
+The following code runs the query:
 
 ### GoogleSQL
 
@@ -998,7 +1014,7 @@ func pgQueryNewColumn(w io.Writer, db string) error {
 }
 ```
 
-To execute this query, run the sample using the `querynewcolumn` argument for Google SQL and the `pgquerynewcolumn` argument for PostgreSQL.
+To query the updated values, run the sample by using the `querynewcolumn` argument for GoogleSQL and the `pgquerynewcolumn` argument for PostgreSQL:
 
 ### GoogleSQL
 
@@ -1012,7 +1028,7 @@ go run snippet.go querynewcolumn projects/PROJECT_ID/instances/test-instance/dat
 go run snippet.go pgquerynewcolumn projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
-You should see:
+The output is similar to the following:
 
 ```go
 1 1 100000
@@ -1022,11 +1038,11 @@ You should see:
 2 3 NULL
 ```
 
-## Update data
+## Update data with DML
 
-You can update data using DML in a read-write transaction.
+You can update data by using DML in a read-write transaction.
 
-You use the `Update()` method to execute a DML statement.
+Use the `ReadWriteTransaction.Update()` method to run a DML statement:
 
 ### GoogleSQL
 
@@ -1186,13 +1202,21 @@ func pgWriteWithTransactionUsingDML(w io.Writer, db string) error {
 }
 ```
 
-Run the sample using the `dmlwritetxn` argument.
+Run the sample by using the `dmlwritetxn` argument for GoogleSQL or the `pgdmlwritetxn` argument for PostgreSQL:
 
-```go
+### GoogleSQL
+
+```googlesql
 go run snippet.go dmlwritetxn projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
-You should see:
+### PostgreSQL
+
+```
+go run snippet.go pgdmlwritetxn projects/PROJECT_ID/instances/test-instance/databases/example-db
+```
+
+The output is similar to the following:
 
 ```go
 Moved 200000 from Album2's MarketingBudget to Album1's.
@@ -1210,9 +1234,9 @@ After you add a secondary index, Spanner automatically uses it for SQL queries t
 
 ### Add a secondary index
 
-You can add an index on the command line using the gcloud CLI or programmatically using the Spanner client library for Go.
+You can add an index on the command line by using the gcloud CLI or programmatically by using the Spanner client library for Go.
 
-#### On the command line
+#### Add a secondary index with the gcloud CLI
 
 Use the following [`CREATE INDEX`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#create_index) command to add an index to the database:
 
@@ -1229,7 +1253,7 @@ Schema updating...done.
 
 #### Using the Spanner client library for Go
 
-Use [`UpdateDatabaseDdl()`](https://pkg.go.dev/cloud.google.com/go/spanner//admin/database/apiv1#DatabaseAdminClient.UpdateDatabaseDdl) to add an index:
+Use the [`UpdateDatabaseDdl()`](https://pkg.go.dev/cloud.google.com/go/spanner//admin/database/apiv1#DatabaseAdminClient.UpdateDatabaseDdl) method to add an index:
 
 ```go
 import (
@@ -1265,7 +1289,7 @@ func addIndex(ctx context.Context, w io.Writer, db string) error {
 }
 ```
 
-Adding an index can take a few minutes. After the index is added, you should see:
+Adding an index can take a few minutes. After Spanner adds the index, the output is similar to the following:
 
 ```go
 Added index
@@ -1275,9 +1299,9 @@ Added index
 
 For SQL queries, Spanner automatically uses an appropriate index. In the read interface, you must specify the index in your request.
 
-To use the index in the read interface, use [`ReadOnlyTransaction.ReadUsingIndex()`](https://pkg.go.dev/cloud.google.com/go/spanner/#ReadOnlyTransaction.ReadUsingIndex) , which reads zero or more rows from a database using an index.
+To use the index in the read interface, call the [`ReadOnlyTransaction.ReadUsingIndex()`](https://pkg.go.dev/cloud.google.com/go/spanner/#ReadOnlyTransaction.ReadUsingIndex) method, which reads zero or more rows from a table by using the specified index.
 
-The following code fetches all `AlbumId` , and `AlbumTitle` columns from the `AlbumsByAlbumTitle` index.
+The following code fetches all `AlbumId` and `AlbumTitle` columns from the `AlbumsByAlbumTitle` index:
 
 ```go
 import (
@@ -1318,13 +1342,13 @@ func readUsingIndex(w io.Writer, db string) error {
 }
 ```
 
-Run the sample using the `readindex` argument.
+Run the sample by using the `readindex` argument:
 
 ```go
 go run snippet.go readindex projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
-You should see:
+The output is similar to the following:
 
 ```go
 2 Forever Hold Your Peace
@@ -1340,7 +1364,7 @@ You might have noticed that the previous read example doesn't include reading th
 
 Create an alternate definition of `AlbumsByAlbumTitle` that stores a copy of `MarketingBudget` in the index.
 
-#### On the command line
+#### Add a storing index with the gcloud CLI
 
 ### GoogleSQL
 
@@ -1364,7 +1388,7 @@ Schema updating...done.
 
 #### Using the Spanner client library for Go
 
-Use [`UpdateDatabaseDdl()`](https://pkg.go.dev/cloud.google.com/go/spanner//admin/database/apiv1#DatabaseAdminClient.UpdateDatabaseDdl) to add an index with a `STORING` clause for GoogleSQL and `INCLUDE` clause for PostgreSQL:
+Use the [`UpdateDatabaseDdl()`](https://pkg.go.dev/cloud.google.com/go/spanner//admin/database/apiv1#DatabaseAdminClient.UpdateDatabaseDdl) method to add an index with a `STORING` clause for GoogleSQL and an `INCLUDE` clause for PostgreSQL:
 
 ### GoogleSQL
 
@@ -1442,7 +1466,7 @@ func pgAddStoringIndex(ctx context.Context, w io.Writer, db string) error {
 }
 ```
 
-Run the sample using the `addstoringindex` argument.
+Run the sample by using the `addstoringindex` argument for GoogleSQL and the `pgaddstoringindex` argument for PostgreSQL:
 
 ### GoogleSQL
 
@@ -1456,7 +1480,7 @@ go run snippet.go addstoringindex projects/PROJECT_ID/instances/test-instance/da
 go run snippet.go pgaddstoringindex projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
-Adding an index can take a few minutes. After the index is added, you should see:
+Adding an index can take a few minutes. After Spanner adds the index, the output is similar to the following:
 
 ```go
 Added storing index
@@ -1509,13 +1533,13 @@ func readStoringIndex(w io.Writer, db string) error {
 }
 ```
 
-Run the sample using the `readstoringindex` argument.
+Run the sample by using the `readstoringindex` argument:
 
 ```go
 go run snippet.go readstoringindex projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
-You should see output similar to:
+The output is similar to the following:
 
 ```go
 2 Forever Hold Your Peace 300000
@@ -1525,11 +1549,11 @@ You should see output similar to:
 1 Total Junk 300000
 ```
 
-## Retrieve data using read-only transactions
+## Retrieve data with read-only transactions
 
-Suppose you want to execute more than one read at the same timestamp. [Read-only transactions](https://docs.cloud.google.com/spanner/docs/transactions#read-only_transactions) observe a consistent prefix of the transaction commit history, so your application always gets consistent data. Use the [`ReadOnlyTransaction`](https://pkg.go.dev/cloud.google.com/go/spanner/#ReadOnlyTransaction) type for executing read-only transactions. Use [`Client.ReadOnlyTransaction()`](https://pkg.go.dev/cloud.google.com/go/spanner/#Client.ReadOnlyTransaction) to get a `ReadOnlyTransaction` .
+To run more than one read at the same timestamp, use a read-only transaction. [Read-only transactions](https://docs.cloud.google.com/spanner/docs/transactions#read-only_transactions) observe a consistent prefix of the transaction commit history, so your application always gets consistent data. Use the [`ReadOnlyTransaction`](https://pkg.go.dev/cloud.google.com/go/spanner/#ReadOnlyTransaction) type for running read-only transactions. Use the [`Client.ReadOnlyTransaction()`](https://pkg.go.dev/cloud.google.com/go/spanner/#Client.ReadOnlyTransaction) method to get a `ReadOnlyTransaction` value, and close it when you're finished (for example, by using `defer ro.Close()` ).
 
-The following shows how to run a query and perform a read in the same read-only transaction:
+The following example shows how to run a query and perform a read in the same read-only transaction:
 
 ```go
 import (
@@ -1592,13 +1616,13 @@ func readOnlyTransaction(w io.Writer, db string) error {
 }
 ```
 
-Run the sample using the `readonlytransaction` argument.
+Run the sample by using the `readonlytransaction` argument:
 
 ```go
 go run snippet.go readonlytransaction projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
-You should see output similar to:
+The output is similar to the following:
 
 ```go
 2 2 Forever Hold Your Peace
@@ -1613,21 +1637,23 @@ You should see output similar to:
 2 3 Terrified
 ```
 
-## Cleanup
+## Clean up
 
-To avoid incurring additional charges to your Cloud Billing account for the resources used in this tutorial, drop the database and delete the instance that you created.
+To avoid incurring additional charges to your Cloud Billing account for the resources used in this tutorial, delete the database and the instance that you created.
 
-### Delete the database
+### Delete the Spanner database
 
-If you delete an instance, all databases within it are automatically deleted. This step shows how to delete a database without deleting an instance (you would still incur charges for the instance).
+If you delete an instance, Spanner automatically deletes all databases within that instance. This step shows how to delete a database without deleting an instance. If you keep the instance, you continue to incur charges for it.
 
-#### On the command line
+#### Delete the database with the gcloud CLI
+
+Delete the `example-db` database:
 
 ```go
 gcloud spanner databases delete example-db --instance=test-instance
 ```
 
-#### Using the Google Cloud console
+#### Delete the database in the Google Cloud console
 
 1.  Go to the **Spanner Instances** page in the Google Cloud console.
 
@@ -1639,17 +1665,19 @@ gcloud spanner databases delete example-db --instance=test-instance
 
 5.  Confirm that you want to delete the database and click **Delete** .
 
-### Delete the instance
+### Delete the Spanner instance
 
-Deleting an instance automatically drops all databases created in that instance.
+Deleting an instance automatically deletes all databases in that instance.
 
-#### On the command line
+#### Delete the instance with the gcloud CLI
+
+Delete the `test-instance` instance:
 
 ```go
 gcloud spanner instances delete test-instance
 ```
 
-#### Using the Google Cloud console
+#### Delete the instance in the Google Cloud console
 
 1.  Go to the **Spanner Instances** page in the Google Cloud console.
 

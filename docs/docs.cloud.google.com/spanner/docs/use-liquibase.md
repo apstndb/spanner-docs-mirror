@@ -10,59 +10,37 @@ This page describes how to manage Spanner database schema changes with [Liquibas
 
 Liquibase is an open-source database-independent library for tracking, managing, and applying database schema changes. It supports SQL as well as declarative formats such as XML, YAML, and JSON.
 
-Liquibase can target Spanner databases. It supports all Spanner features, with some limitations.
-
-- To see general limitations, see [limitations](https://github.com/cloudspannerecosystem/liquibase-spanner/blob/master/limitations.md) .
-- To see additional information for PostgreSQL-dialect databases, such as Liquibase requirements, supported change types, and limitations, see [PGAdapter and Liquibase](https://github.com/GoogleCloudPlatform/pgadapter/blob/-/samples/java/liquibase) .
+Liquibase can target Spanner databases. It supports all Spanner features, with some [limitations](https://github.com/cloudspannerecosystem/liquibase-spanner/blob/master/limitations.md) .
 
 ## Install Liquibase
 
-To use Liquibase with GoogleSQL-dialect databases, you have to install the Spanner Liquibase extension. For PostgreSQL-dialect databases, Liquibase can use its built-in PostgreSQL support in conjunction with [PGAdapter](https://docs.cloud.google.com/spanner/docs/pgadapter) .
-
-### GoogleSQL
+To use Liquibase with GoogleSQL-dialect databases or PostgreSQL-dialect databases, install the Spanner Liquibase extension ( `v4.33.0.2` or later for PostgreSQL-dialect databases):
 
 1.  Follow the instructions in the [Liquibase documentation](https://www.liquibase.org/get-started/quickstart) to install and configure Liquibase, and to take a snapshot of your database.
 
-2.  Navigate to the Spanner Liquibase Extension releases page on GitHub and select the [latest release](https://github.com/cloudspannerecosystem/liquibase-spanner/releases/latest) .
+2.  Navigate to the Spanner Liquibase Extension releases page on GitHub and select the [latest release](https://github.com/cloudspannerecosystem/liquibase-spanner/releases/latest) ( `v4.33.0.2` or later for PostgreSQL-dialect databases).
 
-3.  Select and download the JAR file with the name `liquibase-spanner-x.y.z-all.jar` , where x.y.z represents the extension version number. For example, `liquibase-spanner-4.17.0-all.jar` .
+3.  Select and download the JAR file with the name `liquibase-spanner- `` VERSION `` -all.jar` , where `VERSION` represents the extension version number. For example, `liquibase-spanner-4.33.0.4-all.jar` .
 
-4.  Place the downloaded JAR file in the Liquibase lib directory. The JAR file includes the extension, the Spanner SDK, and the Spanner JDBC driver driver.
+4.  Place the downloaded JAR file in the Liquibase lib directory. The JAR file includes the extension, the Spanner SDK, and the Spanner JDBC driver.
 
-In the `liquibase.properties` configuration file, set the `url` property as follows.
-
-```
- jdbc:cloudspanner:/projects/PROJECT/instances/INSTANCE/databases/DATABASE
-```
-
-Your `liquibase.properties` configuration file can contain only this property. Other properties are optional.
-
-### PostgreSQL
-
-1.  Ensure that PGAdapter is started and running on the machine where you install Liquibase. For more information, see [Start PGAdapter](https://docs.cloud.google.com/spanner/docs/pgadapter-start) .
-
-2.  Follow the instructions in the [Liquibase documentation](https://www.liquibase.org/get-started/quickstart) to install and configure Liquibase, and to take a snapshot of your database.
-
-In the `liquibase.properties` configuration file, set the `url` property as follows.
+In the `liquibase.properties` configuration file, set the `url` property as follows:
 
 ```
-  jdbc:postgresql://localhost:5432/DATABASE_NAME?options=-c%20spanner.ddl_transaction_mode=AutocommitExplicitTransaction
-  
+jdbc:cloudspanner:/projects/PROJECT/instances/INSTANCE/databases/DATABASE
 ```
 
 Your `liquibase.properties` configuration file can contain only this property. Other properties are optional.
-
-The `url` string must include `options=-c%20spanner.ddl_transaction_mode=AutocommitExplicitTransaction` because Spanner doesn't support DDL transactions, and this ensures that DDL transactions are converted to DDL batches. For more information, see [DDL Options for PGAdapter](https://github.com/GoogleCloudPlatform/pgadapter/blob/-/docs/ddl.md) .
 
 ## Review the Liquibase samples
 
 ### GoogleSQL
 
-The sample change log file [changelog.yaml](https://github.com/cloudspannerecosystem/liquibase-spanner/blob/master/example/changelog.yaml) included with the GoogleSQL Liquibase extension demonstrates many of the features of Liquibase and how to use them with Spanner.
+The sample change log file [changelog.yaml](https://github.com/cloudspannerecosystem/liquibase-spanner/blob/master/example/changelog.yaml) included with the Spanner Liquibase extension demonstrates many of the features of Liquibase and how to use them with Spanner.
 
 ### PostgreSQL
 
-The sample change log file `dbchangelog.xml` available in the [PGAdapter and Liquibase GitHub repository](https://github.com/GoogleCloudPlatform/pgadapter/blob/-/samples/java/liquibase) demonstrates many of the features of Liquibase and how to use them with Spanner.
+For examples of using Liquibase with PostgreSQL-dialect databases, see the [Spanner Liquibase extension repository](https://github.com/cloudspannerecosystem/liquibase-spanner) .
 
 ## Liquibase quickstart
 
@@ -75,16 +53,6 @@ This quickstart shows you how to use Liquibase to add a `Singers` table to a dat
 - Create a Spanner instance.
 
 - Create a GoogleSQL-dialect database or PostgreSQL-dialect database.
-
-- For PostgreSQL-dialect databases only, ensure that PGAdapter is started and running on the same machine as your Liquibase installation. For more information, see [Start PGAdapter](https://docs.cloud.google.com/spanner/docs/pgadapter-start) .
-
-- For PostgreSQL-dialect databases only, use the [create_database_change_log.sql](https://github.com/GoogleCloudPlatform/pgadapter/blob/-/samples/java/liquibase/create_database_change_log.sql) script to create the `databasechangeloglock` and `databasechangelog` metadata tables. You must create these tables to override the tables that Liquibase creates automatically in your database. This is to ensure that the correct PostgreSQL data types for Spanner are used in these tables.
-
-  You can run the script with the following command:
-
-  ```
-  psql -h localhost -d DATABASE_NAME -f create_database_change_log.sql
-  ```
 
 - Give the Spanner Liquibase extension temporary use of your Spanner user credentials for API access by running the following `gcloud` command:
 
@@ -144,7 +112,7 @@ Liquibase uses the URL that you defined in the `liquibase.properties` file. You 
 
 ### Verify your changes
 
-The updates in the preceding step caused the `Singer` table to be added to your database. Also, the `DATABASECHANGELOG` and `DATABASECHANGELOGLOCK` tables were added (GoogleSQL-dialect database) or updated (PostgreSQL-dialect database).
+The updates in the preceding step caused the `Singer` table to be added to your database. Also, the `DATABASECHANGELOG` and `DATABASECHANGELOGLOCK` tables were added.
 
 You can verify the existence of these tables through the Google Cloud console or Google Cloud CLI. For example, running the SQL query `SELECT * FROM INFORMATION_SCHEMA.TABLES` returns a list of all tables in your database.
 

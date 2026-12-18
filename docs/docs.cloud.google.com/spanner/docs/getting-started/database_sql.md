@@ -8,31 +8,36 @@ data_source: docs.cloud.google.com
 
 ## Objectives
 
-This tutorial walks you through the following steps using the Spanner database/sql driver:
+In this tutorial, you perform the following tasks by using the Spanner database/sql driver:
 
 - Create a Spanner instance and database.
-- Write, read, and execute SQL queries on data in the database.
+- Write, read, and run SQL queries on data in the database.
 - Update the database schema.
-- Update data using a read-write transaction.
+- Update data by using a read-write transaction.
 - Add a secondary index to the database.
-- Use the index to read and execute SQL queries on data.
-- Retrieve data using a read-only transaction.
+- Use the index to read and run SQL queries on data.
+- Retrieve data by using a read-only transaction.
 
 ## Costs
 
-This tutorial uses Spanner, which is a billable component of the Google Cloud. For information on the cost of using Spanner, see [Pricing](https://cloud.google.com/spanner/pricing) .
+This tutorial uses Spanner, which is a billable component of the Google Cloud. For more information about the cost of using Spanner, see [Pricing](https://cloud.google.com/spanner/pricing) .
 
 ## Before you begin
 
-Complete the steps described in [Set up](https://docs.cloud.google.com/spanner/docs/getting-started/set-up#set_up_a_project) , which cover creating and setting a default Google Cloud project, enabling billing, enabling the Cloud Spanner API, and setting up OAuth 2.0 to get authentication credentials to use the Cloud Spanner API.
+Complete the steps described in [Set up](https://docs.cloud.google.com/spanner/docs/getting-started/set-up#set_up_a_project) . The setup steps cover the following tasks:
+
+- Creating and setting a default Google Cloud project.
+- Enabling billing.
+- Enabling the Cloud Spanner API.
+- Setting up OAuth 2.0 to get authentication credentials to use the Cloud Spanner API.
 
 In particular, make sure that you run [`gcloud auth application-default login`](https://docs.cloud.google.com/sdk/gcloud/reference/auth/application-default/login) to set up your local development environment with authentication credentials.
 
-> **Note:** If you don't plan to keep the resources that you create in this tutorial, consider creating a new Google Cloud project instead of selecting an existing project. After you finish the tutorial, you can delete the project, removing all resources associated with the project.
+> **Note:** If you don't plan to keep the resources that you create in this tutorial, consider creating a new Google Cloud project instead of selecting an existing project. After you finish the tutorial, you can delete the project to remove all associated resources.
 
 ## Prepare your local database/sql environment
 
-1.  Download and install [Go](https://go.dev/doc/install) on your development machine if it isn't already installed.
+1.  If Go isn't already installed on your development machine, download and install [Go](https://go.dev/doc/install) .
 
 2.  Clone the sample repository to your local machine:
 
@@ -46,23 +51,28 @@ In particular, make sure that you run [`gcloud auth application-default login`](
     cd go-sql-spanner/snippets
     ```
 
-## Create an instance
+## Create a Spanner instance
 
-When you first use Spanner, you must create an instance, which is an allocation of resources that are used by Spanner databases. When you create an instance, you choose an *instance configuration* , which determines where your data is stored, and also the number of nodes to use, which determines the amount of serving and storage resources in your instance.
+When you first use Spanner, you must create an instance. An instance is an allocation of resources that Spanner databases use. When you create an instance, you choose the following:
 
-See [Create an instance](https://docs.cloud.google.com/spanner/docs/create-manage-instances#create-instance) to learn how to create a Spanner instance using any of the following methods. You can name your instance `test-instance` to use it with other topics in this document that reference an instance named `test-instance` .
+- An *instance configuration* , which determines where your data is stored.
+- The number of nodes to use, which determines the amount of serving and storage resources in your instance.
+
+You can name your instance `test-instance` to match the examples in the rest of this tutorial.
+
+To learn how to create a Spanner instance, see [Create an instance](https://docs.cloud.google.com/spanner/docs/create-manage-instances#create-instance) . You can create an instance by using any of the following methods:
 
 - The Google Cloud CLI
 - The Google Cloud console
 - A client library (C++, C#, Go, Java, Node.js, PHP, Python, Ruby, or Rust)
 
-## Look through sample files
+## Look through the Spanner sample files
 
 The samples repository contains a sample that shows how to use Spanner with database/sql.
 
-Take a look through the `getting_started_guide.go` file, which shows how to use Spanner. The code shows how to create and use a new database. The data uses the example schema shown in the [Schema and data model](https://docs.cloud.google.com/spanner/docs/schema-and-data-model#creating-interleaved-tables) page.
+Take a look through the `getting_started_guide.go` file, which shows how to use Spanner. The code shows how to create and use a new database. The data uses the example schema shown in the [Schema and data model](https://docs.cloud.google.com/spanner/docs/schema-and-data-model#create-interleaved-tables) page.
 
-## Create a database
+## Create a Spanner database
 
 ### GoogleSQL
 
@@ -77,7 +87,7 @@ gcloud spanner databases create example-db --instance=test-instance \
   --database-dialect=POSTGRESQL
 ```
 
-You should see:
+The output is similar to the following:
 
 ```sql
 Creating database...done.
@@ -87,7 +97,7 @@ Creating database...done.
 
 The following code creates two tables in the database.
 
-> **Note:** The subsequent code samples use these two tables. If you don't execute this code, then create the tables by using the Google Cloud console or the gcloud CLI. For more information, see the [example schema](https://docs.cloud.google.com/spanner/docs/schema-and-data-model#creating-interleaved-tables) .
+> **Note:** The code samples in the rest of this tutorial use these two tables. If you don't run this code, create the tables by using the Google Cloud console or the gcloud CLI. For more information, see the [example schema](https://docs.cloud.google.com/spanner/docs/schema-and-data-model#create-interleaved-tables) .
 
 ### GoogleSQL
 
@@ -209,7 +219,7 @@ func CreateTablesPostgreSQL(ctx context.Context, w io.Writer, databaseName strin
 }
 ```
 
-Run the sample with the following command:
+Run the sample by using the following command:
 
 ### GoogleSQL
 
@@ -227,7 +237,7 @@ The next step is to write data to your database.
 
 ## Create a connection
 
-Before you can do reads or writes, you must create a [`sql.DB`](https://pkg.go.dev/database/sql#DB) . `sql.DB` contains a connection pool that can be used to interact with Spanner. The database name and other connection properties are specified in the database/sql data source name.
+Before you can do reads or writes, you must create a [`sql.DB` handle](https://pkg.go.dev/database/sql#DB) . A `sql.DB` handle contains a connection pool that you use to interact with Spanner. You specify the database name and other connection properties in the database/sql data source name. The following example creates a `sql.DB` handle and runs a query:
 
 ### GoogleSQL
 
@@ -303,9 +313,9 @@ func CreateConnectionPostgreSQL(ctx context.Context, w io.Writer, databaseName s
 
 ## Write data with DML
 
-You can insert data using Data Manipulation Language (DML) in a read-write transaction.
+You can insert data by using data manipulation language (DML) in a read-write transaction.
 
-You use the `ExecContext` function to execute a DML statement.
+Use the `ExecContext` method to run a DML statement:
 
 ### GoogleSQL
 
@@ -391,7 +401,7 @@ func WriteDataWithDmlPostgreSQL(ctx context.Context, w io.Writer, databaseName s
 }
 ```
 
-Run the sample with the following command:
+Run the sample by using the following command:
 
 ### GoogleSQL
 
@@ -405,25 +415,25 @@ go run getting_started_guide.go dmlwrite projects/PROJECT_ID/instances/test-inst
 go run getting_started_guide.go dmlwritepg projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
-The result shows:
+The output is similar to the following:
 
 ```sql
-4 records inserted.
+4 records inserted
 ```
 
-> **Note:** There are limits to commit size. See [CRUD limit](https://docs.cloud.google.com/spanner/quotas#limits-for) for more information.
+> **Note:** Spanner limits the size of a single commit. For more information, see [CRUD limit](https://docs.cloud.google.com/spanner/quotas#limits-for) .
 
 ## Write data with mutations
 
-You can also insert data using [mutations](https://docs.cloud.google.com/spanner/docs/modify-mutation-api) .
+You can also insert data by using [mutations](https://docs.cloud.google.com/spanner/docs/modify-mutation-api) .
 
 A [`Mutation`](https://pkg.go.dev/cloud.google.com/go/spanner/#Mutation) is a container for mutation operations. A `Mutation` represents a sequence of inserts, updates, and deletes that Spanner applies atomically to different rows and tables in a Spanner database.
 
 Use [`Mutation.InsertOrUpdate()`](https://pkg.go.dev/cloud.google.com/go/spanner/#InsertOrUpdate) to construct an `INSERT_OR_UPDATE` mutation, which adds a new row or updates column values if the row already exists. Alternatively, use the [`Mutation.Insert()`](https://pkg.go.dev/cloud.google.com/go/spanner/#Insert) method to construct an `INSERT` mutation, which adds a new row.
 
-Use the `conn.Raw` function to get a reference to the underlying Spanner connection. The `SpannerConn.Apply` function applies mutations atomically to the database.
+Use the `conn.Raw` method to get a reference to the underlying Spanner connection. The `SpannerConn.Apply` method applies mutations atomically to the database.
 
-The following code shows how to write the data using mutations:
+The following code shows how to write the data by using mutations:
 
 ### GoogleSQL
 
@@ -543,7 +553,7 @@ func WriteDataWithMutationsPostgreSQL(ctx context.Context, w io.Writer, database
 }
 ```
 
-Run the following example using the `write` argument:
+Run the example by using the `write` argument for GoogleSQL or the `writepg` argument for PostgreSQL:
 
 ### GoogleSQL
 
@@ -557,15 +567,15 @@ go run getting_started_guide.go write projects/PROJECT_ID/instances/test-instanc
 go run getting_started_guide.go writepg projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
-> **Note:** There are limits to commit size. See [CRUD limit](https://docs.cloud.google.com/spanner/quotas#limits-for) for more information.
+> **Note:** Spanner limits the size of a single commit. For more information, see [CRUD limit](https://docs.cloud.google.com/spanner/quotas#limits-for) .
 
-## Query data using SQL
+## Query data with SQL
 
-Spanner supports a SQL interface for reading data, which you can access on the command line using the Google Cloud CLI or programmatically using the Spanner database/sql driver.
+Spanner supports a SQL interface for reading data. You can access the SQL interface on the command line by using the gcloud CLI or programmatically by using the Spanner database/sql driver.
 
-### On the command line
+### Query data with the gcloud CLI
 
-Execute the following SQL statement to read the values of all columns from the `Albums` table:
+Run the following SQL statement to read the values of all columns from the `Albums` table:
 
 ### GoogleSQL
 
@@ -588,9 +598,9 @@ gcloud spanner databases execute-sql example-db --instance=test-instance \
     --sql='SELECT singer_id, album_id, album_title FROM albums'
 ```
 
-> **Note:** For the GoogleSQL reference, see [Standard SQL syntax in GoogleSQL](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax) or [Pipe syntax in GoogleSQL](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/pipe-syntax) ; for PostgreSQL reference, see [PostgreSQL lexical structure and syntax](https://docs.cloud.google.com/spanner/docs/reference/postgresql/lexical) .
+> **Note:** For the GoogleSQL reference, see [Standard SQL syntax in GoogleSQL](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax) or [Pipe syntax in GoogleSQL](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/pipe-syntax) . For the PostgreSQL reference, see [PostgreSQL lexical structure and syntax](https://docs.cloud.google.com/spanner/docs/reference/postgresql/lexical) .
 
-The result shows:
+The output is similar to the following:
 
 ```sql
 SingerId AlbumId AlbumTitle
@@ -605,12 +615,12 @@ SingerId AlbumId AlbumTitle
 
 In addition to executing a SQL statement on the command line, you can issue the same SQL statement programmatically using the Spanner database/sql driver.
 
-The following functions and structs are used to execute a SQL query:
+Use the following method and struct to run a SQL query:
 
-- The [`QueryContext`](https://pkg.go.dev/database/sql#DB.QueryContext) function in the `DB` struct: use this to execute a SQL statement that returns rows, such as a query or a DML statement with a `THEN RETURN` clause.
-- The [`Rows`](https://pkg.go.dev/database/sql#Rows) struct: use this to access the data returned by a SQL statement.
+- [`DB.QueryContext`](https://pkg.go.dev/database/sql#DB.QueryContext) : runs a SQL statement that returns rows, such as a query or a DML statement with a `THEN RETURN` or `RETURNING` clause.
+- [`Rows`](https://pkg.go.dev/database/sql#Rows) : lets you access the data returned by a SQL statement.
 
-The following example uses the `QueryContext` function:
+The following example uses the `QueryContext` method:
 
 ### GoogleSQL
 
@@ -698,7 +708,7 @@ func QueryDataPostgreSQL(ctx context.Context, w io.Writer, databaseName string) 
 }
 ```
 
-Run the example with the following command:
+Run the example by using the following command:
 
 ### GoogleSQL
 
@@ -712,7 +722,7 @@ go run getting_started_guide.go query projects/PROJECT_ID/instances/test-instanc
 go run getting_started_guide.go querypg projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
-The result shows:
+The output is similar to the following:
 
 ```sql
 1 1 Total Junk
@@ -722,13 +732,13 @@ The result shows:
 2 3 Terrified
 ```
 
-### Query using a SQL parameter
+### Query data with a SQL parameter
 
-If your application has a frequently executed query, you can improve its performance by parameterizing it. The resulting parametric query can be cached and reused, which reduces compilation costs. For more information, see [Use query parameters to speed up frequently executed queries](https://docs.cloud.google.com/spanner/docs/sql-best-practices#query-parameters) .
+If your application runs a query frequently, you can parameterize the query to improve its performance. The resulting parametric query can be cached and reused, which reduces compilation costs. For more information, see [Use query parameters to speed up frequently executed queries](https://docs.cloud.google.com/spanner/docs/sql-best-practices#query-parameters) .
 
-Here is an example of using a parameter in the `WHERE` clause to query records containing a specific value for `LastName` .
+The following example uses a parameter in the `WHERE` clause to query records that contain a specific value for the `LastName` column.
 
-The Spanner database/sql driver supports both positional and named query parameters. A `?` in a SQL statement indicates a positional query parameter. Pass the query parameter values as additional arguments to the `QueryContext` function. For example:
+The Spanner database/sql driver supports both positional and named query parameters. A `?` in a SQL statement indicates a positional query parameter. Pass the query parameter values as additional arguments to the `QueryContext` method. The following example passes a query parameter to the `QueryContext` method:
 
 ### GoogleSQL
 
@@ -816,7 +826,7 @@ func QueryDataWithParameterPostgreSQL(ctx context.Context, w io.Writer, database
 }
 ```
 
-Run the example with the following command:
+Run the example by using the following command:
 
 ### GoogleSQL
 
@@ -830,7 +840,7 @@ go run getting_started_guide.go querywithparameter projects/PROJECT_ID/instances
 go run getting_started_guide.go querywithparameterpg projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
-The result shows:
+The output is similar to the following:
 
 ```sql
 12 Melissa Garcia
@@ -838,13 +848,19 @@ The result shows:
 
 ## Update the database schema
 
-Assume you need to add a new column called `MarketingBudget` to the `Albums` table. Adding a new column to an existing table requires an update to your database schema. Spanner supports schema updates to a database while the database continues to serve traffic. Schema updates don't require taking the database offline and they don't lock entire tables or columns; you can continue writing data to the database during the schema update. Read more about supported schema updates and schema change performance in [Make schema updates](https://docs.cloud.google.com/spanner/docs/schema-updates) .
+This section shows how to add a new column called `MarketingBudget` to the `Albums` table. Adding a new column to an existing table requires an update to your database schema. Spanner supports updating a database schema while the database continues to serve traffic:
 
-### Add a column
+- You don't need to take the database offline.
+- Spanner doesn't lock entire tables or columns.
+- You can continue writing data to the database during the schema update.
 
-You can add a column on the command line using the Google Cloud CLI or programmatically using the Spanner database/sql driver.
+For more information about supported schema updates and schema change performance, see [Make schema updates](https://docs.cloud.google.com/spanner/docs/schema-updates) .
 
-#### On the command line
+### Add a column to a table
+
+You can add a column on the command line by using the gcloud CLI or programmatically by using the Spanner database/sql driver.
+
+#### Add a column with the gcloud CLI
 
 Use the following [`ALTER TABLE`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#alter_table) command to add the new column to the table:
 
@@ -862,7 +878,7 @@ gcloud spanner databases ddl update example-db --instance=test-instance \
     --ddl='alter table albums add column marketing_budget bigint'
 ```
 
-You should see:
+The output is similar to the following:
 
 ```sql
 Schema updating...done.
@@ -870,7 +886,7 @@ Schema updating...done.
 
 #### Use the Spanner database/sql driver
 
-Use the [`ExecContext`](https://pkg.go.dev/database/sql#DB.ExecContext) function to modify the schema:
+Use the [`ExecContext`](https://pkg.go.dev/database/sql#DB.ExecContext) method to modify the schema:
 
 ### GoogleSQL
 
@@ -934,7 +950,7 @@ func AddColumnPostgreSQL(ctx context.Context, w io.Writer, databaseName string) 
 }
 ```
 
-Run the example with the following command:
+Run the example by using the following command:
 
 ### GoogleSQL
 
@@ -948,15 +964,15 @@ go run getting_started_guide.go addcolumn projects/PROJECT_ID/instances/test-ins
 go run getting_started_guide.go addcolumnpg projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
-The result shows:
+The output is similar to the following:
 
 ```sql
-Added MarketingBudget column.
+Added MarketingBudget column
 ```
 
 ### Execute a DDL batch
 
-We recommend that you execute multiple schema modifications in one batch. Use the `START BATCH DDL` and `RUN BATCH` commands to execute a DDL batch. The following example creates two tables in one batch:
+Run multiple schema modifications in one batch when possible. Use the `START BATCH DDL` and `RUN BATCH` commands to run a DDL batch. The following example creates two tables in one batch:
 
 ### GoogleSQL
 
@@ -1080,7 +1096,7 @@ func DdlBatchPostgreSQL(ctx context.Context, w io.Writer, databaseName string) e
 }
 ```
 
-Run the example with the following command:
+Run the example by using the following command:
 
 ### GoogleSQL
 
@@ -1094,15 +1110,15 @@ go run getting_started_guide.go ddlbatch projects/PROJECT_ID/instances/test-inst
 go run getting_started_guide.go ddlbatchpg projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
-The result shows:
+The output is similar to the following:
 
 ```sql
-Added Venues and Concerts tables.
+Added Venues and Concerts tables
 ```
 
 ### Write data to the new column
 
-The following code writes data to the new column. It sets `MarketingBudget` to `100000` for the row keyed by `Albums(1, 1)` and to `500000` for the row keyed by `Albums(2, 2)` .
+The following code writes data to the new `MarketingBudget` column, setting the column to `100000` for the row keyed by `Albums(1, 1)` and to `500000` for the row keyed by `Albums(2, 2)` .
 
 ### GoogleSQL
 
@@ -1204,7 +1220,7 @@ func UpdateDataWithMutationsPostgreSQL(ctx context.Context, w io.Writer, databas
 }
 ```
 
-Run the example with the following command:
+Run the example by using the following command:
 
 ### GoogleSQL
 
@@ -1218,15 +1234,15 @@ go run getting_started_guide.go update projects/PROJECT_ID/instances/test-instan
 go run getting_started_guide.go updatepg projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
-The result shows:
+The output is similar to the following:
 
 ```sql
 Updated 2 albums
 ```
 
-You can also execute a SQL query to fetch the values that you just wrote.
+You can also run a SQL query to fetch the values that you wrote.
 
-The following example uses the `QueryContext` function to execute a query:
+The following example uses the `QueryContext` method to run a query:
 
 ### GoogleSQL
 
@@ -1322,7 +1338,7 @@ func QueryNewColumnPostgreSQL(ctx context.Context, w io.Writer, databaseName str
 }
 ```
 
-To execute this query, run the following command:
+Run the example by using the following command:
 
 ### GoogleSQL
 
@@ -1336,7 +1352,7 @@ go run getting_started_guide.go querymarketingbudget projects/PROJECT_ID/instanc
 go run getting_started_guide.go querymarketingbudgetpg projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
-You should see:
+The output is similar to the following:
 
 ```sql
 1 1 100000
@@ -1346,11 +1362,11 @@ You should see:
 2 3 null
 ```
 
-## Update data
+## Update data with DML
 
-You can update data using DML in a read-write transaction.
+You can update data by using DML in a read-write transaction.
 
-Call [`DB.BeginTx`](https://pkg.go.dev/database/sql#DB.BeginTx) to execute read-write transactions in database/sql.
+To run read-write transactions in database/sql, call [`DB.BeginTx`](https://pkg.go.dev/database/sql#DB.BeginTx) :
 
 ### GoogleSQL
 
@@ -1550,7 +1566,7 @@ func WriteWithTransactionUsingDmlPostgreSQL(ctx context.Context, w io.Writer, da
 }
 ```
 
-Run the example with the following command:
+Run the example by using the following command:
 
 ### GoogleSQL
 
@@ -1568,7 +1584,7 @@ go run getting_started_guide.go writewithtransactionusingdmlpg projects/PROJECT_
 
 Use [transaction tags and request tags](https://docs.cloud.google.com/spanner/docs/introspection/troubleshooting-with-tags) to troubleshoot transactions and queries in Spanner. You can pass additional transaction options to the `spannerdriver.BeginReadWriteTransaction` function.
 
-Use `spannerdriver.ExecOptions` to pass additional query options for a SQL statement. For example:
+Use `spannerdriver.ExecOptions` to pass additional query options for a SQL statement. The following example sets transaction and request tags:
 
 ### GoogleSQL
 
@@ -1711,7 +1727,7 @@ func TagsPostgreSQL(ctx context.Context, w io.Writer, databaseName string) error
 }
 ```
 
-Run the example with the following command:
+Run the example by using the following command:
 
 ### GoogleSQL
 
@@ -1725,11 +1741,11 @@ go run getting_started_guide.go tags projects/PROJECT_ID/instances/test-instance
 go run getting_started_guide.go tagspg projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
-## Retrieve data using read-only transactions
+## Retrieve data with read-only transactions
 
-Suppose you want to execute more than one read at the same timestamp. [Read-only transactions](https://docs.cloud.google.com/spanner/docs/transactions#read-only_transactions) observe a consistent prefix of the transaction commit history, so your application always gets consistent data. Set the [`TxOptions.ReadOnly`](https://pkg.go.dev/database/sql#TxOptions) field to `true` to execute a read-only transaction.
+To run more than one read at the same timestamp, use a read-only transaction. [Read-only transactions](https://docs.cloud.google.com/spanner/docs/transactions#read-only_transactions) observe a consistent prefix of the transaction commit history, so your application always gets consistent data. To run a read-only transaction, set the [`TxOptions.ReadOnly`](https://pkg.go.dev/database/sql#TxOptions) field to `true` .
 
-The following shows how to run a query and perform a read in the same read-only transaction:
+The following example shows how to run a query and perform a read in the same read-only transaction:
 
 ### GoogleSQL
 
@@ -1860,7 +1876,7 @@ func ReadOnlyTransactionPostgreSQL(ctx context.Context, w io.Writer, databaseNam
 }
 ```
 
-Run the example with the following command:
+Run the example by using the following command:
 
 ### GoogleSQL
 
@@ -1874,28 +1890,28 @@ go run getting_started_guide.go readonlytransaction projects/PROJECT_ID/instance
 go run getting_started_guide.go readonlytransactionpg projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
-The result shows:
+The output is similar to the following:
 
 ```sql
-    1 1 Total Junk
-    1 2 Go, Go, Go
-    2 1 Green
-    2 2 Forever Hold Your Peace
-    2 3 Terrified
-    2 2 Forever Hold Your Peace
-    1 2 Go, Go, Go
-    2 1 Green
-    2 3 Terrified
-    1 1 Total Junk
+1 1 Total Junk
+1 2 Go, Go, Go
+2 1 Green
+2 2 Forever Hold Your Peace
+2 3 Terrified
+2 2 Forever Hold Your Peace
+1 2 Go, Go, Go
+2 1 Green
+2 3 Terrified
+1 1 Total Junk
 ```
 
 ### Partitioned queries and Data Boost
 
-The [`partitionQuery`](https://docs.cloud.google.com/spanner/docs/reference/rpc/google.spanner.v1#google.spanner.v1.Spanner.PartitionQuery) API divides a query into smaller pieces, or partitions, and uses multiple machines to fetch the partitions in parallel. Each partition is identified by a partition token. The partitionQuery API has higher latency than the standard [query API](https://docs.cloud.google.com/spanner/docs/reference/rpc/google.spanner.v1#google.spanner.v1.Spanner.ExecuteStreamingSql) , because it's only intended for bulk operations such as exporting or scanning the whole database.
+The [`partitionQuery`](https://docs.cloud.google.com/spanner/docs/reference/rpc/google.spanner.v1#google.spanner.v1.Spanner.PartitionQuery) API divides a query into smaller pieces, or partitions, and uses multiple machines to fetch the partitions in parallel. Each partition is identified by a partition token. The `partitionQuery` API is intended only for bulk operations, such as exporting or scanning the whole database, and has higher latency than the standard [query API](https://docs.cloud.google.com/spanner/docs/reference/rpc/google.spanner.v1#google.spanner.v1.Spanner.ExecuteStreamingSql) .
 
-[Data Boost](https://docs.cloud.google.com/spanner/docs/databoost/databoost-overview) lets you execute analytics queries and data exports with near-zero impact to existing workloads on the provisioned Spanner instance. Data Boost only supports [partitioned queries](https://docs.cloud.google.com/spanner/docs/reads#read_data_in_parallel) .
+[Data Boost](https://docs.cloud.google.com/spanner/docs/databoost/databoost-overview) lets you run analytics queries and data exports with near-zero impact to existing workloads on the provisioned Spanner instance. Data Boost supports only [partitioned queries](https://docs.cloud.google.com/spanner/docs/reads#read_data_in_parallel) .
 
-The following example shows how to execute a partitioned query with Data Boost with the database/sql driver:
+The following example shows how to run a partitioned query with Data Boost by using the database/sql driver:
 
 ### GoogleSQL
 
@@ -2035,7 +2051,7 @@ func DataBoostPostgreSQL(ctx context.Context, w io.Writer, databaseName string) 
 }
 ```
 
-Run the example with the following command:
+Run the example by using the following command:
 
 ### GoogleSQL
 
@@ -2154,7 +2170,7 @@ func PartitionedDmlPostgreSQL(ctx context.Context, w io.Writer, databaseName str
 }
 ```
 
-Run the example with the following command:
+Run the example by using the following command:
 
 ### GoogleSQL
 
@@ -2168,21 +2184,23 @@ go run getting_started_guide.go pdml projects/PROJECT_ID/instances/test-instance
 go run getting_started_guide.go pdmlpg projects/PROJECT_ID/instances/test-instance/databases/example-db
 ```
 
-## Cleanup
+## Clean up
 
-To avoid incurring additional charges to your Cloud Billing account for the resources used in this tutorial, drop the database and delete the instance that you created.
+To avoid incurring additional charges to your Cloud Billing account for the resources used in this tutorial, delete the database and the instance that you created.
 
-### Delete the database
+### Delete the Spanner database
 
-If you delete an instance, all databases within it are automatically deleted. This step shows how to delete a database without deleting an instance (you would still incur charges for the instance).
+If you delete an instance, Spanner automatically deletes all databases within that instance. This step shows how to delete a database without deleting an instance. If you keep the instance, you continue to incur charges for it.
 
-#### On the command line
+#### Delete the database with the gcloud CLI
+
+Delete the `example-db` database:
 
 ```sql
 gcloud spanner databases delete example-db --instance=test-instance
 ```
 
-#### Using the Google Cloud console
+#### Delete the database in the Google Cloud console
 
 1.  Go to the **Spanner Instances** page in the Google Cloud console.
 
@@ -2194,17 +2212,19 @@ gcloud spanner databases delete example-db --instance=test-instance
 
 5.  Confirm that you want to delete the database and click **Delete** .
 
-### Delete the instance
+### Delete the Spanner instance
 
-Deleting an instance automatically drops all databases created in that instance.
+Deleting an instance automatically deletes all databases in that instance.
 
-#### On the command line
+#### Delete the instance with the gcloud CLI
+
+Delete the `test-instance` instance:
 
 ```sql
 gcloud spanner instances delete test-instance
 ```
 
-#### Using the Google Cloud console
+#### Delete the instance in the Google Cloud console
 
 1.  Go to the **Spanner Instances** page in the Google Cloud console.
 
