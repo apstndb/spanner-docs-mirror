@@ -6,14 +6,7 @@ description: Optimize query performance in Spanner by using the index advisor to
 data_source: docs.cloud.google.com
 ---
 
-This page describes the Spanner index advisor and how you can view and apply its index recommendations. The index advisor is available for GoogleSQL-dialect databases and PostgreSQL-dialect databases.
-
-The Spanner index advisor analyzes your queries to recommend new or altered indexes that can improve your query performance. You can view the index advisor's recommendations in the Google Cloud console using either of the following approaches:
-
-- Run a query and view its [query execution plan](https://docs.cloud.google.com/spanner/docs/query-execution-plans)
-- Use the Spanner [Query insights dashboard](https://docs.cloud.google.com/spanner/docs/using-query-insights)
-
-To view the `CREATE INDEX` and `ALTER INDEX` recommendations, you can use the Google Cloud console.
+The Spanner index advisor analyzes queries to recommend new or altered secondary indexes that help you improve performance in GoogleSQL-dialect databases and PostgreSQL-dialect databases. This document shows you how to view and apply index recommendations in the Google Cloud console by using a [query execution plan](https://docs.cloud.google.com/spanner/docs/query-execution-plans) or the [Query insights dashboard](https://docs.cloud.google.com/spanner/docs/using-query-insights) .
 
 For more information about Spanner indexes, see [Secondary indexes](https://docs.cloud.google.com/spanner/docs/secondary-indexes) .
 

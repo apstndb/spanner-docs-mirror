@@ -6,7 +6,7 @@ description: Understand how Spanner read leases reduce strong read latency by en
 data_source: docs.cloud.google.com
 ---
 
-This page describes and explains how to use Spanner read leases. Read leases help your databases and [placements](https://docs.cloud.google.com/spanner/docs/geo-partitioning) reduce strong read latency in read-write or read-only regions at the cost of higher write latency.
+Spanner read leases reduce strong read latency for databases and [placements](https://docs.cloud.google.com/spanner/docs/geo-partitioning) by serving strong reads locally in non-leader read-write or read-only regions at the cost of higher write latency. Read leases are best suited for read-heavy workloads on dual-region or multi-region instances.
 
 By default, when Spanner receives a [strong read request](https://docs.cloud.google.com/spanner/docs/reads#read_types) in a non-leader region, the replica serving the read contacts the instance's [leader read-write region](https://docs.cloud.google.com/spanner/docs/region-types#read-write) . This contact confirms that its data is up-to-date before serving the request. This process incurs a network round trip between the region that receives the request and the leader region. Unlike communication within a single region, the geographic distance between regions adds additional latency to the request.
 

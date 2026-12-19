@@ -6,7 +6,7 @@ description: Explore various application use cases for Spanner Data Boost, such 
 data_source: docs.cloud.google.com
 ---
 
-This page lists the Spanner APIs that support Spanner Data Boost and explains how to view sample code that uses Data Boost. With Data Boost, you can run large analytic queries with near-zero impact to existing workloads on the provisioned Spanner instance.
+To run large analytic queries with near-zero impact on existing workloads on your provisioned Spanner instance, you can use Spanner Data Boost in your applications. This document lists the Spanner APIs that support Data Boost, links to sample code, and points to the Apache Spark SQL connector.
 
 ## Before you begin
 

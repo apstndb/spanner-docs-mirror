@@ -6,7 +6,7 @@ description: Manage split points in your Spanner database to pre-split your data
 data_source: docs.cloud.google.com
 ---
 
-This page describes how you can create and manage split points in your database. You can create split points to pre-split your database to help prepare for an anticipated increase in traffic. For more information about pre-splitting, see [Pre-splitting overview](https://docs.cloud.google.com/spanner/docs/pre-splitting-overview) .
+To prepare for bulk loads or anticipated traffic increases, you can pre-split your Spanner database by adding split points to divide key ranges across resources. This document shows you how to create, view, and expire split points. For more information, see [Pre-splitting overview](https://docs.cloud.google.com/spanner/docs/pre-splitting-overview) .
 
 ## Before you begin
 

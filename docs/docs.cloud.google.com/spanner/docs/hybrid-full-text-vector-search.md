@@ -6,7 +6,7 @@ description: Master Spanner hybrid search patterns. Integrate full-text and vect
 data_source: docs.cloud.google.com
 ---
 
-This page describes how to conduct full-text and vector hybrid searches in Spanner. Hybrid search combines the precision of keyword matching (full-text search, FTS) with the recall of semantic matching (vector search) to produce highly relevant search results.
+Hybrid search in Spanner combines the precision of keyword matching from full-text search (FTS) with the recall of semantic matching from vector search to produce relevant results. You can choose an implementation pattern based on your recall, precision, and keyword-matching requirements.
 
 Spanner supports the following hybrid search patterns, which are divided into three main categories:
 

@@ -6,7 +6,7 @@ description: Set up client-side and end-to-end tracing for your Spanner applicat
 data_source: docs.cloud.google.com
 ---
 
-This document shows you how to set up client-side and end-to-end tracing using [OpenTelemetry](https://opentelemetry.io/) . Before you can opt in for end-to-end tracing, you must set up client-side tracing. For more information, see [Trace collection overview](https://docs.cloud.google.com/spanner/docs/tracing-overview) .
+To diagnose latency bottlenecks and observe request flows in your Spanner applications, you can set up client-side and end-to-end tracing by using [OpenTelemetry](https://opentelemetry.io/) . Before you can opt in to end-to-end tracing, you must set up client-side tracing. For more information, see [Trace collection overview](https://docs.cloud.google.com/spanner/docs/tracing-overview) .
 
 ## Before you begin
 

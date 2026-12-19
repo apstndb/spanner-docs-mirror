@@ -6,7 +6,7 @@ description: Use leader-aware routing in Spanner to direct write requests and st
 data_source: docs.cloud.google.com
 ---
 
-This page describes leader-aware routing in Spanner and how to use it. Spanner uses leader-aware routing to dynamically route read-write transactions in dual-region and multi-region instance configurations to reduce latency and improve performance in your database. Leader-aware routing is enabled by default.
+Spanner uses leader-aware routing to dynamically route read-write transactions in dual-region and multi-region instance configurations to help reduce latency and improve database performance. This feature is enabled by default in the Spanner client libraries. This page explains how leader-aware routing works, when it can increase latency, and how to enable or disable it.
 
 ## Spanner routing for read-write transactions
 

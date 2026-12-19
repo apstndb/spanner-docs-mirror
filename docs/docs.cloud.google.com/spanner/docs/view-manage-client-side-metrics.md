@@ -6,9 +6,7 @@ description: Manage client-side metrics for your Spanner applications to gain in
 data_source: docs.cloud.google.com
 ---
 
-This page offers information about viewing and managing client-side metrics. Client-side metrics offer latency information about the client's RPC requests to Spanner.
-
-Spanner provides client-side metrics that you can use along with server-side metrics to optimize performance and troubleshoot performance issues if they occur.
+Spanner client-side metrics track end-to-end RPC latency and request metrics to help you optimize performance and troubleshoot issues alongside server-side metrics. This document shows you how to view client-side metrics in Cloud Monitoring and opt out of them.
 
 Client-side metrics are measured from the time a request leaves your application to the time your application receives the response. In contrast, server-side metrics are measured from the time Spanner receives a request until the last byte of data is sent to the client.
 

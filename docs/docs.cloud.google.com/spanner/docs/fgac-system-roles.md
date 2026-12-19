@@ -6,7 +6,7 @@ description: Learn about the predefined system roles in Spanner's fine-grained a
 data_source: docs.cloud.google.com
 ---
 
-This page defines the characteristics, constraints, and intended use of the three predefined system roles that fine-grained access control provides for each database. Each system role has a different set of privileges, which can't be revoked. This information applies to both GoogleSQL-dialect databases and PostgreSQL-dialect databases.
+Spanner fine-grained access control provides three predefined system roles for each database: `public` , `spanner_info_reader` , and `spanner_sys_reader` . The `spanner_info_reader` and `spanner_sys_reader` roles have fixed privileges that can't be changed or revoked, whereas you can grant and revoke privileges on `public` . This document describes each role's privileges and restrictions for both GoogleSQL-dialect databases and PostgreSQL-dialect databases.
 
 ### `public` system role
 

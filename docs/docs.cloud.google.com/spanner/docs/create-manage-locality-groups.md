@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 > **Note:** This feature is available with the Spanner Enterprise edition and Enterprise Plus edition. For more information, see the [Spanner editions overview](https://docs.cloud.google.com/spanner/docs/editions-overview) .
 
-This page describes how to create and manage Spanner [locality groups](https://docs.cloud.google.com/spanner/docs/schema-and-data-model#locality-groups) . You can use locality groups to define the tiered storage policy for data in your database schema. For information about how tiered storage works, see [Tiered storage](https://docs.cloud.google.com/spanner/docs/tiered-storage) .
+You can create and manage Spanner [locality groups](https://docs.cloud.google.com/spanner/docs/schema-and-data-model#locality-groups) to group columns separately for faster reads or to define tiered storage policies for data in your database schema. For more information about tiered storage, see [Tiered storage](https://docs.cloud.google.com/spanner/docs/tiered-storage) .
 
 ## Create a locality group
 

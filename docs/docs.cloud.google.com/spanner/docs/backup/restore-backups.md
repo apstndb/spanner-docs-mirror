@@ -6,16 +6,7 @@ description: Restore a Spanner database from a backup using the {{dynamic_data.s
 data_source: docs.cloud.google.com
 ---
 
-This page describes Spanner restoration operations and explains how to restore a database. For more information about database restoration in Spanner, see [Restore overview](https://docs.cloud.google.com/spanner/docs/backup/restore-backup-overview) .
-
-You can restore the backup to the destination instance if it uses the same or a higher-tier [edition](https://docs.cloud.google.com/spanner/docs/editions-overview) as the source backup instance. Alternatively, you can restore it to any instance with the same instance configuration and an edition that is the same or higher-tier than the source instance.
-
-You can restore a Spanner database by using the following:
-
-- In the Google Cloud console.
-- Using the Google Cloud CLI.
-- Using the client libraries.
-- Using the [REST](https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.backups) or [RPC](https://docs.cloud.google.com/spanner/docs/reference/rpc/google.spanner.admin.database.v1#google.spanner.admin.database.v1.Backup) APIs.
+To recover from data loss or to create a test environment, you can restore a Spanner database or specific tables from a backup. You can restore a backup by using the Google Cloud console, the Google Cloud CLI, client libraries, or the Cloud Spanner API. The destination instance must use the same instance configuration as the source backup instance and a compatible [edition](https://docs.cloud.google.com/spanner/docs/editions-overview) (the same or a higher tier, or a lower tier if the database doesn't use features from higher tiers). For details about compatibility rules and restoration states, see [Restore overview](https://docs.cloud.google.com/spanner/docs/backup/restore-backup-overview) .
 
 ## Before you begin
 

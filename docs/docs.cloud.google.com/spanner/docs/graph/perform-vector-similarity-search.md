@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 > **Note:** This feature is available with the Spanner Enterprise edition and Enterprise Plus edition. For more information, see the [Spanner editions overview](https://docs.cloud.google.com/spanner/docs/editions-overview) .
 
-This page describes how to use vector search in Spanner Graph to find K-nearest neighbors (KNN) and approximate nearest neighbors (ANN). You can use vector distance functions to perform KNN and ANN vector search for use cases like similarity search or retrieval-augmented generation for generative AI applications.
+You can perform vector search across graph entities in Spanner Graph to support similarity search and retrieval-augmented generation. This document shows you how to find K-nearest neighbors (KNN) and approximate nearest neighbors (ANN) by using distance functions and vector indexes.
 
 Spanner Graph supports the following distance functions to [perform KNN vector similarity search](https://docs.cloud.google.com/spanner/docs/graph/perform-vector-similarity-search#find-knn) :
 

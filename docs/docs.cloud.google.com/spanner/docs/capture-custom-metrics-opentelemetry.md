@@ -6,13 +6,7 @@ description: Capture and export custom Spanner client-side metrics using OpenTel
 data_source: docs.cloud.google.com
 ---
 
-This document describes how to capture custom client metrics using [OpenTelemetry](https://opentelemetry.io) . Custom client metrics are available using the [Java](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/overview) and [Go](https://pkg.go.dev/cloud.google.com/go/spanner) client libraries.
-
-Custom client-side metrics can help you find the source of latency in your system. For more information, see [Latency points in a Spanner request](https://docs.cloud.google.com/spanner/docs/latency-points) .
-
-Spanner client libraries also provide statistics and traces using the OpenTelemetry observability framework. For more information, see [Set up trace collection using OpenTelemetry](https://docs.cloud.google.com/spanner/docs/set-up-tracing) .
-
-OpenTelemetry is an open source observability framework and toolkit that lets you create and manage telemetry data such as traces, metrics, and logs.
+To identify latency sources in your system, you can capture custom client-side metrics for Spanner by using [OpenTelemetry](https://opentelemetry.io) . This document shows you how to record metrics such as Google Front End (GFE) and query latency by using the Spanner [Java](https://docs.cloud.google.com/java/docs/reference/google-cloud-spanner/latest/overview) and [Go](https://pkg.go.dev/cloud.google.com/go/spanner) client libraries. For related guidance, see [Latency points in a Spanner request](https://docs.cloud.google.com/spanner/docs/latency-points) and [Set up trace collection using OpenTelemetry](https://docs.cloud.google.com/spanner/docs/set-up-tracing) .
 
 ## Before you begin
 
@@ -225,7 +219,7 @@ To set up custom client-side metrics using OpenTelemetry, you need to configure 
 
 ## Capture GFE latency
 
-Google Front End (GFE) latency is the duration in milliseconds between when the Google network receives a remote procedure call from the client and when the GFE receives the first byte of the response.
+GFE latency is the duration in milliseconds between when the Google network receives a remote procedure call from the client and when the GFE receives the first byte of the response.
 
 You can capture the GFE latency using the following code:
 

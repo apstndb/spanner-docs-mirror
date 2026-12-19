@@ -6,9 +6,7 @@ description: Import data into Spanner from databases other than Spanner using to
 data_source: docs.cloud.google.com
 ---
 
-This page describes how to prepare Avro files that you exported from non- Spanner databases and then import those files into Spanner. These procedures include information for both GoogleSQL-dialect databases and PostgreSQL-dialect databases. If you want to import a Spanner database that you previously exported, see [Import Spanner Avro files](https://docs.cloud.google.com/spanner/docs/import) .
-
-The process uses [Dataflow](https://docs.cloud.google.com/dataflow) ; it imports data from a [Cloud Storage](https://docs.cloud.google.com/storage) bucket that contains a set of [Avro files](https://en.wikipedia.org/wiki/Apache_Avro) and a [JSON manifest file](https://docs.cloud.google.com/spanner/docs/import-export-csv#create-json-manifest) that specifies the destination tables and Avro files that populate each table.
+You can import data from non-Spanner databases into Spanner by exporting your tables to [Avro](https://avro.apache.org/docs/) files, uploading them to a [Cloud Storage](https://docs.cloud.google.com/storage) bucket, and running a [Dataflow](https://docs.cloud.google.com/dataflow) import job. The job reads a [`spanner-export.json` manifest file](https://docs.cloud.google.com/spanner/docs/import-non-spanner#create-export-json) that specifies the destination tables and the Avro files that populate each table. The process supports both GoogleSQL-dialect databases and PostgreSQL-dialect databases. To import a database previously exported from Spanner, see [Import Spanner Avro files](https://docs.cloud.google.com/spanner/docs/import) .
 
 ## Before you begin
 

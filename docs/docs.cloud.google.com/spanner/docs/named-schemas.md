@@ -6,7 +6,7 @@ description: Use named schemas in Spanner to organize database objects like tabl
 data_source: docs.cloud.google.com
 ---
 
-This page describes how to create, use, and drop named schemas, and how to apply fine-grained access control to objects in named schemas. For overview information about named schemas, see [Named schemas](https://docs.cloud.google.com/spanner/docs/schema-and-data-model#named-schemas) .
+You can create, use, and drop Spanner named schemas to organize database objects and manage fine-grained access control privileges for database roles. For an overview of named schemas, see [Named schemas](https://docs.cloud.google.com/spanner/docs/schema-and-data-model#named-schemas) .
 
 > **Note:** To reference a database object in a non-default named schema within Spanner, you must use its fully qualified name. Using an unqualified name with a configured named schema search path isn't supported.
 

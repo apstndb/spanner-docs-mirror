@@ -6,7 +6,7 @@ description: Follow a playbook to effectively plan and execute a Proof of Concep
 data_source: docs.cloud.google.com
 ---
 
-This page provides a strategy for planning and running a proof of concept (POC) with Spanner. It provides in-depth references and insights into crucial aspects of a POC, such as instance configuration, schema design, data loading, and performance evaluation. It highlights essential steps for evaluating Spanner's capabilities and helps you identify potential risks and benefits tied to Spanner adoption.
+To evaluate whether Spanner meets your workload requirements, run a proof of concept (POC). This playbook helps you plan and run a POC, covering instance configuration, sizing, schema design, data loading, load testing, monitoring, and optimization.
 
 In addition to validating Spanner's technical capabilities, a POC serves two purposes:
 

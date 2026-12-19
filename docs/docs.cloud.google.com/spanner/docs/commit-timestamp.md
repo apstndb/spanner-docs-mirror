@@ -6,7 +6,7 @@ description: Use commit timestamps in Spanner to track when data was written, wi
 data_source: docs.cloud.google.com
 ---
 
-This document describes how to write a commit timestamp for each insert and update operation that you perform with Spanner. To use this feature, set the `allow_commit_timestamp` option on a `TIMESTAMP` column, then write the timestamp as part of each transaction.
+You can track data modifications in Spanner GoogleSQL-dialect databases by recording a commit timestamp for each insert and update operation. This document shows you how to use commit timestamps, including creating columns, writing timestamps with DML, and optimizing recent-data queries.
 
 ## Overview
 

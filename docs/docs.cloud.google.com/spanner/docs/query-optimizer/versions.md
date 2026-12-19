@@ -6,7 +6,7 @@ description: Learn about the different versions of the Spanner query optimizer a
 data_source: docs.cloud.google.com
 ---
 
-This page describes and provides a history of the various Spanner query optimizer versions. The default version is 9. To learn more about the query optimizer, see [Query optimizer overview](https://docs.cloud.google.com/spanner/docs/query-optimizer/overview) .
+Spanner query optimizer versions control which query planning optimizations your database uses, with version 9 as the default. This document details the release history and improvements for each version. For more information about how the query optimizer works, see [Query optimizer overview](https://docs.cloud.google.com/spanner/docs/query-optimizer/overview) .
 
 Spanner rolls out query optimizer updates as new query optimizer versions. By default, each database starts using the latest version of the optimizer no sooner than 30 days after that version has been released.
 

@@ -6,12 +6,7 @@ description: Use DEFAULT expressions to automatically generate primary key value
 data_source: docs.cloud.google.com
 ---
 
-This page discusses strategies to use to generate primary key values in your table using default value expressions. Information on this page applies to both GoogleSQL-dialect databases and PostgreSQL-dialect databases. These strategies have the following benefits:
-
-- Prevent hotspots.
-- Simplify migrations from other databases.
-- Encapsulate the key logic in the database so that you don't need to worry about managing it in your application.
-- In most cases, replace the need to create and manage your own sequences.
+Default value expressions in Spanner automatically generate primary key values for GoogleSQL-dialect databases and PostgreSQL-dialect databases. This approach encapsulates key generation directly in the database to help you prevent hotspots, simplify migrations from other databases, and avoid creating and managing custom sequences in most cases.
 
 ## Methods to automatically generate primary keys
 
