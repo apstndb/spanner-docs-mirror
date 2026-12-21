@@ -295,7 +295,7 @@ https://docs.cloud.google.com/spanner/docs/getting-started/csharp	2026-12-18T09:
 https://docs.cloud.google.com/spanner/docs/getting-started/database_sql	2026-12-18T09:51:51Z
 https://docs.cloud.google.com/spanner/docs/getting-started/gcloud	2026-12-05T05:27:33Z
 https://docs.cloud.google.com/spanner/docs/getting-started/go	2026-12-18T09:51:51Z
-https://docs.cloud.google.com/spanner/docs/getting-started/java	2026-12-18T09:51:51Z
+https://docs.cloud.google.com/spanner/docs/getting-started/java	2026-12-20T16:35:24Z
 https://docs.cloud.google.com/spanner/docs/getting-started/jdbc	2026-12-18T09:51:51Z
 https://docs.cloud.google.com/spanner/docs/getting-started/nodejs	2026-12-18T09:51:51Z
 https://docs.cloud.google.com/spanner/docs/getting-started/pgadapter	2026-12-18T09:51:51Z
@@ -492,7 +492,7 @@ https://docs.cloud.google.com/spanner/docs/reference/graph-algorithms/node-simil
 https://docs.cloud.google.com/spanner/docs/reference/graph-algorithms/overview	2026-12-16T17:52:22Z
 https://docs.cloud.google.com/spanner/docs/reference/graph-algorithms/traversal/shortest-paths	2026-10-01T01:24:09Z
 https://docs.cloud.google.com/spanner/docs/reference/graph-algorithms/traversal/yens-top-k-shortest-paths	2026-12-16T17:52:22Z
-https://docs.cloud.google.com/spanner/docs/reference/libraries	2026-12-15T23:57:46Z
+https://docs.cloud.google.com/spanner/docs/reference/libraries	2026-12-20T16:36:04Z
 https://docs.cloud.google.com/spanner/docs/reference/mcp	2026-10-01T01:23:43Z
 https://docs.cloud.google.com/spanner/docs/reference/mcp/databaseinsights/mcp	2026-04-16T16:08:44Z
 https://docs.cloud.google.com/spanner/docs/reference/mcp/databaseinsights/mcp/tools_list/get_system_metrics	2026-04-16T16:08:44Z
@@ -763,7 +763,7 @@ https://docs.cloud.google.com/spanner/docs/reference/standard-sql/subqueries	202
 https://docs.cloud.google.com/spanner/docs/reference/standard-sql/timestamp_functions	2026-12-10T16:30:48Z
 https://docs.cloud.google.com/spanner/docs/reference/standard-sql/utility-functions	2026-12-10T16:30:48Z
 https://docs.cloud.google.com/spanner/docs/region-types	2026-10-10T21:27:56Z
-https://docs.cloud.google.com/spanner/docs/release-notes	2026-12-17T00:20:35Z
+https://docs.cloud.google.com/spanner/docs/release-notes	2026-12-20T16:35:40Z
 https://docs.cloud.google.com/spanner/docs/replication	2026-11-20T17:06:50Z
 https://docs.cloud.google.com/spanner/docs/resources	2026-10-01T01:24:59Z
 https://docs.cloud.google.com/spanner/docs/rest-endpoints	2026-11-18T00:33:06Z
