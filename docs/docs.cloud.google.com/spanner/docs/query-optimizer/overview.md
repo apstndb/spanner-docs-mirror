@@ -6,7 +6,7 @@ description: Understand how the Spanner query optimizer works, including its rol
 data_source: docs.cloud.google.com
 ---
 
-This page describes the Spanner query optimizer and its benefits. Query optimizer is available for GoogleSQL-dialect databases and PostgreSQL-dialect databases.
+The Spanner query optimizer evaluates multiple execution plans to select an efficient path for your queries. This optimization helps you minimize latency and resource consumption across both GoogleSQL-dialect databases and PostgreSQL-dialect databases.
 
 ## Overview
 

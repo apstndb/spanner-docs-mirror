@@ -262,7 +262,7 @@ Model Armor floor settings and general configuration can impact more than just M
 
 ### Control MCP use with IAM policies
 
-Identity and Access Management (IAM) [deny policies](https://docs.cloud.google.com/iam/docs/deny-overview) and [allow policies](https://docs.cloud.google.com/iam/docs/allow-policies) help you secure Google Cloud and Google MCP servers.
+Identity and Access Management (IAM) [deny policies](https://docs.cloud.google.com/iam/docs/deny-overview) and [allow policies](https://docs.cloud.google.com/iam/docs/allow-policies) help you secure Google Cloud MCP servers. You can't use IAM to control [non-Google Cloud](https://docs.cloud.google.com/mcp/supported-products#google-mcp-servers) MCP servers.
 
 You can combine multiple criteria to build customized security and governance policies by allowing or denying access based on the following:
 

@@ -6,7 +6,7 @@ description: 'Manage your Spanner backups: update metadata, copy, delete, and mo
 data_source: docs.cloud.google.com
 ---
 
-This page offers information about Spanner backup operations. For more information about backups, see [Backups overview](https://docs.cloud.google.com/spanner/docs/backup) .
+To help protect your data and optimize storage costs, you can track and manage Spanner backups across your instances. This document shows you how to perform backup tasks, such as copying backups, updating expiration periods, and deleting obsolete backups. For conceptual information, see the [Backups overview](https://docs.cloud.google.com/spanner/docs/backup) .
 
 ## Before you begin
 

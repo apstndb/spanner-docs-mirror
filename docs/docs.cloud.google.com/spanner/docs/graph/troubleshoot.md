@@ -8,9 +8,7 @@ data_source: docs.cloud.google.com
 
 > **Note:** This feature is available with the Spanner Enterprise edition and Enterprise Plus edition. For more information, see the [Spanner editions overview](https://docs.cloud.google.com/spanner/docs/editions-overview) .
 
-This document describes errors you might encounter when you work with Spanner Graph. Examples of errors and recommended fixes are also provided.
-
-If you require further support after reviewing this troubleshooting guide, see [Get support](https://docs.cloud.google.com/spanner/docs/graph/overview#support) .
+You can diagnose and resolve Spanner Graph errors, such as schema, query, and mutation errors, by reviewing example error messages and recommended fixes. For additional assistance, see [Get support](https://docs.cloud.google.com/spanner/docs/getting-support) .
 
 ## Schema errors
 
