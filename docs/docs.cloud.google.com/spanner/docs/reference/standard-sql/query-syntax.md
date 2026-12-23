@@ -86,7 +86,7 @@ Each item in the `SELECT` list is one of:
 
 ### `SELECT *`
 
-`SELECT *` , often referred to as *select star* , produces one output column for each column that's visible after executing the full query.
+`SELECT *` , often referred to as *select star* , produces one output column for each column that the `FROM` clause output returns. For example, in a `USING` join, `SELECT *` emits a single combined column per listed name rather than duplicate columns from each input.
 
 ```googlesql
 SELECT * FROM (SELECT "apple" AS fruit, "carrot" AS vegetable);
@@ -825,7 +825,7 @@ using_clause:
   USING ( column_list )
 ```
 
-The `JOIN` operation combines two `from_item` s so that the `SELECT` clause can query them as one source. The join operation pairs rows from the two `from_item` s, and a join condition filters those pairs to determine which rows appear in the output.
+The `JOIN` operation combines two `from_item` s so that the `SELECT` clause can query them as one source. It pairs rows from both `from_item` s, and a join condition filters those pairs to determine which rows appear in the output. The [join condition](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#join_conditions) ( `ON` , `USING` , or none) also determines which columns the output includes and how you reference them.
 
 ### `[INNER] JOIN`
 
@@ -1175,7 +1175,7 @@ FROM Roster RIGHT JOIN TeamMascot ON Roster.SchoolID = TeamMascot.SchoolID;
 
 A [join operation](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#join_types) pairs rows from two `from_item` s, and a join condition filters those pairs to determine which rows appear in the output.
 
-The two types of join conditions are the [`ON` clause](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#on_clause) and [`USING` clause](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#using_clause) .
+The types of join conditions are the [`ON` clause](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#on_clause) and the [`USING` clause](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#using_clause) . Your choice of join condition also determines the output columns. Joins with an `ON` clause or no join condition output every column from both inputs separately, whereas joins with a `USING` clause combine each listed column into a single output column.
 
 When you use the `JOIN` keyword, you typically need an `ON` or `USING` clause to specify the join condition. An exception is the [`CROSS JOIN` operator](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#cross_join) , which doesn't support an `ON` or `USING` clause.
 
@@ -1195,11 +1195,16 @@ Definitions:
 
 Details:
 
-Similarly to `CROSS JOIN` , `ON` produces a column once for each column in each input table.
+A join without a `USING` clause, such as a join with an `ON` clause or a [`CROSS JOIN`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#cross_join) , produces one output column for each column in each input table.
 
 A `NULL` join condition evaluation is equivalent to a `FALSE` evaluation.
 
-If a column-order sensitive operation such as `UNION` or `SELECT *` is used with the `ON` join condition, the resulting table contains all of the columns from the left input in order, and then all of the columns from the right input in order.
+When you use a column-order-sensitive operation, such as `UNION` or [`SELECT *`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#select_star) , with a join that doesn't have a `USING` clause, the resulting table contains all columns from the left input in order, followed by all columns from the right input in order.
+
+If both inputs contain a column with the same name:
+
+- Each column keeps its original name in the join output, so `SELECT *` includes both. Duplicate column names in a `SELECT` list aren't inherently a syntax error, as described in [duplicate aliases](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#duplicate_aliases) .
+- Referencing that column name without qualification produces an [ambiguous alias](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#ambiguous_aliases) error. To reference either column explicitly, qualify it with a [range variable](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#range_variables) , such as a table name or alias (for example, `A.x` or `B.x` ), assuming each input's column names are unique.
 
 **Examples**
 
@@ -1300,15 +1305,28 @@ Details:
 
 A `NULL` join condition evaluation is equivalent to a `FALSE` evaluation.
 
-If a column-order sensitive operation such as `UNION` or `SELECT *` is used with the `USING` join condition, the resulting table contains columns in this order:
+A join with a `USING` clause generates a single combined output column for each unique column name in `column_name_list` instead of producing separate output columns from both inputs. When you use a column-order-sensitive operation, such as `UNION` or [`SELECT *`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#select_star) , with a `USING` join condition, the resulting table contains columns in the following order:
 
-- The columns from `column_name_list` in the order they appear in the `USING` clause.
+- One combined output column for each unique column from `column_name_list` , in the order it first appears in the `USING` clause.
 - All other columns of the left input in the order they appear in the input.
 - All other columns of the right input in the order they appear in the input.
 
-A column name in the `USING` clause must not be qualified by a table name.
+Each combined output column keeps the same name as its corresponding column in `column_name_list` :
 
-If the join is an `INNER JOIN` or a `LEFT OUTER JOIN` , the output columns are populated from the values in the first table. If the join is a `RIGHT OUTER JOIN` , the output columns are populated from the values in the second table. If the join is a `FULL OUTER JOIN` , the output columns are populated by [coalescing](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/conditional_expressions#coalesce) the values from the left and right tables in that order.
+- An `INNER JOIN` or `LEFT OUTER JOIN` populates the column from the left input and keeps the left column's data type.
+- A `RIGHT OUTER JOIN` populates the column from the right input and keeps the right column's data type.
+- A `FULL OUTER JOIN` populates the column by [coalescing](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/conditional_expressions#coalesce) values from the left and right inputs in that order, using their common supertype.
+
+Although `USING` excludes the original left and right input columns named in `column_name_list` from `SELECT *` , both unqualified and qualified references still work in clauses such as `SELECT` , `WHERE` , `GROUP BY` , and `ORDER BY` :
+
+- An unqualified reference to a column in `column_name_list` resolves unambiguously to the combined output column, not to either original input column.
+- A qualified reference using a [range variable](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#range_variables) , such as a table name or alias (for example, `A.x` or `B.x` ), resolves to the original column from that input table. Referencing a qualified input column is primarily useful in outer joins when you need to check for `NULL` values from unmatched rows in the left or right input.
+
+In a `SELECT` list, a [qualified wildcard](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#select_expression_star) (for example, `A.*` or `B.*` ) includes all original columns from that input.
+
+Columns that aren't in `column_name_list` follow the same rules as [joins without a `USING` clause](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#on_clause) . If both inputs contain a column with the same name outside `column_name_list` , `SELECT *` outputs both columns with that name, and an unqualified reference produces an [ambiguous alias](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#ambiguous_aliases) error. To reference either column explicitly, qualify it with a [range variable](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#range_variables) , such as a table name or alias (for example, `A.y` or `B.y` ), assuming each input's column names are unique.
+
+A column name inside the `USING` clause can't be qualified by a table name.
 
 **Examples**
 
@@ -1462,14 +1480,14 @@ WITH
 SELECT * FROM A INNER JOIN B USING (x);
 
 /*
-Table A         Table B         Result
-+-----------+   +---------+     +-----------------+
-| x    | y  | * | x  | y  |  =  | x   | A.y | B.y |
-+-----------+   +---------+     +-----------------+
-| 1    | 15 |   | 2  | 10 |     | 2   | 10  | 10  |
-| 2    | 10 |   | 9  | 17 |     | 9   | 16  | 17  |
-| 9    | 16 |   | 9  | 16 |     | 9   | 16  | 16  |
-| NULL | 12 |   | 5  | 15 |     +-----------------+
+Table A         Table B         Result (x, A.y, B.y)
++-----------+   +---------+     +-------------+
+| x    | y  | * | x  | y  |  =  | x | y  | y  |
++-----------+   +---------+     +-------------+
+| 1    | 15 |   | 2  | 10 |     | 2 | 10 | 10 |
+| 2    | 10 |   | 9  | 17 |     | 9 | 16 | 17 |
+| 9    | 16 |   | 9  | 16 |     | 9 | 16 | 16 |
+| NULL | 12 |   | 5  | 15 |     +-------------+
 +-----------+   +---------+
 */
 ```
@@ -1493,7 +1511,7 @@ SELECT * FROM Roster INNER JOIN TeamMascot USING (SchoolID);
 
 The [`ON`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#on_clause) and [`USING`](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#using_clause) join conditions aren't equivalent, but they share some rules and sometimes they can produce similar results.
 
-In the following examples, observe what is returned when all rows are produced for inner and outer joins. Also, look at how each join condition handles `NULL` values.
+In the following examples, observe which rows and columns inner and outer joins return, and how each join condition handles `NULL` values. In particular, `ON` outputs every column from both inputs separately, whereas `USING` combines each listed column into a single output column.
 
 ```googlesql
 WITH
@@ -3023,7 +3041,7 @@ GROUP BY BirthYear;
 
 ### Range variables
 
-In GoogleSQL, a range variable is a table expression alias in the `FROM` clause. Sometimes a range variable is known as a `table alias` . A range variable lets you reference rows being scanned from a table expression. A table expression represents an item in the `FROM` clause that returns a table. Common items that this expression can represent include tables, [value tables](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#value_tables) , [subqueries](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/subqueries) , [joins](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#join_types) , and [parenthesized joins](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#join_types) .
+In GoogleSQL, a range variable is a table expression alias in the `FROM` clause. Sometimes a range variable is known as a `table alias` . A range variable lets you reference rows being scanned from a table expression. A table expression represents an item in the `FROM` clause that returns a table. Common items that this expression can represent include tables, [value tables](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#value_tables) , and [subqueries](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/subqueries) . You can't assign a range variable directly to a [join](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#join_types) or parenthesized join. Instead, qualify columns using the range variables of the underlying inputs.
 
 In general, a range variable provides a reference to the rows of a table expression. A range variable can be used to qualify a column reference and unambiguously identify the related table, for example `range_variable.column_1` .
 

@@ -56,7 +56,7 @@ The data changes that a change stream watches include all inserts, updates, and 
 
 - [Mutations](https://docs.cloud.google.com/spanner/docs/modify-mutation-api)
 
-- Cascading deletes on [interleaved child tables](https://docs.cloud.google.com/spanner/docs/schema-and-data-model#creating-interleaved-tables)
+- Cascading deletes on [interleaved child tables](https://docs.cloud.google.com/spanner/docs/schema-and-data-model#create-interleaved-tables)
 
 - Deletes resulting from [time to live](https://docs.cloud.google.com/spanner/docs/ttl) rules
 

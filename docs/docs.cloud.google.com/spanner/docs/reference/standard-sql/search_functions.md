@@ -983,7 +983,7 @@ Constructs a boolean `TOKENLIST` value by tokenizing a `BOOL` value to accelerat
 
 **Definitions**
 
-- `value_to_tokenize` : A `BOOL` or `ARRAY<BOOL>` value to tokenize for boolean match.
+- `value_to_tokenize` : A `BOOL` value to tokenize for boolean matching.
 
 **Details**
 

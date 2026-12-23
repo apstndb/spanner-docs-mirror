@@ -103,7 +103,7 @@ Spanner has a feature where you can define two tables as having a one-to-many, [
 
 The child table's primary key must start with the primary key column(s) of the parent table. From the child row's perspective, the parent row primary key is referred to as a foreign key. You can define up to 6 levels of parent-child relationships.
 
-You can [define on-delete actions](https://docs.cloud.google.com/spanner/docs/schema-and-data-model#creating-interleaved-tables) for child tables to determine what happens when the parent row is deleted: either all child rows are deleted, or the parent row deletion is blocked while child rows exist.
+You can [define on-delete actions](https://docs.cloud.google.com/spanner/docs/schema-and-data-model#create-interleaved-tables) for child tables to determine what happens when the parent row is deleted: either all child rows are deleted, or the parent row deletion is blocked while child rows exist.
 
 Here is an example of creating an Albums table interleaved in the parent Singers table defined earlier:
 
