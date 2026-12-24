@@ -2097,7 +2097,7 @@ GROUP BY 2, 3;
 HAVING bool_expression
 ```
 
-The `HAVING` clause filters the results produced by `GROUP BY` or aggregation. `GROUP BY` or aggregation must be present in the query. If aggregation is present, the `HAVING` clause is evaluated once for every aggregated row in the result set.
+The `HAVING` clause filters the results produced by `GROUP BY` or aggregation. The query must include a `GROUP BY` clause or aggregation in the `SELECT` list. The `HAVING` clause is evaluated once for every row produced by `GROUP BY` or aggregation.
 
 Only rows whose `bool_expression` evaluates to `TRUE` are included. Rows whose `bool_expression` evaluates to `NULL` or `FALSE` are discarded.
 
@@ -2113,55 +2113,121 @@ The evaluation of a query with a `HAVING` clause is typically completed in this 
 
 Evaluation order doesn't always match syntax order.
 
-The `HAVING` clause references columns available via the `FROM` clause, as well as `SELECT` list aliases. Expressions referenced in the `HAVING` clause must either appear in the `GROUP BY` clause or they must be the result of an aggregate function:
+The `HAVING` clause can reference columns from the `FROM` clause, `SELECT` list aliases, and [correlated](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/subqueries#correlated_subquery_concepts) columns from an outer query. Outside aggregate functions, column references in the `HAVING` clause must refer to grouped columns from the `GROUP BY` clause, `SELECT` list aliases, or correlated outer columns. For example, the following query references a grouped column and an aggregate expression:
 
 ```googlesql
 SELECT LastName
-FROM Roster
+FROM PlayerStats
 GROUP BY LastName
-HAVING SUM(PointsScored) > 15;
+HAVING LastName != 'Coolidge' AND SUM(PointsScored) > 5;
 ```
 
-If a query contains aliases in the `SELECT` clause, those aliases override names in a `FROM` clause.
-
-```googlesql
-SELECT LastName, SUM(PointsScored) AS ps
-FROM Roster
-GROUP BY LastName
-HAVING ps > 0;
-```
-
-### Mandatory aggregation
-
-Aggregation doesn't have to be present in the `HAVING` clause itself, but aggregation must be present in at least one of the following forms:
-
-#### Aggregation function in the `SELECT` list.
+If a query contains aliases in the `SELECT` list, you can reference those aliases in the `HAVING` clause:
 
 ```googlesql
 SELECT LastName, SUM(PointsScored) AS total
 FROM PlayerStats
 GROUP BY LastName
+HAVING total > 5;
+```
+
+If an alias has the same name as a `FROM` clause column, the alias overrides the unqualified column name, both outside and inside aggregate functions in `HAVING` . Table-qualified references, such as `PlayerStats.PointsScored` , still refer to the `FROM` clause column. For example, in the following query, `PointsScored` in `HAVING` refers to the `SELECT` list alias rather than the `PlayerStats` column:
+
+```googlesql
+SELECT LastName, SUM(PointsScored) AS PointsScored
+FROM PlayerStats
+GROUP BY LastName
+HAVING PointsScored > 5;
+```
+
+Inside aggregate functions in `HAVING` , you can reference `FROM` clause columns or `SELECT` list aliases whose expressions don't contain aggregate functions. Referencing a `SELECT` list alias that contains an aggregate function produces an error:
+
+```googlesql
+-- Invalid: PointsScored refers to the SELECT list alias, so this query
+-- aggregates an aggregation.
+SELECT LastName, SUM(PointsScored) AS PointsScored
+FROM PlayerStats
+GROUP BY LastName
+HAVING SUM(PointsScored) > 5;
+```
+
+To aggregate the `FROM` clause column instead, qualify the column name with the table name:
+
+```googlesql
+SELECT LastName, SUM(PointsScored) AS PointsScored
+FROM PlayerStats
+GROUP BY LastName
+HAVING SUM(PlayerStats.PointsScored) > 5;
+```
+
+### Mandatory `GROUP BY` clause or aggregation
+
+To use a `HAVING` clause, the query must include at least one of the following:
+
+- A `GROUP BY` clause
+- Aggregation in the `SELECT` list
+
+An aggregate function in the `HAVING` clause itself doesn't satisfy this requirement. The following query produces an error:
+
+```googlesql
+-- Invalid: no GROUP BY clause or aggregation in SELECT.
+SELECT 1
+FROM PlayerStats
+HAVING SUM(PointsScored) > 15;
+```
+
+When the query meets this requirement, the `HAVING` expression doesn't have to contain an aggregate function or filter an aggregated value. Conditions that reference only grouped columns or constants are valid in the `HAVING` clause, even though you could also write them in the `WHERE` clause. In the `HAVING` clause, you can use any valid boolean expression over grouped columns, aggregate expressions, `SELECT` list aliases, correlated outer columns, or constants.
+
+#### `GROUP BY` clause without aggregation
+
+A query with a `GROUP BY` clause can include a `HAVING` clause even when there's no aggregate function anywhere in the query:
+
+```googlesql
+SELECT LastName, OpponentID
+FROM PlayerStats
+GROUP BY LastName, OpponentID
+HAVING OpponentID > 50;
+```
+
+#### Aggregate function in the `SELECT` list
+
+An aggregate function in the `SELECT` list satisfies the `HAVING` requirement without a `GROUP BY` clause:
+
+```googlesql
+SELECT SUM(PointsScored) AS total
+FROM PlayerStats
 HAVING total > 15;
 ```
 
-#### Aggregation function in the `HAVING` clause.
+When the `SELECT` list contains an aggregate function and the query also has a `GROUP BY` clause, the `HAVING` clause can filter on a grouped column rather than the aggregated value:
+
+```googlesql
+SELECT LastName, SUM(PointsScored) AS total
+FROM PlayerStats
+GROUP BY LastName
+HAVING LastName = 'Adams';
+```
+
+#### Aggregate function only in the `HAVING` clause
+
+An aggregate function in `HAVING` alone doesn't satisfy the requirement, but you can include one as long as the query also meets the requirement in another way, such as with a `GROUP BY` clause:
 
 ```googlesql
 SELECT LastName
 FROM PlayerStats
 GROUP BY LastName
-HAVING SUM(PointsScored) > 15;
+HAVING SUM(PointsScored) > 5;
 ```
 
-#### Aggregation in both the `SELECT` list and `HAVING` clause.
+#### Aggregation in both the `SELECT` list and `HAVING` clause
 
-When aggregation functions are present in both the `SELECT` list and `HAVING` clause, the aggregation functions and the columns they reference don't need to be the same. In the example below, the two aggregation functions, `COUNT()` and `SUM()` , are different and also use different columns.
+When both the `SELECT` list and the `HAVING` clause contain aggregate functions, the functions and the columns they reference don't need to be the same. In the following example, `COUNT()` and `SUM()` are different aggregate functions and take different inputs:
 
 ```googlesql
 SELECT LastName, COUNT(*)
 FROM PlayerStats
 GROUP BY LastName
-HAVING SUM(PointsScored) > 15;
+HAVING SUM(PointsScored) > 5;
 ```
 
 ## `ORDER BY` clause
