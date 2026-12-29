@@ -741,7 +741,7 @@ https://docs.cloud.google.com/spanner/docs/reference/standard-sql/hll_functions	
 https://docs.cloud.google.com/spanner/docs/reference/standard-sql/interval_functions	2026-12-05T05:30:41Z
 https://docs.cloud.google.com/spanner/docs/reference/standard-sql/json_functions	2026-12-10T16:30:48Z
 https://docs.cloud.google.com/spanner/docs/reference/standard-sql/lexical	2026-12-10T16:30:48Z
-https://docs.cloud.google.com/spanner/docs/reference/standard-sql/mathematical_functions	2026-12-10T16:30:48Z
+https://docs.cloud.google.com/spanner/docs/reference/standard-sql/mathematical_functions	2026-12-28T18:31:32Z
 https://docs.cloud.google.com/spanner/docs/reference/standard-sql/ml-functions	2026-12-10T16:30:48Z
 https://docs.cloud.google.com/spanner/docs/reference/standard-sql/net_functions	2026-12-10T16:30:48Z
 https://docs.cloud.google.com/spanner/docs/reference/standard-sql/operators	2026-12-17T19:35:23Z
