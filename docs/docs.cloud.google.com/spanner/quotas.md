@@ -293,7 +293,7 @@ A [Spanner free trial instance](https://docs.cloud.google.com/spanner/docs/free-
 |------------------------------------------------------------------------------------------------------------------------|-------|
 | [Change streams](https://docs.cloud.google.com/spanner/docs/change-streams) per database                               | 10    |
 | Change streams watching any given non-key column <sup>[7](https://docs.cloud.google.com/spanner/quotas#note7)</sup>    | 3     |
-| Concurrent readers per change stream data partition <sup>[8](https://docs.cloud.google.com/spanner/quotas#note8)</sup> | 20    |
+| Concurrent readers per change stream data partition <sup>[8](https://docs.cloud.google.com/spanner/quotas#note8)</sup> | 100   |
 
 ### Queue limits
 

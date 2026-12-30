@@ -28,7 +28,7 @@ For more information, see:
 
 ## Choose a method for running PGAdapter
 
-You can start PGAdapter as a standalone process, within a Docker container, on Cloud Run, in-process with your Java application, or using Spanner PG Connector ( `spgc` ). When you start PGAdapter, you specify the project, Spanner instance ID, and database to connect to. You can also specify the path for a JSON-formatted credentials file (key file).
+You can start PGAdapter as a standalone process, within a Docker container, on Cloud Run, in-process with your Java application, or using Spanner PG Connector ( `spgc` ). When you start PGAdapter, you typically specify the project and Spanner instance ID, and optionally the database to connect to. You can also specify the path for a JSON-formatted credentials file (key file).
 
 ### Standalone
 
@@ -42,23 +42,24 @@ wget https://storage.googleapis.com/pgadapter-jar-releases/pgadapter.tar.gz \
 Start PGAdapter with the following command.
 
 ```bash
-java -jar pgadapter.jar -p PROJECT_ID -i INSTANCE_ID -d DATABASE_ID \
-    -c CREDENTIALS_FILE_PATH \
+java -jar pgadapter.jar [-p PROJECT_ID] [-i INSTANCE_ID] \
+    [-d DATABASE_ID] \
+    [-c CREDENTIALS_FILE_PATH] \
     ADDITIONAL_OPTIONS
 ```
 
-The following options are required:
+The following options are optional:
 
 `-p `` project_id`  
-ID of the project that the Spanner database is running in.
+ID of the project that the Spanner database is running in. If you omit this option and no default project ID is set in the environment (for example, by the `GOOGLE_CLOUD_PROJECT` environment variable), clients must connect with a fully qualified database name in the format `projects/ `` PROJECT_ID `` /instances/ `` INSTANCE_ID `` /databases/ `` DATABASE_ID` .
 
 `-i `` instance_id`  
-Spanner instance ID.
+Spanner instance ID. If you omit this option, clients must connect with a fully qualified database name.
 
-`-d `` database_ID`  
-ID of the Spanner database to connect to.
+`-d `` database_id`  
+ID of the Spanner database to connect to. If you specify this option, PGAdapter ignores the database in client connection requests, and all connections use this database. Omit this option to let clients choose the database. This option requires the `-p` and `-i` options.
 
-The following options are optional:
+If you omit this option, specify the database in your client's connection string. For an example, see [Connect to a running PGAdapter instance](https://docs.cloud.google.com/spanner/docs/psql-connect#connect-pgadapter) .
 
 `-r databaseRole= `` database_role`  
 Database role to use for the session. For more information, see [Authorization with PGAdapter](https://docs.cloud.google.com/spanner/docs/pgadapter#pgadapter-authorization) .
@@ -107,11 +108,11 @@ Start PGAdapter with the following command.
 docker run -d -p HOST-PORT:DOCKER-PORT \
 -v CREDENTIALS_FILE_PATH:/acct_credentials.json \
 gcr.io/cloud-spanner-pg-adapter/pgadapter:latest \
--p PROJECT_ID -i INSTANCE_ID -d DATABASE_ID  \
+[-p PROJECT_ID] [-i INSTANCE_ID] [-d DATABASE_ID] \
 -c /acct_credentials.json -x OTHER_PGAdapter_OPTIONS
 ```
 
-In addition to the PGAdapter options to specify project, instance, database, and credentials, the following options are required:
+In addition to the PGAdapter `-c` option and the optional `-p` , `-i` , and `-d` options, the following options are required:
 
 `-p 127.0.0.1: `` HOST-PORT `` : `` DOCKER-PORT`  
 This Docker option maps the port `DOCKER-PORT` inside the Docker container to the port `HOST-PORT` outside the container. `DOCKER-PORT` must match how PGAdapter is configured inside the container. It defaults to 5432. `HOST-PORT` is the port that Docker should listen on outside the container for connection requests. It must always be an available port on localhost.
@@ -126,7 +127,7 @@ This option lets PGAdapter access the JSON credentials file that is outside the 
 For more information, see [VOLUME (shared filesystems)](https://docs.docker.com/engine/reference/run/#volume-shared-filesystems) in the Docker documentation.
 
 `-x`  
-Enable connections from hosts other than localhost. This is needed because the port insider the container that is mapped to the host port does not appear to PGAdapter as localhost.
+Enable connections from hosts other than localhost. This is needed because the port inside the container that is mapped to the host port does not appear to PGAdapter as localhost.
 
 The following options are optional:
 

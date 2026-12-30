@@ -7,6 +7,7 @@ https://docs.cloud.google.com/sdk/gcloud/reference/alpha/spanner/migrate/schema	
 https://docs.cloud.google.com/sdk/gcloud/reference/alpha/spanner/migrate/schema-and-data	2026-05-27T16:48:37Z
 https://docs.cloud.google.com/sdk/gcloud/reference/alpha/spanner/migrate/web	2026-05-27T16:47:59Z
 https://docs.cloud.google.com/sdk/gcloud/reference/alpha/spanner/samples/run	2026-05-27T16:47:25Z
+https://docs.cloud.google.com/sdk/gcloud/reference/beta/spanner/databases/wait-for-reencryption	2026-12-08T17:08:10Z
 https://docs.cloud.google.com/sdk/gcloud/reference/spanner	2026-05-27T16:47:35Z
 https://docs.cloud.google.com/sdk/gcloud/reference/spanner/backup-schedules	2026-05-27T16:47:13Z
 https://docs.cloud.google.com/sdk/gcloud/reference/spanner/backup-schedules/add-iam-policy-binding	2026-05-27T16:47:13Z
@@ -197,7 +198,7 @@ https://docs.cloud.google.com/spanner/docs/choose-googlesql-or-postgres	2026-10-
 https://docs.cloud.google.com/spanner/docs/choose-vector-distance-function	2026-10-07T09:40:22Z
 https://docs.cloud.google.com/spanner/docs/client-side-metrics-descriptions	2026-11-17T17:51:58Z
 https://docs.cloud.google.com/spanner/docs/cloud-run-remote-function	2026-12-10T00:06:20Z
-https://docs.cloud.google.com/spanner/docs/cmek	2026-11-18T17:39:46Z
+https://docs.cloud.google.com/spanner/docs/cmek	2026-12-29T21:41:45Z
 https://docs.cloud.google.com/spanner/docs/code-example-syntax	2026-11-09T04:32:01Z
 https://docs.cloud.google.com/spanner/docs/columnar-engine	2026-10-07T09:40:22Z
 https://docs.cloud.google.com/spanner/docs/commit-statistics	2026-12-14T08:23:20Z
@@ -436,11 +437,11 @@ https://docs.cloud.google.com/spanner/docs/pg-node-postgres-connect	2026-12-18T0
 https://docs.cloud.google.com/spanner/docs/pg-pgx-connect	2026-12-15T05:04:53Z
 https://docs.cloud.google.com/spanner/docs/pg-psycopg2-connect	2026-12-23T08:00:40Z
 https://docs.cloud.google.com/spanner/docs/pg-psycopg3-connect	2026-12-23T08:00:40Z
-https://docs.cloud.google.com/spanner/docs/pgadapter	2026-12-16T03:14:42Z
+https://docs.cloud.google.com/spanner/docs/pgadapter	2026-12-29T15:54:23Z
 https://docs.cloud.google.com/spanner/docs/pgadapter-emulator	2026-12-14T23:21:38Z
 https://docs.cloud.google.com/spanner/docs/pgadapter-get	2026-12-18T02:50:32Z
 https://docs.cloud.google.com/spanner/docs/pgadapter-session-mgmt-commands	2026-12-16T03:14:42Z
-https://docs.cloud.google.com/spanner/docs/pgadapter-start	2026-12-18T01:35:30Z
+https://docs.cloud.google.com/spanner/docs/pgadapter-start	2026-12-29T15:54:23Z
 https://docs.cloud.google.com/spanner/docs/pitr	2026-12-14T23:21:38Z
 https://docs.cloud.google.com/spanner/docs/postgresql-interface	2026-12-14T23:21:38Z
 https://docs.cloud.google.com/spanner/docs/pre-built-tools-with-mcp-toolbox	2026-12-14T23:21:38Z
@@ -449,8 +450,8 @@ https://docs.cloud.google.com/spanner/docs/prevent-database-deletion	2026-12-14T
 https://docs.cloud.google.com/spanner/docs/primary-key-default-value	2026-12-19T01:55:51Z
 https://docs.cloud.google.com/spanner/docs/primary-keys-overview	2026-12-14T23:21:38Z
 https://docs.cloud.google.com/spanner/docs/proof-of-concept-playbook	2026-12-19T01:54:59Z
-https://docs.cloud.google.com/spanner/docs/psql-commands	2026-12-05T05:26:01Z
-https://docs.cloud.google.com/spanner/docs/psql-connect	2026-12-17T15:58:21Z
+https://docs.cloud.google.com/spanner/docs/psql-commands	2026-12-29T15:54:23Z
+https://docs.cloud.google.com/spanner/docs/psql-connect	2026-12-29T15:54:23Z
 https://docs.cloud.google.com/spanner/docs/query-columnar-data	2026-12-17T01:48:39Z
 https://docs.cloud.google.com/spanner/docs/query-execution-operators	2026-12-19T01:56:53Z
 https://docs.cloud.google.com/spanner/docs/query-execution-plans	2026-12-14T23:21:38Z
@@ -470,7 +471,7 @@ https://docs.cloud.google.com/spanner/docs/query-plan-visualizer-overview	2026-1
 https://docs.cloud.google.com/spanner/docs/query-tuning	2026-12-05T05:26:01Z
 https://docs.cloud.google.com/spanner/docs/querydata	2026-12-03T11:38:00Z
 https://docs.cloud.google.com/spanner/docs/queues/queues-at-most-once	2026-11-09T04:31:17Z
-https://docs.cloud.google.com/spanner/docs/queues/queues-examples	2026-12-09T18:00:17Z
+https://docs.cloud.google.com/spanner/docs/queues/queues-examples	2026-12-18T02:50:47Z
 https://docs.cloud.google.com/spanner/docs/queues/queues-in-order	2026-12-05T05:26:09Z
 https://docs.cloud.google.com/spanner/docs/queues/queues-overview	2026-12-10T19:39:02Z
 https://docs.cloud.google.com/spanner/docs/queues/queues-using	2026-12-09T18:00:17Z
@@ -520,7 +521,7 @@ https://docs.cloud.google.com/spanner/docs/reference/mysql/string_functions	2026
 https://docs.cloud.google.com/spanner/docs/reference/mysql/timestamp_functions	2026-12-05T05:25:40Z
 https://docs.cloud.google.com/spanner/docs/reference/mysql/user_defined_functions_all	2026-10-07T09:40:30Z
 https://docs.cloud.google.com/spanner/docs/reference/mysql/utility_functions	2026-12-05T05:25:40Z
-https://docs.cloud.google.com/spanner/docs/reference/postgresql/arrays	2026-12-15T23:57:46Z
+https://docs.cloud.google.com/spanner/docs/reference/postgresql/arrays	2026-12-29T15:53:20Z
 https://docs.cloud.google.com/spanner/docs/reference/postgresql/data-definition-language	2026-12-15T21:54:18Z
 https://docs.cloud.google.com/spanner/docs/reference/postgresql/data-types	2026-12-15T23:57:46Z
 https://docs.cloud.google.com/spanner/docs/reference/postgresql/dml-syntax	2026-12-05T05:25:40Z
@@ -649,7 +650,7 @@ https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.
 https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.databases.sessions/delete	2025-12-12T16:30:02Z
 https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.databases.sessions/executeBatchDml	2025-12-12T16:30:02Z
 https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.databases.sessions/executeSql	2025-12-12T16:30:02Z
-https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.databases.sessions/executeStreamingSql	2025-12-12T16:30:02Z
+https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.databases.sessions/executeStreamingSql	2026-10-20T20:36:09Z
 https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.databases.sessions/get	2025-12-12T16:30:02Z
 https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.databases.sessions/list	2025-12-12T16:30:02Z
 https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.databases.sessions/partitionQuery	2026-01-30T17:50:06Z
@@ -681,7 +682,7 @@ https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.
 https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.instancePartitions/create	2025-12-12T16:30:02Z
 https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.instancePartitions/delete	2025-12-12T16:30:02Z
 https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.instancePartitions/get	2025-12-12T16:30:02Z
-https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.instancePartitions/list	2025-12-12T16:30:02Z
+https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.instancePartitions/list	2026-10-20T20:36:09Z
 https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.instancePartitions/patch	2026-03-06T22:34:24Z
 https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.operations	2025-10-17T23:52:04Z
 https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.operations/cancel	2025-12-12T16:30:02Z
@@ -774,7 +775,7 @@ https://docs.cloud.google.com/spanner/docs/samples/spanner-add-numeric-column	20
 https://docs.cloud.google.com/spanner/docs/samples/spanner-add-timestamp-column	2026-10-01T01:24:32Z
 https://docs.cloud.google.com/spanner/docs/samples/spanner-batch-client	2026-10-05T01:53:28Z
 https://docs.cloud.google.com/spanner/docs/samples/spanner-cancel-backup-create	2026-10-01T01:24:32Z
-https://docs.cloud.google.com/spanner/docs/samples/spanner-create-array-of-struct-with-data	2026-10-01T01:24:32Z
+https://docs.cloud.google.com/spanner/docs/samples/spanner-create-array-of-struct-with-data	2026-12-18T02:50:49Z
 https://docs.cloud.google.com/spanner/docs/samples/spanner-create-backup	2026-10-01T01:24:38Z
 https://docs.cloud.google.com/spanner/docs/samples/spanner-create-client-with-query-options	2026-10-01T01:24:27Z
 https://docs.cloud.google.com/spanner/docs/samples/spanner-create-clients	2026-10-01T01:24:27Z
@@ -788,7 +789,7 @@ https://docs.cloud.google.com/spanner/docs/samples/spanner-create-table-with-dat
 https://docs.cloud.google.com/spanner/docs/samples/spanner-create-table-with-timestamp-column	2026-10-01T01:24:32Z
 https://docs.cloud.google.com/spanner/docs/samples/spanner-create-user-defined-struct	2026-10-01T01:24:27Z
 https://docs.cloud.google.com/spanner/docs/samples/spanner-dataflow-read	2026-10-01T01:24:27Z
-https://docs.cloud.google.com/spanner/docs/samples/spanner-dataflow-readall	2026-10-01T01:24:38Z
+https://docs.cloud.google.com/spanner/docs/samples/spanner-dataflow-readall	2026-12-18T02:50:49Z
 https://docs.cloud.google.com/spanner/docs/samples/spanner-dataflow-readapi	2026-10-01T01:23:44Z
 https://docs.cloud.google.com/spanner/docs/samples/spanner-dataflow-txread	2026-10-01T01:23:44Z
 https://docs.cloud.google.com/spanner/docs/samples/spanner-dataflow-write	2026-10-01T01:23:44Z
@@ -856,7 +857,7 @@ https://docs.cloud.google.com/spanner/docs/samples/spanner-restore-backup	2026-1
 https://docs.cloud.google.com/spanner/docs/samples/spanner-set-custom-timeout-and-retry	2026-10-01T01:24:24Z
 https://docs.cloud.google.com/spanner/docs/samples/spanner-update-backup	2026-10-01T01:24:24Z
 https://docs.cloud.google.com/spanner/docs/samples/spanner-update-data	2026-10-01T01:24:24Z
-https://docs.cloud.google.com/spanner/docs/samples/spanner-update-data-with-numeric-column	2026-10-01T01:24:24Z
+https://docs.cloud.google.com/spanner/docs/samples/spanner-update-data-with-numeric-column	2026-12-29T02:09:08Z
 https://docs.cloud.google.com/spanner/docs/samples/spanner-update-data-with-timestamp-column	2026-10-01T01:24:24Z
 https://docs.cloud.google.com/spanner/docs/samples/spanner-update-graph-data-with-dml	2026-10-01T01:24:24Z
 https://docs.cloud.google.com/spanner/docs/samples/spanner-update-graph-data-with-graph-query-in-dml	2026-10-01T01:24:24Z
@@ -876,7 +877,7 @@ https://docs.cloud.google.com/spanner/docs/sessions	2026-12-16T05:42:28Z
 https://docs.cloud.google.com/spanner/docs/set-default-time-zone	2026-12-05T05:29:19Z
 https://docs.cloud.google.com/spanner/docs/set-up-autoscaling-cloud-run	2026-10-07T09:40:03Z
 https://docs.cloud.google.com/spanner/docs/set-up-autoscaling-gke	2026-12-05T05:29:19Z
-https://docs.cloud.google.com/spanner/docs/set-up-spanner-migration-tool	2026-10-07T09:40:03Z
+https://docs.cloud.google.com/spanner/docs/set-up-spanner-migration-tool	2026-12-18T02:50:27Z
 https://docs.cloud.google.com/spanner/docs/set-up-tracing	2026-12-19T01:55:27Z
 https://docs.cloud.google.com/spanner/docs/shared-responsibility-model	2026-10-07T09:40:03Z
 https://docs.cloud.google.com/spanner/docs/signal-capture-overview	2026-10-07T09:40:03Z
@@ -907,7 +908,7 @@ https://docs.cloud.google.com/spanner/docs/ttl/working-with-ttl	2026-12-05T05:28
 https://docs.cloud.google.com/spanner/docs/tune-query-with-visualizer	2026-12-14T19:41:50Z
 https://docs.cloud.google.com/spanner/docs/use-active-record	2026-10-07T09:43:42Z
 https://docs.cloud.google.com/spanner/docs/use-ado-net	2026-12-14T08:14:08Z
-https://docs.cloud.google.com/spanner/docs/use-cmek	2026-12-14T09:28:48Z
+https://docs.cloud.google.com/spanner/docs/use-cmek	2026-12-29T21:41:45Z
 https://docs.cloud.google.com/spanner/docs/use-database-insights-mcp	2026-12-21T20:47:52Z
 https://docs.cloud.google.com/spanner/docs/use-entity-framework	2026-10-07T09:43:42Z
 https://docs.cloud.google.com/spanner/docs/use-golang-database-sql	2026-12-15T05:04:53Z
@@ -957,4 +958,4 @@ https://docs.cloud.google.com/spanner/docs/write-hibernate-app	2026-10-07T09:41:
 https://docs.cloud.google.com/spanner/docs/write-spring-boot-app	2026-10-07T09:41:07Z
 https://docs.cloud.google.com/spanner/docs/write-sql-gemini	2026-12-05T05:39:28Z
 https://docs.cloud.google.com/spanner/operational-guidelines	2026-12-18T01:35:30Z
-https://docs.cloud.google.com/spanner/quotas	2026-12-16T19:55:52Z
+https://docs.cloud.google.com/spanner/quotas	2026-12-29T17:43:50Z

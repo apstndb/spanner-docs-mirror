@@ -266,7 +266,7 @@ FROM (
 
 ## Scanning arrays
 
-To check if an array contains a specific value, use the [`ANY` / `SOME`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/functions-and-operators#array_comparisons) clause. To check if an array contains a value matching a condition, use either the `ALL` clause or `EXISTS` operator with [`UNNEST`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/query-syntax#unnest_operator) .
+To check if an array contains a specific value, use the [`ANY` / `SOME`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/functions-and-operators#array_comparisons) clause. To check if an array contains a value matching a condition, use either the `ALL` clause or `EXISTS` operator with [`UNNEST`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/query-syntax#unnest_operator) . To check whether an array doesn't contain a specific value when the array can contain `NULL` elements, see [Scan for values that an array doesn't contain](https://docs.cloud.google.com/spanner/docs/reference/postgresql/arrays#scan-for-values-that-an-array-doesnt-contain) .
 
 ### Scanning for specific values
 
@@ -307,6 +307,57 @@ ORDER BY matching_rows;
  | 2             |
  *---------------*/
 ```
+
+### Scan for values that an array doesn't contain
+
+The `NOT ( `` SEARCH_VALUE `` = ANY( `` ARRAY `` ))` expression returns `NULL` , not `true` , when the array contains a `NULL` element and doesn't contain the search value. The `SEARCH_VALUE `` <> ALL( `` ARRAY `` )` expression is equivalent and returns the same result. A `WHERE` clause keeps only rows where the condition evaluates to `true` , so the query excludes rows where the condition evaluates to `NULL` . To include those rows, use `NOT EXISTS` with `UNNEST` instead.
+
+The following examples compare a `NOT (... = ANY(...))` condition with a `NOT EXISTS` condition on a set of arrays in which the third array contains a `NULL` element. The first query excludes the third row because `NOT (2 = ANY(ARRAY[5, NULL]))` evaluates to `NULL` :
+
+```sql
+SELECT id AS non_matching_rows
+FROM (
+    SELECT 1 AS id, ARRAY[0, 1, 2] AS some_numbers
+    UNION ALL
+    SELECT 2 AS id, ARRAY[5, 10] AS some_numbers
+    UNION ALL
+    SELECT 3 AS id, ARRAY[5, NULL] AS some_numbers
+  ) AS sequences
+WHERE NOT (2 = ANY(sequences.some_numbers))
+ORDER BY non_matching_rows;
+
+/*-------------------*
+ | non_matching_rows |
+ +-------------------+
+ | 2                 |
+ *-------------------*/
+```
+
+The `2 <> ALL(sequences.some_numbers)` condition returns the same result.
+
+To include the third row in the results, use `NOT EXISTS` with `UNNEST` :
+
+```sql
+SELECT id AS non_matching_rows
+FROM (
+    SELECT 1 AS id, ARRAY[0, 1, 2] AS some_numbers
+    UNION ALL
+    SELECT 2 AS id, ARRAY[5, 10] AS some_numbers
+    UNION ALL
+    SELECT 3 AS id, ARRAY[5, NULL] AS some_numbers
+  ) AS sequences
+WHERE NOT EXISTS (SELECT 1 FROM UNNEST(some_numbers) AS x WHERE x = 2)
+ORDER BY non_matching_rows;
+
+/*-------------------*
+ | non_matching_rows |
+ +-------------------+
+ | 2                 |
+ | 3                 |
+ *-------------------*/
+```
+
+When the search value is `NULL` , `NOT EXISTS` with an `=` comparison returns `true` for every row, whereas the `NOT ( `` SEARCH_VALUE `` = ANY( `` ARRAY `` ))` and `SEARCH_VALUE `` <> ALL( `` ARRAY `` )` expressions return `NULL` for nonempty arrays. If your search value can be `NULL` , add an `IS NOT NULL` condition on that value alongside `NOT EXISTS` to exclude rows where the value is `NULL` . To check whether an array doesn't contain a `NULL` element, use `IS NULL` instead of `=` in the subquery `WHERE` clause.
 
 ### Scanning for values that satisfy a condition
 

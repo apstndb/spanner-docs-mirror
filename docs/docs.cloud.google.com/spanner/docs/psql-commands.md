@@ -6,7 +6,7 @@ description: Use psql commands and meta-commands to connect to and interact with
 data_source: docs.cloud.google.com
 ---
 
-`psql` is the command-line front end to PostgreSQL. This page describes the `psql` commands that the PostgreSQL interface for Spanner supports. To learn how to connect with `psql` see [Connecting psql to a PostgreSQL-dialect database](https://docs.cloud.google.com/spanner/docs/psql-connect) .
+`psql` is the command-line frontend to PostgreSQL. This page describes the `psql` commands that the PostgreSQL interface for Spanner supports. To learn how to connect with `psql` , see [Connecting psql to a PostgreSQL-dialect database](https://docs.cloud.google.com/spanner/docs/psql-connect) .
 
 > **Note:** The examples on this page connect to a running PGAdapter instance using `psql -h localhost` . Alternatively, use [Spanner PG Connector ( `spgc` )](https://docs.cloud.google.com/spanner/docs/psql-connect#connect-spgc) to run these commands without starting a separate PGAdapter process first. Replace `psql -h localhost` with `spgc psql -d `` DATABASE_ID` and omit `-h` and `-p` .
 
@@ -28,7 +28,7 @@ The PostgreSQL interface supports the following `psql` meta-commands categories:
 
 The following categories are not supported:
 
-- Connection
+- Connection (except `\c` , if you start PGAdapter without the `-d` option)
 - Large Objects
 
 The following informational commands are supported:

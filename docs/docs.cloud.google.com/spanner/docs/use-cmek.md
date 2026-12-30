@@ -1105,15 +1105,17 @@ puts "Database #{database_id} created with encryption key " \
 
 You can change the encryption configuration of an existing Spanner database in place without downtime using the gcloud CLI, the [REST](https://docs.cloud.google.com/spanner/docs/reference/rest/v1/projects.instances.databases/patch) API, or the [RPC](https://docs.cloud.google.com/spanner/docs/reference/rpc/google.spanner.admin.database.v1#google.spanner.admin.database.v1.DatabaseAdmin.UpdateDatabase) API. You can make the following encryption configuration changes on an existing database:
 
-- Enable CMEK on a database that uses Google-owned and Google-managed encryption key.
+- Enable CMEK on a database that uses a Google-owned and Google-managed encryption key.
 - Change the Cloud KMS keys on a CMEK-enabled database, including switching between a multi-region key and multiple regional keys, or replacing one or more regional keys. Replacing any regional key re-encrypts all of the database's data, not only the data in that region.
-- Remove CMEK and revert a database to Google-owned and Google-managed encryption key.
+- Remove CMEK and revert a database to a Google-owned and Google-managed encryption key.
 
 During background re-encryption, a small number of transactions might fail with a retryable `ABORTED` error. Spanner client libraries retry these transactions automatically. If you use the REST or RPC API directly, retry these transactions in your application.
 
 Switching from a single multi-region key to multiple regional keys changes how key revocation behaves. Disabling a single key, or disabling all regional keys at once, typically makes the database inaccessible within an hour. If you disable just a subset of regional keys, the database could take up to 24 hours to become inaccessible. For more information, see [Disable the key](https://docs.cloud.google.com/spanner/docs/use-cmek#disable) .
 
 > **Warning:** When you change a database's encryption configuration, Spanner re-encrypts existing data asynchronously in the background. Don't disable, revoke access to, or destroy the previous Cloud KMS keys until background re-encryption finishes. Doing so can cause the database to become unreadable (until the keys are restored), or stop re-encryption. Backups created before or during background re-encryption can use the previous keys. Check each backup's `encryptionInformation` , and keep those key versions enabled for as long as you need to restore from that backup. By default, a database restored from a backup uses the backup's encryption configuration. To restore with the new encryption configuration, specify it when you [restore from the backup](https://docs.cloud.google.com/spanner/docs/use-cmek#restore) .
+
+Make one encryption configuration change at a time. If you start a new change, including removing CMEK, before background re-encryption from the previous change finishes, some data might remain protected by the previous key versions. If, 24 hours after your most recent change, `encryptionInfo` is empty or still lists the previous key versions, contact [Cloud Customer Care](https://docs.cloud.google.com/spanner/docs/getting-support) .
 
 ### Enable CMEK or change Cloud KMS keys
 
@@ -1181,9 +1183,9 @@ To enable CMEK on an existing database or change the Cloud KMS keys on a CMEK-en
 
 3.  Wait until background re-encryption finishes before changing the database's encryption configuration again, or before disabling, revoking, or destroying any previous Cloud KMS keys. Also keep the keys if you might need them to restore from backups. To determine if background re-encryption is finished, see [Verify background re-encryption completion](https://docs.cloud.google.com/spanner/docs/use-cmek#verify-reencryption) .
 
-### Revert a database to Google-owned and Google-managed encryption key
+### Revert a database to a Google-owned and Google-managed encryption key
 
-To remove CMEK from an existing database and revert it to Google-owned and Google-managed encryption key, complete the following steps:
+To remove CMEK from an existing database and revert it to a Google-owned and Google-managed encryption key, complete the following steps:
 
 1.  Update the database's encryption configuration to clear its Cloud KMS keys:
 
@@ -1216,7 +1218,31 @@ To remove CMEK from an existing database and revert it to Google-owned and Googl
 
 The database update operation completes when the new `encryptionConfig` is saved, while Spanner re-encrypts existing database data asynchronously in the background. Background re-encryption can take several hours. Changing or removing keys takes longer than adding CMEK, and larger databases can take longer.
 
-To check the status of background re-encryption, run the [`gcloud spanner databases describe`](https://docs.cloud.google.com/sdk/gcloud/reference/spanner/databases/describe) command:
+To wait until background re-encryption finishes, run the [`gcloud beta spanner databases wait-for-reencryption`](https://docs.cloud.google.com/sdk/gcloud/reference/beta/spanner/databases/wait-for-reencryption) command:
+
+- After you enable CMEK or change Cloud KMS keys, use `--kms-keys` to specify the same full set of keys that you passed to `gcloud spanner databases update` :
+
+  ```bash
+  gcloud beta spanner databases wait-for-reencryption DATABASE \
+      --project=SPANNER_PROJECT_ID \
+      --instance=INSTANCE_ID \
+      --kms-keys="projects/KMS_PROJECT_ID/locations/KMS_KEY_LOCATION/keyRings/KMS_KEY_RING/cryptoKeys/KMS_KEY"
+  ```
+
+  > **Note:** If you enabled CMEK on a database that used a Google-owned and Google-managed encryption key, this command can finish before all existing data is re-encrypted. For details, see the manual check later in this section.
+
+- After you revert a database to a Google-owned and Google-managed encryption key, specify `--clear-kms-keys` :
+
+  ```bash
+  gcloud beta spanner databases wait-for-reencryption DATABASE \
+      --project=SPANNER_PROJECT_ID \
+      --instance=INSTANCE_ID \
+      --clear-kms-keys
+  ```
+
+To wait longer than the default of four hours, add the `--timeout` flag, for example `--timeout=6h` . If the command times out, background re-encryption continues; run the command again. If the command fails because the database's `encryptionConfig` doesn't match your target or another update changed it, wait for the update operation to finish or verify `encryptionConfig` and your `--kms-keys` or `--clear-kms-keys` flag, and then run the command again. Keep the previous Cloud KMS keys enabled until the command succeeds. The command only reads the database, so you can safely run it more than once.
+
+To check the status of background re-encryption manually at any time, run the [`gcloud spanner databases describe`](https://docs.cloud.google.com/sdk/gcloud/reference/spanner/databases/describe) command:
 
 ```bash
 gcloud spanner databases describe DATABASE \
@@ -1227,9 +1253,9 @@ gcloud spanner databases describe DATABASE \
 
 Use the `encryptionInfo` output to determine whether background re-encryption is complete:
 
-- **Changing Cloud KMS keys:** While background re-encryption is in progress, `encryptionInfo` lists both the previous and updated Cloud KMS key versions. Re-encryption is complete when `encryptionInfo` lists only key versions that belong to the target keys in `encryptionConfig` . For databases with multiple regional keys, previous key versions leave `encryptionInfo` one region at a time, so wait until no entry references a previous key version.
-- **Reverting to Google-owned and Google-managed encryption key:** While background re-encryption is in progress, `encryptionInfo` continues to list the previous Cloud KMS key versions. Re-encryption is complete when `encryptionInfo` no longer lists any `CUSTOMER_MANAGED_ENCRYPTION` entries.
-- **Enabling CMEK on a database that used Google-owned and Google-managed encryption key:** `encryptionInfo` might be empty for a few minutes after the change. It then lists the new Cloud KMS key versions after they are in use, which might appear before all pre-existing data protected by Google-owned and Google-managed encryption key has finished re-encrypting in the background. `encryptionInfo` doesn't indicate when re-encryption of the pre-existing data finishes.
+- **Changing Cloud KMS keys:** While background re-encryption is in progress, `encryptionInfo` lists both the previous and updated Cloud KMS key versions. Re-encryption is complete when every entry in `encryptionInfo` references one of the target keys in `encryptionConfig` and every target key appears in at least one entry. Entries can reference any version of a target key. For databases with multiple regional keys, the previous keys leave `encryptionInfo` one region at a time.
+- **Reverting to a Google-owned and Google-managed encryption key:** While background re-encryption is in progress, `encryptionInfo` continues to list the previous Cloud KMS key versions. Re-encryption is complete when `encryptionInfo` is non-empty and lists only `GOOGLE_DEFAULT_ENCRYPTION` entries.
+- **Enabling CMEK on a database that used a Google-owned and Google-managed encryption key:** `encryptionInfo` might be empty for a few minutes after the change. It then lists the new Cloud KMS key versions after they are in use, which might appear before all pre-existing data protected by a Google-owned and Google-managed encryption key has finished re-encrypting in the background. `encryptionInfo` doesn't indicate when re-encryption of the pre-existing data finishes. Wait at least six hours, or longer for multi-terabyte databases, before you start another encryption configuration change.
 
 ## View the key versions in use
 

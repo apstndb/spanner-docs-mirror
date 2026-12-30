@@ -55,5 +55,6 @@ For more information, see [About fine-grained access control](https://docs.cloud
 ## What's next
 
 - [Start PGAdapter](https://docs.cloud.google.com/spanner/docs/pgadapter-start)
+- [Connect `psql` to a PostgreSQL-dialect database](https://docs.cloud.google.com/spanner/docs/psql-connect)
 - Learn more about the [PGAdapter GitHub repository](https://github.com/GoogleCloudPlatform/pgadapter) .
 - Learn more about [PostgreSQL drivers and ORMs](https://docs.cloud.google.com/spanner/docs/drivers-overview#postgresql-drivers-and-orms) for a table of PostgreSQL drivers and ORMs that PGAdapter supports.

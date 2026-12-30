@@ -57,15 +57,18 @@ If you're running PGAdapter as a separate process or container:
 2.  In a terminal window, start `psql` and specify `localhost` as the database server host.
 
     - Optionally specify a port number if PGAdapter is configured to listen on a port other than the default PostgreSQL port (5432).
+    - If you started PGAdapter without the `-d` option, specify the database by using the `psql` `-d` option. If PGAdapter has a project ID and an instance ID configured, you can specify either the database ID, such as `my-database` , or the full database resource name ( `projects/ `` PROJECT_ID `` /instances/ `` INSTANCE_ID `` /databases/ `` DATABASE_ID` ). PGAdapter gets the project ID from the `-p` option or from a default project ID in the environment, such as the `GOOGLE_CLOUD_PROJECT` environment variable, and gets the instance ID from the `-i` option. If you started PGAdapter without the `-i` option, or without the `-p` option and no default project ID, you must specify the full database resource name.
     - Optionally specify one or more commands to send to the database or driver (for example, the JDBC driver). For each occurrence of the `-c` option, you can specify a single command or a batch of commands separated by semicolons (;). For more information, see [psql command-line tool](https://docs.cloud.google.com/spanner/docs/psql-commands) .
 
-    `psql -h localhost [-p `` PORT `` ] [-c " `` COMMAND `` ; ..."] ...`
+    `psql -h localhost [-p `` PORT `` ] [-d `` DATABASE_ID `` ] [-c " `` COMMAND `` ; ..."] ...`
 
 3.  Optional: Verify that `psql` successfully connected to a PostgreSQL-dialect database by submitting the following query:
 
     `SELECT 1::bigint;`
 
     This query is incompatible with GoogleSQL-dialect databases.
+
+To switch to a different database, run `\c `` DATABASE_ID` . This command works only if you started PGAdapter without the `-d` option. As with the `psql` `-d` option, you can specify a database ID only if PGAdapter has a project ID and an instance ID configured. Otherwise, replace `DATABASE_ID` with the full database resource name.
 
 ## What's next
 
