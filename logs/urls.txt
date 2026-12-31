@@ -170,7 +170,7 @@ https://docs.cloud.google.com/spanner/docs/application-migration	2026-10-07T09:4
 https://docs.cloud.google.com/spanner/docs/assess-migration	2026-10-07T09:40:22Z
 https://docs.cloud.google.com/spanner/docs/audit-logging	2026-12-01T00:56:54Z
 https://docs.cloud.google.com/spanner/docs/audit-logging-request-latency-guide	2026-10-07T09:40:22Z
-https://docs.cloud.google.com/spanner/docs/authentication	2026-12-04T23:12:27Z
+https://docs.cloud.google.com/spanner/docs/authentication	2026-12-31T09:35:37Z
 https://docs.cloud.google.com/spanner/docs/autoscaler-tool-overview	2026-12-18T01:35:30Z
 https://docs.cloud.google.com/spanner/docs/autoscaling-overview	2026-12-17T01:48:39Z
 https://docs.cloud.google.com/spanner/docs/backfill-embeddings	2026-12-17T01:48:39Z
@@ -708,9 +708,9 @@ https://docs.cloud.google.com/spanner/docs/reference/rpc/google.spanner.admin.in
 https://docs.cloud.google.com/spanner/docs/reference/rpc/google.spanner.v1	2026-03-06T22:34:24Z
 https://docs.cloud.google.com/spanner/docs/reference/rpc/google.type	2025-10-17T23:52:19Z
 https://docs.cloud.google.com/spanner/docs/reference/standard-sql/aggregate-function-calls	2026-12-10T16:30:48Z
-https://docs.cloud.google.com/spanner/docs/reference/standard-sql/aggregate_functions	2026-12-10T16:30:48Z
+https://docs.cloud.google.com/spanner/docs/reference/standard-sql/aggregate_functions	2026-12-30T18:23:59Z
 https://docs.cloud.google.com/spanner/docs/reference/standard-sql/approximate_aggregate_functions	2026-12-10T16:30:48Z
-https://docs.cloud.google.com/spanner/docs/reference/standard-sql/array_functions	2026-12-10T16:30:48Z
+https://docs.cloud.google.com/spanner/docs/reference/standard-sql/array_functions	2026-12-31T03:24:10Z
 https://docs.cloud.google.com/spanner/docs/reference/standard-sql/arrays	2026-12-17T19:35:23Z
 https://docs.cloud.google.com/spanner/docs/reference/standard-sql/bit_functions	2026-12-10T16:30:48Z
 https://docs.cloud.google.com/spanner/docs/reference/standard-sql/collation-concepts	2026-12-10T16:30:48Z
@@ -719,7 +719,7 @@ https://docs.cloud.google.com/spanner/docs/reference/standard-sql/conditional_ex
 https://docs.cloud.google.com/spanner/docs/reference/standard-sql/conversion_functions	2026-12-10T16:30:48Z
 https://docs.cloud.google.com/spanner/docs/reference/standard-sql/conversion_rules	2026-12-10T16:30:48Z
 https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language	2026-12-15T21:54:18Z
-https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types	2026-12-14T23:56:32Z
+https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types	2026-12-30T19:55:33Z
 https://docs.cloud.google.com/spanner/docs/reference/standard-sql/date_functions	2026-12-10T16:30:48Z
 https://docs.cloud.google.com/spanner/docs/reference/standard-sql/debugging_functions	2026-12-10T16:30:48Z
 https://docs.cloud.google.com/spanner/docs/reference/standard-sql/dml-syntax	2026-12-17T05:33:10Z
@@ -741,7 +741,7 @@ https://docs.cloud.google.com/spanner/docs/reference/standard-sql/hash_functions
 https://docs.cloud.google.com/spanner/docs/reference/standard-sql/hll_functions	2026-12-10T16:30:48Z
 https://docs.cloud.google.com/spanner/docs/reference/standard-sql/interval_functions	2026-12-05T05:30:41Z
 https://docs.cloud.google.com/spanner/docs/reference/standard-sql/json_functions	2026-12-10T16:30:48Z
-https://docs.cloud.google.com/spanner/docs/reference/standard-sql/lexical	2026-12-10T16:30:48Z
+https://docs.cloud.google.com/spanner/docs/reference/standard-sql/lexical	2026-12-30T19:03:25Z
 https://docs.cloud.google.com/spanner/docs/reference/standard-sql/mathematical_functions	2026-12-28T18:31:32Z
 https://docs.cloud.google.com/spanner/docs/reference/standard-sql/ml-functions	2026-12-10T16:30:48Z
 https://docs.cloud.google.com/spanner/docs/reference/standard-sql/net_functions	2026-12-10T16:30:48Z

@@ -177,14 +177,18 @@ ARRAY<T>
 
 Array types are declared using the angle brackets ( `<` and `>` ). The type of the elements of an array can be arbitrarily complex with the exception that an array can't directly contain another array.
 
+To declare an array of protocol buffers, set `T` to the name of the [protocol buffer type](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types#protocol_buffer_type) , the same name that you use for a single protocol buffer. For example, `ARRAY<googlesql.examples.music.Chart>` declares an array of `googlesql.examples.music.Chart` protocol buffers. Don't wrap the name in `PROTO<...>` . You refer to a protocol buffer type by its own name, so `ARRAY<PROTO<googlesql.examples.music.Chart>>` produces a syntax error.
+
 **Examples**
 
-| Type declaration                      | Meaning                                                                                                                                      |
-|---------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|
-| `ARRAY<INT64>`                        | Simple array of 64-bit integers.                                                                                                             |
-| `ARRAY<STRUCT<INT64, INT64>>`         | An array of structs, each of which contains two 64-bit integers.                                                                             |
-| `ARRAY<ARRAY<INT64>>` (not supported) | Invalid. Arrays can't contain arrays. See the next row.                                                                                      |
-| `ARRAY<STRUCT<ARRAY<INT64>>>`         | An array of arrays of 64-bit integers. Notice that there is a struct between the two arrays because arrays can't hold other arrays directly. |
+| Type declaration                                               | Meaning                                                                                                                                      |
+|----------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|
+| `ARRAY<INT64>`                                                 | Simple array of 64-bit integers.                                                                                                             |
+| `ARRAY<STRUCT<INT64, INT64>>`                                  | An array of structs, each of which contains two 64-bit integers.                                                                             |
+| `ARRAY<googlesql.examples.music.Chart>`                        | An array of protocol buffers, each of type `googlesql.examples.music.Chart` .                                                                |
+| `ARRAY<PROTO<googlesql.examples.music.Chart>>` (not supported) | Invalid. Use the protocol buffer name directly, without `PROTO<...>` . See the previous row.                                                 |
+| `ARRAY<ARRAY<INT64>>` (not supported)                          | Invalid. Arrays can't contain arrays. See the next row.                                                                                      |
+| `ARRAY<STRUCT<ARRAY<INT64>>>`                                  | An array of arrays of 64-bit integers. Notice that there is a struct between the two arrays because arrays can't hold other arrays directly. |
 
 ### Construct an array
 

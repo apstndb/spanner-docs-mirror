@@ -776,10 +776,10 @@ The purpose of a hint is to modify the execution strategy for a query without ch
 
 Hint syntax requires the `@` character followed by curly braces. You can create one hint or a group of hints. The optional `engine_name.` prefix allows for multiple engines to define hints with the same `hint_name` . This is important if you need to suggest different engine-specific execution strategies or different engines support different hints.
 
-You can assign [identifiers](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/lexical#identifiers) and [literals](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/lexical#literals) to hints.
+You can assign [literals](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/lexical#literals) or [identifiers](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/lexical#identifiers) to hints:
 
-- Identifiers are useful for hints that are meant to act like enums. You can use an identifier to avoid using a quoted string. In the resolved AST, identifier hints are represented as string literals, so `@{hint="abc"}` is the same as `@{hint=abc}` . Identifier hints can also be used for hints that take a table name or column name as a single identifier.
-- NULL literals are allowed and are inferred as integers.
+- **Literals** : You can assign literal values, such as strings, numbers, or boolean values. You can also assign `NULL` literals, which are inferred as integers.
+- **Identifiers** : You can assign identifiers, which are useful for hints that act like enums. Use an identifier to avoid quoting a string. In the resolved AST, identifier hints are represented as string literals, so `@{hint="abc"}` is the same as `@{hint=abc}` . You can also use identifiers for hints that take a table name or column name as a single identifier.
 
 Hints are meant to apply only to the node they are attached to, and not to a larger scope. For example, a hint on a `JOIN` in the middle of the `FROM` clause is meant to apply to that `JOIN` only, and not other `JOIN` s in the `FROM` clause. Statement-level hints can be used for hints that modify execution of an entire statement, for example an overall memory budget or deadline.
 

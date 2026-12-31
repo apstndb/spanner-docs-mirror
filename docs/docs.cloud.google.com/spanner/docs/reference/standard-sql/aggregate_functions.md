@@ -48,6 +48,8 @@ Returns `expression` for some row chosen from the group. Which row is chosen is 
 
 If `expression` contains any non-NULL values, then `ANY_VALUE` behaves as if `IGNORE NULLS` is specified; rows for which `expression` is `NULL` aren't considered and won't be selected.
 
+Each call to `ANY_VALUE` chooses a row independently, so multiple calls in the same query might return values from different rows. To return multiple column values from the same row, combine them into a single `STRUCT` , as in `ANY_VALUE(STRUCT(col1, col2))` . Because a `STRUCT` with `NULL` fields isn't itself `NULL` , `ANY_VALUE(STRUCT(...))` might return a `STRUCT` whose fields are all `NULL` even when other rows contain non- `NULL` values.
+
 To learn more about the optional aggregate clauses that you can pass into this function, see [Aggregate function calls](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/aggregate-function-calls) .
 
 **Supported Argument Types**
@@ -109,6 +111,36 @@ SELECT ANY_VALUE(fruit HAVING MIN sold) AS a_lowest_selling_fruit FROM Store;
  +-------------------------+
  | oranges                 |
  +-------------------------*/
+```
+
+The following query returns multiple column values from the same row in each group by combining them into a `STRUCT` :
+
+```googlesql
+SELECT
+  category,
+  item.fruit,
+  item.sold
+FROM (
+  SELECT
+    category,
+    ANY_VALUE(STRUCT(fruit, sold)) AS item
+  FROM
+    UNNEST([
+      STRUCT("citrus" AS category, "oranges" AS fruit, 10 AS sold),
+      STRUCT("citrus" AS category, "lemons" AS fruit, 15 AS sold),
+      STRUCT("pome" AS category, "apples" AS fruit, 20 AS sold),
+      STRUCT("pome" AS category, "pears" AS fruit, 30 AS sold)
+    ])
+  GROUP BY category
+)
+ORDER BY category;
+
+/*----------+---------+------+
+ | category | fruit   | sold |
+ +----------+---------+------+
+ | citrus   | oranges | 10   |
+ | pome     | apples  | 20   |
+ +----------+---------+------*/
 ```
 
 ## `ARRAY_AGG`

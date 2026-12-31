@@ -303,7 +303,7 @@ Takes an array to search and an array of search values. Returns `TRUE` if all se
 - `array_to_search` : The array to search.
 - `search_values` : The array that contains the elements to search for.
 
-Returns `NULL` if `array_to_search` or `search_values` is `NULL` .
+Returns `NULL` only if `array_to_search` or `search_values` is `NULL` . Otherwise, returns `FALSE` if `search_values` contains a `NULL` element, because `NULL` elements never match each other. For example, `ARRAY_INCLUDES_ALL([1, NULL], [1, NULL])` returns `FALSE` .
 
 **Return type**
 
@@ -338,7 +338,9 @@ Takes an array to search and an array of search values. Returns `TRUE` if any se
 - `array_to_search` : The array to search.
 - `search_values` : The array that contains the elements to search for.
 
-Returns `NULL` if `array_to_search` or `search_values` is `NULL` .
+Returns `NULL` only if `array_to_search` or `search_values` is `NULL` .
+
+`NULL` elements never match each other. For example, `ARRAY_INCLUDES_ANY([1, NULL], [NULL])` returns `FALSE` .
 
 **Return type**
 
